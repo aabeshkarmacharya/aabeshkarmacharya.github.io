@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en" data-look="patro" data-page="bsdate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF8F0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1D1B17">
+<meta name="description" content="What Is the Date in Bikram Sambat?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%23F5C11A%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23121212%27%3EDT%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>What Is the Date in Bikram Sambat?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Roboto+Condensed:wght@400;500;700&amp;display=swap">
+<style>
+/* A tool in the house layout: a header with today's date, a converter card,
+   an answer panel and a table.  The essay it belongs to found the calendar's
+   own sun, so that sun takes the calendar's red here too; a table that
+   disagrees with it is flagged in ink, never in a second colour. */
+:root{
+  color-scheme: light;
+  --ground:#F2EEE4; --surface:#FFFDF7; --surface-2:#F7F3EA; --sunk:#E9E3D4;
+  --ink:#1B1A17; --ink-2:#4F4B43; --ink-3:#7A746A; --rule:#DED7C7; --rule-2:#B9B09E;
+  --ss:#C21F2B; --ss-wash:rgba(194,31,43,.08); --accent:#C21F2B;
+  --shadow:0 1px 2px rgba(27,26,23,.05),0 10px 30px -16px rgba(27,26,23,.2);
+  --measure:65ch; --wide:1120px; --gutter:24px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#151411; --surface:#1C1B18; --surface-2:#23211D; --sunk:#0F0E0C;
+    --ink:#EEE9DE; --ink-2:#B3AC9F; --ink-3:#8C867B; --rule:#33302A; --rule-2:#4A463E;
+    --ss:#E8524F; --ss-wash:rgba(232,82,79,.12); --accent:#E8524F;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px -16px rgba(0,0,0,.72);
+  }
+}
+:root[data-theme="dark"][data-look-off]{
+  color-scheme: dark;
+  --ground:#151411; --surface:#1C1B18; --surface-2:#23211D; --sunk:#0F0E0C;
+  --ink:#EEE9DE; --ink-2:#B3AC9F; --ink-3:#8C867B; --rule:#33302A; --rule-2:#4A463E;
+  --ss:#E8524F; --ss-wash:rgba(232,82,79,.12); --accent:#E8524F;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--t-f-body);
+  font-weight:400; font-size:18.5px; line-height:1.66; -webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0; font-family:var(--t-f-display); text-wrap:balance; letter-spacing:-.012em}
+.mono,code{font-family:var(--t-f-label)}
+.wrap,.wide{margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+.wrap{max-width:calc(var(--measure) + 2 * var(--gutter))}
+.wide{max-width:calc(var(--wide) + 2 * var(--gutter))}
+section{padding-block:clamp(36px,5.4vw,66px)}
+section+section{border-top:1px solid var(--rule)}
+p{margin:0 0 1.1em}
+a{color:inherit; text-decoration:underline; text-decoration-color:var(--rule-2); text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+.eyebrow{font-family:var(--t-f-label); font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink-3); display:flex; align-items:center; gap:12px; margin-bottom:16px}
+.eyebrow::after{content:""; flex:1; height:1px; background:var(--rule)}
+h2{font-size:clamp(26px,3.6vw,38px); line-height:1.08; font-weight:700; margin-bottom:.5em}
+.lede{font-size:20px; line-height:1.56; color:var(--ink-2)}
+.small{font-size:15.5px; color:var(--ink-2)}
+
+header.top{background:var(--sunk); border-bottom:1px solid var(--rule);
+  padding-block:clamp(40px,7vw,88px) clamp(32px,5vw,56px)}
+h1{font-size:clamp(38px,6.4vw,78px); line-height:.98; font-weight:800; max-width:14ch; margin-bottom:.35em}
+.sub{max-width:60ch; font-size:clamp(16px,1.7vw,19px); color:var(--ink-2); line-height:1.55}
+.kicker{font-family:var(--t-f-label); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:22px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(24px,4vw,56px); align-items:start}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.today{margin:6px 0 18px}
+.today .big{display:block; font-family:var(--t-f-display); font-weight:700; font-size:clamp(40px,6vw,64px); line-height:1.02}
+.today .ad{display:block; font-family:var(--t-f-label); font-size:13px; color:var(--ink-3); margin-top:6px; letter-spacing:.04em}
+.today .sure{display:block; font-size:15px; color:var(--ink-2); margin-top:8px; max-width:52ch}
+
+/* the calendar leaf, as on the essay */
+.patro{background:var(--surface); border:1px solid var(--rule-2); max-width:560px}
+.patro-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:12px 14px 8px;
+  border-bottom:2px solid var(--ink)}
+.patro-head b{font-family:var(--t-f-display); font-size:24px; font-weight:700}
+.patro-head span{font-family:var(--t-f-label); font-size:11.5px; color:var(--ink-3); text-align:right}
+.patro-days{display:grid; grid-template-columns:repeat(7,minmax(0,1fr))}
+.patro-days .wd{font-family:var(--t-f-label); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+  text-align:center; padding:5px 0; color:var(--ink-2); border-bottom:1px solid var(--rule)}
+.patro-days .wd.sat{color:var(--ss)}
+.pday{position:relative; min-height:clamp(40px,6vw,58px); border-right:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:3px 5px 2px; display:flex; align-items:flex-end; justify-content:flex-start}
+.pday:nth-child(7n){border-right:0}
+.pday b{font-family:var(--t-f-display); font-weight:700; font-size:clamp(20px,3.2vw,30px); line-height:1; color:var(--ink)}
+.pday i{position:absolute; top:3px; right:5px; font-style:normal; font-family:var(--t-f-label); font-size:10px; color:var(--ink-3)}
+.pday.sat b,.pday.fest b{color:var(--ss)}
+.pday.blank{background:var(--surface-2)}
+.pday.today{box-shadow:inset 0 0 0 2px var(--ss)}
+.pday.pick{box-shadow:inset 0 0 0 3px var(--ink)}
+.patro-foot{font-family:var(--t-f-label); font-size:11px; color:var(--ink-3); padding:8px 14px 10px; line-height:1.5}
+
+/* the converter */
+.conv{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+@media (max-width:760px){.conv{grid-template-columns:1fr}}
+.card{background:var(--surface); border:1px solid var(--rule); border-radius:3px; padding:16px 18px 18px}
+.card h3{font-size:18px; margin:0 0 10px}
+.row{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end}
+label.lab{display:block; font-family:var(--t-f-label); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:4px}
+.fld{display:flex; flex-direction:column; min-width:0}
+input[type=date],input[type=number],select{font:inherit; font-size:17px; padding:7px 9px; border:1px solid var(--rule-2);
+  background:var(--surface); color:var(--ink); border-radius:3px; min-height:40px}
+input[type=number]{width:6.2em}
+button.cta{font:inherit; font-size:15px; padding:8px 16px; border:0; border-radius:3px; background:var(--ink);
+  color:var(--surface); cursor:pointer; min-height:40px}
+button.cta.ghost{background:transparent; color:var(--ink); border:1px solid var(--rule-2)}
+.err{color:var(--ss); font-size:15px; margin:8px 0 0; min-height:1.2em}
+
+.answer{margin-top:22px; background:var(--surface); border:1px solid var(--rule); border-radius:3px; overflow:hidden}
+.answer .top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 24px; padding:18px 20px 14px;
+  border-bottom:1px solid var(--rule); background:var(--surface-2)}
+.answer .big{display:block; font-family:var(--t-f-display); font-weight:700; font-size:clamp(30px,4.4vw,46px); line-height:1.05}
+.answer .from{display:block; font-family:var(--t-f-label); font-size:12.5px; color:var(--ink-3); margin-top:5px}
+.answer .body{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; padding:18px 20px 20px}
+@media (max-width:860px){.answer .body{grid-template-columns:1fr}}
+.verdict{margin:0 0 12px; padding:10px 14px; border-left:3px solid var(--rule-2); background:var(--surface-2); font-size:16px}
+.verdict.ok{border-left-color:var(--ink)}
+.verdict.warn{border-left-color:var(--ss); background:var(--ss-wash)}
+.verdict b{font-weight:600}
+ul.tabs{list-style:none; padding:0; margin:0 0 12px; font-size:15px}
+ul.tabs li{display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px solid var(--rule)}
+ul.tabs li span:last-child{font-family:var(--t-f-label); font-size:13px; text-align:right}
+ul.tabs li.diff span:last-child{color:var(--ss)}
+
+.tablewrap{overflow-x:auto; padding-bottom:12px}
+table{border-collapse:collapse; font-size:14.5px; width:100%; min-width:640px}
+th,td{text-align:right; padding:6px 10px; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--t-f-label); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:400; white-space:nowrap}
+td.flag{color:var(--ss)}
+tr.here td{background:var(--ss-wash)}
+.yearctl{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 14px; font-family:var(--t-f-label); font-size:12px; color:var(--ink-2)}
+.chip{border:1px solid var(--rule-2); background:transparent; color:var(--ink-2); font:inherit; padding:5px 12px;
+  border-radius:3px; cursor:pointer; min-height:34px}
+ul.limits{padding-left:1.1em; margin:0 0 1.1em}
+ul.limits li{margin-bottom:.5em}
+.srcs{font-size:14px; color:var(--ink-3); line-height:1.6}
+footer{background:var(--sunk); border-top:1px solid var(--rule); padding-block:44px}
+@media (max-width:760px){
+  body{font-size:17px}
+  :root{--gutter:16px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important; transition-duration:.01ms !important}
+}
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#F2EDE1; --t-paper:#FBF8F0; --t-paper-2:#F3EEE2;
+  --t-ink:#1A1916; --t-ink-2:#45413A; --t-ink-3:#6B655B;
+  --t-line:#DCD4C3; --t-line-2:#A1977F; --t-grid:rgba(26,25,22,.075);
+  --t-accent:#C21F2B; --t-accent-2:#2B5FC4; --t-accent-ink:#FFF9EE;
+  --pt-red:#C21F2B; --pt-red-2:#9C1820; --pt-band:#C21F2B; --pt-band-ink:#FFF6E6;
+  --pt-tin:linear-gradient(180deg,#8D8A84 0%,#D9D6CF 38%,#9C9891 62%,#6D6A64 100%);
+  --pt-hole:#3B3833; --pt-wall:#E6DFCF;
+  --t-head-bg:#FBF8F0; --t-head-ink:#1A1916; --t-head-ink-2:#45413A;
+  --t-head-kick:#C21F2B; --t-head-rule:2px solid #1A1916; --t-hero-bg:#FBF8F0;
+  --t-foot-bg:#1F1D19; --t-foot-ink:rgba(251,248,240,.92); --t-foot-ink-2:rgba(251,248,240,.72);
+  --t-f-display:"Oswald","Arial Narrow",sans-serif;
+  --t-f-body:"Noto Serif",Georgia,serif; --t-f-label:"Roboto Condensed","Arial Narrow",sans-serif;
+  --t-f-num:"Oswald","Arial Narrow",sans-serif; --t-f-chart:"Roboto Condensed","Arial Narrow",sans-serif;
+  --t-body-size:18px; --t-body-lh:1.66;
+  --t-h1-size:clamp(42px,7vw,86px); --t-h1-weight:600; --t-h1-case:uppercase; --t-h1-track:.005em; --t-h1-lh:1.0;
+  --t-h2-size:clamp(28px,3.8vw,42px); --t-h2-weight:600; --t-h2-lh:1.08;
+  --t-label-size:12.5px; --t-label-track:.16em; --t-label-weight:700; --t-label-ink:#C21F2B;
+  --t-fig-border:1px solid #CFC6B2; --t-cap-rule:1px solid #DCD4C3; --t-tip-border:2px solid #1A1916;
+  --t-chip-on-bg:#1A1916; --t-chip-on-ink:#FBF8F0;
+
+  
+  --ss:#C21F2B; --ss-wash:rgba(194,31,43,.09); --true:#2B5FC4; --eq:#A8730F;
+  --print:#1A1916; --match:#9E9581; --okcell:#D6CEBC; --pale:#ECE6D8;
+}
+
+header.top{position:relative; border-top:52px solid var(--pt-band);
+  background:
+    repeating-linear-gradient(0deg, rgba(26,25,22,.018) 0 1px, transparent 1px 4px),
+    var(--t-head-bg)}
+header.top .look-art{display:block; position:absolute; left:0; right:0; top:-52px; height:16px;
+  background:var(--pt-tin); box-shadow:0 1px 0 rgba(0,0,0,.25)}
+header.top .look-art::after{content:""; position:absolute; left:50%; top:3px; width:18px; height:18px;
+  margin-left:-9px; border-radius:50%; background:var(--pt-hole);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.6), 0 0 0 2px #CFCBC3}
+header.top::before{content:"BIKRAM SAMBAT \00B7  NEPAL"; position:absolute; left:0; right:0; top:-26px; line-height:1;
+  text-align:center; font-family:var(--t-f-label); font-weight:700; font-size:13px; letter-spacing:.32em;
+  color:var(--pt-band-ink)}
+header.top h1{color:var(--t-ink)}
+header.top .kicker{letter-spacing:.18em}
+
+.patro{border:2px solid var(--t-ink); background:var(--t-paper)}
+.patro-head{background:var(--pt-red); border-bottom:0; padding:9px 14px 8px}
+.patro-head b{font-family:var(--t-f-display); font-weight:600; font-size:26px; text-transform:uppercase;
+  letter-spacing:.04em; color:var(--pt-band-ink)}
+.patro-head span{font-family:var(--t-f-label); color:var(--pt-band-ink); font-size:12px}
+.patro-days .wd{font-family:var(--t-f-label); font-weight:700; color:var(--t-ink); border-bottom:2px solid var(--t-ink)}
+.patro-days .wd.sat{color:var(--pt-red)}
+.pday{border-color:var(--t-line)}
+.pday b{font-family:var(--t-f-num); font-weight:500; font-size:clamp(22px,3.4vw,34px)}
+.pday i{font-family:var(--t-f-label); font-size:10.5px; color:var(--t-ink-3)}
+.pday.blank{background:repeating-linear-gradient(135deg, transparent 0 5px, rgba(26,25,22,.05) 5px 6px)}
+.pday.today{box-shadow:inset 0 0 0 3px var(--pt-red)}
+.patro-foot{font-family:var(--t-f-label); border-top:1px solid var(--t-line)}
+
+section .eyebrow{color:var(--pt-red)}
+.eyebrow::after{background:linear-gradient(90deg,var(--pt-red) 0 44px,var(--t-line) 44px)}
+h2{color:var(--t-ink)}
+figure{border:1px solid #CFC6B2; border-top:3px solid var(--t-ink)}
+.fig-title{font-family:var(--t-f-label); font-weight:700; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+figcaption{font-family:var(--t-f-label); font-size:13.5px}
+.stats{border:2px solid var(--t-ink); background:var(--t-line)}
+.stat b{font-family:var(--t-f-num); font-weight:600; color:var(--t-ink)}
+.stat.s b{color:var(--pt-red)} .stat.j b{color:var(--true)}
+thead th{color:var(--t-ink); font-weight:700; border-bottom:2px solid var(--t-ink)}
+td.best{color:var(--pt-red)}
+.chip{border-color:var(--t-line-2); font-family:var(--t-f-label)}
+select.yr{font-family:var(--t-f-label)}
+.note{border-left:3px solid var(--pt-red)}
+ul.limits li::marker{color:var(--pt-red)}
+
+.leaf{border:1px solid #CFC6B2; border-top:4px solid var(--t-ink); background:var(--t-paper)}
+.leaf h4{font-family:var(--t-f-label); font-weight:700; color:var(--t-ink)}
+.leaf .big{font-family:var(--t-f-num); font-weight:500}
+.leaf .vs,.leaf .when,.leaf .ad,.leaf .flag{font-family:var(--t-f-label)}
+.leaf.miss{border-top-color:var(--pt-red)}
+.leaf.fut{background:var(--t-paper-2)}
+footer a{color:#FFF6E6}
+
+@media(max-width:760px){
+  header.top{border-top-width:44px}
+  header.top .look-art{top:-44px}
+  header.top::before{top:-21px; font-size:11px; letter-spacing:.2em}
+}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#141311; --t-paper:#1D1B17; --t-paper-2:#24221D;
+  --t-ink:#EEE8DB; --t-ink-2:#C9C2B4; --t-ink-3:#A39B8C;
+  --t-line:#38342D; --t-line-2:#7D7464; --t-grid:rgba(238,232,219,.08);
+  --t-accent:#EE6662; --t-accent-2:#7CA2EE; --t-accent-ink:#141311;
+  --pt-red:#EE6662; --pt-red-2:#F4948F; --pt-band:#8F1A20; --pt-band-ink:#FFF0E0;
+  --pt-tin:linear-gradient(180deg,#3A3936 0%,#6B6964 38%,#45433F 62%,#2A2926 100%);
+  --pt-hole:#050505; --pt-wall:#0E0D0B;
+  --t-head-bg:#1D1B17; --t-head-ink:#EEE8DB; --t-head-ink-2:#C9C2B4;
+  --t-head-kick:#EE6662; --t-head-rule:2px solid #EEE8DB; --t-hero-bg:#1D1B17;
+  --t-foot-bg:#0B0A09; --t-foot-ink:rgba(238,232,219,.9); --t-foot-ink-2:rgba(238,232,219,.7);
+  --t-label-ink:#EE6662;
+  --t-fig-border:1px solid #3F3A32; --t-cap-rule:1px solid #38342D; --t-tip-border:2px solid #EEE8DB;
+  --t-chip-on-bg:#EEE8DB; --t-chip-on-ink:#141311;
+  --ss:#E8524F; --ss-wash:rgba(232,82,79,.12); --true:#5B8BE6; --eq:#B88A1E;
+  --print:#EEE8DB; --match:#6F685B; --okcell:#3A362F; --pale:#26241F;
+}
+figure,.leaf{border-color:#3F3A32}
+.patro-head b,.patro-head span{color:#FFF0E0}
+.patro-head{background:#8F1A20}
+header.top .look-art::after{box-shadow:inset 0 2px 3px rgba(0,0,0,.8), 0 0 0 2px #55534E}
+}
+
+</style>
+</head>
+<body>
+<script>window.BSDATE_DATA={"meta":{"first":1970,"last":2200,"now":2083,"months":["Baisakh","Jestha","Asar","Shrawan","Bhadra","Ashwin","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra"],"signs":["Mesha","Vrishabha","Mithuna","Karka","Simha","Kanya","Tula","Vrishchika","Dhanu","Makara","Kumbha","Meena"],"sources":[{"name":"nepali-datetime","version":"1.0.8.5","published":"2026-05-07","first":1975,"last":2100,"repo":"https://github.com/amitgaru/nepali-datetime"},{"name":"py-nepali","version":"1.2.0","published":"2026-02-02","first":2000,"last":2099,"repo":"https://github.com/opensource-nepal/py-nepali"},{"name":"bikram-sambat","version":"1.8.1","published":"2026-06-09","first":1970,"last":2090,"repo":"https://github.com/medic/bikram-sambat"},{"name":"nepali-date-converter","version":"3.4.0","published":"2025-04-06","first":2000,"last":2090,"repo":"https://github.com/subeshb1/Nepali-Date"},{"name":"nepali-date","version":"0.1.3","published":"2018-07-08","first":2000,"last":2088,"repo":"https://github.com/sharingapples/nepali-date"}],"record":{"n_past":1353,"n_ok":1346,"n_miss":7,"max_miss":21.0,"near30":53,"n_far":1300,"jpl_best":1112},"n_near":118,"n_months":2772},"s0":2419871,"L":"223222101011223231101011232321110012132321110102223222101011223321101011232321110012132321110102223222101011223321101011232321110012222322011011223222101011223321101011232321110012222322011011223222101011232321101011232321110012222322011011223222101011232321110011232321110102222322101011223222101011232321110011232321110102223222101011223222101011232321110012132321110102223222101011223321101011232321110012132321110102223222101011223321101011232321110012222322011002223222101011223321101011232321110012222322011011223222101011223321101011232321110012222322011011223222101011232321101011232321110102222322101011223222101011232321110011232321110102223222101011223222101011232321110012132321110102223222101011223231101011232321110012132321110102223222101011223321101011232321110012222322010102223222101011223321101011232321110012222322011011223222101011223321101011232321110012222322011011223222101011232321101011232321110102222322101011223222101011232321110011232321110102223222101011223222101011232321110011232321110102223222101011223231101011232321110012132321110102223222101011223321101011232321110012222322010102223222101011223321101011232321110012222322011011223222101011223321101011232321110012222322011011223222101011232321101011232321110102222322101011223222101011232321110011232321110102222322101011223222101011232321110011232321110102223222101011223222101011232321110012132321110102223222101011223321101011232321110012132321110102223222101011223321101011232321110012222322010102223222101011223321101011232321110012222322011011223222101011223321101011232321110012222322011011223222101011232321101011232321110102222322101011223222101011232321110011232321110102223222101011223222101011232321110012132321110102223222101011223231101011232321110012132321110102223222101011223321101011232321110012222322010102223222101011223321101011232321110012222322011011223222101011223321101011232321110012222322011011223222101011232321101011232321110102222322101011223222101011232321110011232321110102222322101011223222101011232321110011232321110102223222101011223231101011232321110012132321110102223222101011223321101011232321110012132321110102223222101011223321101011232321110012222322011011223222101011223321101011232321110012222322011011223222101011232321101011232321110012222322011011223222101011232321110011232321110102222322101011223222101011232321110011232321110102223222101011223222101011232321110012132321110102223222101011223321101011232321110012132321110102223222101011223321101011232321110012222322010102223222101011223321101011232321110012222322011011223222101011223321101011232321110012222322011011223222101011232321101011232321110102222322101011223222101011232321110011232321110102223222101011223222101011232321110012132321110102223222101011223231101011232321110012","t":[377,282,887,375,1058,1086,283,129,836,1294,498,241,749,654,1259,747,1431,19,655,502,1209,227,871,613,1122,1027,192,1120,364,391,1028,874,141,599,1244,986,55,1400,564,52,736,764,1400,1247,514,972,176,1358,427,332,937,425,1109,1137,333,180,887,1345,549,291,800,705,1310,798,41,69,706,552,1259,277,921,664,1172,1077,242,1170,414,442,1078,925,192,639,1283,1025,94,1439,604,92,775,803,0,1286,553,1011,215,1398,466,371,976,464,1148,1176,372,219,926,1384,588,330,839,744,1349,837,81,108,745,591,1298,316,961,703,1212,1116,281,1209,453,481,1117,964,231,689,1333,1075,144,49,654,142,826,854,50,1337,604,1062,266,8,517,422,1027,515,1198,1226,423,269,976,1434,638,381,889,794,1399,887,131,159,795,642,1349,367,1011,753,1262,1167,332,1260,504,531,1168,1015,282,740,1384,1126,195,100,704,192,876,904,100,1387,654,1112,316,58,567,472,1077,565,1249,1277,473,320,1027,45,689,431,940,845,10,938,181,209,846,692,1399,417,1061,804,1312,1217,382,1310,554,582,1218,1065,332,790,1434,1176,245,150,755,243,927,955,151,1438,705,1163,367,109,618,523,1127,615,1299,1327,523,370,1077,95,739,481,990,895,60,988,232,260,896,743,10,468,1112,854,1363,1268,433,1361,604,632,1269,1115,382,840,45,1227,295,200,805,293,977,1005,201,48,755,1213,417,159,668,573,1178,666,1350,1378,574,421,1128,146,790,532,1041,946,111,1038,282,310,947,793,60,518,1162,905,1413,1318,483,1411,655,683,1319,1166,433,891,95,1277,346,251,856,344,1028,1055,252,98,805,1263,468,210,719,623,1228,716,1400,1428,624,471,1178,196,840,582,1091,996,161,1089,333,361,997,844,111,569,1213,955,24,1369,534,22,705,733,1370,1216,483,941,145,1328,396,301,906,394,1078,1106,302,149,856,1314,518,260,769,674,1279,767,11,38,675,522,1229,247,891,633,1142,1046,211,1139,383,411,1047,894,161,619,1263,1005,74,1419,584,72,756,784,1420,1267,534,992,196,1378,447,352,957,445,1128,1156,353,199,906,1364,568,311,819,724,1329,817,61,89,725,572,1279,297,941,683,1192,1097,262,1190,434,461,1098,945,212,670,1314,1056,125,30,634,122,806,834,30,1317,584,1042,246,1428,497,402,1007,495,1179,1207,403,250,957,1415,619,361,870,775,1380,868,111,139,776,622,1329,347,992,734,1242,1147,312,1240,484,512,1148,995,262,720,1364,1106,175,80,685,173,857,885,81,1368,635,1093,297,39,548,453,1057,545,1229,1257,453,300,1007,25,669,411,920,825,1430,918,162,190,826,673,1380,398,1042,784,1293,1198,363,1291,534,562,1199,1045,312,770,1415,1157,225,130,735,223,907,935,131,1418,685,1143,347,89,598,503,1108,596,1280,1308,504,351,1058,76,720,462,971,876,40,968,212,240,877,723,1430,448,1092,835,1343,1248,413,1341,585,613,1249,1096,363,821,25,1207,276,181,786,274,957,985,182,29,736,1194,398,140,649,553,1158,646,1330,1358,554,401,1108,126,770,512,1021,926,91,1019,263,291,927,774,41,499,1143,885,1394,1299,464,1391,635,663,1300,1146,413,871,75,1258,326,231,836,324,1008,1036,232,79,786,1244,448,190,699,604,1209,697,1381,1408,605,452,1159,177,821,563,1072,976,141,1069,313,341,977,824,91,549,1193,935,4,1349,514,2,686,714,1350,1197,464,922,126,1308,377,282,887,375,1058,1086,283,129,836,1294,499,241,749,654,1259,747,1431,19,655,502,1209,227,871,613,1122,1027,192,1120,364,391,1028,875,142,600,1244,986,55,1400,564,52,736,764,1400,1247,514,972,176,1358,427,332,937,425,1109,1137,333,180,887,1345,549,291,800,705,1310,798,41,69,706,552,1259,277,922,664,1172,1077,242,1170,414,442,1078,925,192,650,1294,1036,105,10,615,103,787,815,11,1298,565,1023,227,1409,478,383,987,475,1159,1187,384,230,937,1395,599,342,850,755,1360,848,92,120,756,603,1310,328,972,714,1223,1128,293,1221,464,492,1129,976,243,701,1345,1087,155,60,665,153,837,865,61,1348,615,1073,277,19,528,433,1038,526,1210,1238,434,281,988,6,650,392,901,806,1410,898,142,170,807,653,1360,378,1022,765,1273,1178,343,1271,515,543,1179,1026,293,766,1410,1152,221,126,731,219,902,930,127,1414,681,1139,343,85,594,498,1103,591,1275,1303,499,346,1053,71,715,457,966,871,36,964,208,236,872,719,1426,444,1088,830,1339,1244,409,1336,580,608,1245,1091,358,816,20,1203,271,176,781,269,953,981,177,24,731,1189,393,135,644,549,1154,642,1326,1353,550,397,1104,122,766,508,1017,921,86,1014,258,286,922,769,36,494,1138,880,1389,1294,459,1387,631,659,1295,1142,409,867,71,1253,322,227,832,320,1003,1031,228,74,781,1239,444,186,694,599,1204,692,1376,1404,600,447,1154,172,816,558,1067,972,137,1065,309,336,973,820,87,545,1189,931,0,1344,509,1437,681,709,1345,1192,459,917,121,1303,372,277,882,370,1054,1082,278,125,832,1290,494,236,745,650,1255,743,1426,14,651,498,1205,223,867,609,1117,1022,187,1115,359,387,1023,870,137,595,1239,981,50,1395,560,48,732,760,1396,1243,510,968,172,1354,423,328,932,420,1104,1132,329,175,882,1340,544,287,795,700,1305,793,37,65,701,548,1255,273,917,659,1168,1073,238,1166,409,437,1074,921,188,646,1290,1032,100,5,610,98,782,810,6,1293,560,1018,222,1404,473,378,983,471,1155,1183,379,226,933,1391,595,337,846,751,1355,843,87,115,752,598,1305,323,967,710,1218,1123,288,1216,460,488,1124,971,238,696,1340,1082,151,56,661,149,832,860,57,1344,611,1069,273,15,524,428,1033,521,1205,1233,429,276,983,1,645,387,896,801,1406,894,138,166,802,649,1356,374,1018,760,1269,1174,338,1266,510,538,1175,1021,288,746,1391,1133,201,106,711,199,883,911,107,1394,661,1119,323,65,574,479,1084,572,1255,1283,480,327,1034,52,696,438,947,851,16,944,188,216,852,699,1406,424,1068,810,1319,1224,389,1317,561,589,1225,1072,339,797,1,1183,252,157,762,249,933,961,158,4,712,1170,374,116,624,529,1134,622,1306,1334,530,377,1084,102,746,488,997,902,67,995,239,266,903,750,17,475,1119,861,1370,1274,439,1367,611,639,1276,1122,389,847,51,1234,302,207,812,300,984,1012,208,55,762,1220,424,166,675,580,1185,673,1356,1384,581,428,1135,153,797,539,1047,952,117,1045,289,317,953,800,67,525,1169,911,1420,1325,490,1418,662,690,1326,1173,440,898,102,1284,353,258,862,350,1034,1062,259,105,812,1270,474,217,725,630,1235,723,1407,1435,631,478,1185,203,847,589,1098,1003,168,1096,339,367,1004,851,118,576,1220,962,30,1375,540,28,712,740,1376,1223,490,948,152,1334,403,308,913,401,1085,1113,309,156,863,1321,525,267,776,681,1285,773,17,45,682,528,1235,253,898,640,1148,1053,218,1146,390,418,1054,901,168,626,1270,1012,81,1426,591,79,762,790,1427,1274,541,999,203,1385,454,358,963,451,1135,1163,359,206,913,1371,575,317,826,731,1336,824,68,96,732,579,1286,304,948,690,1199,1104,268,1196,440,468,1105,951,219,677,1321,1063,131,36,641,129,813,841,37,1324,591,1049,253,1435,504,409,1014,502,1185,1213,410,257,964,1422,626,368,877,781,1386,874,118,146,782,629,1336,354,998,740,1249,1154,319,1247,491,519,1155,1002,269,727,1371,1113,182,87,691,179,863,891,88,1375,642,1100,304,46,554,459,1064,552,1236,1264,460,307,1014,32,676,418,927,832,1437,925,169,196,833,680,1387,405,1049,791,1300,1204,369,1297,541,569,1206,1052,319,777,1421,1164,232,137,742,230,914,942,138,1425,692,1150,354,96,605,510,1115,602,1286,1314,511,358,1065,83,727,469,977,882,47,975,219,247,883,730,1437,455,1099,841,1350,1255,420,1348,592,620,1256,1103,370,828,32,1214,283,188,792,280,964,992,189,35,742,1200,405,147,655,560,1165,653,1337,1365,561,408,1115,133,777,519,1028,933,98,1026,269,297,934,781,48,506,1150,892,1401,1305,470,1398,642,670,1306,1153,420,878,82,1264,333,238,843,331,1015,1043,239,86,793,1251,455,197,706,611,1215,703,1387,1415,612,458,1166,184,828,570,1078,983,148,1076,320,348,984,831,98,556,1200,942,11,1356,521,9,692,720,1357,1204,471,929,133,1315,384,288,893,381,1065,1093,289,136,843,1301,505,247,756,661,1266,754,1438,26,662,509,1216,234,878,620,1129,1034,198,1126,370,398,1035,882,149,607,1251,993,61,1406,571,59,743,771,1407,1254,521,979,183,1365,434,339,944,432,1115,1143,340,187,894,1352,556,298,807,711,1316,804,48,76,713,559,1266,284,928,671,1179,1084,249,1177,421,449,1085,932,199,657,1301,1043,112,17,621,109,793,821,18,1305,572,1030,234,1416,484,389,994,482,1166,1194,390,237,944,1402,606,348,857,762,1367,855,99,126,763,610,1317,335,979,721,1230,1134,299,1227,471,499,1136,982,249,707,1352,1094,162,67,672,160,844,872,68,1355,622,1080,284,26,535,440,1045,532,1216,1244,441,288,995,13,657,399,907,812,1417,905,149,177,813,660,1367,385,1029,771,1280,1185,350,1278,522,550,1186,1033,300,758,1402,1144,213,118,722,210,894,922,119,1405,673,1131,335,77,585,490,1095,583,1267,1295,491,338,1045,63,707,449,958,863,28,956,199,227,864,711,1418,436,1080,822,1331,1235,400,1328,572,600,1236,1083,350,808,12,1194,263,168,773,261,945,973,169,16,723,1181,385,127,636,541,1145,633,1317,1345,542,389,1096,114,758,500,1008,913,78,1006,250,278,914,761,28,486,1130,872,1381,1286,451,1379,622,650,1287,1134,401,859,63,1245,314,218,823,311,995,1023,219,66,773,1231,435,178,686,591,1196,684,1368,1396,592,439,1146,164,808,550,1059,964,128,1056,300,328,965,812,79,537,1181,923,1431,1336,501,1429,673,701,1337,1184,451,909,113,1295,364,269,874,362,1045,1073,270,117,824,1282,486,228,737,641,1246,734,1418,6,643,489,1196,214,859,601,1109,1014,179,1107,351,379,1015,862,129,587,1231,973,42,1387,551,39,723,751,1388,1235,502,960,164,1346,414,319,924,412,1096,1124,320,167,874,1332,536,278,787,692,1297,785,28,56,693,540,1247,265,909,651,1160,1064,229,1157,401,429,1066,912,180,638,1282,1024,92,1437,602,90,774,802,1438,1285,552,1010,214,1396,465,370,974,462,1146,1174,371,218,925,1383,587,329,837,742,1347,835,79,107,743,590,1297,315,959,701,1210,1115,280,1208,452,480,1116,963,230,688,1332,1074,143,47,652,140,824,852,49,1336,603,1061,265,7,515,420,1025,513,1197,1225,421,268,975,1433,637,379,888,793,1398,885,129,157,794,641,1348,366,1010,752,1261,1165,330,1258,502,530,1166,1013,280,738,1382,1124,193,98,703,191,875,903,99,1386,653,1111,315,57,566,471,1075,563,1247,1275,472,319,1026,44,688,430,938,843,8,936,180,208,844,691,1398,416,1060,802,1311,1216,381,1309,552,580,1217,1064,331,789,1433,1175,244,148,753,241,925,953,150,1436,703,1161,365,108,616,521,1126,614,1298,1326,522,369,1076,94,738,480,989,894,58,986,230,258,895,742,9,467,1111,853,1361,1266,431,1359,603,631,1267,1114,381,839,43,1225,294,199,804,292,975,1003,200,47,754,1212,416,158,667,571,1176,664,1348,1376,573,419,1126,145,789,531,1039,944,109,1037,281,309,945,792,59,517,1161,903,1412,1317,481,1409,653,681,1318,1165,432,890,94,1276,344,249,854,342,1026,1054,250,97,804,1262,466,208,717,622,1227,715,1398,1426,623,470,1177,195,839,581,1090,994,159,1087,331,359,996,842,110,568,1212,954,22,1367,532,20,704,732,1368,1215,482,940,144,1326,395,300,904,392,1076,1104,301,148,855,1313,517,259,767,672,1277,765,9,37,673,520,1227,245,889,631,1140,1045,210,1138,382,410,1046,893,160,618,1262,1004,73,1417,582,70,754,782,1419,1266,533,991,195,1377,445,350,955,443,1127,1155,351,198,905,1363,567,309,818,723,1327,815,59,87,724,571,1278,296,940,682,1191,1095,260,1188,432,460,1096,943,210,668,1312,1055,123,28,633,121,805,833,29,1316,583,1041,245,1427,496,401,1005,493,1177,1205,402,249,956,1414,618,360,868,773,1378,866,110,138,774,621,1328,346,990,732,1241,1146,311,1238,482,510,1147,994,261,719,1363,1105,174,78,683,171,855,883,80,1366,633,1092,296,38,546,451,1056,544,1228,1256,452,299,1006,24,668,410,919,824,1428,916,160,188,825,672,1379,397,1041,783,1291,1196,361,1289,533,561,1197,1044,311,769,1413,1155,224,129,734,222,905,933,130,1417,684,1142,346,88,597,501,1106,594,1278,1306,503,349,1057,75,719,461,969,874,39,967,211,239,875,722,1429,447,1091,833,1342,1247,411,1339,583,611,1248,1095,362,820,24,1206,274,179,784,272,956,984,180,27,734,1192,396,138,647,552,1157,645,1328,1356,553,400,1107,125,769,511,1020,924,89,1017,261,289,926,773,40,498,1142,884,1392,1297,462,1390,634,662,1298,1145,412,870,74,1256,325,230,834,322,1006,1034,231,78,785,1243,447,189,697,602,1207,695,1379,1407,603,450,1157,175,819,561,1070,975,140,1068,311,340,976,823,90,548,1192,934,3,1347,512,0,684,712,1349,1196,463,921,125,1307,375,280,885,373,1057,1085,281,128,835,1293,497,239,748,653,1257,745,1429,17,654,501,1208,226,870,612,1121,1025,190,1118,362,390,1027,873,140,599,1243,985],"so":[0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"mg":[3767,2817,-5534,608,-3816,-3538,2825,1293,-6038,2495,4984,2405,-6907,6543,-1808,4336,-90,188,6552,5019,-2312,6223,-5690,6131,-3181,-4131,1918,-6343,3636,3914,-4122,-5655,1415,-4457,-1964,-4543,546,-405,5644,-2615,-7038,-6760,-396,-1929,5141,-729,1762,-817,4272,3321,-5030,1112,-3312,-3034,3330,1797,-5533,2999,5488,2910,-6402,7047,-1304,4839,414,692,7056,5523,-1807,6727,-5186,6636,-2676,-3627,2422,-5838,4140,4419,-3618,-5151,1919,-3953,-1572,-4151,937,-13,6036,-2111,-6647,-6368,-5,-1537,5532,-225,2154,-425,4663,3713,-4638,1616,-2921,-2642,3722,2189,-5141,3503,5880,3301,-6011,-6961,-912,5344,806,1084,-6952,5915,-1415,-7176,-4794,7027,-2285,-3235,2814,-5334,4532,4810,-3226,-4759,2311,-3448,-1068,-3646,1442,491,6540,-1607,-6142,-5864,500,-1033,6037,280,2658,80,5168,4217,-4134,2120,-2416,-2138,4226,2693,-4637,4008,6384,3806,-5506,-6457,-408,5847,1310,1589,-6448,6419,-911,-6672,-4290,-6868,-1780,-2731,3318,-4830,5036,5315,-2722,-4255,2815,-2944,-564,-3142,1946,995,7044,-1103,-5638,-5359,1004,-528,6541,784,3163,584,5672,4721,-3629,2624,-1912,-1633,4730,3198,-4133,4512,6889,4310,-5002,-5952,97,6352,1814,2093,-5944,6924,-406,-6168,-3785,-6364,-1276,-2226,3823,-4326,5540,5819,-2217,-3750,3320,-2440,-59,-2638,2450,1500,-6851,-599,-5134,-4855,1509,-24,7046,1288,3667,1088,6176,5226,-3125,3129,-1408,-1129,5235,3702,-3628,5016,-7007,4815,-4498,-5448,601,6855,2319,2597,-5439,-6972,98,-5664,-3281,-5859,-771,-1722,4327,-3822,6045,6323,-1713,-3246,3824,-1935,445,-2133,2955,2004,-6347,-95,-4629,-4351,2013,480,-6850,1793,4171,1593,6681,5730,-2621,3632,-903,-624,5739,4207,-3124,5521,-6503,5319,-3993,-4944,1105,-7045,2823,3102,-4935,-6467,602,-5159,-2776,-5355,-267,-1218,4831,-3318,6549,6828,-1209,-2741,4329,-1431,950,-1629,3459,2508,-5843,409,-4125,-3846,2517,985,-6345,2297,4676,2097,7185,6234,-2117,4136,-399,-120,6243,4711,-2619,6025,-5998,5823,-3489,-4440,1610,-6542,3327,3606,-4430,-5963,1107,-4655,-2272,-4851,237,-713,5336,-2814,7053,-7068,-704,-2237,4833,-927,1454,-1124,3963,3013,-5338,913,-3621,-3342,3022,1489,-5841,2801,5180,2602,-6711,6739,-1612,4640,105,384,6748,5215,-2115,6529,-5494,6328,-2984,-3935,2114,-6037,3831,4110,-3926,-5459,1611,-4151,-1768,-4346,742,-209,5840,-2310,-6842,-6564,-200,-1732,5337,-423,1959,-620,4468,3517,-4834,1417,-3116,-2838,3526,1994,-5337,3305,5685,3106,-6206,-7157,-1108,5145,610,889,-7148,5720,-1610,7034,-4989,6832,-2480,-3431,2618,-5533,4336,4615,-3422,-4954,2116,-3646,-1263,-3842,1246,295,6344,-1806,-6338,-6059,304,-1228,5842,82,2463,-116,4972,4021,-4330,1921,-2612,-2333,4031,2498,-4832,3810,6189,3610,-5702,-6653,-604,5648,1114,1393,-6643,6224,-1106,-6870,-4485,-7064,-1976,-2927,3122,-5029,4840,5119,-2917,-4450,2620,-3142,-759,-3337,1750,800,6848,-1302,-5834,-5555,809,-724,6346,586,2967,389,5476,4526,-3825,2425,-2108,-1829,4535,3003,-4328,4314,6693,4115,-5197,-6148,-99,6153,1618,1897,-6139,6729,-602,-6366,-3980,-6559,-1471,-2422,3627,-4525,5344,5623,-2413,-3945,3125,-2638,-254,-2833,2255,1304,-7047,-798,-5329,-5051,1313,-219,6851,1090,3472,893,5981,5030,-3321,2929,-1603,-1324,5039,3507,-3823,4818,7198,4619,-4693,-5644,405,6656,2123,2402,-5635,-7167,-97,-5861,-3476,-6055,-967,-1918,4131,-4021,5849,6128,-1908,-3441,3629,-2133,250,-2329,2759,1808,-6543,-294,-4825,-4546,1818,285,-7045,1595,3976,1397,6485,5534,-2817,3433,-1099,-820,5544,4011,-3319,5323,-6698,5124,-4189,-5140,909,7161,2627,2906,-5130,-6663,407,-5357,-2972,-5550,-463,-1414,4635,-3517,6353,6632,-1404,-2936,4133,-1629,755,-1824,3263,2313,-6039,210,-4321,-4042,2322,790,-6540,2099,4481,1902,6990,6039,-2313,3938,-595,-316,6048,4516,-2814,5827,-6193,5628,-3684,-4635,1414,-6740,3131,3410,-4626,-6158,912,-4853,-2467,-5046,42,-909,5140,-3013,6857,7136,-900,-2432,4638,-1125,1259,-1320,3768,2817,-5534,714,-3817,-3537,2826,1294,-6036,2603,4985,2406,-6906,6543,-1808,4441,-90,189,6552,5020,-2310,6331,-5689,6132,-3180,-4131,1918,-6236,3636,3915,-4121,-5654,1416,-4348,-1963,-4542,546,-405,5644,-2509,-7038,-6759,-395,-1928,5142,-620,1763,-815,4272,3321,-5030,1218,-3312,-3033,3331,1799,-5532,3108,5490,2911,-6402,7047,-1304,4945,414,693,7057,5525,-1805,6836,-5184,6637,-2676,-3627,2422,-5733,4140,4419,-3617,-5149,1921,-3844,-1458,-4037,1050,99,6148,-2005,-6534,-6255,109,-1423,5647,-116,2268,-311,4777,3826,-4526,1722,-2808,-2529,3835,2303,-5027,3612,5994,3415,-5897,-6848,-800,5450,918,1197,-6839,6029,-1301,-7068,-4680,7141,-2171,-3122,2926,-5228,4644,4923,-3113,-4645,2425,-3340,-954,-3533,1555,604,6653,-1501,-6030,-5751,613,-919,6151,388,2772,193,5281,4330,-4021,2226,-2304,-2024,4340,2807,-4523,4116,6498,3919,-5393,-6344,-295,5954,1423,1702,-6334,6533,-797,-6564,-4176,-6754,-1667,-2618,3431,-4724,5149,5428,-2608,-4140,2930,-2836,-299,-2878,2209,1258,-7093,-997,-5375,-5096,1268,-264,6806,893,3427,848,5935,4984,-3367,2730,-1649,-1370,4994,3462,-3868,4621,7153,4574,-4739,-5690,359,6457,2077,2356,-5680,7188,-142,-6059,-3521,-6100,-1013,-1964,4085,-4220,5803,6082,-1954,-3486,3584,-2331,205,-2374,2714,1762,-6589,-493,-4871,-4592,1772,240,-7090,1397,3931,1352,6440,5489,-2863,3234,-1145,-866,5498,3966,-3364,5125,-6743,5078,-4234,-5185,863,6962,2581,2860,-5176,-6708,362,-5555,-3017,-5596,-508,-1459,4589,-3716,6307,6586,-1449,-2982,4088,-1827,709,-1870,3218,2267,-6085,11,-4367,-4087,2277,745,-6585,1901,4436,1857,6944,5993,-2358,3738,-641,-361,6003,4471,-2859,5629,-6238,5583,-3730,-4681,1368,-6940,3085,3365,-4671,-6203,867,-5051,-2512,-5091,-4,-955,5094,-3212,6812,7091,-945,-2477,4593,-1323,1214,-1365,3722,2771,-5580,515,-3862,-3583,2781,1249,-6081,2406,4940,2361,-6952,6497,-1854,4242,-136,143,6507,4975,-2355,6133,-5734,6087,-3226,-4177,1872,-6435,3590,3869,-4167,-5699,1371,-4546,-2008,-4587,501,-451,5598,-2708,-7084,-6805,-441,-1973,5097,-818,1718,-861,4227,3275,-5076,1019,-3358,-3079,3285,1753,-5577,2910,5444,2865,-6447,7001,-1350,4746,368,647,7012,5479,-1850,6638,-5230,6591,-2721,-3672,2376,-5931,4094,4373,-3662,-5194,1876,-4042,-1503,-4082,1005,54,6102,-2204,-6580,-6300,64,-1468,5602,-314,2223,-356,4731,3780,-4572,1523,-2854,-2574,3790,2258,-5072,3414,5949,3370,-5943,-6894,-846,5250,872,1152,-6884,5984,-1346,7142,-4725,7096,-2217,-3168,2880,-5427,4598,4878,-3158,-4690,2380,-3538,-999,-3578,1509,558,6607,-1700,-6075,-5796,568,-964,6106,190,2727,148,5235,4284,-4067,2027,-2349,-2070,4294,2762,-4568,3918,6453,3874,-5439,-6390,-341,5754,1377,1656,-6380,6488,-842,-6762,-4221,-6800,-1712,-2664,3385,-4923,5103,5382,-2654,-4186,2885,-3034,-495,-3074,2014,1062,7111,-1196,-5571,-5292,1072,-459,6611,694,3232,652,5740,4788,-3563,2531,-1845,-1566,4799,3267,-4063,4423,6958,4379,-4934,-5886,163,6258,1881,2160,-5875,6993,-337,-6258,-3716,-6295,-1208,-2159,3889,-4419,5607,5886,-2149,-3681,3389,-2529,10,-2569,2518,1567,-6785,-692,-5067,-4787,1577,45,7115,1199,3736,1157,6244,5293,-3059,3035,-1341,-1061,5303,3771,-3559,4927,-6938,4883,-4430,-5381,667,6762,2385,2665,-5371,-6903,167,-5753,-3212,-5791,-704,-1655,4393,-3915,6111,6391,-1645,-3177,3893,-2025,514,-2065,3022,2071,-6281,-188,-4563,-4283,2081,549,-6780,1703,4240,1661,6748,5797,-2554,3539,-836,-557,5807,4275,-3054,5431,-6434,5387,-3925,-4877,1172,-7139,2890,3169,-4867,-6398,672,-5249,-2707,-5287,-199,-1151,4898,-3411,6616,6895,-1140,-2672,4398,-1521,1019,-1560,3527,2575,-5776,316,-4058,-3779,2586,1054,-6276,2207,4745,2166,-7147,6301,-2050,4043,-332,-53,6312,4780,-2550,5935,-5929,5892,-3421,-4373,1676,-6635,3394,3673,-4362,-5894,1176,-4744,-2203,-4782,305,-646,5402,-2907,7120,-7000,-636,-2168,4902,-1017,1523,-1056,4031,3080,-5272,820,-3554,-3274,3090,1558,-5772,2711,5249,2670,-6643,6806,-1546,4547,172,452,6816,5284,-2045,6440,-5425,6396,-2917,-3868,2180,-6131,3898,4178,-3858,-5390,1681,-4240,-1699,-4278,809,-142,5906,-2403,-6776,-6496,-132,-1663,5407,-512,2028,-552,4535,3584,-4768,1324,-3050,-2770,3594,2063,-5267,3216,5754,3174,-6138,-7090,-1042,5051,677,956,-7079,5789,-1541,6944,-4920,6901,-2412,-3364,2685,-5627,4403,4682,-3353,-4885,2185,-3736,-1194,-3773,1314,362,6411,-1899,-6271,-5992,373,-1159,5911,-8,2532,-47,5040,4088,-4263,1828,-2545,-2266,4099,2567,-4763,3720,6258,3679,-5634,-6586,-537,5555,1181,1460,-6575,6293,-1037,-6959,-4416,-6995,-1908,-2860,3189,-5122,4907,5187,-2849,-4381,2690,-3232,-690,-3269,1818,867,6915,-1395,-5767,-5487,877,-655,6416,496,3036,457,5544,4593,-3759,2332,-2041,-1761,4603,3071,-4258,4225,6762,4183,-5130,-6081,-33,6059,1685,1965,-6071,6798,-532,-6456,-3911,-6491,-1404,-2355,3693,-4619,5411,5691,-2345,-3876,3194,-2727,-185,-2765,2322,1371,-6981,-891,-5263,-4983,1382,-150,6920,1001,3541,962,6049,5097,-3255,2836,-1537,-1257,5108,3576,-3754,4729,-7133,4688,-4625,-5577,471,6563,2189,2469,-5566,-7098,-28,-5951,-3407,-5986,-899,-1851,4197,-4115,5916,6195,-1840,-3372,3698,-2223,319,-2260,2827,1875,-6476,-387,-4758,-4479,1886,354,-6976,1505,4045,1466,6553,5601,-2750,3340,-1032,-753,5612,4080,-3249,5233,-6629,5192,-4121,-5073,976,7067,2694,2973,-5062,-6594,477,-5447,-2903,-5482,-395,-1347,4702,-3611,6420,6700,-1336,-2867,4203,-1719,824,-1756,3331,2379,-5972,117,-4254,-3974,2390,859,-6471,2009,4550,1970,7057,6106,-2246,3844,-528,-248,6116,4585,-2745,5737,-6124,5696,-3617,-4568,1480,-6834,3198,3478,-4558,-6089,981,-4943,-2398,-4977,109,-842,5206,-3106,6924,-7196,-831,-2363,4707,-1215,1328,-1251,3836,2884,-5468,621,-3750,-3470,2895,1363,-5967,2514,5054,2475,-6838,6610,-1742,4348,-24,256,6621,5089,-2241,6242,-5620,6201,-3112,-4064,1984,-6330,3702,3982,-4053,-5585,1486,-4438,-1894,-4473,614,-338,5710,-2603,-6971,-6692,-327,-1859,5212,-710,1832,-747,4340,3388,-4964,1125,-3245,-2966,3399,1867,-5462,3018,5559,2979,-6334,7114,-1238,4852,481,760,7125,5594,-1736,6746,-5115,6705,-2608,-3560,2489,-5826,4207,4487,-3549,-5080,1990,-3934,-1389,-3969,1118,166,6215,-2098,-6467,-6187,177,-1354,5716,-206,2337,-243,4844,3892,-4459,1629,-2741,-2461,3903,2372,-4958,3522,6063,3484,-5830,-6781,-733,5356,985,1265,-6770,6098,-1232,-7158,-4611,-7190,-2104,-3055,2993,-5322,4711,4991,-3044,-4576,2494,-3430,-885,-3464,1623,671,6719,-1595,-5963,-5683,682,-850,6221,298,2841,262,5349,4397,-3955,2133,-2237,-1957,4408,2876,-4453,4027,6567,3988,-5325,-6277,-229,5860,1489,1769,-6266,6602,-727,-6653,-4107,-6686,-1599,-2551,3497,-4818,5215,5495,-2540,-4071,2999,-2925,-380,-2960,2127,1175,-7177,-1090,-5459,-5179,1186,-345,6725,803,3346,766,5853,4901,-3451,2637,-1732,-1453,4912,3381,-3949,4531,7072,4492,-4821,-5773,275,6364,1994,2274,-5762,7107,-223,-6149,-3602,-6182,-1095,-2047,4001,-4313,5720,6000,-2036,-3567,3503,-2421,124,-2455,2631,1679,-6672,-586,-4954,-4674,1691,159,-7171,1307,3850,1271,6357,5405,-2946,3141,-1228,-948,5417,3885,-3444,5035,-6824,4997,-4317,-5268,780,6869,2498,2778,-5257,-6789,282,-5645,-3098,-5677,-590,-1542,4506,-3810,6224,6504,-1531,-3063,4008,-1917,628,-1951,3136,2184,-6168,-82,-4450,-4170,2195,663,-6666,1811,4355,1775,6862,5910,-2442,3645,-724,-444,5921,4390,-2940,5539,-6319,5501,-3812,-4764,1284,-7033,3002,3282,-4753,-6284,786,-5140,-2593,-5173,-86,-1038,5010,-3306,6728,7008,-1027,-2558,4512,-1412,1133,-1447,3640,2688,-5664,422,-3946,-3666,2699,1168,-6162,2316,4859,2279,-7034,6414,-1938,4149,-219,60,6425,4894,-2436,6044,-5815,6006,-3308,-4260,1788,-6529,3507,3787,-4249,-5780,1291,-4636,-2089,-4668,418,-534,5514,-2802,-7167,-6887,-522,-2054,5017,-908,1637,-942,4144,3192,-5160,926,-3441,-3161,3204,1672,-5657,2820,5363,2784,-6530,6918,-1433,4653,285,565,6930,5398,-1931,6548,-5311,6510,-2803,-3755,2293,-6025,4011,4291,-3744,-5275,1795,-4132,-1584,-4164,923,-29,6019,-2298,-6663,-6383,-18,-1549,5521,-404,2142,-438,4649,3697,-4655,1430,-2937,-2657,3708,2177,-5153,3324,5868,3288,-6025,-6977,-929,5157,789,1069,-6966,5903,-1427,7052,-4806,7014,-2299,-3251,2797,-5521,4515,4795,-3240,-4771,2299,-3627,-1080,-3660,1427,475,6523,-1794,-6159,-5879,486,-1045,6026,101,2646,67,5153,4201,-4151,1934,-2433,-2153,4212,2681,-4648,3829,6372,3793,-5521,-6473,-425,5661,1293,1574,-6461,6407,-922,-6851,-4302,-6881,-1795,-2747,3301,-5017,5020,5300,-2735,-4267,2804,-3123,-576,-3155,1931,979,7027,-1289,-5654,-5374,991,-541,6530,605,3151,571,5657,4705,-3647,2438,-1928,-1648,4717,3186,-4144,4333,6877,4297,-5016,-5969,79,6165,1798,2078,-5957,6912,-418,-6347,-3797,-6377,-1290,-2242,3806,-4513,5524,5804,-2231,-3762,3308,-2619,-71,-2651,2436,1484,-6868,-786,-5150,-4870,1495,-36,7034,1109,3655,1075,6162,5210,-3142,2942,-1424,-1144,5221,3690,-3639,4837,-7019,4801,-4512,-5464,584,6669,2302,2582,-5453,-6984,87,-5843,-3293,-5872,-786,-1738,4310,-4009,6028,6308,-1727,-3258,3813,-2115,433,-2146,2940,1988,-6364,-282,-4646,-4366,2000,468,-6861,1613,4159,1580,6666,5714,-2638,3446,-920,-639,5726,4194,-3135,5341,-6515,5306,-4008,-4960,1088,7173,2806,3087,-4948,-6479,591,-5339,-2788,-5368,-282,-1234,4814,-3504,6533,6813,-1222,-2753,4317,-1610,938,-1642,3444,2492,-5860,223,-4141,-3861,2504,973,-6357,2118,4664,2084,7171,6218,-2134,3950,-415,-135,6230,4699,-2631,5846,-6010,5810,-3503,-4456,1592,-6728,3311,3591,-4444,-5975,1096,-4834,-2284,-4864,223,-730,5318,-3001,7037,-7083,-718,-2249,4822,-1106,1442,-1138,3949,2997,-5356,727,-3637,-3357,3008,1477,-5852,2622,5168,2589,-6725,6723,-1629,4454,89,369,6734,5203,-2126,6350,-5506,6315,-2999,-3951,2097,-6224,3815,4095,-3939,-5471,1600,-4330,-1780,-4359,727,-225,5823,-2497,-6859,-6579,-213,-1745,5326,-602,1947,-633,4453,3501,-4851,1230,-3133,-2853,3513,1982,-5348,3126,5673,3093,-6221,-7173,-1125,4958,593,874,-7161,5708,-1622,6854,-5001,6819,-2495,-3447,2601,-5720,4319,4600,-3435,-4966,2104,-3826,-1275,-3855,1231,279,6327,-1993,-6355,-6074,291,-1240,5831,-98,2451,-129,4957,4005,-4347,1735,-2628,-2348,4017,2486,-4843,3630,6177,3597,-5716,-6669,-621,5462,1098,1378,-6657,6212,-1117,-7050,-4497,-7077,-1990,-2943,3105,-5216,4824,5104,-2931,-4462,2609,-3322,-771,-3351,1736,783,6831,-1488,-5850,-5570,795,-736,6335,406,2955,376,5462,4510,-3843,2239,-2124,-1844,4521,2990,-4339,4135,6681,4102,-5212,-6164,-117,5966,1602,1882,-6152,6717,-613,-6545,-3992,-6572,-1486,-2438,3610,-4712,5328,5608,-2426,-3957,3113,-2817,-266,-2846,2240,1288,-7064,-985,-5346,-5066,1300,-231,6839,911,3460,880,5966,5014,-3338,2743,-1620,-1339,5026,3495,-3834,4639,7186,4606,-4708,-5660,388,6470,2106,2387,-5648,-7179,-108,-6041,-3488,-6068,-982,-1934,4114,-4208,5832,6113,-1922,-3453,3618,-2313,238,-2342,2744,1792,-6560,-480,-4842,-4561,1804,273,-7056,1415,3964,1384,6471,5518,-2834,3247,-1115,-835,5530,3999,-3330,5143,-6710,5110,-4203,-5156,892,6974,2611,2891,-5144,-6675,396,-5537,-2984,-5563,-477,-1430,4618,-3704,6337,6617,-1418,-2949,4122,-1809,743,-1837,3249,2296,-6056,23,-4337,-4057,2309,778,-6552,1919,4469,1889,6975,6023,-2330,3751,-611,-331,6035,4504,-2826,5647,-6205,5615,-3699,-4651,1396,-6927,3115,3395,-4639,-6170,901,-5032,-2479,-5059,27,-925,5122,-3200,6841,7121,-913,-2444,4627,-1304,1247,-1333,3753,2801,-5551,527,-3833,-3552,2813,1282,-6047,2424,4973,2393,-6921,6527,-1825,4255,-107,174,6539,5008,-2321,6152,-5701,6119,-3195,-4147,1901,-6423,3619,3900,-4135,-5666,1405,-4528,-1975,-4555],"diffs":[[0,1993,4,2428366],[0,2024,4,2439688],[0,2035,2,2443643],[0,2035,10,2443889],[0,2046,11,2447935],[0,2051,4,2449550],[0,2066,12,2455270],[0,2073,11,2457797],[0,2084,3,2461572],[0,2084,5,2461635],[0,2084,6,2461666],[0,2084,7,2461696],[0,2084,8,2461726],[0,2084,9,2461756],[0,2084,10,2461785],[0,2085,1,2461875],[0,2085,6,2462031],[0,2085,12,2462211],[0,2086,2,2462271],[0,2086,4,2462334],[0,2086,7,2462427],[0,2086,8,2462457],[0,2086,10,2462516],[0,2087,5,2462731],[0,2087,6,2462762],[0,2087,11,2462912],[0,2087,12,2462942],[0,2088,1,2462972],[0,2088,3,2463033],[0,2088,6,2463127],[0,2088,11,2463277],[0,2088,12,2463307],[0,2089,12,2463672],[0,2090,2,2463732],[0,2090,4,2463795],[0,2090,7,2463888],[0,2090,8,2463918],[0,2090,10,2463977],[0,2091,5,2464192],[0,2091,6,2464223],[0,2091,9,2464314],[0,2091,11,2464373],[0,2091,12,2464403],[0,2092,1,2464433],[0,2092,3,2464494],[0,2092,11,2464738],[0,2092,12,2464768],[0,2093,2,2464828],[0,2093,7,2464984],[0,2093,12,2465133],[0,2094,7,2465349],[0,2094,8,2465379],[0,2094,10,2465438],[0,2095,5,2465653],[0,2095,6,2465684],[0,2095,11,2465834],[0,2095,12,2465864],[0,2096,1,2465894],[0,2096,3,2465955],[0,2096,9,2466139],[0,2097,1,2466258],[0,2097,2,2466289],[0,2097,7,2466445],[0,2097,10,2466534],[0,2098,8,2466840],[0,2098,10,2466899],[0,2098,12,2466958],[0,2099,5,2467114],[0,2099,6,2467145],[0,2099,10,2467264],[0,2100,6,2467510],[0,2100,9,2467600],[0,2101,1,2467719],[1,2024,4,2439688],[1,2035,2,2443643],[1,2035,10,2443889],[1,2046,11,2447935],[1,2051,4,2449550],[1,2062,2,2453505],[1,2066,12,2455270],[1,2073,11,2457797],[1,2093,10,2465074],[2,1975,6,2421853],[2,1989,8,2427028],[2,1991,9,2427787],[2,2024,4,2439688],[2,2035,2,2443643],[2,2035,10,2443889],[2,2046,11,2447935],[2,2051,4,2449550],[2,2062,2,2453505],[2,2066,12,2455270],[2,2073,11,2457797],[2,2084,3,2461572],[2,2084,5,2461635],[2,2084,6,2461666],[2,2084,7,2461696],[2,2084,8,2461726],[2,2084,9,2461756],[2,2084,10,2461785],[2,2085,1,2461875],[2,2085,6,2462031],[2,2085,12,2462211],[2,2086,2,2462271],[2,2086,4,2462334],[2,2086,7,2462427],[2,2086,8,2462457],[2,2086,10,2462516],[2,2087,5,2462731],[2,2087,6,2462762],[2,2087,9,2462853],[2,2087,11,2462912],[2,2087,12,2462942],[2,2088,1,2462972],[2,2088,3,2463033],[2,2088,6,2463127],[2,2088,11,2463277],[2,2088,12,2463307],[2,2089,12,2463672],[2,2090,2,2463732],[2,2090,4,2463795],[2,2090,7,2463888],[2,2090,8,2463918],[2,2090,10,2463977],[3,2024,4,2439688],[3,2035,2,2443643],[3,2035,10,2443889],[3,2046,11,2447935],[3,2051,4,2449550],[3,2062,2,2453505],[3,2066,12,2455270],[3,2073,11,2457797],[3,2087,5,2462731],[3,2087,6,2462762],[3,2087,9,2462853],[3,2087,11,2462912],[3,2087,12,2462942],[3,2088,1,2462972],[3,2088,3,2463033],[3,2088,6,2463127],[3,2088,11,2463277],[3,2088,12,2463307],[3,2089,12,2463672],[3,2090,2,2463732],[3,2090,4,2463795],[3,2090,7,2463888],[3,2090,8,2463918],[3,2090,10,2463977],[4,2024,4,2439688],[4,2035,2,2443643],[4,2035,10,2443889],[4,2046,11,2447935],[4,2051,4,2449550],[4,2062,2,2453505],[4,2066,12,2455270],[4,2073,11,2457797],[4,2081,3,2460476],[4,2081,12,2460750],[4,2082,2,2460810],[4,2082,4,2460873],[4,2082,7,2460966],[4,2082,8,2460996],[4,2082,10,2461055],[4,2083,7,2461331],[4,2083,8,2461361],[4,2083,10,2461420],[4,2084,3,2461572],[4,2084,5,2461635],[4,2084,6,2461666],[4,2084,7,2461696],[4,2084,8,2461726],[4,2084,9,2461756],[4,2084,10,2461785],[4,2085,1,2461875],[4,2085,6,2462031],[4,2085,12,2462211],[4,2086,2,2462271],[4,2086,4,2462334],[4,2086,7,2462427],[4,2086,8,2462457],[4,2086,10,2462516],[4,2087,5,2462731],[4,2087,6,2462762],[4,2087,9,2462853],[4,2087,11,2462912],[4,2087,12,2462942],[4,2088,1,2462972],[4,2088,3,2463033],[4,2088,6,2463127],[4,2088,11,2463277],[4,2088,12,2463307]]};</script>
+
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wide hero-grid">
+    <div>
+      <p class="kicker">A tool &middot; Bikram Sambat from the sun &middot;
+        <span data-n="meta.first"></span>&ndash;<span data-n="meta.last"></span> BS</p>
+      <h1>What Is the Date in Bikram Sambat?</h1>
+      <div class="today" id="today"></div>
+      <p class="sub">This converter carries no table of month lengths. It
+        computes each month&rsquo;s first day from the sun of the Surya
+        Siddhanta and the day rule that, in the
+        <a href="https://aabeshkarmacharya.github.io/calendar/">essay it comes from</a>,
+        put <span data-n="meta.record.n_ok" data-fmt="int"></span> of the
+        <span data-n="meta.record.n_past" data-fmt="int"></span> printed month
+        starts since 1913 on the printed day. Then it checks every date against
+        five converter tables and says where they part.</p>
+    </div>
+    <div class="patro" id="patro-today" aria-label="This month on the Bikram Sambat calendar"></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Read this first</p>
+    <h2>Computed, so it can be wrong in known ways</h2>
+    <ul class="limits">
+      <li><b>The method is inferred.</b> The committee that fixes Nepal&rsquo;s
+        calendar does not publish how. This model matches the printed past on
+        <span data-n="meta.record.n_ok" data-fmt="int"></span> of
+        <span data-n="meta.record.n_past" data-fmt="int"></span> month starts,
+        and all <span data-n="meta.record.n_miss"></span> it misses fell within
+        <span data-n="meta.record.max_miss" data-fmt="0"></span> minutes of the
+        cutoff that decides the day.</li>
+      <li><b>Near ties are flagged.</b> When a month&rsquo;s sankranti falls
+        within half an hour of its cutoff, the tool says so and gives the date
+        it would be on the other side. <span data-n="meta.n_near" data-fmt="int"></span>
+        of the <span data-n="meta.n_months" data-fmt="int"></span> months from
+        <span data-n="meta.first"></span> to <span data-n="meta.last"></span>
+        are near ties.</li>
+      <li><b>The future assumes nothing changes:</b> the same text, the same
+        rule, and Kathmandu&rsquo;s clock five hours and forty-five minutes
+        ahead of Greenwich. The committee could change its method, and nothing
+        here would know.</li>
+      <li><b>It stops at <span data-n="meta.first"></span> BS</b>, where the
+        oldest table starts, and at <span data-n="meta.last"></span> BS. The
+        sunrise that decides Shrawan comes from JPL&rsquo;s DE440s ephemeris,
+        which ends in 2150.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Convert</p>
+    <h2>Any date, either way</h2>
+    <div class="conv">
+      <div class="card">
+        <h3>Gregorian to Bikram Sambat</h3>
+        <div class="row">
+          <div class="fld"><label class="lab" for="ad-in">Date (AD)</label><input type="date" id="ad-in"></div>
+          <button class="cta" id="ad-go" type="button">Convert</button>
+        </div>
+        <p class="err" id="ad-err" role="status"></p>
+      </div>
+      <div class="card">
+        <h3>Bikram Sambat to Gregorian</h3>
+        <div class="row">
+          <div class="fld"><label class="lab" for="bs-y">Year</label><input type="number" id="bs-y" inputmode="numeric"></div>
+          <div class="fld"><label class="lab" for="bs-m">Month</label><select id="bs-m"></select></div>
+          <div class="fld"><label class="lab" for="bs-d">Day</label><select id="bs-d"></select></div>
+          <button class="cta" id="bs-go" type="button">Convert</button>
+        </div>
+        <p class="err" id="bs-err" role="status"></p>
+      </div>
+    </div>
+    <div class="answer" id="answer" aria-live="polite">
+      <div class="top">
+        <div><span class="big" id="ans-bs"></span><span class="from" id="ans-ad"></span></div>
+        <div><button class="cta ghost" id="ans-today" type="button">Today</button></div>
+      </div>
+      <div class="body">
+        <div>
+          <div id="verdicts"></div>
+          <ul class="tabs" id="tabs"></ul>
+          <p class="small" id="ans-link"></p>
+        </div>
+        <div class="patro" id="patro-pick"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The year</p>
+    <h2>Twelve sankrantis</h2>
+    <p class="lede">Each month starts at a sankranti, the moment the Surya
+      Siddhanta&rsquo;s sun enters the next sign. The clock times are
+      Kathmandu&rsquo;s. The margin is how far the sankranti fell from the
+      cutoff that decided the first day: midnight, or sunrise for Shrawan and
+      sunset for Magh.</p>
+    <div class="yearctl">
+      <button class="chip" id="yr-prev" type="button" aria-label="Previous year">&larr;</button>
+      <span id="yr-label"></span>
+      <button class="chip" id="yr-next" type="button" aria-label="Next year">&rarr;</button>
+    </div>
+    <div class="tablewrap">
+      <table id="year">
+        <thead><tr><th>Month</th><th>Sign</th><th>Sankranti, Kathmandu</th><th>Cutoff</th><th>Margin</th><th>First day</th><th>Days</th><th>Tables</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="small" id="yr-note"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs" id="srcs"></p>
+  </div>
+</footer>
+
+<script>
+// Bikram Sambat from the sun's month starts: pure functions, no DOM, so the
+// page and assemble.py (under node) run the same code.  Days are Julian day
+// numbers (JDN); a table index si of -1 means the sun, 0..4 one of the five
+// converter tables.
+function BSConv(P){
+  "use strict";
+  var Y0 = P.meta.first, NM = P.L.length, SRC = P.meta.sources;
+  var S = new Array(NM + 1);
+  S[0] = P.s0;
+  for (var i = 0; i < NM; i++) S[i + 1] = S[i] + 29 + (P.L.charCodeAt(i) - 48);
+  var OVR = SRC.map(function(){ return {}; });
+  P.diffs.forEach(function(d){ OVR[d[0]][idx(d[1], d[2])] = d[3]; });
+
+  function idx(y, m){ return (y - Y0) * 12 + (m - 1); }
+  function covers(si, i){
+    var s = SRC[si];
+    return i >= idx(s.first, 1) && i <= idx(s.last + 1, 1);
+  }
+  // the first day of month i, by the sun or by table si (null where it does not reach)
+  function startOf(si, i){
+    if (i < 0 || i > NM) return null;
+    if (si < 0) return S[i];
+    if (!covers(si, i)) return null;
+    return Object.prototype.hasOwnProperty.call(OVR[si], i) ? OVR[si][i] : S[i];
+  }
+  function sunIndex(j){
+    if (j < S[0] || j >= S[NM]) return -1;
+    var lo = 0, hi = NM - 1;
+    while (lo < hi){
+      var mid = (lo + hi + 1) >> 1;
+      if (S[mid] <= j) lo = mid; else hi = mid - 1;
+    }
+    return lo;
+  }
+  function toBS(j, si){
+    var i = sunIndex(j);
+    if (si === undefined) si = -1;
+    var from = i < 0 ? (j < S[0] ? 0 : NM - 1) : Math.max(0, i - 1);
+    var to = i < 0 ? from : Math.min(NM - 1, i + 1);
+    for (var k = from; k <= to; k++){
+      var a = startOf(si, k), b = startOf(si, k + 1);
+      if (a !== null && b !== null && a <= j && j < b)
+        return {y: Y0 + Math.floor(k / 12), m: k % 12 + 1, d: j - a + 1, i: k, len: b - a};
+    }
+    return null;
+  }
+  function toJDN(y, m, d, si){
+    if (si === undefined) si = -1;
+    var i = idx(y, m);
+    if (i < 0 || i >= NM) return null;
+    var a = startOf(si, i), b = startOf(si, i + 1);
+    if (a === null || b === null || d < 1 || d > b - a) return null;
+    return a + d - 1;
+  }
+  function monthLength(y, m, si){
+    var i = idx(y, m), a = startOf(si === undefined ? -1 : si, i), b = startOf(si === undefined ? -1 : si, i + 1);
+    return a === null || b === null ? null : b - a;
+  }
+  // The margin of month i's start, in minutes, and the day it would start on
+  // if the sankranti had fallen on the other side of its cutoff.
+  function tie(i){
+    if (i < 0 || i >= NM) return null;
+    var mg = P.mg[i] / 10;
+    return {mg: mg, near: Math.abs(mg) <= 30, alt: mg >= 0 ? S[i] - 1 : S[i] + 1};
+  }
+  function same(a, b){ return a && b && a.y === b.y && a.m === b.m && a.d === b.d; }
+  // Everything the page says about one day.
+  function assess(j){
+    var sun = toBS(j, -1);
+    if (!sun) return null;
+    var tables = SRC.map(function(s, si){ return {name: s.name, bs: toBS(j, si)}; });
+    var reach = tables.filter(function(t){ return t.bs; });
+    var agree = reach.filter(function(t){ return same(t.bs, sun); });
+    var other = reach.filter(function(t){ return !same(t.bs, sun); });
+    var start = tie(sun.i), alt = null;
+    if (start && start.near){
+      // the month starting a day earlier or later moves this day's number
+      var shift = start.alt - S[sun.i];
+      var a2 = j - start.alt + 1;
+      if (a2 >= 1) alt = {y: sun.y, m: sun.m, d: a2, why: "start", mg: start.mg};
+      else alt = {prev: true, why: "start", mg: start.mg, shift: shift};
+    }
+    var end = tie(sun.i + 1), altEnd = null;
+    if (end && end.near && end.alt === S[sun.i + 1] - 1 && j === S[sun.i + 1] - 1)
+      altEnd = {y: sun.i + 1 >= NM ? null : Y0 + Math.floor((sun.i + 1) / 12), m: (sun.i + 1) % 12 + 1, d: 1, mg: end.mg};
+    return {j: j, sun: sun, tables: tables, reach: reach.length, agree: agree.length,
+            other: other, printed: sun.y <= P.meta.now, start: start, alt: alt, altEnd: altEnd,
+            sankranti: {t: P.t[sun.i], so: P.so[sun.i]}};
+  }
+  function jdnFromGreg(y, m, d){
+    var a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
+    return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) +
+           Math.floor(yy / 400) - 32045;
+  }
+  function gregFromJdn(n){
+    var a = n + 32044, b = Math.floor((4 * a + 3) / 146097), c = a - Math.floor(146097 * b / 4);
+    var d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor(1461 * d / 4), m = Math.floor((5 * e + 2) / 153);
+    return {d: e - Math.floor((153 * m + 2) / 5) + 1, m: m + 3 - 12 * Math.floor(m / 10),
+            y: 100 * b + d - 4800 + Math.floor(m / 10)};
+  }
+  return {S: S, NM: NM, Y0: Y0, idx: idx, startOf: startOf, toBS: toBS, toJDN: toJDN, tie: tie,
+          monthLength: monthLength, assess: assess, jdnFromGreg: jdnFromGreg, gregFromJdn: gregFromJdn,
+          first: S[0], last: S[NM] - 1};
+}
+if (typeof module !== "undefined") module.exports = BSConv;
+</script>
+
+<script>
+(function(){
+"use strict";
+var P = window.BSDATE_DATA, M = P.meta, C = BSConv(P);
+var MONTHS = M.months, SIGNS = M.signs;
+var GM = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+var GMF = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+           "November", "December"];
+var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+var WDF = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+function el(id){ return document.getElementById(id); }
+function dig(path){
+  var node = P, parts = path.split(".");
+  for (var i = 0; i < parts.length; i++){
+    if (node === null || node === undefined) return null;
+    node = node[parts[i]];
+  }
+  return node;
+}
+function fmt(v, f){
+  if (v === null || v === undefined) return "\u2013";
+  if (f === "int") return Math.round(v).toLocaleString("en-US");
+  if (f && /^\d$/.test(f)) return Number(v).toFixed(+f);
+  return String(v);
+}
+function fillNumbers(){
+  var nodes = document.querySelectorAll("[data-n]");
+  for (var i = 0; i < nodes.length; i++)
+    nodes[i].textContent = fmt(dig(nodes[i].getAttribute("data-n")), nodes[i].getAttribute("data-fmt"));
+}
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function weekday(n){ return (n + 1) % 7; }
+function adLong(n){ var g = C.gregFromJdn(n); return g.d + " " + GMF[g.m - 1] + " " + g.y; }
+function adShort(n){ var g = C.gregFromJdn(n); return g.d + " " + GM[g.m - 1]; }
+function iso(n){ var g = C.gregFromJdn(n); return g.y + "-" + pad(g.m) + "-" + pad(g.d); }
+function bsText(b){ return b.d + " " + MONTHS[b.m - 1] + " " + b.y; }
+function clock(mins){ return pad(Math.floor(mins / 60)) + ":" + pad(mins % 60); }
+function cutName(m){ return m === 4 ? "sunrise" : m === 10 ? "sunset" : "midnight"; }
+function names(list){
+  return list.length === 1 ? list[0] : list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
+}
+function marginWords(mg){
+  var a = Math.abs(mg);
+  return a >= 120 ? (a / 60).toFixed(1) + " hours" : a.toFixed(a < 10 ? 1 : 0) + " minutes";
+}
+function signedMargin(mg){
+  var a = Math.abs(mg), s = mg > 0 ? "+" : mg < 0 ? "\u2212" : "";
+  return a >= 120 ? s + (a / 60).toFixed(1) + " h" : s + a.toFixed(1) + " min";
+}
+function todayJdn(){
+  try {
+    var f = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Kathmandu", year: "numeric", month: "2-digit", day: "2-digit"});
+    var bits = {};
+    f.formatToParts(new Date()).forEach(function(p){ bits[p.type] = p.value; });
+    return C.jdnFromGreg(+bits.year, +bits.month, +bits.day);
+  } catch (e){
+    var d = new Date();
+    return C.jdnFromGreg(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  }
+}
+var TODAY = todayJdn();
+
+// ----------------------------------------------------------- the calendar leaf
+var patro = (function(){
+  function draw(hostId, i, pick){
+    var host = el(hostId), s0 = C.S[i], len = C.S[i + 1] - s0, y = C.Y0 + Math.floor(i / 12), m = i % 12;
+    var g0 = C.gregFromJdn(s0), g1 = C.gregFromJdn(s0 + len - 1);
+    var span = GM[g0.m - 1] + (g1.m !== g0.m ? "/" + GM[g1.m - 1] : "") + " " + g0.y + (g1.y !== g0.y ? "/" + g1.y : "");
+    var h = '<div class="patro-head"><b>' + MONTHS[m] + " " + y + "</b><span>" + span + "<br>" + len + " days</span></div>";
+    h += '<div class="patro-days">';
+    for (var w = 0; w < 7; w++) h += '<div class="wd' + (w === 6 ? " sat" : "") + '">' + WD[w] + "</div>";
+    var lead = weekday(s0);
+    for (var b = 0; b < lead; b++) h += '<div class="pday blank"></div>';
+    for (var d = 0; d < len; d++){
+      var n = s0 + d, g = C.gregFromJdn(n), cls = "pday";
+      if (weekday(n) === 6) cls += " sat";
+      if (d === 0 && (m === 0 || m === 3 || m === 9)) cls += " fest";
+      if (n === TODAY) cls += " today";
+      if (pick !== null && n === pick && pick !== TODAY) cls += " pick";
+      h += '<div class="' + cls + '"><i>' + (g.d === 1 ? g.d + " " + GM[g.m - 1] : g.d) + "</i><b>" + (d + 1) + "</b></div>";
+    }
+    var tail = (7 - (lead + len) % 7) % 7;
+    for (var t = 0; t < tail; t++) h += '<div class="pday blank"></div>';
+    h += "</div>";
+    var sk = s0 + P.so[i];
+    h += '<div class="patro-foot">Saturdays in red. The Surya Siddhanta&rsquo;s sun entered ' + SIGNS[m] + " at " +
+         clock(P.t[i]) + " on " + adShort(sk) + ", Kathmandu time." +
+         (y > M.now ? " Nobody has printed this year yet." : "") + "</div>";
+    host.innerHTML = h;
+  }
+  return {draw: draw};
+})();
+
+// ---------------------------------------------------------- what the tool says
+function verdicts(a){
+  var v = [];
+  if (!a.reach) v.push(["", "No converter table reaches this date, so it comes from the sun alone."]);
+  else if (a.agree === a.reach) v.push(["ok", (a.reach === 5 ? "All five converter tables agree" :
+      "All " + a.reach + " tables that reach this date agree") + " with the sun."]);
+  else {
+    var groups = {}, keys = [];
+    a.other.forEach(function(t){
+      var k = bsText(t.bs);
+      if (!groups[k]){ groups[k] = []; keys.push(k); }
+      groups[k].push(t.name);
+    });
+    if (a.printed && a.agree === 0 && keys.length === 1){
+      v.push(["warn", "<b>Printed calendars say " + keys[0] + ".</b> Every table that reaches this date agrees on " +
+        "that, so this month is one of the few the sun gets wrong, and the printed date is the one people used."]);
+    } else {
+      // a table published before the year began was projecting it
+      var yearStart = iso(C.S[C.idx(a.sun.y, 1)]);
+      var tag = function(name){
+        var s = M.sources.filter(function(x){ return x.name === name; })[0];
+        return a.printed && s && s.published < yearStart ? name + " (published " + s.published +
+          ", before this year began)" : name;
+      };
+      var parts = keys.map(function(k){ return names(groups[k].map(tag)) + (groups[k].length > 1 ? " say " : " says ") + k; });
+      v.push(["warn", "<b>The tables part here.</b> " + parts.join("; ") + "; " +
+        (a.agree ? names(a.tables.filter(function(t){ return t.bs && t.bs.y === a.sun.y && t.bs.m === a.sun.m &&
+          t.bs.d === a.sun.d; }).map(function(t){ return t.name; })) + (a.agree > 1 ? " agree" : " agrees") + " with the sun."
+          : "none agrees with the sun.") + (a.printed ? "" : " Nobody has printed this year yet.")]);
+    }
+  }
+  if (a.alt){
+    var m = a.sun.m, when = a.alt.mg >= 0 ? "after " : "before ";
+    var other = a.alt.prev ? "the last day of " + MONTHS[(m + 10) % 12] : a.alt.d + " " + MONTHS[m - 1] + " " + a.sun.y;
+    v.push(["warn", "<b>Near tie.</b> The sankranti that " + (a.printed ? "began " : "begins ") + MONTHS[m - 1] +
+      (a.printed ? " fell " : " falls ") + marginWords(a.alt.mg) +
+      " " + when + cutName(m) + ". On the other side of that line this date would be " + other + "."]);
+  } else if (a.altEnd){
+    v.push(["warn", "<b>Near tie.</b> The sankranti that begins " + MONTHS[a.altEnd.m - 1] + " falls " +
+      marginWords(a.altEnd.mg) + " after " + cutName(a.altEnd.m) + ". A little earlier and this date would be 1 " +
+      MONTHS[a.altEnd.m - 1] + "."]);
+  } else {
+    v.push(["ok", "Its month began at a sankranti " + marginWords(a.start.mg) + " from the cutoff, so this date does " +
+      "not hang on minutes."]);
+  }
+  return v;
+}
+
+var answer = (function(){
+  function draw(j){
+    var a = C.assess(j);
+    if (!a) return false;
+    el("ans-bs").textContent = bsText(a.sun);
+    el("ans-ad").textContent = WDF[weekday(j)] + ", " + adLong(j) + (j === TODAY ? " (today in Kathmandu)" : "");
+    el("verdicts").innerHTML = verdicts(a).map(function(x){
+      return '<p class="verdict ' + x[0] + '">' + x[1] + "</p>";
+    }).join("");
+    var rows = ['<li><span>Surya Siddhanta (this tool)</span><span>' + bsText(a.sun) + "</span></li>"];
+    a.tables.forEach(function(t){
+      var same = t.bs && t.bs.y === a.sun.y && t.bs.m === a.sun.m && t.bs.d === a.sun.d;
+      rows.push('<li class="' + (t.bs && !same ? "diff" : "") + '"><span>' + t.name + "</span><span>" +
+        (t.bs ? bsText(t.bs) : "does not reach") + "</span></li>");
+    });
+    el("tabs").innerHTML = rows.join("");
+    el("ans-link").textContent = "Link to this date: #bs=" + a.sun.y + "-" + pad(a.sun.m) + "-" + pad(a.sun.d);
+    patro.draw("patro-pick", a.sun.i, j);
+    year.draw(a.sun.y, a.sun.i);
+    el("ad-in").value = iso(j);
+    el("bs-y").value = String(a.sun.y);
+    el("bs-m").value = String(a.sun.m);
+    fillDays(a.sun.d);
+    try { history.replaceState(null, "", "#bs=" + a.sun.y + "-" + pad(a.sun.m) + "-" + pad(a.sun.d)); } catch (e){}
+    return true;
+  }
+  return {draw: draw};
+})();
+
+// --------------------------------------------------------------- the year table
+var shownYear = M.now;
+var year = (function(){
+  function draw(y, here){
+    shownYear = y;
+    var i0 = C.idx(y, 1), rows = [], near = 0;
+    for (var k = 0; k < 12; k++){
+      var i = i0 + k, m = k + 1, mg = P.mg[i] / 10, len = C.S[i + 1] - C.S[i];
+      if (Math.abs(mg) <= 30) near++;
+      var differ = [], reach = 0;
+      M.sources.forEach(function(s, si){
+        var st = C.startOf(si, i);
+        if (st === null) return;
+        reach++;
+        if (st !== C.S[i]) differ.push(s.name + " " + adShort(st));
+      });
+      var tabs = !reach ? "none reach" : differ.length ? differ.join(", ") : "all " + reach + " agree";
+      rows.push("<tr" + (i === here ? ' class="here"' : "") + "><td>" + MONTHS[k] + "</td><td>" + SIGNS[k] + "</td><td>" +
+        adShort(C.S[i] + P.so[i]) + " " + clock(P.t[i]) + "</td><td>" + cutName(m) + "</td><td" +
+        (Math.abs(mg) <= 30 ? ' class="flag"' : "") + ">" + signedMargin(mg) + "</td><td>" + adShort(C.S[i]) + " " +
+        C.gregFromJdn(C.S[i]).y + "</td><td>" + len + "</td><td" + (differ.length ? ' class="flag"' : "") + ">" + tabs +
+        "</td></tr>");
+    }
+    el("year").querySelector("tbody").innerHTML = rows.join("");
+    var g0 = C.gregFromJdn(C.S[i0]);
+    el("yr-label").textContent = y + " BS (" + g0.y + "/" + String(g0.y + 1).slice(2) + ")" + (y > M.now ? ", projected" : "");
+    var total = C.S[i0 + 12] - C.S[i0];
+    el("yr-note").textContent = total + " days. " + (near ? near + (near === 1 ? " month starts" : " months start") +
+      " within half an hour of the cutoff (in red)." : "No month starts within half an hour of its cutoff.");
+    el("yr-prev").disabled = y <= M.first;
+    el("yr-next").disabled = y >= M.last;
+  }
+  return {draw: draw};
+})();
+
+// ------------------------------------------------------------------- inputs
+function fillDays(keep){
+  var y = +el("bs-y").value, m = +el("bs-m").value, sel = el("bs-d");
+  var len = (y >= M.first && y <= M.last) ? C.monthLength(y, m) : 32;
+  var cur = keep || +sel.value || 1, h = "";
+  for (var d = 1; d <= len; d++) h += '<option value="' + d + '">' + d + "</option>";
+  sel.innerHTML = h;
+  sel.value = String(Math.min(cur, len));
+}
+function fromAD(){
+  var v = el("ad-in").value, err = el("ad-err");
+  err.textContent = "";
+  var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+  if (!p){ err.textContent = "Enter a date."; return; }
+  var j = C.jdnFromGreg(+p[1], +p[2], +p[3]);
+  if (j < C.first || j > C.last){
+    err.textContent = "This tool covers " + adLong(C.first) + " to " + adLong(C.last) + " (" + M.first + " to " + M.last + " BS).";
+    return;
+  }
+  answer.draw(j);
+}
+function fromBS(){
+  var y = +el("bs-y").value, m = +el("bs-m").value, d = +el("bs-d").value, err = el("bs-err");
+  err.textContent = "";
+  if (!(y >= M.first && y <= M.last)){ err.textContent = "Choose a year from " + M.first + " to " + M.last + " BS."; return; }
+  var j = C.toJDN(y, m, d);
+  if (j === null){ err.textContent = MONTHS[m - 1] + " " + y + " has " + C.monthLength(y, m) + " days by the sun."; return; }
+  answer.draw(j);
+}
+function controls(){
+  el("ad-in").min = iso(C.first);
+  el("ad-in").max = iso(C.last);
+  el("bs-y").min = String(M.first);
+  el("bs-y").max = String(M.last);
+  el("bs-m").innerHTML = MONTHS.map(function(n, k){ return '<option value="' + (k + 1) + '">' + n + "</option>"; }).join("");
+  el("ad-go").addEventListener("click", fromAD);
+  el("ad-in").addEventListener("change", fromAD);
+  el("bs-go").addEventListener("click", fromBS);
+  el("bs-y").addEventListener("change", function(){ fillDays(); });
+  el("bs-m").addEventListener("change", function(){ fillDays(); });
+  el("ans-today").addEventListener("click", function(){ answer.draw(TODAY); });
+  el("yr-prev").addEventListener("click", function(){ year.draw(Math.max(M.first, shownYear - 1), -1); });
+  el("yr-next").addEventListener("click", function(){ year.draw(Math.min(M.last, shownYear + 1), -1); });
+}
+
+function header(){
+  var a = C.assess(TODAY), box = el("today");
+  if (!a){
+    box.innerHTML = '<span class="big">Outside ' + M.first + "&ndash;" + M.last + ' BS</span>';
+    return;
+  }
+  var v = verdicts(a), worst = v.filter(function(x){ return x[0] === "warn"; });
+  box.innerHTML = '<span class="big">' + bsText(a.sun) + '</span><span class="ad">' + WDF[weekday(TODAY)] + ", " +
+    adLong(TODAY) + ", in Kathmandu</span><span class=\"sure\">" + (worst.length ? worst[0][1] : v[0][1]) + "</span>";
+  patro.draw("patro-today", a.sun.i, TODAY);
+}
+
+function sources(){
+  el("srcs").innerHTML = 'Computed as in <a href="https://aabeshkarmacharya.github.io/calendar/">Seven Months in Thirteen ' +
+    "Hundred</a>: the Surya Siddhanta&rsquo;s sun after Reingold and Dershowitz, <i>Calendrical Calculations</i>, " +
+    "and Kathmandu&rsquo;s sunrise and sunset from JPL&rsquo;s DE440s ephemeris. Checked against " +
+    M.sources.map(function(s){ return '<a href="' + s.repo + '">' + s.name + "</a> " + s.version; }).join(", ") +
+    ". Code: build_data.py, conv.js and assemble.py in bsdate/.";
+}
+
+function fromHash(){
+  var h = location.hash || "", p;
+  if ((p = /bs=(\d{4})-(\d{1,2})-(\d{1,2})/.exec(h))){
+    var j = C.toJDN(+p[1], +p[2], +p[3]);
+    if (j !== null) return j;
+  }
+  if ((p = /ad=(\d{4})-(\d{1,2})-(\d{1,2})/.exec(h))){
+    var k = C.jdnFromGreg(+p[1], +p[2], +p[3]);
+    if (k >= C.first && k <= C.last) return k;
+  }
+  return null;
+}
+
+fillNumbers();
+controls();
+sources();
+header();
+var start = fromHash();
+if (start === null) start = (TODAY >= C.first && TODAY <= C.last) ? TODAY : C.toJDN(M.now, 1, 1);
+answer.draw(start);
+window.addEventListener("hashchange", function(){ var j = fromHash(); if (j !== null) answer.draw(j); });
+})();
+</script>
+</body>
+</html>

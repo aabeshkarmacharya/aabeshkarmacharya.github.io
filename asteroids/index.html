@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="en" data-look="plate" data-page="asteroids">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#E3E6E1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07080A">
+<meta name="description" content="Thirteen Times the Passes, the Same Sky">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%231C4C9C%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23FFFFFF%27%3ENE%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>Thirteen Times the Passes, the Same Sky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=Courier+Prime:wght@400;700&amp;family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&amp;family=Libre+Baskerville:wght@400;700&amp;display=swap">
+<style>
+/* An essay column with wide figures, in the house layout: a header band,
+   ruled sections, and figures that size themselves to the column. */
+:root{
+  color-scheme: light;
+  --ground:#EEF0EC; --surface:#FBFBF8; --surface-2:#F2F3EF; --sunk:#E4E7E2;
+  --ink:#15181C; --ink-2:#41474E; --ink-3:#5E656C; --rule:#D5D9D3; --rule-2:#8C939A;
+
+  /* Two jobs, two palettes, both run through the colour-blind validator on
+     this surface and on the dark one.  When an approach's object was first
+     seen is a category: known beforehand in blue, found on the approach in
+     magenta (the mark an observer puts round a moving dot), found later in
+     ochre.  Size is an order, so the four size classes are one blue in four
+     steps, darkest for the largest. */
+  --c-before:#2F6DB5; --c-during:#B0307E; --c-after:#9C7A16;
+  --k-big:#1F4E8C; --k-mid:#3A6FB8; --k-small:#6593D1; --k-tiny:#93B6E3;
+  --past:#2B3036; --future:#9AA1A8; --mean:#B0307E;
+  --now:#B0307E; --grid:rgba(21,24,28,.075);
+  --accent:#2F6DB5;
+  --measure:65ch; --wide:1120px;
+  --gutter:24px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#0B0D10; --surface:#14171B; --surface-2:#191D22; --sunk:#08090B;
+    --ink:#E6E9EC; --ink-2:#B8BEC5; --ink-3:#8F979F; --rule:#2A2F35; --rule-2:#69717A;
+    --c-before:#4E8BE0; --c-during:#D2559F; --c-after:#B38D2A;
+    --k-big:#A8C6F2; --k-mid:#7BA6EA; --k-small:#5584D6; --k-tiny:#3B66B5;
+    --past:#DCE1E6; --future:#6E767F; --mean:#D2559F;
+    --now:#D2559F; --grid:rgba(230,233,236,.08);
+    --accent:#4E8BE0;
+  }
+}
+:root[data-theme="dark"][data-look-off]{
+  color-scheme: dark;
+  --ground:#0B0D10; --surface:#14171B; --surface-2:#191D22; --sunk:#08090B;
+  --ink:#E6E9EC; --ink-2:#B8BEC5; --ink-3:#8F979F; --rule:#2A2F35; --rule-2:#69717A;
+  --c-before:#4E8BE0; --c-during:#D2559F; --c-after:#B38D2A;
+  --k-big:#A8C6F2; --k-mid:#7BA6EA; --k-small:#5584D6; --k-tiny:#3B66B5;
+  --past:#DCE1E6; --future:#6E767F; --mean:#D2559F;
+  --now:#D2559F; --grid:rgba(230,233,236,.08);
+  --accent:#4E8BE0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"Crimson Pro",Georgia,serif;
+  font-weight:400; font-size:19.5px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0; font-family:"Libre Baskerville",Georgia,serif; text-wrap:balance}
+.mono,code{font-family:"Courier Prime",ui-monospace,Menlo,monospace}
+code{font-size:.9em; background:var(--surface-2); border:1px solid var(--rule); padding:.04em .32em; white-space:nowrap}
+
+.wrap,.wide{margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+.wrap{max-width:calc(var(--measure) + 2 * var(--gutter))}
+.wide{max-width:calc(var(--wide) + 2 * var(--gutter))}
+section{padding-block:clamp(40px,6vw,74px)}
+section+section{border-top:1px solid var(--rule)}
+p{margin:0 0 1.1em}
+a{color:inherit; text-decoration:underline; text-decoration-color:var(--rule-2); text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+.eyebrow{font-family:"Courier Prime",monospace; font-size:12.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3);
+  display:flex; align-items:center; gap:12px; margin-bottom:16px}
+.eyebrow::after{content:""; flex:1; height:1px; background:var(--rule)}
+h2{font-size:clamp(27px,3.6vw,38px); line-height:1.12; font-weight:700; margin-bottom:.55em}
+.lede{font-size:21.5px; line-height:1.5; color:var(--ink-2)}
+
+header.top{background:var(--sunk); border-bottom:1px solid var(--rule);
+  padding-block:clamp(52px,9vw,104px) clamp(40px,6vw,64px)}
+h1{font-size:clamp(38px,6vw,74px); line-height:1.04; font-weight:700; max-width:14ch; margin-bottom:.38em}
+.sub{max-width:58ch; font-size:clamp(17px,1.9vw,21px); color:var(--ink-2); line-height:1.5}
+.kicker{font-family:"Courier Prime",monospace; font-size:12.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:22px}
+.hand{font-family:"Caveat",cursive; font-size:24px; color:var(--c-during); margin:24px 0 0; line-height:1.2}
+
+figure{margin:0; background:var(--surface); border:1px solid var(--rule); overflow:hidden}
+.fig-head{padding:20px 22px 0}
+.fig-title{font-family:"Libre Baskerville",Georgia,serif; font-weight:700; font-size:17px; line-height:1.3; margin-bottom:6px}
+.fig-note{font-size:16px; color:var(--ink-2); line-height:1.45; max-width:90ch; margin:0}
+.fig-body{padding:14px 22px 20px}
+figcaption{padding:14px 22px 18px; border-top:1px solid var(--rule);
+  font-size:15px; color:var(--ink-3); line-height:1.5; background:var(--surface-2)}
+.figspace{margin-block:clamp(28px,3.6vw,46px)}
+svg{display:block; width:100%; height:auto; overflow:visible}
+.gl{stroke:var(--grid); stroke-width:1; fill:none}
+.ax{stroke:var(--rule-2); stroke-width:1; fill:none}
+.tk{font-family:"Courier Prime",monospace; font-size:11.5px; fill:var(--ink-3); font-variant-numeric:tabular-nums}
+.axlab{font-family:"Courier Prime",monospace; font-size:11.5px; fill:var(--ink-3)}
+.dlab{font-family:"Courier Prime",monospace; font-size:12px; fill:var(--ink-2); font-variant-numeric:tabular-nums}
+.dlab.strong{fill:var(--ink); font-weight:700}
+.halo{paint-order:stroke; stroke:var(--surface); stroke-width:4px; stroke-linejoin:round}
+.bar.past{fill:var(--past)} .bar.future{fill:var(--future)}
+.bar.before{fill:var(--c-before)} .bar.during{fill:var(--c-during)} .bar.after{fill:var(--c-after)}
+.ln{fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round}
+.ln.mean{stroke:var(--mean); stroke-width:2}
+.ln.k-big{stroke:var(--k-big)} .ln.k-mid{stroke:var(--k-mid)} .ln.k-small{stroke:var(--k-small)} .ln.k-tiny{stroke:var(--k-tiny)}
+.dot.k-big{fill:var(--k-big)} .dot.k-mid{fill:var(--k-mid)} .dot.k-small{fill:var(--k-small)} .dot.k-tiny{fill:var(--k-tiny)}
+.dot{stroke:var(--surface); stroke-width:2}
+.now{stroke:var(--now); stroke-width:1.4; stroke-dasharray:4 3}
+.hit{fill:transparent; stroke:none}
+.cross{stroke:var(--ink-3); stroke-width:1; stroke-dasharray:2 3}
+
+.ctl{display:flex; flex-wrap:wrap; gap:9px 16px; align-items:center; padding:12px 22px;
+  border-bottom:1px solid var(--rule); background:var(--surface-2);
+  font-family:"Courier Prime",monospace; font-size:13px; color:var(--ink-2)}
+.chip{border:1px solid var(--rule-2); background:transparent; color:var(--ink-2);
+  font:inherit; padding:4px 11px; cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--ink-2); background:var(--surface); color:var(--ink)}
+
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center;
+  font-family:"Courier Prime",monospace; font-size:13px; color:var(--ink-2); padding:12px 22px 12px}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.legend i{width:13px; height:13px; flex:none}
+.legend i.line{width:18px; height:3px}
+
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1px;
+  background:var(--rule); border:1px solid var(--rule); margin-block:30px}
+.stat{background:var(--surface); padding:16px 18px; min-width:0}
+.stat b{display:block; font-family:"Libre Baskerville",Georgia,serif; font-weight:700;
+  font-size:clamp(25px,3vw,32px); line-height:1.1; margin-bottom:6px}
+.stat span{font-family:"Courier Prime",monospace; font-size:12px; letter-spacing:.04em;
+  color:var(--ink-3); line-height:1.4; display:block}
+
+#tip{position:fixed; z-index:40; pointer-events:none; opacity:0; transition:opacity .11s;
+  background:var(--surface); border:1px solid var(--rule-2);
+  padding:9px 12px; font-size:15px; line-height:1.4; max-width:300px; color:var(--ink)}
+#tip.on{opacity:1}
+#tip b{font-family:"Courier Prime",monospace; font-size:12px; color:var(--ink-3); font-weight:400; display:block; margin-bottom:3px}
+#tip .r{display:flex; justify-content:space-between; gap:18px; font-variant-numeric:tabular-nums}
+#tip .n{color:var(--ink-3); font-size:13px; margin-top:4px}
+
+details{border:1px solid var(--rule); background:var(--surface); padding:0 18px; margin-block:26px}
+summary{cursor:pointer; padding:14px 0; font-family:"Courier Prime",monospace;
+  font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2)}
+.tablewrap{overflow-x:auto; padding-bottom:18px}
+table{border-collapse:collapse; font-size:15px; width:100%; min-width:600px}
+th,td{text-align:right; padding:6px 10px; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:"Courier Prime",monospace; font-size:12px; color:var(--ink-3); font-weight:400; white-space:nowrap}
+
+.srcs{font-size:15px; color:var(--ink-3); line-height:1.6}
+footer{background:var(--sunk); border-top:1px solid var(--rule); padding-block:44px}
+.note{border-left:2px solid var(--rule-2); padding-left:16px; margin-block:1.5em; color:var(--ink-2); font-size:18px}
+
+@media (max-width:760px){
+  body{font-size:18px}
+  :root{--gutter:16px}
+  .fig-head,.fig-body,.ctl,.legend,figcaption{padding-left:14px; padding-right:14px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.01ms !important}
+}
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#EEF0EC; --t-paper:#FBFBF8; --t-paper-2:#F2F3EF;
+  --t-ink:#15181C; --t-ink-2:#41474E; --t-ink-3:#5A6168;
+  --t-line:#D5D9D3; --t-line-2:#8A9198; --t-grid:rgba(21,24,28,.075);
+  --t-accent:#2F6DB5; --t-accent-2:#B0307E; --t-accent-ink:#FBFBF8;
+  --pl-glass:#E3E6E1; --pl-star:rgba(16,18,22,.78); --pl-grid:rgba(16,18,22,.07); --pl-mark:#B0307E;
+  --pl-frame:#3B4148; --pl-edge:rgba(16,18,22,.55);
+  --t-head-bg:#E3E6E1; --t-head-ink:#15181C; --t-head-ink-2:#363C42;
+  --t-head-kick:#41474E; --t-head-rule:1px solid #8A9198; --t-hero-bg:#E3E6E1;
+  --t-foot-bg:#1C2026; --t-foot-ink:#E6E9EC; --t-foot-ink-2:#B3BAC1;
+  --t-f-display:"Libre Baskerville",Georgia,serif; --t-f-body:"Crimson Pro",Georgia,serif;
+  --t-f-label:"Courier Prime",ui-monospace,monospace; --t-f-num:"Libre Baskerville",Georgia,serif;
+  --t-f-chart:"Courier Prime",ui-monospace,monospace; --t-f-mono:"Courier Prime",ui-monospace,monospace;
+  --t-body-size:19.5px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6vw,74px); --t-h1-weight:700; --t-h1-track:-.01em; --t-h1-lh:1.04;
+  --t-h2-size:clamp(27px,3.6vw,38px); --t-h2-weight:700; --t-h2-lh:1.12;
+  --t-label-size:12.5px; --t-label-track:.12em; --t-label-weight:400; --t-label-ink:#41474E;
+  --t-fig-border:1px solid #8A9198; --t-cap-rule:1px solid #D5D9D3; --t-tip-border:1px solid #15181C;
+  --t-chip-on-bg:#15181C; --t-chip-on-ink:#FBFBF8;
+
+  
+  --c-before:#2F6DB5; --c-during:#B0307E; --c-after:#9C7A16;
+  --k-big:#1F4E8C; --k-mid:#3A6FB8; --k-small:#6593D1; --k-tiny:#93B6E3;
+  --past:#2B3036; --future:#9AA1A8; --mean:#B0307E; --now:#B0307E;
+
+  
+  --pl-stars:
+    radial-gradient(circle at 7% 12%, var(--pl-star) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 19% 61%, var(--pl-star) 0 1.6px, transparent 2.3px),
+    radial-gradient(circle at 28% 33%, var(--pl-star) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 41% 82%, var(--pl-star) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 47% 18%, var(--pl-star) 0 2.1px, transparent 2.9px),
+    radial-gradient(circle at 58% 54%, var(--pl-star) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 66% 9%, var(--pl-star) 0 1.0px, transparent 1.6px),
+    radial-gradient(circle at 73% 71%, var(--pl-star) 0 1.4px, transparent 2.0px),
+    radial-gradient(circle at 84% 37%, var(--pl-star) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 91% 88%, var(--pl-star) 0 1.7px, transparent 2.4px),
+    radial-gradient(circle at 96% 22%, var(--pl-star) 0 1.0px, transparent 1.6px),
+    radial-gradient(circle at 12% 91%, var(--pl-star) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 35% 6%, var(--pl-star) 0 1.0px, transparent 1.6px),
+    radial-gradient(circle at 53% 95%, var(--pl-star) 0 0.8px, transparent 1.4px);
+  
+  --pl-reseau:
+    linear-gradient(var(--pl-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pl-grid) 1px, transparent 1px);
+}
+
+header.top{position:relative; overflow:hidden;
+  background:var(--pl-stars), var(--pl-reseau), var(--pl-glass);
+  background-size:430px 290px, 430px 290px, 430px 290px, 430px 290px, 430px 290px, 430px 290px, 430px 290px,
+    430px 290px, 430px 290px, 430px 290px, 430px 290px, 430px 290px, 430px 290px, 430px 290px,
+    48px 48px, 48px 48px, auto}
+
+header.top::before{content:""; position:absolute; inset:12px; pointer-events:none;
+  border:1px solid var(--pl-edge); box-shadow:inset 0 0 0 5px var(--pl-glass), inset 0 0 0 6px var(--pl-grid)}
+header.top::after{content:"PLATE 1900\2013 2100 \00b7  NEO PASSES WITHIN 0.05 AU"; position:absolute; left:24px; bottom:22px;
+  font-family:var(--t-f-label); font-size:11px; letter-spacing:.12em; color:var(--t-head-ink-2);
+  background:var(--pl-glass); padding:2px 6px; pointer-events:none}
+
+header.top .look-art{display:flex; gap:18px; position:absolute; right:clamp(40px,6vw,90px); top:clamp(44px,6vw,70px);
+  pointer-events:none}
+header.top .look-art::before,header.top .look-art::after{content:"A"; display:flex; align-items:flex-end;
+  justify-content:flex-end; width:150px; height:150px; padding:5px 7px; box-sizing:border-box;
+  font-family:var(--t-f-label); font-size:11px; color:var(--t-head-ink-2);
+  border:1px solid var(--pl-frame);
+  background:
+    radial-gradient(circle at 63% 38%, transparent 0 9px, var(--pl-mark) 9.5px 11px, transparent 11.5px),
+    radial-gradient(circle at 63% 38%, var(--pl-star) 0 1.6px, transparent 2.3px),
+    radial-gradient(circle at 18% 22%, var(--pl-star) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 34% 70%, var(--pl-star) 0 2px, transparent 2.7px),
+    radial-gradient(circle at 51% 14%, var(--pl-star) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 79% 63%, var(--pl-star) 0 1.3px, transparent 1.9px),
+    radial-gradient(circle at 88% 21%, var(--pl-star) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 24% 46%, var(--pl-star) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 62% 86%, var(--pl-star) 0 1.1px, transparent 1.7px),
+    var(--pl-reseau), var(--pl-glass);
+  background-size:auto, auto, auto, auto, auto, auto, auto, auto, auto, 25px 25px, 25px 25px, auto}
+header.top .look-art::after{content:"B";
+  background:
+    radial-gradient(circle at 71% 47%, transparent 0 9px, var(--pl-mark) 9.5px 11px, transparent 11.5px),
+    radial-gradient(circle at 71% 47%, var(--pl-star) 0 1.6px, transparent 2.3px),
+    radial-gradient(circle at 18% 22%, var(--pl-star) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 34% 70%, var(--pl-star) 0 2px, transparent 2.7px),
+    radial-gradient(circle at 51% 14%, var(--pl-star) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 79% 63%, var(--pl-star) 0 1.3px, transparent 1.9px),
+    radial-gradient(circle at 88% 21%, var(--pl-star) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 24% 46%, var(--pl-star) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 62% 86%, var(--pl-star) 0 1.1px, transparent 1.7px),
+    var(--pl-reseau), var(--pl-glass);
+  background-size:auto, auto, auto, auto, auto, auto, auto, auto, auto, 25px 25px, 25px 25px, auto}
+header.top .wrap{position:relative; z-index:1}
+header.top h1{max-width:13ch}
+header.top .sub{background:color-mix(in srgb, var(--pl-glass) 82%, transparent); padding:4px 0}
+header.top .hand{font-family:"Caveat",cursive; color:var(--pl-mark); font-size:26px}
+
+@media(max-width:1180px){header.top .look-art{display:none}}
+@media(max-width:760px){header.top::before{inset:7px} header.top::after{display:none}}
+
+body{counter-reset:plate}
+section .eyebrow{counter-increment:plate}
+section .eyebrow::before{content:"Plate " counter(plate, decimal-leading-zero) "\00a0\00b7\00a0"; color:var(--t-ink-3)}
+.eyebrow::after{background:var(--t-line-2); opacity:.5}
+figure{border:1px solid var(--t-line-2); box-shadow:0 0 0 4px var(--t-paper-2), 0 0 0 5px var(--t-line)}
+.figspace{margin-block:clamp(32px,4vw,52px)}
+.fig-title{font-family:var(--t-f-display); font-weight:700}
+figcaption{font-family:var(--t-f-body)}
+.stats{gap:1px}
+.stat b{font-weight:700}
+.note{border-left:2px solid var(--pl-mark)}
+code{background:var(--t-paper-2); border-color:var(--t-line)}
+thead th{color:var(--t-ink-2); border-bottom:1px solid var(--t-ink-2)}
+summary{color:var(--t-ink-2)}
+footer a{color:var(--t-foot-ink)}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#0B0D10; --t-paper:#14171B; --t-paper-2:#191D22;
+  --t-ink:#E6E9EC; --t-ink-2:#B8BEC5; --t-ink-3:#939BA3;
+  --t-line:#2A2F35; --t-line-2:#69717A; --t-grid:rgba(230,233,236,.08);
+  --t-accent:#4E8BE0; --t-accent-2:#D2559F; --t-accent-ink:#0B0D10;
+  --pl-glass:#07080A; --pl-star:rgba(240,243,246,.9); --pl-grid:rgba(230,233,236,.07); --pl-mark:#D2559F;
+  --pl-frame:#8A929A; --pl-edge:rgba(230,233,236,.45);
+  --t-head-bg:#07080A; --t-head-ink:#EEF1F3; --t-head-ink-2:#C2C9CF;
+  --t-head-kick:#B8BEC5; --t-head-rule:1px solid #69717A; --t-hero-bg:#07080A;
+  --t-foot-bg:#050607; --t-foot-ink:#E6E9EC; --t-foot-ink-2:#A7AFB7;
+  --t-label-ink:#B8BEC5;
+  --t-fig-border:1px solid #69717A; --t-cap-rule:1px solid #2A2F35; --t-tip-border:1px solid #E6E9EC;
+  --t-chip-on-bg:#E6E9EC; --t-chip-on-ink:#0B0D10;
+  --c-before:#4E8BE0; --c-during:#D2559F; --c-after:#B38D2A;
+  --k-big:#A8C6F2; --k-mid:#7BA6EA; --k-small:#5584D6; --k-tiny:#3B66B5;
+  --past:#DCE1E6; --future:#6E767F; --mean:#D2559F; --now:#D2559F;
+}
+}
+
+</style>
+</head>
+<body>
+<script>window.PASSES_DATA={"meta":{"sizes":{"h18":890,"h22":140,"h25":36,"albedo":0.14,"factor":2.24},"ld":19.5,"cad_source":"NASA/JPL SBDB Close Approach Data API","cad_version":"1.5","sbdb_source":"NASA/JPL SBDB (Small-Body DataBase) Query API","sbdb_version":"1.0","retrieved":"2026-10-23","now":"2026-10-23","past_rows":33437,"future_rows":10356,"dropped":{"no_h":9,"no_h_comets":9},"dist_max":0.05,"window":30,"unc":{"1900":0.0768,"1910":0.1408,"1920":0.126,"1930":0.1661,"1940":0.2746,"1950":0.4353,"1960":0.3673,"1970":0.3867,"1980":0.2969,"1990":0.2205,"2000":0.0135,"2010":0.0067,"2020":0.0064,"2030":0.4524,"2040":0.273,"2050":0.1262,"2060":0.3603,"2070":0.5353,"2080":0.3035,"2090":0.2964,"2100":0.1105}},"stats":{"big_disc_peak":2002,"big_disc_peak_n":78,"disc_by":{"1990":38,"2000":369,"2010":1109,"2020":2708},"big_disc_recent":14,"early":124.48,"late":1666.83,"ratio":13.39,"early_from":1900,"early_to":1989,"late_from":2020,"late_to":2025,"n_past":33462,"n_future":11774,"window":30,"within7":0.6188,"within30":0.8501,"n_lag":15988,"lag_from":2015,"nea":42803,"nea_big":1083,"big_found_by_2000":0.5046,"disc_peak":2025,"disc_peak_n":3157,"big_pre1990_seen":13,"big_pre1990":107,"unc_1950s":0.4353,"unc_2010s":0.0067,"y2026_partial":true,"half":{"big":1999,"mid":2012,"small":2020,"tiny":2021},"known":{"big":1082,"mid":10556,"small":15324,"tiny":15830}},"classes":{"big":{"lo":null,"hi":18.0,"early":1.189,"late":1.0,"future":1.178,"ratio":0.841,"past":1.278,"flat_past":{"chi2":9.206,"df":11,"p":0.6028,"mean":12.917},"flat_all":{"chi2":18.819,"df":18,"p":0.4031,"mean":12.474},"dec_past":[9,16,10,13,14,12,15,10,8,19,16,13],"dec_fut":[6,10,14,9,19,14,10],"slope":0.00165,"n_past":161},"mid":{"lo":18.0,"hi":22.0,"early":18.733,"late":30.833,"future":19.082,"ratio":1.646,"past":20.468,"flat_past":{"chi2":41.238,"df":11,"p":0.0,"mean":199.5},"flat_all":{"chi2":54.502,"df":18,"p":0.0,"mean":196.368},"dec_past":[196,162,195,199,199,190,177,176,192,204,247,257],"dec_fut":[184,177,226,194,169,203,184],"slope":0.06509,"n_past":2579},"small":{"lo":22.0,"hi":25.0,"early":36.489,"late":306.333,"future":38.178,"ratio":8.395,"past":64.04,"flat_past":{"chi2":3410.292,"df":11,"p":0.0,"mean":519.25},"flat_all":{"chi2":3989.867,"df":18,"p":0.0,"mean":467.895},"dec_past":[353,331,356,348,423,389,390,346,348,342,921,1684],"dec_fut":[339,319,393,380,375,416,437],"slope":1.15071,"n_past":8069},"tiny":{"lo":25.0,"hi":null,"early":68.067,"late":1328.667,"future":81.219,"ratio":19.52,"past":168.262,"flat_past":{"chi2":14827.872,"df":11,"p":0.0,"mean":1102.417},"flat_all":{"chi2":16905.038,"df":18,"p":0.0,"mean":993.421},"dec_past":[406,455,449,583,651,838,891,961,892,778,1464,4861],"dec_fut":[802,717,789,904,945,833,656],"slope":4.57061,"n_past":21201}},"eras":{"pre1990":{"n":11203,"before":0.0013,"during":0.0025,"after":0.9962},"y1990s":{"n":1343,"before":0.0186,"during":0.0901,"after":0.8913},"y2000s":{"n":2648,"before":0.0718,"during":0.5498,"after":0.3784},"y2010s":{"n":6815,"before":0.107,"during":0.772,"after":0.1211},"y2020s":{"n":10001,"before":0.1084,"during":0.8653,"after":0.0263}},"years":[{"y":1900,"big":0,"mid":26,"small":27,"tiny":37,"before":0,"during":0,"after":90,"unknown":0},{"y":1901,"big":3,"mid":26,"small":28,"tiny":37,"before":0,"during":0,"after":94,"unknown":0},{"y":1902,"big":1,"mid":23,"small":35,"tiny":47,"before":0,"during":0,"after":106,"unknown":0},{"y":1903,"big":2,"mid":15,"small":34,"tiny":41,"before":0,"during":0,"after":92,"unknown":0},{"y":1904,"big":0,"mid":23,"small":34,"tiny":31,"before":0,"during":0,"after":88,"unknown":0},{"y":1905,"big":1,"mid":16,"small":40,"tiny":36,"before":0,"during":0,"after":93,"unknown":0},{"y":1906,"big":1,"mid":17,"small":39,"tiny":46,"before":0,"during":0,"after":103,"unknown":0},{"y":1907,"big":0,"mid":15,"small":37,"tiny":45,"before":0,"during":0,"after":97,"unknown":0},{"y":1908,"big":1,"mid":18,"small":41,"tiny":43,"before":0,"during":0,"after":103,"unknown":0},{"y":1909,"big":0,"mid":17,"small":38,"tiny":43,"before":0,"during":0,"after":98,"unknown":0},{"y":1910,"big":2,"mid":12,"small":35,"tiny":50,"before":0,"during":0,"after":99,"unknown":0},{"y":1911,"big":1,"mid":20,"small":38,"tiny":48,"before":0,"during":0,"after":107,"unknown":0},{"y":1912,"big":1,"mid":25,"small":31,"tiny":41,"before":0,"during":0,"after":98,"unknown":0},{"y":1913,"big":0,"mid":16,"small":27,"tiny":47,"before":0,"during":0,"after":90,"unknown":0},{"y":1914,"big":3,"mid":15,"small":30,"tiny":37,"before":0,"during":0,"after":85,"unknown":0},{"y":1915,"big":2,"mid":18,"small":41,"tiny":38,"before":0,"during":0,"after":99,"unknown":0},{"y":1916,"big":2,"mid":11,"small":40,"tiny":47,"before":0,"during":0,"after":100,"unknown":0},{"y":1917,"big":2,"mid":10,"small":21,"tiny":47,"before":0,"during":0,"after":80,"unknown":0},{"y":1918,"big":3,"mid":13,"small":30,"tiny":46,"before":0,"during":0,"after":92,"unknown":0},{"y":1919,"big":0,"mid":22,"small":38,"tiny":54,"before":0,"during":0,"after":114,"unknown":0},{"y":1920,"big":2,"mid":18,"small":31,"tiny":47,"before":0,"during":0,"after":98,"unknown":0},{"y":1921,"big":2,"mid":15,"small":24,"tiny":31,"before":0,"during":0,"after":72,"unknown":0},{"y":1922,"big":0,"mid":26,"small":42,"tiny":44,"before":0,"during":0,"after":112,"unknown":0},{"y":1923,"big":1,"mid":17,"small":42,"tiny":49,"before":0,"during":0,"after":109,"unknown":0},{"y":1924,"big":1,"mid":18,"small":30,"tiny":42,"before":0,"during":0,"after":91,"unknown":0},{"y":1925,"big":2,"mid":24,"small":34,"tiny":43,"before":0,"during":0,"after":103,"unknown":0},{"y":1926,"big":1,"mid":21,"small":35,"tiny":57,"before":0,"during":0,"after":114,"unknown":0},{"y":1927,"big":0,"mid":19,"small":50,"tiny":50,"before":0,"during":0,"after":119,"unknown":0},{"y":1928,"big":0,"mid":24,"small":35,"tiny":38,"before":0,"during":0,"after":97,"unknown":0},{"y":1929,"big":1,"mid":13,"small":33,"tiny":48,"before":0,"during":0,"after":95,"unknown":0},{"y":1930,"big":1,"mid":21,"small":40,"tiny":56,"before":0,"during":0,"after":118,"unknown":0},{"y":1931,"big":4,"mid":22,"small":33,"tiny":51,"before":0,"during":0,"after":110,"unknown":0},{"y":1932,"big":0,"mid":29,"small":42,"tiny":52,"before":0,"during":0,"after":123,"unknown":0},{"y":1933,"big":1,"mid":15,"small":34,"tiny":57,"before":0,"during":0,"after":107,"unknown":0},{"y":1934,"big":2,"mid":14,"small":35,"tiny":71,"before":0,"during":0,"after":122,"unknown":0},{"y":1935,"big":1,"mid":23,"small":43,"tiny":57,"before":0,"during":0,"after":124,"unknown":0},{"y":1936,"big":1,"mid":17,"small":30,"tiny":59,"before":0,"during":1,"after":106,"unknown":0},{"y":1937,"big":2,"mid":23,"small":28,"tiny":67,"before":0,"during":2,"after":118,"unknown":0},{"y":1938,"big":0,"mid":21,"small":31,"tiny":51,"before":0,"during":0,"after":103,"unknown":0},{"y":1939,"big":1,"mid":14,"small":32,"tiny":62,"before":0,"during":0,"after":109,"unknown":0},{"y":1940,"big":1,"mid":26,"small":45,"tiny":58,"before":0,"during":0,"after":130,"unknown":0},{"y":1941,"big":1,"mid":25,"small":42,"tiny":70,"before":0,"during":0,"after":138,"unknown":0},{"y":1942,"big":2,"mid":18,"small":37,"tiny":68,"before":1,"during":0,"after":124,"unknown":0},{"y":1943,"big":0,"mid":16,"small":50,"tiny":60,"before":0,"during":0,"after":126,"unknown":0},{"y":1944,"big":1,"mid":16,"small":31,"tiny":65,"before":0,"during":0,"after":113,"unknown":0},{"y":1945,"big":3,"mid":18,"small":48,"tiny":57,"before":0,"during":0,"after":126,"unknown":0},{"y":1946,"big":1,"mid":20,"small":52,"tiny":75,"before":0,"during":0,"after":148,"unknown":0},{"y":1947,"big":1,"mid":15,"small":41,"tiny":64,"before":0,"during":0,"after":121,"unknown":0},{"y":1948,"big":1,"mid":27,"small":41,"tiny":67,"before":0,"during":0,"after":136,"unknown":0},{"y":1949,"big":3,"mid":18,"small":36,"tiny":67,"before":0,"during":0,"after":124,"unknown":0},{"y":1950,"big":1,"mid":24,"small":35,"tiny":88,"before":0,"during":0,"after":148,"unknown":0},{"y":1951,"big":0,"mid":24,"small":46,"tiny":62,"before":0,"during":1,"after":131,"unknown":0},{"y":1952,"big":1,"mid":26,"small":32,"tiny":68,"before":0,"during":0,"after":127,"unknown":0},{"y":1953,"big":1,"mid":17,"small":42,"tiny":81,"before":0,"during":1,"after":140,"unknown":0},{"y":1954,"big":2,"mid":18,"small":36,"tiny":83,"before":1,"during":0,"after":138,"unknown":0},{"y":1955,"big":1,"mid":14,"small":51,"tiny":82,"before":0,"during":0,"after":148,"unknown":0},{"y":1956,"big":1,"mid":19,"small":39,"tiny":80,"before":0,"during":0,"after":139,"unknown":0},{"y":1957,"big":3,"mid":11,"small":47,"tiny":94,"before":0,"during":0,"after":155,"unknown":0},{"y":1958,"big":0,"mid":23,"small":27,"tiny":107,"before":0,"during":0,"after":157,"unknown":0},{"y":1959,"big":2,"mid":14,"small":34,"tiny":93,"before":0,"during":0,"after":143,"unknown":0},{"y":1960,"big":0,"mid":12,"small":38,"tiny":78,"before":0,"during":1,"after":127,"unknown":0},{"y":1961,"big":1,"mid":15,"small":39,"tiny":89,"before":0,"during":0,"after":144,"unknown":0},{"y":1962,"big":0,"mid":27,"small":44,"tiny":73,"before":0,"during":0,"after":144,"unknown":0},{"y":1963,"big":3,"mid":14,"small":38,"tiny":77,"before":1,"during":0,"after":131,"unknown":0},{"y":1964,"big":0,"mid":21,"small":37,"tiny":92,"before":0,"during":0,"after":150,"unknown":0},{"y":1965,"big":4,"mid":22,"small":43,"tiny":97,"before":1,"during":0,"after":165,"unknown":0},{"y":1966,"big":3,"mid":16,"small":34,"tiny":86,"before":0,"during":0,"after":139,"unknown":0},{"y":1967,"big":1,"mid":21,"small":36,"tiny":112,"before":0,"during":0,"after":170,"unknown":0},{"y":1968,"big":1,"mid":18,"small":45,"tiny":95,"before":1,"during":0,"after":158,"unknown":0},{"y":1969,"big":2,"mid":11,"small":36,"tiny":92,"before":0,"during":0,"after":141,"unknown":0},{"y":1970,"big":0,"mid":18,"small":29,"tiny":78,"before":0,"during":0,"after":125,"unknown":0},{"y":1971,"big":2,"mid":13,"small":45,"tiny":104,"before":0,"during":0,"after":164,"unknown":0},{"y":1972,"big":0,"mid":18,"small":30,"tiny":93,"before":0,"during":0,"after":141,"unknown":0},{"y":1973,"big":1,"mid":10,"small":37,"tiny":110,"before":0,"during":0,"after":158,"unknown":0},{"y":1974,"big":2,"mid":10,"small":34,"tiny":101,"before":1,"during":0,"after":146,"unknown":0},{"y":1975,"big":4,"mid":22,"small":34,"tiny":107,"before":0,"during":2,"after":165,"unknown":0},{"y":1976,"big":1,"mid":20,"small":40,"tiny":87,"before":0,"during":2,"after":146,"unknown":0},{"y":1977,"big":0,"mid":22,"small":31,"tiny":97,"before":0,"during":1,"after":149,"unknown":0},{"y":1978,"big":0,"mid":20,"small":39,"tiny":103,"before":0,"during":0,"after":162,"unknown":0},{"y":1979,"big":0,"mid":23,"small":27,"tiny":81,"before":0,"during":1,"after":130,"unknown":0},{"y":1980,"big":1,"mid":13,"small":45,"tiny":107,"before":2,"during":0,"after":164,"unknown":0},{"y":1981,"big":1,"mid":21,"small":39,"tiny":89,"before":0,"during":0,"after":150,"unknown":0},{"y":1982,"big":0,"mid":17,"small":37,"tiny":97,"before":1,"during":2,"after":148,"unknown":0},{"y":1983,"big":0,"mid":30,"small":29,"tiny":101,"before":0,"during":2,"after":158,"unknown":0},{"y":1984,"big":2,"mid":18,"small":21,"tiny":88,"before":2,"during":2,"after":125,"unknown":0},{"y":1985,"big":0,"mid":18,"small":27,"tiny":82,"before":1,"during":1,"after":125,"unknown":0},{"y":1986,"big":0,"mid":23,"small":30,"tiny":91,"before":0,"during":1,"after":143,"unknown":0},{"y":1987,"big":0,"mid":22,"small":34,"tiny":88,"before":0,"during":1,"after":143,"unknown":0},{"y":1988,"big":0,"mid":12,"small":46,"tiny":84,"before":0,"during":2,"after":140,"unknown":0},{"y":1989,"big":4,"mid":18,"small":40,"tiny":65,"before":3,"during":5,"after":119,"unknown":0},{"y":1990,"big":3,"mid":12,"small":29,"tiny":83,"before":2,"during":4,"after":121,"unknown":0},{"y":1991,"big":0,"mid":29,"small":35,"tiny":84,"before":1,"during":7,"after":140,"unknown":0},{"y":1992,"big":3,"mid":18,"small":30,"tiny":80,"before":4,"during":3,"after":124,"unknown":0},{"y":1993,"big":1,"mid":9,"small":31,"tiny":91,"before":1,"during":8,"after":123,"unknown":0},{"y":1994,"big":2,"mid":25,"small":33,"tiny":73,"before":5,"during":13,"after":115,"unknown":0},{"y":1995,"big":1,"mid":23,"small":36,"tiny":67,"before":1,"during":6,"after":120,"unknown":0},{"y":1996,"big":4,"mid":15,"small":35,"tiny":68,"before":1,"during":10,"after":111,"unknown":0},{"y":1997,"big":2,"mid":15,"small":40,"tiny":79,"before":2,"during":9,"after":125,"unknown":0},{"y":1998,"big":2,"mid":30,"small":31,"tiny":76,"before":4,"during":26,"after":109,"unknown":0},{"y":1999,"big":1,"mid":28,"small":42,"tiny":77,"before":4,"during":35,"after":109,"unknown":0},{"y":2000,"big":2,"mid":23,"small":57,"tiny":74,"before":10,"during":43,"after":103,"unknown":0},{"y":2001,"big":1,"mid":24,"small":56,"tiny":88,"before":11,"during":67,"after":91,"unknown":0},{"y":2002,"big":0,"mid":27,"small":81,"tiny":101,"before":16,"during":81,"after":112,"unknown":0},{"y":2003,"big":2,"mid":24,"small":82,"tiny":95,"before":14,"during":85,"after":104,"unknown":0},{"y":2004,"big":1,"mid":26,"small":98,"tiny":138,"before":19,"during":147,"after":97,"unknown":0},{"y":2005,"big":2,"mid":19,"small":103,"tiny":148,"before":15,"during":162,"after":95,"unknown":0},{"y":2006,"big":1,"mid":23,"small":98,"tiny":165,"before":19,"during":168,"after":100,"unknown":0},{"y":2007,"big":1,"mid":22,"small":111,"tiny":178,"before":22,"during":196,"after":94,"unknown":0},{"y":2008,"big":3,"mid":24,"small":125,"tiny":223,"before":32,"during":234,"after":109,"unknown":0},{"y":2009,"big":3,"mid":35,"small":110,"tiny":254,"before":32,"during":273,"after":97,"unknown":0},{"y":2010,"big":1,"mid":23,"small":108,"tiny":257,"before":40,"during":263,"after":86,"unknown":0},{"y":2011,"big":0,"mid":21,"small":105,"tiny":251,"before":40,"during":248,"after":89,"unknown":0},{"y":2012,"big":3,"mid":20,"small":128,"tiny":303,"before":45,"during":324,"after":85,"unknown":0},{"y":2013,"big":1,"mid":33,"small":133,"tiny":269,"before":50,"during":307,"after":79,"unknown":0},{"y":2014,"big":2,"mid":25,"small":157,"tiny":407,"before":55,"during":457,"after":79,"unknown":0},{"y":2015,"big":1,"mid":18,"small":177,"tiny":432,"before":68,"during":474,"after":86,"unknown":0},{"y":2016,"big":1,"mid":28,"small":180,"tiny":603,"before":82,"during":638,"after":92,"unknown":0},{"y":2017,"big":2,"mid":31,"small":204,"tiny":709,"before":82,"during":781,"after":83,"unknown":0},{"y":2018,"big":1,"mid":28,"small":243,"tiny":682,"before":110,"during":777,"after":67,"unknown":0},{"y":2019,"big":1,"mid":30,"small":249,"tiny":948,"before":157,"during":992,"after":79,"unknown":0},{"y":2020,"big":1,"mid":20,"small":301,"tiny":1193,"before":177,"during":1262,"after":76,"unknown":0},{"y":2021,"big":2,"mid":30,"small":293,"tiny":1331,"before":172,"during":1441,"after":43,"unknown":0},{"y":2022,"big":2,"mid":27,"small":306,"tiny":1364,"before":160,"during":1487,"after":52,"unknown":0},{"y":2023,"big":0,"mid":47,"small":310,"tiny":1316,"before":196,"during":1425,"after":52,"unknown":0},{"y":2024,"big":1,"mid":27,"small":306,"tiny":1325,"before":189,"during":1444,"after":26,"unknown":0},{"y":2025,"big":0,"mid":34,"small":322,"tiny":1443,"before":190,"during":1595,"after":14,"unknown":0},{"y":2026,"big":1,"mid":21,"small":232,"tiny":1198,"before":143,"during":1276,"after":0,"unknown":0},{"y":2027,"big":1,"mid":12,"small":43,"tiny":92,"before":0,"during":0,"after":0,"unknown":0},{"y":2028,"big":1,"mid":21,"small":41,"tiny":101,"before":0,"during":0,"after":0,"unknown":0},{"y":2029,"big":2,"mid":23,"small":44,"tiny":90,"before":0,"during":0,"after":0,"unknown":0},{"y":2030,"big":0,"mid":12,"small":43,"tiny":76,"before":0,"during":0,"after":0,"unknown":0},{"y":2031,"big":0,"mid":15,"small":32,"tiny":84,"before":0,"during":0,"after":0,"unknown":0},{"y":2032,"big":0,"mid":20,"small":41,"tiny":90,"before":0,"during":0,"after":0,"unknown":0},{"y":2033,"big":1,"mid":21,"small":23,"tiny":76,"before":0,"during":0,"after":0,"unknown":0},{"y":2034,"big":0,"mid":26,"small":26,"tiny":98,"before":0,"during":0,"after":0,"unknown":0},{"y":2035,"big":0,"mid":12,"small":29,"tiny":78,"before":0,"during":0,"after":0,"unknown":0},{"y":2036,"big":2,"mid":21,"small":35,"tiny":88,"before":0,"during":0,"after":0,"unknown":0},{"y":2037,"big":0,"mid":10,"small":33,"tiny":70,"before":0,"during":0,"after":0,"unknown":0},{"y":2038,"big":3,"mid":26,"small":32,"tiny":74,"before":0,"during":0,"after":0,"unknown":0},{"y":2039,"big":0,"mid":21,"small":45,"tiny":68,"before":0,"during":0,"after":0,"unknown":0},{"y":2040,"big":2,"mid":15,"small":35,"tiny":70,"before":0,"during":0,"after":0,"unknown":0},{"y":2041,"big":0,"mid":18,"small":27,"tiny":79,"before":0,"during":0,"after":0,"unknown":0},{"y":2042,"big":2,"mid":19,"small":32,"tiny":70,"before":0,"during":0,"after":0,"unknown":0},{"y":2043,"big":2,"mid":19,"small":41,"tiny":72,"before":0,"during":0,"after":0,"unknown":0},{"y":2044,"big":0,"mid":20,"small":27,"tiny":64,"before":0,"during":0,"after":0,"unknown":0},{"y":2045,"big":0,"mid":15,"small":22,"tiny":66,"before":0,"during":0,"after":0,"unknown":0},{"y":2046,"big":3,"mid":21,"small":30,"tiny":54,"before":0,"during":0,"after":0,"unknown":0},{"y":2047,"big":0,"mid":17,"small":31,"tiny":82,"before":0,"during":0,"after":0,"unknown":0},{"y":2048,"big":1,"mid":18,"small":36,"tiny":77,"before":0,"during":0,"after":0,"unknown":0},{"y":2049,"big":0,"mid":15,"small":38,"tiny":83,"before":0,"during":0,"after":0,"unknown":0},{"y":2050,"big":0,"mid":16,"small":33,"tiny":72,"before":0,"during":0,"after":0,"unknown":0},{"y":2051,"big":3,"mid":29,"small":38,"tiny":75,"before":0,"during":0,"after":0,"unknown":0},{"y":2052,"big":1,"mid":21,"small":35,"tiny":91,"before":0,"during":0,"after":0,"unknown":0},{"y":2053,"big":0,"mid":17,"small":34,"tiny":69,"before":0,"during":0,"after":0,"unknown":0},{"y":2054,"big":3,"mid":21,"small":41,"tiny":89,"before":0,"during":0,"after":0,"unknown":0},{"y":2055,"big":0,"mid":22,"small":45,"tiny":76,"before":0,"during":0,"after":0,"unknown":0},{"y":2056,"big":2,"mid":23,"small":39,"tiny":79,"before":0,"during":0,"after":0,"unknown":0},{"y":2057,"big":3,"mid":28,"small":33,"tiny":82,"before":0,"during":0,"after":0,"unknown":0},{"y":2058,"big":1,"mid":27,"small":40,"tiny":72,"before":0,"during":0,"after":0,"unknown":0},{"y":2059,"big":1,"mid":22,"small":55,"tiny":84,"before":0,"during":0,"after":0,"unknown":0},{"y":2060,"big":1,"mid":20,"small":30,"tiny":83,"before":0,"during":0,"after":0,"unknown":0},{"y":2061,"big":0,"mid":19,"small":47,"tiny":102,"before":0,"during":0,"after":0,"unknown":0},{"y":2062,"big":1,"mid":25,"small":40,"tiny":106,"before":0,"during":0,"after":0,"unknown":0},{"y":2063,"big":0,"mid":12,"small":43,"tiny":74,"before":0,"during":0,"after":0,"unknown":0},{"y":2064,"big":0,"mid":23,"small":21,"tiny":100,"before":0,"during":0,"after":0,"unknown":0},{"y":2065,"big":3,"mid":18,"small":33,"tiny":85,"before":0,"during":0,"after":0,"unknown":0},{"y":2066,"big":1,"mid":18,"small":38,"tiny":93,"before":0,"during":0,"after":0,"unknown":0},{"y":2067,"big":1,"mid":18,"small":40,"tiny":86,"before":0,"during":0,"after":0,"unknown":0},{"y":2068,"big":1,"mid":20,"small":42,"tiny":96,"before":0,"during":0,"after":0,"unknown":0},{"y":2069,"big":1,"mid":21,"small":46,"tiny":79,"before":0,"during":0,"after":0,"unknown":0},{"y":2070,"big":4,"mid":20,"small":38,"tiny":98,"before":0,"during":0,"after":0,"unknown":0},{"y":2071,"big":2,"mid":13,"small":35,"tiny":96,"before":0,"during":0,"after":0,"unknown":0},{"y":2072,"big":1,"mid":14,"small":43,"tiny":97,"before":0,"during":0,"after":0,"unknown":0},{"y":2073,"big":1,"mid":17,"small":42,"tiny":91,"before":0,"during":0,"after":0,"unknown":0},{"y":2074,"big":3,"mid":18,"small":37,"tiny":94,"before":0,"during":0,"after":0,"unknown":0},{"y":2075,"big":1,"mid":16,"small":36,"tiny":78,"before":0,"during":0,"after":0,"unknown":0},{"y":2076,"big":4,"mid":21,"small":32,"tiny":98,"before":0,"during":0,"after":0,"unknown":0},{"y":2077,"big":0,"mid":17,"small":38,"tiny":106,"before":0,"during":0,"after":0,"unknown":0},{"y":2078,"big":1,"mid":14,"small":37,"tiny":82,"before":0,"during":0,"after":0,"unknown":0},{"y":2079,"big":2,"mid":19,"small":37,"tiny":105,"before":0,"during":0,"after":0,"unknown":0},{"y":2080,"big":2,"mid":28,"small":48,"tiny":78,"before":0,"during":0,"after":0,"unknown":0},{"y":2081,"big":0,"mid":21,"small":34,"tiny":74,"before":0,"during":0,"after":0,"unknown":0},{"y":2082,"big":2,"mid":15,"small":38,"tiny":92,"before":0,"during":0,"after":0,"unknown":0},{"y":2083,"big":0,"mid":16,"small":42,"tiny":89,"before":0,"during":0,"after":0,"unknown":0},{"y":2084,"big":0,"mid":18,"small":48,"tiny":72,"before":0,"during":0,"after":0,"unknown":0},{"y":2085,"big":3,"mid":18,"small":35,"tiny":90,"before":0,"during":0,"after":0,"unknown":0},{"y":2086,"big":1,"mid":26,"small":48,"tiny":80,"before":0,"during":0,"after":0,"unknown":0},{"y":2087,"big":2,"mid":14,"small":36,"tiny":89,"before":0,"during":0,"after":0,"unknown":0},{"y":2088,"big":2,"mid":21,"small":42,"tiny":90,"before":0,"during":0,"after":0,"unknown":0},{"y":2089,"big":2,"mid":26,"small":45,"tiny":79,"before":0,"during":0,"after":0,"unknown":0},{"y":2090,"big":4,"mid":18,"small":29,"tiny":73,"before":0,"during":0,"after":0,"unknown":0},{"y":2091,"big":1,"mid":12,"small":50,"tiny":58,"before":0,"during":0,"after":0,"unknown":0},{"y":2092,"big":0,"mid":21,"small":39,"tiny":64,"before":0,"during":0,"after":0,"unknown":0},{"y":2093,"big":1,"mid":24,"small":36,"tiny":66,"before":0,"during":0,"after":0,"unknown":0},{"y":2094,"big":0,"mid":15,"small":49,"tiny":59,"before":0,"during":0,"after":0,"unknown":0},{"y":2095,"big":2,"mid":16,"small":45,"tiny":75,"before":0,"during":0,"after":0,"unknown":0},{"y":2096,"big":1,"mid":21,"small":46,"tiny":60,"before":0,"during":0,"after":0,"unknown":0},{"y":2097,"big":1,"mid":15,"small":46,"tiny":73,"before":0,"during":0,"after":0,"unknown":0},{"y":2098,"big":0,"mid":21,"small":48,"tiny":64,"before":0,"during":0,"after":0,"unknown":0},{"y":2099,"big":0,"mid":21,"small":49,"tiny":64,"before":0,"during":0,"after":0,"unknown":0},{"y":2100,"big":0,"mid":27,"small":43,"tiny":57,"before":0,"during":0,"after":0,"unknown":0}],"disc":[{"y":1911,"big":1,"mid":0,"small":0,"tiny":0},{"y":1918,"big":1,"mid":0,"small":0,"tiny":0},{"y":1924,"big":1,"mid":0,"small":0,"tiny":0},{"y":1929,"big":1,"mid":0,"small":0,"tiny":0},{"y":1930,"big":1,"mid":0,"small":0,"tiny":0},{"y":1931,"big":1,"mid":0,"small":0,"tiny":0},{"y":1932,"big":1,"mid":0,"small":0,"tiny":0},{"y":1934,"big":2,"mid":0,"small":0,"tiny":0},{"y":1936,"big":0,"mid":1,"small":0,"tiny":0},{"y":1937,"big":3,"mid":0,"small":0,"tiny":0},{"y":1948,"big":2,"mid":0,"small":0,"tiny":0},{"y":1949,"big":2,"mid":0,"small":0,"tiny":0},{"y":1950,"big":2,"mid":6,"small":0,"tiny":0},{"y":1951,"big":4,"mid":4,"small":0,"tiny":0},{"y":1952,"big":4,"mid":0,"small":0,"tiny":0},{"y":1953,"big":14,"mid":5,"small":1,"tiny":0},{"y":1954,"big":12,"mid":4,"small":0,"tiny":0},{"y":1955,"big":18,"mid":4,"small":0,"tiny":0},{"y":1956,"big":1,"mid":1,"small":0,"tiny":0},{"y":1959,"big":2,"mid":0,"small":0,"tiny":0},{"y":1960,"big":6,"mid":1,"small":0,"tiny":0},{"y":1963,"big":2,"mid":0,"small":0,"tiny":0},{"y":1968,"big":1,"mid":0,"small":0,"tiny":0},{"y":1970,"big":1,"mid":0,"small":0,"tiny":0},{"y":1971,"big":3,"mid":1,"small":0,"tiny":0},{"y":1972,"big":1,"mid":0,"small":0,"tiny":0},{"y":1973,"big":5,"mid":0,"small":0,"tiny":0},{"y":1974,"big":9,"mid":4,"small":0,"tiny":0},{"y":1975,"big":10,"mid":4,"small":0,"tiny":0},{"y":1976,"big":12,"mid":6,"small":0,"tiny":0},{"y":1977,"big":12,"mid":6,"small":0,"tiny":0},{"y":1978,"big":14,"mid":8,"small":0,"tiny":0},{"y":1979,"big":16,"mid":6,"small":0,"tiny":0},{"y":1980,"big":7,"mid":7,"small":0,"tiny":0},{"y":1981,"big":9,"mid":5,"small":0,"tiny":0},{"y":1982,"big":18,"mid":12,"small":0,"tiny":0},{"y":1983,"big":19,"mid":10,"small":0,"tiny":0},{"y":1984,"big":10,"mid":7,"small":0,"tiny":0},{"y":1985,"big":10,"mid":7,"small":0,"tiny":0},{"y":1986,"big":12,"mid":9,"small":0,"tiny":0},{"y":1987,"big":14,"mid":11,"small":0,"tiny":0},{"y":1988,"big":15,"mid":8,"small":0,"tiny":0},{"y":1989,"big":24,"mid":15,"small":0,"tiny":0},{"y":1990,"big":21,"mid":16,"small":1,"tiny":0},{"y":1991,"big":27,"mid":20,"small":3,"tiny":5},{"y":1992,"big":20,"mid":14,"small":0,"tiny":3},{"y":1993,"big":23,"mid":28,"small":0,"tiny":8},{"y":1994,"big":23,"mid":27,"small":5,"tiny":7},{"y":1995,"big":15,"mid":32,"small":9,"tiny":3},{"y":1996,"big":15,"mid":50,"small":10,"tiny":1},{"y":1997,"big":24,"mid":44,"small":10,"tiny":2},{"y":1998,"big":41,"mid":155,"small":15,"tiny":7},{"y":1999,"big":34,"mid":139,"small":27,"tiny":5},{"y":2000,"big":63,"mid":247,"small":53,"tiny":6},{"y":2001,"big":53,"mid":356,"small":81,"tiny":26},{"y":2002,"big":78,"mid":440,"small":97,"tiny":20},{"y":2003,"big":60,"mid":287,"small":96,"tiny":34},{"y":2004,"big":37,"mid":309,"small":137,"tiny":64},{"y":2005,"big":43,"mid":338,"small":179,"tiny":82},{"y":2006,"big":22,"mid":315,"small":176,"tiny":102},{"y":2007,"big":22,"mid":294,"small":208,"tiny":116},{"y":2008,"big":17,"mid":354,"small":271,"tiny":163},{"y":2009,"big":21,"mid":306,"small":253,"tiny":197},{"y":2010,"big":22,"mid":528,"small":339,"tiny":220},{"y":2011,"big":17,"mid":445,"small":335,"tiny":224},{"y":2012,"big":17,"mid":428,"small":380,"tiny":263},{"y":2013,"big":19,"mid":449,"small":454,"tiny":252},{"y":2014,"big":7,"mid":603,"small":604,"tiny":461},{"y":2015,"big":16,"mid":546,"small":669,"tiny":445},{"y":2016,"big":8,"mid":522,"small":753,"tiny":659},{"y":2017,"big":6,"mid":428,"small":791,"tiny":778},{"y":2018,"big":2,"mid":334,"small":700,"tiny":704},{"y":2019,"big":3,"mid":360,"small":949,"tiny":994},{"y":2020,"big":1,"mid":337,"small":1079,"tiny":1291},{"y":2021,"big":0,"mid":268,"small":1175,"tiny":1432},{"y":2022,"big":0,"mid":279,"small":1189,"tiny":1531},{"y":2023,"big":0,"mid":313,"small":1092,"tiny":1376},{"y":2024,"big":0,"mid":310,"small":1182,"tiny":1513},{"y":2025,"big":2,"mid":291,"small":1259,"tiny":1605},{"y":2026,"big":0,"mid":192,"small":742,"tiny":1231}]};</script>
+
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">JPL Small-Body Database &middot; close approaches to Earth within 0.05 au &middot; 1900&ndash;2100</p>
+    <h1>Thirteen Times the Passes, the Same Sky</h1>
+    <p class="sub">NASA&rsquo;s catalogue lists
+      <span data-n="stats.ratio" data-fmt="1"></span> times as many close
+      approaches a year since 2020 as it does for 1900 to 1989, and headlines
+      read that as a busier sky. Asteroids about a kilometre across and larger
+      pass at about one a year in every part of the record:
+      <span data-n="classes.big.early" data-fmt="1"></span> a year before 1990,
+      <span data-n="classes.big.late" data-fmt="1"></span> since 2020, and
+      <span data-n="classes.big.future" data-fmt="1"></span> in the predictions
+      to 2100. The rise is all small asteroids, the ones the survey telescopes
+      have only lately learned to find.</p>
+    <p class="hand" aria-hidden="true"><span data-n="meta.past_rows" data-fmt="int"></span> passes on the plate,
+      <span data-n="eras.y2020s.during" data-fmt="pct"></span> of this decade&rsquo;s found as they passed</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Read this first</p>
+    <h2>The catalogue records discoveries, not passes</h2>
+    <p class="lede">Nobody counted asteroid passes in 1931. JPL&rsquo;s close-approach
+      catalogue lists the approaches that each known object&rsquo;s orbit implies,
+      run backwards to 1900 and forwards to 2100. An asteroid found in 2024 adds
+      its 1931 pass to the 1931 count.</p>
+
+    <p>So the count for any year says how many of that year&rsquo;s passers have
+      been found since. This page reads the
+      <span data-n="meta.past_rows" data-fmt="int"></span> approaches within
+      0.05 au (<span data-n="meta.ld" data-fmt="1"></span> times the Moon&rsquo;s distance) from 1900 to
+      <span data-n="meta.now" data-fmt="day"></span>, the
+      <span data-n="meta.future_rows" data-fmt="int"></span> the catalogue
+      predicts from then to the end of 2100, and the first-observation dates of
+      all <span data-n="stats.nea" data-fmt="int"></span> near-Earth asteroids
+      in JPL&rsquo;s Small-Body Database.</p>
+
+    <p><b>Size comes from brightness.</b> Each object has an absolute magnitude,
+      H, and the page sorts by it: below 18, between 18 and 22, between 22 and
+      25, and 25 or fainter. At the reflectivity usually assumed for these
+      objects, H 18 is about <span data-n="meta.sizes.h18" data-fmt="int"></span> m
+      across, H 22 about <span data-n="meta.sizes.h22" data-fmt="int"></span> m
+      and H 25 about <span data-n="meta.sizes.h25" data-fmt="int"></span> m.
+      Between a dark asteroid and a bright one of the same H the diameter differs
+      by a factor of about <span data-n="meta.sizes.factor" data-fmt="1"></span>,
+      so the classes are bands of brightness that roughly track size.</p>
+
+    <p><b>First seen is not quite discovered.</b> When an object was first seen
+      comes from the database&rsquo;s <code>first_obs</code>: the date of the
+      first observation used in its orbit. That can be an older image found
+      after the discovery, so the share of passes &ldquo;known beforehand&rdquo;
+      below is an upper bound on what anyone had recognised at the time.</p>
+
+    <p><b>The far past and the far future are less certain.</b> An orbit fitted
+      to recent observations is run back and forward over decades. For approaches
+      in the 2010s the median spread of the approach distance (three standard
+      deviations either side) is <span data-n="meta.unc.2010" data-fmt="pct1"></span>
+      of the distance; for the 1950s it is
+      <span data-n="meta.unc.1950" data-fmt="pct"></span>. An individual old pass
+      can be well off; the counts per year hold up better than any one pass.</p>
+
+    <p>2026 runs to <span data-n="meta.now" data-fmt="day"></span>, so rates use
+      whole years. The <span data-n="meta.dropped.no_h" data-fmt="int"></span>
+      approaches with no H, all by comets, are left out.</p>
+
+    <div class="stats">
+      <div class="stat"><b data-n="meta.past_rows" data-fmt="int"></b><span>approaches, 1900 to today</span></div>
+      <div class="stat"><b data-n="meta.future_rows" data-fmt="int"></b><span>predicted, to the end of 2100</span></div>
+      <div class="stat"><b data-n="stats.nea" data-fmt="int"></b><span>near-Earth asteroids known</span></div>
+      <div class="stat"><b data-n="stats.nea_big" data-fmt="int"></b><span>of them with H below 18</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The finding</p>
+    <h2>The count rose thirteenfold. The big ones did not.</h2>
+    <p class="lede">From 1900 to 1989 the catalogue holds
+      <span data-n="stats.early" data-fmt="0"></span> close approaches a year; from
+      2020 to 2025, <span data-n="stats.late" data-fmt="int"></span>. Split by
+      size, the rise belongs to the small classes alone.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Close approaches a year, by size</p>
+        <p class="fig-note">Each panel has its own scale. Bars to the left of the
+          dashed line are past passes, nearly all computed backwards from objects
+          found later; bars to the right are the catalogue&rsquo;s predictions.
+          The line is the decade&rsquo;s average.</p>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--past)"></i>Past</span>
+        <span><i style="background:var(--future)"></i>Predicted</span>
+        <span><i class="line" style="background:var(--mean)"></i>Decade average</span>
+      </div>
+      <div class="fig-body"><div id="fig-classes"></div></div>
+      <figcaption id="classesNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p><b>Kilometre-class asteroids</b> pass at
+      <span data-n="classes.big.past" data-fmt="2"></span> a year over the whole
+      past record. Split into the twelve decades from 1900 to 2019, the count
+      never strays further from its average than chance would allow: a
+      chi-square test against one constant rate gives
+      p&nbsp;=&nbsp;<span data-n="classes.big.flat_past.p" data-fmt="2"></span>.
+      Add the seven decades of predictions and it is
+      p&nbsp;=&nbsp;<span data-n="classes.big.flat_all.p" data-fmt="2"></span>.
+      These are the objects the surveys have nearly finished finding: first
+      observations of new ones peaked at
+      <span data-n="stats.big_disc_peak_n" data-fmt="int"></span> in
+      <span data-n="stats.big_disc_peak"></span> and came to
+      <span data-n="stats.big_disc_recent" data-fmt="int"></span> in all from 2017
+      to 2025. So their passes before the surveys, during them and after them
+      come out the same. The sky has not changed.</p>
+
+    <p><b>From <span data-n="meta.sizes.h22" data-fmt="int"></span> m to
+      <span data-n="meta.sizes.h18" data-fmt="int"></span> m</b> the count is not quite flat:
+      <span data-n="classes.mid.early" data-fmt="1"></span> a year before 1990,
+      <span data-n="classes.mid.late" data-fmt="1"></span> since 2020, and
+      <span data-n="classes.mid.future" data-fmt="1"></span> in the predictions.
+      The bulge sits on the present, which is where the discoveries are, and
+      it says the census of this class is not finished.</p>
+
+    <p><b>Below <span data-n="meta.sizes.h22" data-fmt="int"></span> m</b> the rise
+      is the whole story. From <span data-n="meta.sizes.h25" data-fmt="int"></span> to
+      <span data-n="meta.sizes.h22" data-fmt="int"></span> m the count is
+      <span data-n="classes.small.ratio" data-fmt="1"></span> times its pre-1990
+      rate since 2020, and below <span data-n="meta.sizes.h25" data-fmt="int"></span> m it is
+      <span data-n="classes.tiny.ratio" data-fmt="1"></span> times. In the
+      predictions both fall back to where the past was:
+      <span data-n="classes.small.future" data-fmt="0"></span> and
+      <span data-n="classes.tiny.future" data-fmt="0"></span> a year. The catalogue
+      knows small asteroids best near the present, and less well the further it
+      looks in either direction.</p>
+
+    <div class="stats">
+      <div class="stat"><b data-n="stats.ratio" data-fmt="1x"></b><span>approaches a year, 2020&ndash;25 against 1900&ndash;89</span></div>
+      <div class="stat"><b data-n="classes.big.past" data-fmt="2"></b><span>kilometre-class passes a year, 1900&ndash;2025</span></div>
+      <div class="stat"><b data-n="classes.big.future" data-fmt="2"></b><span>a year in the predictions to 2100</span></div>
+      <div class="stat"><b data-n="classes.tiny.ratio" data-fmt="1x"></b><span>the rise for the smallest class</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Seen at the time</p>
+    <h2>Almost every pass before 1990 was found later</h2>
+    <p class="lede">Set each approach against the date its object was first
+      seen, and the record splits into three: passes by objects already known,
+      passes by objects found within <span data-n="meta.window" data-fmt="int"></span>
+      days of passing, and passes worked out afterwards for objects found
+      later.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Each year&rsquo;s approaches, by when the object was first seen</p>
+        <p class="fig-note">Within <span data-n="meta.window" data-fmt="int"></span>
+          days either side of the approach counts as found on it. The found-later
+          share of recent years will grow as objects that passed unseen are
+          found.</p>
+      </div>
+      <div class="ctl" role="group" aria-label="Scale">
+        <span>Show:</span>
+        <button type="button" class="chip" id="seenCount" data-mode="count">Counts</button>
+        <button type="button" class="chip" id="seenShare" data-mode="share">Shares</button>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--c-before)"></i>Known beforehand</span>
+        <span><i style="background:var(--c-during)"></i>Found on the approach</span>
+        <span><i style="background:var(--c-after)"></i>Found later</span>
+      </div>
+      <div class="fig-body"><div id="fig-seen"></div></div>
+      <figcaption id="seenNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>Before 1990, <span data-n="eras.pre1990.after" data-fmt="pct1"></span> of the
+      catalogue&rsquo;s <span data-n="eras.pre1990.n" data-fmt="int"></span> passes
+      belong to objects first seen more than a month afterwards. Even among the
+      kilometre-class passes of those years, only
+      <span data-n="stats.big_pre1990_seen" data-fmt="int"></span> of
+      <span data-n="stats.big_pre1990" data-fmt="int"></span> were by objects
+      seen by then. In the 1990s the found-later share was still
+      <span data-n="eras.y1990s.after" data-fmt="pct"></span>; in the 2000s it fell
+      to <span data-n="eras.y2000s.after" data-fmt="pct"></span>, and since 2020
+      <span data-n="eras.y2020s.during" data-fmt="pct"></span> of passes are by
+      objects first seen on the approach itself. Of all passes since 2015,
+      <span data-n="stats.within7" data-fmt="pct"></span> were by objects first
+      seen within a week of the approach.</p>
+
+    <p>That is what the modern count measures: a small asteroid is bright enough
+      to catch only while it is close, so most are found as they go by, and the
+      year&rsquo;s tally is a tally of catches. The objects passing now that no
+      one has seen will be found over the coming decades, and their passes will
+      be added to this year backwards, the way 1931&rsquo;s were.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The census</p>
+    <h2>Half the big ones were known by 1999</h2>
+    <p class="lede">The first-observation dates show the order in which the
+      population has been found: largest first, because the largest are the
+      brightest.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Share of today&rsquo;s known near-Earth asteroids first seen by each year</p>
+        <p class="fig-note">One line per size class, each against its own total
+          today. The dot marks the year half of the class had been seen.</p>
+      </div>
+      <div class="legend">
+        <span><i class="line" style="background:var(--k-big)"></i>H &lt; 18</span>
+        <span><i class="line" style="background:var(--k-mid)"></i>18&ndash;22</span>
+        <span><i class="line" style="background:var(--k-small)"></i>22&ndash;25</span>
+        <span><i class="line" style="background:var(--k-tiny)"></i>25 and fainter</span>
+      </div>
+      <div class="fig-body"><div id="fig-census"></div></div>
+      <figcaption id="censusNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>Of the <span data-n="stats.known.big" data-fmt="int"></span> kilometre-class
+      objects with a dated first observation, half had been seen by
+      <span data-n="stats.half.big"></span>. Half of the
+      <span data-n="stats.known.mid" data-fmt="int"></span> in the
+      <span data-n="meta.sizes.h22" data-fmt="int"></span>&nbsp;m to
+      <span data-n="meta.sizes.h18" data-fmt="int"></span>&nbsp;m class had been seen by <span data-n="stats.half.mid"></span>, and
+      half of the smaller ones only by <span data-n="stats.half.small"></span> and
+      <span data-n="stats.half.tiny"></span>. First observations of new near-Earth
+      asteroids numbered <span data-n="stats.disc_by.1990" data-fmt="int"></span> in
+      1990, <span data-n="stats.disc_by.2000" data-fmt="int"></span> in 2000,
+      <span data-n="stats.disc_by.2010" data-fmt="int"></span> in 2010 and
+      <span data-n="stats.disc_by.2020" data-fmt="int"></span> in 2020, and reached
+      <span data-n="stats.disc_peak_n" data-fmt="int"></span> in
+      <span data-n="stats.disc_peak"></span>. That climb is the survey telescopes
+      coming into service, among them Catalina in the mid-2000s, Pan-STARRS from
+      2010 and ATLAS from 2017; the database does not say which telescope found
+      what, so the page names them only as context.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">What is not here</p>
+    <h2>Three things the catalogue will not say</h2>
+
+    <p><b>Risk.</b> A close approach is a pass, not a near miss on any scale of
+      danger. Impact probabilities are JPL&rsquo;s Sentry system, a different
+      calculation, and nothing on this page estimates one.</p>
+
+    <p><b>How many are out there.</b> The flat line for the large ones says the
+      census of large ones is close to complete; it does not say how many small
+      ones there are. Estimating that needs a model of what each survey could
+      have seen, which the catalogue does not hold.</p>
+
+    <p><b>Which telescope.</b> First observations are dated but not attributed,
+      so the link between a survey and the discoveries is drawn from the timing
+      only.</p>
+
+    <p>Related pages: <a href="https://aabeshkarmacharya.github.io/orbits/">the
+      shells of objects in orbit above us</a> and
+      <a href="https://aabeshkarmacharya.github.io/worlds/">the exoplanet
+      catalogue</a>, another census whose shape is set by what the instruments
+      can see.</p>
+
+    <details>
+      <summary>Every decade, by size</summary>
+      <div class="tablewrap">
+        <table id="decTbl">
+          <thead><tr><th>Decade</th><th>H &lt; 18</th><th>18&ndash;22</th><th>22&ndash;25</th><th>25+</th><th>All</th><th>Known before</th><th>Found on it</th><th>Found later</th></tr></thead>
+          <tbody id="decBody"></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs" id="srcs"></p>
+  </div>
+</footer>
+
+<div id="tip"></div>
+
+<script>
+(function(){
+"use strict";
+
+var D = window.PASSES_DATA;
+var M = D.meta, ST = D.stats, C = D.classes, Y = D.years, DISC = D.disc;
+
+function el(id){ return document.getElementById(id); }
+
+/* ---------------------------------------------------------------- numbers */
+
+var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+              "August", "September", "October", "November", "December"];
+var KEYS = ["big", "mid", "small", "tiny"];
+var NAMES = {big: "H below 18", mid: "H 18 to 22", small: "H 22 to 25", tiny: "H 25 and fainter"};
+var SIZES = {big: "about " + M.sizes.h18 + " m and larger", mid: "about " + M.sizes.h22 + " m to " + M.sizes.h18 + " m",
+             small: "about " + M.sizes.h25 + " m to " + M.sizes.h22 + " m", tiny: "smaller than about " + M.sizes.h25 + " m"};
+
+/* Negative numbers take a real minus sign, not a hyphen. */
+function fFix(v, dp){ return Number(v).toFixed(dp).replace(/^-/, "\u2212"); }
+function fInt(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function fPct(v){ return (100 * v).toFixed(0) + "%"; }
+function fPct1(v){ return (100 * v).toFixed(1) + "%"; }
+function esc(s){
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function dayName(s){ return +s.slice(8, 10) + " " + MONTHS[+s.slice(5, 7) - 1] + " " + s.slice(0, 4); }
+
+/* Every number in the prose is a path into the payload; assemble.py refuses
+   to write the page if one does not resolve, and this is the runtime half. */
+function dig(path){
+  var node = D, parts = path.split("."), i;
+  for (i = 0; i < parts.length; i++){
+    if (node === null || node === undefined) return undefined;
+    node = node[parts[i]];
+  }
+  return node;
+}
+
+function fillNumbers(){
+  var nodes = document.querySelectorAll("[data-n]"), missing = [], i;
+  for (i = 0; i < nodes.length; i++){
+    var n = nodes[i], v = dig(n.getAttribute("data-n")), f = n.getAttribute("data-fmt");
+    if (v === undefined || v === null){ missing.push(n.getAttribute("data-n")); continue; }
+    n.textContent = f === "int" ? fInt(v)
+                  : f === "pct" ? fPct(v)
+                  : f === "pct1" ? fPct1(v)
+                  : f === "1x" ? fFix(v, 1) + "\u00d7"
+                  : f === "day" ? dayName(v)
+                  : (f && /^\d$/.test(f)) ? fFix(v, +f)
+                  : String(v);
+  }
+  if (missing.length) console.warn("unresolved data-n paths:", missing);
+}
+
+/* ---------------------------------------------------------------- tooltip */
+
+var tip = el("tip");
+function showTip(ev, html){
+  tip.innerHTML = html;
+  tip.classList.add("on");
+  var pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  var x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - pad;
+  tip.style.left = Math.max(8, x) + "px";
+  tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip(){ tip.classList.remove("on"); }
+function row(k, v){ return '<div class="r"><span>' + k + "</span><span>" + v + "</span></div>"; }
+
+/* ============================================================== chart frame
+   Every figure sizes its viewBox to the column it lands in and redraws on
+   resize, so the type stays the size it was set at on a phone. */
+
+var REDRAW = [];
+var NARROW = 640;
+
+function fig(hostId, build, wire){
+  var host = el(hostId);
+  function go(){
+    if (!host) return;
+    var w = Math.max(260, Math.round(host.clientWidth || 640));
+    host.innerHTML = build(w);
+    if (wire) wire(host, w);
+  }
+  REDRAW.push(go);
+  return { draw: go };
+}
+
+function niceMax(v){
+  if (v <= 0) return 1;
+  var mag = Math.pow(10, Math.floor(Math.log(v) / Math.LN10)), s = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10], i;
+  for (i = 0; i < s.length; i++) if (s[i] * mag >= v) return s[i] * mag;
+  return 10 * mag;
+}
+
+function svgOpen(id, w, h, label){
+  return '<svg id="' + id + '" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(label) + '">';
+}
+
+function byYear(y){ return Y[y - Y[0].y]; }
+function total(r){ return r.big + r.mid + r.small + r.tiny; }
+var NOW_Y = +M.now.slice(0, 4), NOW_T = NOW_Y + (+M.now.slice(5, 7) - 1 + (+M.now.slice(8, 10) - 1) / 30.4) / 12;
+
+/* ================================================================== figures */
+
+/* ---- 1. approaches a year, one panel per size class ------------------------ */
+
+var classes = (function(){
+  var geo = null;
+  function build(w){
+    var narrow = w < NARROW;
+    var L = narrow ? 44 : 48, Rr = 8, T = 6, ph = narrow ? 96 : 112, gap = narrow ? 34 : 36, B = 24;
+    var h = T + KEYS.length * (ph + gap) + B - 10;
+    var t0 = Y[0].y, t1 = Y[Y.length - 1].y + 1;
+    var iw = w - L - Rr;
+    var X = function(t){ return L + (t - t0) / (t1 - t0) * iw; };
+    var bw = Math.max(1, iw / (t1 - t0) - (narrow ? 0.3 : 0.8));
+    geo = {X: X, L: L, iw: iw, t0: t0, t1: t1, w: w};
+    var s = [svgOpen("svg-classes", w, h, "Close approaches a year by size class, 1900 to 2100")];
+    KEYS.forEach(function(k, p){
+      var top = T + p * (ph + gap) + gap - 14;
+      var mx = 0;
+      Y.forEach(function(r){ mx = Math.max(mx, r[k]); });
+      mx = niceMax(mx);
+      var Yv = function(v){ return top + ph - v / mx * ph; };
+      s.push('<text class="dlab strong" x="' + L + '" y="' + (top - 8) + '">' + NAMES[k] +
+             (narrow ? "" : '<tspan class="tk" dx="10">' + SIZES[k] + "</tspan>") + "</text>");
+      [0, mx / 2, mx].forEach(function(v){
+        s.push('<line class="gl" x1="' + L + '" x2="' + (L + iw) + '" y1="' + Yv(v).toFixed(1) + '" y2="' + Yv(v).toFixed(1) + '"/>');
+        s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Yv(v) + 4).toFixed(1) + '" text-anchor="end">' + fInt(v) + "</text>");
+      });
+      Y.forEach(function(r){
+        if (!r[k]) return;
+        var x = X(r.y) + 0.3, y0 = Yv(r[k]);
+        s.push('<rect class="bar ' + (r.y <= NOW_Y ? "past" : "future") + '" x="' + x.toFixed(1) + '" y="' + y0.toFixed(1) +
+               '" width="' + bw.toFixed(2) + '" height="' + (top + ph - y0).toFixed(1) + '"/>');
+      });
+      // decade averages: whole decades only, and not the one the present cuts
+      var d0, d = "";
+      for (d0 = t0; d0 < t1 - 9; d0 += 10){
+        if (d0 <= NOW_Y && NOW_Y < d0 + 10) continue;
+        var sum = 0, yy;
+        for (yy = d0; yy < d0 + 10; yy++) sum += byYear(yy)[k];
+        var yv = Yv(sum / 10).toFixed(1);
+        d += "M" + X(d0).toFixed(1) + "," + yv + "H" + X(d0 + 10).toFixed(1);
+      }
+      s.push('<path class="ln mean" d="' + d + '"/>');
+      s.push('<line class="now" x1="' + X(NOW_T).toFixed(1) + '" x2="' + X(NOW_T).toFixed(1) + '" y1="' + (top - 4) + '" y2="' + (top + ph) + '"/>');
+    });
+    var yrs = narrow ? [1900, 1950, 2000, 2050, 2100] : [1900, 1925, 1950, 1975, 2000, 2025, 2050, 2075, 2100];
+    yrs.forEach(function(yr, i){
+      var last = i === yrs.length - 1;
+      s.push('<text class="tk" x="' + (last ? L + iw : X(yr)).toFixed(1) + '" y="' + (h - 6) + '" text-anchor="' +
+             (last ? "end" : "middle") + '">' + yr + "</text>");
+    });
+    // the long label goes on whichever side of the line has room for it
+    var room = w - Rr - X(NOW_T) > 340;
+    s.push('<text class="axlab halo" x="' + (room || narrow ? X(NOW_T) + 5 : X(NOW_T) - 5).toFixed(1) + '" y="' + (T + 16) +
+           '" text-anchor="' + (room || narrow ? "start" : "end") + '">' +
+           (narrow ? "Now" : "Today: past to the left, predicted to the right") + "</text>");
+    s.push('<rect class="hit" id="classesHit" x="' + L + '" y="0" width="' + iw + '" height="' + h + '"/>');
+    s.push("</svg>");
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg"), hit = host.querySelector("#classesHit");
+    if (!svg || !hit) return;
+    hit.addEventListener("mousemove", function(ev){
+      var box = svg.getBoundingClientRect();
+      var x = (ev.clientX - box.left) / box.width * geo.w;
+      var yr = Math.floor(geo.t0 + (x - geo.L) / geo.iw * (geo.t1 - geo.t0));
+      yr = Math.max(Y[0].y, Math.min(Y[Y.length - 1].y, yr));
+      var r = byYear(yr);
+      showTip(ev, "<b>" + yr + (yr > NOW_Y ? " &middot; predicted" : yr === NOW_Y ? " &middot; to " + dayName(M.now) : "") + "</b>" +
+        row("H below 18", fInt(r.big)) + row("H 18 to 22", fInt(r.mid)) + row("H 22 to 25", fInt(r.small)) +
+        row("H 25 and fainter", fInt(r.tiny)) + row("All", fInt(total(r))));
+    });
+    hit.addEventListener("mouseleave", hideTip);
+  }
+  var f = fig("fig-classes", build, wire);
+  return { draw: function(){
+    f.draw();
+    var note = el("classesNote");
+    if (note) note.textContent = "Approaches a year, 1900 to 1989 against 2020 to 2025 against the predictions for 2027 to 2099: " +
+      KEYS.map(function(k){ return NAMES[k] + " " + fFix(C[k].early, 1) + ", " + fFix(C[k].late, 1) + ", " + fFix(C[k].future, 1); }).join("; ") + ".";
+  } };
+})();
+
+/* ---- 2. when each year's passers were first seen ---------------------------- */
+
+var SEEN_MODE = "count";
+var seen = (function(){
+  var rows = Y.filter(function(r){ return r.y <= 2025; });
+  var geo = null;
+  function build(w){
+    var narrow = w < NARROW;
+    var L = narrow ? 40 : 48, Rr = 8, T = 14, B = 24;
+    var h = narrow ? 260 : 320, ih = h - T - B, iw = w - L - Rr;
+    var share = SEEN_MODE === "share";
+    var mx = 0;
+    rows.forEach(function(r){ mx = Math.max(mx, r.before + r.during + r.after); });
+    mx = share ? 1 : niceMax(mx);
+    var X = function(y){ return L + (y - rows[0].y) / rows.length * iw; };
+    var Yv = function(v){ return T + ih - v / mx * ih; };
+    var bw = Math.max(1, iw / rows.length - (narrow ? 0.3 : 0.8));
+    geo = {L: L, iw: iw, w: w};
+    var s = [svgOpen("svg-seen", w, h, "Close approaches each year by when the object was first seen")];
+    var tks = share ? [0, 0.25, 0.5, 0.75, 1] : [0, mx / 4, mx / 2, 3 * mx / 4, mx];
+    tks.forEach(function(v){
+      s.push('<line class="gl" x1="' + L + '" x2="' + (L + iw) + '" y1="' + Yv(v).toFixed(1) + '" y2="' + Yv(v).toFixed(1) + '"/>');
+      s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Yv(v) + 4).toFixed(1) + '" text-anchor="end">' +
+             (share ? fPct(v) : fInt(v)) + "</text>");
+    });
+    rows.forEach(function(r, i){
+      var n = r.before + r.during + r.after, acc = 0;
+      if (!n) return;
+      ["after", "during", "before"].forEach(function(k){
+        var v = share ? r[k] / n : r[k];
+        if (!v) { return; }
+        var y0 = Yv(acc + v), y1 = Yv(acc);
+        s.push('<rect class="bar ' + k + '" x="' + (X(r.y) + 0.3).toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + bw.toFixed(2) +
+               '" height="' + Math.max(0.5, y1 - y0).toFixed(1) + '"/>');
+        acc += v;
+      });
+    });
+    var yrs = narrow ? [1900, 1950, 2000] : [1900, 1920, 1940, 1960, 1980, 2000, 2020];
+    yrs.forEach(function(yr){
+      s.push('<text class="tk" x="' + (X(yr) + bw / 2).toFixed(1) + '" y="' + (h - 6) + '" text-anchor="middle">' + yr + "</text>");
+    });
+    s.push('<rect class="hit" id="seenHit" x="' + L + '" y="' + T + '" width="' + iw + '" height="' + ih + '"/>');
+    s.push("</svg>");
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg"), hit = host.querySelector("#seenHit");
+    if (!svg || !hit) return;
+    hit.addEventListener("mousemove", function(ev){
+      var box = svg.getBoundingClientRect();
+      var x = (ev.clientX - box.left) / box.width * geo.w;
+      var i = Math.max(0, Math.min(rows.length - 1, Math.floor((x - geo.L) / geo.iw * rows.length)));
+      var r = rows[i], n = r.before + r.during + r.after;
+      var p = function(v){ return fInt(v) + (n ? " (" + fPct(v / n) + ")" : ""); };
+      showTip(ev, "<b>" + r.y + "</b>" + row("Known beforehand", p(r.before)) + row("Found on the approach", p(r.during)) +
+        row("Found later", p(r.after)));
+    });
+    hit.addEventListener("mouseleave", hideTip);
+  }
+  var f = fig("fig-seen", build, wire);
+  return { draw: function(){
+    f.draw();
+    var E = D.eras, note = el("seenNote");
+    if (note) note.textContent = "Found later: " + fPct1(E.pre1990.after) + " of passes before 1990, " + fPct(E.y1990s.after) +
+      " in the 1990s, " + fPct(E.y2000s.after) + " in the 2000s, " + fPct(E.y2010s.after) + " in the 2010s and " +
+      fPct(E.y2020s.after) + " since 2020 so far. Found on the approach since 2020: " + fPct(E.y2020s.during) + ".";
+  } };
+})();
+
+["seenCount", "seenShare"].forEach(function(id){
+  var b = el(id);
+  if (!b) return;
+  b.addEventListener("click", function(){
+    SEEN_MODE = b.getAttribute("data-mode");
+    ["seenCount", "seenShare"].forEach(function(j){
+      var c = el(j);
+      if (c) c.setAttribute("aria-pressed", c.getAttribute("data-mode") === SEEN_MODE ? "true" : "false");
+    });
+    seen.draw();
+  });
+});
+
+/* ---- 3. the census: share of each class first seen by each year ------------- */
+
+var census = (function(){
+  // one row per year, 1900 to now, including years with no first sighting
+  var byY = {};
+  DISC.forEach(function(d){ byY[d.y] = d; });
+  var rows = [], yy;
+  for (yy = 1900; yy <= NOW_Y; yy++) rows.push(byY[yy] || {y: yy, big: 0, mid: 0, small: 0, tiny: 0});
+  var tot = {}, cum = {};
+  KEYS.forEach(function(k){
+    tot[k] = 0;
+    rows.forEach(function(d){ tot[k] += d[k]; });
+    var run = 0;
+    cum[k] = rows.map(function(d){ run += d[k]; return run / tot[k]; });
+  });
+  var geo = null;
+  function build(w){
+    var narrow = w < NARROW;
+    var L = narrow ? 40 : 48, Rr = 10, T = 12, B = 24;
+    var h = narrow ? 250 : 300, ih = h - T - B, iw = w - L - Rr;
+    var t0 = 1950, t1 = NOW_Y + 1;
+    var X = function(y){ return L + (y - t0) / (t1 - t0) * iw; };
+    var Yv = function(v){ return T + ih - v * ih; };
+    geo = {X: X, L: L, iw: iw, t0: t0, t1: t1, w: w};
+    var s = [svgOpen("svg-census", w, h, "Share of each size class first seen by each year")];
+    [0, 0.25, 0.5, 0.75, 1].forEach(function(v){
+      s.push('<line class="gl" x1="' + L + '" x2="' + (L + iw) + '" y1="' + Yv(v).toFixed(1) + '" y2="' + Yv(v).toFixed(1) + '"/>');
+      s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Yv(v) + 4).toFixed(1) + '" text-anchor="end">' + fPct(v) + "</text>");
+    });
+    KEYS.forEach(function(k){
+      var d = "";
+      rows.forEach(function(r, i){
+        if (r.y < t0) return;
+        d += (d ? "L" : "M") + X(r.y + 1).toFixed(1) + "," + Yv(cum[k][i]).toFixed(1);
+      });
+      s.push('<path class="ln k-' + k + '" d="' + d + '"/>');
+    });
+    KEYS.forEach(function(k, j){
+      var y = ST.half[k], i = y - rows[0].y;
+      var cx = X(y + 1), cy = Yv(cum[k][i]);
+      s.push('<circle class="dot k-' + k + '" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5"/>');
+      // the two smallest classes reach half within a year of each other:
+      // label one above its dot and the other below it, both to the left
+      var below = k === "tiny";
+      s.push('<text class="dlab halo" x="' + (cx - 8).toFixed(1) + '" y="' +
+             (below ? cy + 18 : cy - 8).toFixed(1) + '" text-anchor="end">' + y + "</text>");
+    });
+    (narrow ? [1950, 1975, 2000, 2025] : [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020]).forEach(function(yr){
+      s.push('<text class="tk" x="' + X(yr).toFixed(1) + '" y="' + (h - 6) + '" text-anchor="middle">' + yr + "</text>");
+    });
+    s.push('<rect class="hit" id="censusHit" x="' + L + '" y="' + T + '" width="' + iw + '" height="' + ih + '"/>');
+    s.push("</svg>");
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg"), hit = host.querySelector("#censusHit");
+    if (!svg || !hit) return;
+    hit.addEventListener("mousemove", function(ev){
+      var box = svg.getBoundingClientRect();
+      var x = (ev.clientX - box.left) / box.width * geo.w;
+      var yr = Math.floor(geo.t0 + (x - geo.L) / geo.iw * (geo.t1 - geo.t0)) - 1;
+      yr = Math.max(geo.t0, Math.min(NOW_Y, yr));
+      var i = yr - rows[0].y;
+      showTip(ev, "<b>Seen by the end of " + yr + "</b>" +
+        KEYS.map(function(k){ return row(NAMES[k], fPct(cum[k][i])); }).join("") +
+        '<div class="n">' + fInt(rows[i].big + rows[i].mid + rows[i].small + rows[i].tiny) + " first seen in " + yr + "</div>");
+    });
+    hit.addEventListener("mouseleave", hideTip);
+  }
+  var f = fig("fig-census", build, wire);
+  return { draw: function(){
+    f.draw();
+    var note = el("censusNote");
+    if (note) note.textContent = "Half of each class first seen by: " +
+      KEYS.map(function(k){ return NAMES[k] + " " + ST.half[k] + " (of " + fInt(ST.known[k]) + ")"; }).join("; ") +
+      ". A first observation can predate the discovery, so the curves run slightly early.";
+  } };
+})();
+
+/* ------------------------------------------------------------------ table */
+
+function buildTable(){
+  var body = el("decBody");
+  if (!body) return;
+  var out = [], d0;
+  for (d0 = Y[0].y; d0 <= Y[Y.length - 1].y; d0 += 10){
+    var a = {big: 0, mid: 0, small: 0, tiny: 0, before: 0, during: 0, after: 0}, yy, past = d0 <= NOW_Y;
+    for (yy = d0; yy < d0 + 10 && yy <= Y[Y.length - 1].y; yy++){
+      var r = byYear(yy);
+      Object.keys(a).forEach(function(k){ a[k] += r[k]; });
+    }
+    var cell = function(v, show){ return show ? fInt(v) : "&ndash;"; };
+    var label = d0 === 2100 ? "2100, predicted" : d0 > NOW_Y ? d0 + "s, predicted" :
+      d0 + 9 >= NOW_Y ? d0 + "s, partly predicted" : d0 + "s";
+    out.push("<tr><td>" + label + "</td><td>" + fInt(a.big) + "</td><td>" + fInt(a.mid) + "</td><td>" + fInt(a.small) +
+      "</td><td>" + fInt(a.tiny) + "</td><td>" + fInt(a.big + a.mid + a.small + a.tiny) + "</td><td>" + cell(a.before, past) +
+      "</td><td>" + cell(a.during, past) + "</td><td>" + cell(a.after, past) + "</td></tr>");
+  }
+  body.innerHTML = out.join("");
+}
+
+/* ------------------------------------------------------------------- wire */
+
+fillNumbers();
+buildTable();
+
+el("srcs").innerHTML = "Close approaches: " + esc(M.cad_source) + " (version " + esc(M.cad_version) +
+  "), every approach to Earth within " + M.dist_max + " au by a near-Earth object, 1900 to the end of 2100. " +
+  "First observations: " + esc(M.sbdb_source) + " (version " + esc(M.sbdb_version) + "), all near-Earth asteroids. " +
+  "Both from the Solar System Dynamics group at NASA&rsquo;s Jet Propulsion Laboratory, retrieved " + esc(M.retrieved) +
+  ". Sizes from H use D = 1329 km &divide; &radic;p &times; 10<sup>&minus;H/5</sup> at albedo p = " + M.sizes.albedo +
+  ". Parser, checks and figures are in <code>passes/</code>.";
+
+el("seenCount").setAttribute("aria-pressed", "true");
+el("seenShare").setAttribute("aria-pressed", "false");
+
+var t = null;
+window.addEventListener("resize", function(){
+  clearTimeout(t);
+  t = setTimeout(function(){ REDRAW.forEach(function(f){ f(); }); }, 120);
+});
+
+classes.draw();
+seen.draw();
+census.draw();
+})();
+</script>
+</body>
+</html>

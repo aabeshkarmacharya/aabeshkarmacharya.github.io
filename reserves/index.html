@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="en" data-look="passbook" data-page="reserves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#173F30">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10301F">
+<meta name="description" content="From Seven Months to Twenty, on Reserves Alone">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%23D42A1F%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23FFFFFF%27%3EFX%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>From Seven Months to Twenty, on Reserves Alone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&amp;display=swap">
+<style>
+/* An essay column with wide figures, in the house layout: a sunk header band,
+   ruled sections, and figures that size themselves to the column. */
+:root{
+  color-scheme: light;
+  --ground:#EFEDE9; --surface:#FDFCFA; --surface-2:#F6F4F0; --sunk:#E4E1DB;
+  --ink:#1A1813; --ink-2:#55514A; --ink-3:#8A857C; --rule:#DAD6CE; --rule-2:#C5C0B5;
+
+  /* Three quantities, and each keeps its hue on every figure.  Reserves, the
+     numerator, are a ledger's blue; the import bill, the denominator, the red
+     a passbook prints a withdrawal in; the months of cover, which is the
+     ratio of the two, the green of the security paper.  Remittances, on the
+     one figure that draws them beside imports, take the violet of a rubber
+     stamp.  Validated with the colour-blindness checker against this
+     surface: the first three all pairs, violet against the red it sits by. */
+  --res:#2560B8; --imp:#D9562A; --cov:#12946A; --rem:#7A55C2;
+  --res-wash:rgba(37,96,184,.10); --cov-wash:rgba(18,148,106,.10);
+  --accent:#12946A;
+  --shadow:0 1px 2px rgba(26,24,19,.05),0 10px 30px -16px rgba(26,24,19,.2);
+  --grid:rgba(26,24,19,.075);
+  --miss:#E4E1DB; --have:#12946A;
+  --measure:65ch; --wide:1120px;
+  --gutter:24px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#15140F; --surface:#1D1B16; --surface-2:#24221C; --sunk:#0D0C09;
+    --ink:#EFEBE2; --ink-2:#A9A499; --ink-3:#77726A; --rule:#302D26; --rule-2:#403C33;
+    --res:#4A8BE6; --imp:#DE6234; --cov:#1FA474; --rem:#9C7FE0;
+    --res-wash:rgba(74,139,230,.13); --cov-wash:rgba(31,164,116,.13);
+    --accent:#1FA474;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px -16px rgba(0,0,0,.72);
+    --grid:rgba(239,235,226,.085);
+    --miss:#2A2822; --have:#1FA474;
+  }
+}
+:root[data-theme="dark"][data-look-off]{
+  color-scheme: dark;
+  --ground:#15140F; --surface:#1D1B16; --surface-2:#24221C; --sunk:#0D0C09;
+  --ink:#EFEBE2; --ink-2:#A9A499; --ink-3:#77726A; --rule:#302D26; --rule-2:#403C33;
+  --res:#4A8BE6; --imp:#DE6234; --cov:#1FA474; --rem:#9C7FE0;
+  --res-wash:rgba(74,139,230,.13); --cov-wash:rgba(31,164,116,.13);
+  --accent:#1FA474;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px -16px rgba(0,0,0,.72);
+  --grid:rgba(239,235,226,.085);
+  --miss:#2A2822; --have:#1FA474;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--t-f-body);
+  font-weight:400; font-size:18.5px; line-height:1.66;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0; font-family:var(--t-f-display);
+  font-variation-settings:"SOFT" 0,"WONK" 1,"opsz" 96; text-wrap:balance;
+  letter-spacing:-.012em}
+.mono,code{font-family:var(--t-f-label)}
+code{font-size:.88em; background:var(--surface-2); border:1px solid var(--rule);
+  border-radius:2px; padding:.08em .34em; white-space:nowrap}
+.tnum{font-variant-numeric:tabular-nums}
+
+.wrap,.wide{margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+.wrap{max-width:calc(var(--measure) + 2 * var(--gutter))}
+.wide{max-width:calc(var(--wide) + 2 * var(--gutter))}
+section{padding-block:clamp(40px,6vw,74px)}
+section+section{border-top:1px solid var(--rule)}
+p{margin:0 0 1.1em}
+a{color:inherit; text-decoration:underline; text-decoration-color:var(--rule-2); text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+.eyebrow{font-family:var(--t-f-label); font-size:11px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--ink-3);
+  display:flex; align-items:center; gap:12px; margin-bottom:16px}
+.eyebrow::after{content:""; flex:1; height:1px; background:var(--rule)}
+h2{font-size:clamp(28px,4vw,40px); line-height:1.06; font-weight:700; margin-bottom:.48em}
+h3{font-size:21px; line-height:1.24; font-weight:600; margin:2em 0 .5em}
+.lede{font-size:20.5px; line-height:1.56; color:var(--ink-2)}
+.small{font-size:16px; color:var(--ink-2)}
+
+header.top{background:var(--sunk); border-bottom:1px solid var(--rule);
+  padding-block:clamp(52px,9vw,104px) clamp(36px,6vw,64px)}
+h1{font-size:clamp(40px,7.2vw,88px); line-height:.97; font-weight:800;
+   font-variation-settings:"SOFT" 0,"WONK" 1,"opsz" 144; max-width:14ch; margin-bottom:.3em}
+.sub{max-width:60ch; font-size:clamp(16px,1.7vw,19.5px); color:var(--ink-2); line-height:1.55}
+.kicker{font-family:var(--t-f-label); font-size:11px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:22px}
+
+/* The balance lines under the headline: one per mid-July, the way a passbook
+   prints a running balance, so the thesis is on the page before any chart. */
+.book{margin-top:clamp(26px,4vw,40px); max-width:820px}
+.book-cap{font-family:var(--t-f-label); font-size:11px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 8px}
+.book table{min-width:0; font-size:15px}
+.book th,.book td{padding:5px 10px}
+.book td.c{font-weight:600}
+
+figure{margin:0; background:var(--surface); border:1px solid var(--rule);
+  border-radius:3px; box-shadow:var(--shadow); overflow:hidden}
+.fig-head{padding:20px 22px 0}
+.fig-title{font-family:var(--t-f-display); font-weight:600; font-size:17px;
+  font-variation-settings:"SOFT" 0,"WONK" 0,"opsz" 24; margin-bottom:4px}
+.fig-note{font-size:14px; color:var(--ink-2); line-height:1.45; max-width:80ch; margin:0}
+.fig-body{padding:14px 22px 20px}
+figcaption{padding:14px 22px 18px; border-top:1px solid var(--rule);
+  font-size:13.5px; color:var(--ink-3); line-height:1.5; background:var(--surface-2)}
+.figspace{margin-block:clamp(28px,3.6vw,46px)}
+svg{display:block; width:100%; height:auto; overflow:visible}
+.gl{stroke:var(--grid); stroke-width:1; fill:none}
+.ax{stroke:var(--rule-2); stroke-width:1; fill:none}
+.tk{font-family:var(--t-f-label); font-size:11px; fill:var(--ink-3);
+    font-variant-numeric:tabular-nums}
+.axlab{font-family:var(--t-f-label); font-size:10.5px; fill:var(--ink-3);
+    letter-spacing:.1em; text-transform:uppercase}
+.dlab{font-family:var(--t-f-label); font-size:11.5px; fill:var(--ink-2);
+    font-variant-numeric:tabular-nums}
+.dlab.strong{fill:var(--ink); font-weight:500}
+.halo{paint-order:stroke; stroke:var(--surface); stroke-width:3.5px; stroke-linejoin:round}
+
+.ln{fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round}
+.ln.res{stroke:var(--res)} .ln.imp{stroke:var(--imp)} .ln.cov{stroke:var(--cov)} .ln.rem{stroke:var(--rem)}
+.ln.cov.merch{stroke-dasharray:5 4; stroke-width:1.6}
+.ln.zero{stroke:var(--ink-3); stroke-width:1}
+.ln.ref{stroke:var(--ink-3); stroke-width:1.2; stroke-dasharray:4 4}
+.dot{stroke:var(--surface); stroke-width:2}
+.dot.res{fill:var(--res)} .dot.imp{fill:var(--imp)} .dot.cov{fill:var(--cov)} .dot.rem{fill:var(--rem)}
+.dot.net{fill:var(--ink); stroke:var(--surface); stroke-width:2}
+.bar.res{fill:var(--res)} .bar.imp{fill:var(--imp)} .bar.cov{fill:var(--cov)}
+.gap{fill:var(--cov-wash)}
+.span3{fill:none; stroke:var(--ink-3); stroke-width:1; stroke-dasharray:2 3}
+.rule-v{stroke:var(--ink-3); stroke-width:1; stroke-dasharray:3 3}
+.cross{stroke:var(--ink-3); stroke-width:1}
+.hit{fill:transparent; stroke:none}
+.cell{shape-rendering:crispEdges}
+.cell.two{fill:var(--have)}
+.cell.none{fill:var(--miss)}
+
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center;
+  font-family:var(--t-f-label); font-size:12px; color:var(--ink-2);
+  padding:0 22px 14px}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.legend i{width:18px; height:3px; border-radius:2px; flex:none; font-style:normal}
+.legend i.sw{height:11px; width:14px; border-radius:2px}
+.legend i.dash{height:0; border-top:2px dashed var(--cov); border-radius:0; background:none}
+.legend i.disc{width:10px; height:10px; border-radius:50%}
+.legend i.box{width:12px; height:12px; border-radius:1px}
+
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1px;
+  background:var(--rule); border:1px solid var(--rule); border-radius:3px; overflow:hidden;
+  margin-block:30px}
+.stat{background:var(--surface); padding:16px 18px; min-width:0}
+.stat b{display:block; font-family:var(--t-f-body); font-weight:600;
+  font-size:clamp(25px,3.1vw,33px); line-height:1.05; margin-bottom:5px; letter-spacing:-.02em}
+.stat span{font-family:var(--t-f-label); font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); line-height:1.4; display:block}
+
+blockquote{margin:1.6em 0; padding:2px 0 2px 18px; border-left:2px solid var(--cov);
+  color:var(--ink-2); font-size:17px}
+blockquote p{margin:0 0 .5em}
+blockquote cite{display:block; font-style:normal; font-family:var(--t-f-label);
+  font-size:11.5px; letter-spacing:.08em; color:var(--ink-3)}
+
+#tip{position:fixed; z-index:40; pointer-events:none; opacity:0; transition:opacity .11s;
+  background:var(--surface); border:1px solid var(--rule-2); border-radius:3px;
+  box-shadow:var(--shadow); padding:9px 12px; font-size:13.5px; line-height:1.45;
+  max-width:300px; color:var(--ink)}
+#tip.on{opacity:1}
+#tip b{font-family:var(--t-f-label); font-size:11.5px; letter-spacing:.08em;
+  color:var(--ink-3); font-weight:400; display:block; margin-bottom:3px}
+#tip .v{font-variant-numeric:tabular-nums}
+#tip .r{display:flex; justify-content:space-between; gap:18px}
+#tip .r i{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px}
+#tip .n{color:var(--ink-3); font-size:12.5px; margin-top:4px}
+
+details{border:1px solid var(--rule); border-radius:3px; background:var(--surface);
+  padding:0 18px; margin-block:26px}
+summary{cursor:pointer; padding:14px 0; font-family:var(--t-f-label);
+  font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2)}
+summary:hover{color:var(--ink)}
+.tablewrap{overflow-x:auto; padding-bottom:18px}
+table{border-collapse:collapse; font-size:14.5px; width:100%; min-width:640px}
+th,td{text-align:right; padding:6px 10px; border-bottom:1px solid var(--rule);
+  font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+td.p{font-family:var(--t-f-label); font-size:11.5px; color:var(--ink-3); text-align:left; white-space:nowrap}
+thead th{font-family:var(--t-f-label); font-size:11px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-3); font-weight:400; vertical-align:bottom}
+/* ten columns fit a wide column only if their headers may wrap */
+.tablewrap thead th{white-space:normal; min-width:5.5em}
+
+ul.checks{padding-left:1.1em; margin:0 0 1.2em}
+ul.checks li{margin-bottom:.5em}
+.srcs{font-size:14.5px; color:var(--ink-3); line-height:1.6}
+.srcs a{text-decoration-color:var(--rule-2)}
+footer{background:var(--sunk); border-top:1px solid var(--rule); padding-block:44px}
+.note{border-left:2px solid var(--rule-2); padding-left:16px; margin-block:1.5em;
+  color:var(--ink-2); font-size:16.5px}
+.warn{border-left-color:var(--imp)}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  :root{--gutter:16px}
+  .fig-head,.fig-body,.legend,figcaption{padding-left:16px; padding-right:16px}
+  .book th,.book td{padding:5px 6px}
+  .book table{font-size:13.5px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important; transition-duration:.01ms !important}
+}
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#EDF2EA; --t-paper:#FBFCF7; --t-paper-2:#F1F5EC;
+  --t-ink:#1B2420; --t-ink-2:#414C46; --t-ink-3:#56625B;
+  --t-line:#D3DDD1; --t-line-2:#83978A; --t-grid:rgba(27,36,32,.075);
+  --t-accent:#1E5A43; --t-accent-2:#5B3E9E; --t-accent-ink:#FBFCF7;
+  --pb-cloth:#173F30; --pb-cloth-2:#11301F; --pb-gold:#E3C67A; --pb-gold-2:#B8913A; --pb-foil:#F4E4AC;
+  --pb-green:#1E5A43; --pb-page:#FBFAF2; --pb-rule:#CBD8CB; --pb-stamp:#5B3E9E; --pb-cream:#F3ECD6;
+  --pb-warn:#F7EFD9;
+  --t-head-bg:#173F30; --t-head-ink:var(--pb-foil); --t-head-ink-2:#DCE4D8;
+  --t-head-kick:#D7BC6E; --t-head-rule:6px solid #11301F; --t-hero-bg:#173F30;
+  --t-foot-bg:#173F30; --t-foot-ink:#E8E2CC; --t-foot-ink-2:#CFD8CC;
+  --t-f-display:"Literata",Georgia,serif; --t-f-body:"Literata",Georgia,serif;
+  --t-f-label:"Courier Prime","Courier New",monospace; --t-f-num:"Courier Prime","Courier New",monospace;
+  --t-f-chart:"Courier Prime","Courier New",monospace; --t-f-mono:"Courier Prime","Courier New",monospace;
+  --t-body-size:18px; --t-body-lh:1.66;
+  --t-h1-size:clamp(34px,5.6vw,70px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:.01em; --t-h1-lh:1.08;
+  --t-h2-size:clamp(27px,3.6vw,38px); --t-h2-weight:700; --t-h2-lh:1.12; --t-h2-track:-.01em;
+  --t-label-size:13px; --t-label-track:.08em; --t-label-weight:700; --t-label-ink:var(--pb-green);
+  --t-fig-border:1px solid #D3DDD1; --t-cap-rule:1px solid #D3DDD1; --t-tip-border:1px solid #1E5A43;
+  --t-chip-on-bg:#1E5A43; --t-chip-on-ink:#FBFCF7;
+
+  
+  --res:#2560B8; --imp:#D9562A; --cov:#12946A; --rem:#7A55C2;
+  --res-wash:rgba(37,96,184,.10); --cov-wash:rgba(18,148,106,.11);
+  --have:#12946A; --miss:#E1E8DE;
+}
+
+body{background-color:var(--t-bg);
+  background-image:
+    repeating-radial-gradient(circle at 0 0, transparent 0 13px, rgba(30,90,67,.035) 13px 14px),
+    repeating-radial-gradient(circle at 100% 0, transparent 0 13px, rgba(30,90,67,.03) 13px 14px)}
+
+header.top{position:relative; overflow:hidden;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 1px, transparent 1px 4px),
+    var(--pb-cloth)}
+header.top::before{content:""; position:absolute; inset:16px; border:1px solid rgba(227,198,122,.8);
+  border-radius:14px; box-shadow:0 0 0 5px var(--pb-cloth), 0 0 0 6px rgba(227,198,122,.45); pointer-events:none}
+header.top .wrap{position:relative}
+header.top .look-art{display:block; position:absolute; right:clamp(30px,5vw,70px); top:clamp(34px,4.4vw,50px);
+  font-family:"Cinzel",serif; font-weight:700; font-size:13px; letter-spacing:.32em; color:var(--pb-gold);
+  border-top:1px solid rgba(227,198,122,.7); border-bottom:1px solid rgba(227,198,122,.7); padding:6px 2px 5px 6px}
+header.top .look-art::after{content:"RESERVE ACCOUNT"}
+header.top h1{font-family:"Cinzel",Georgia,serif; font-weight:700; max-width:22ch; letter-spacing:.02em;
+  color:var(--pb-foil);
+  background:linear-gradient(180deg,#F8EBC0 0%,#E3C67A 46%,#B8913A 54%,#EAD08C 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+header.top .kicker{letter-spacing:.14em}
+header.top .sub b{color:var(--pb-foil)}
+@media(max-width:760px){header.top::before{inset:8px; border-radius:10px}}
+
+@media(max-width:1060px){header.top .look-art{display:none}}
+
+header.top .book{position:relative; background:var(--pb-page); color:var(--t-ink); padding:16px 18px 12px 30px;
+  border-radius:3px; box-shadow:0 10px 26px -12px rgba(0,0,0,.55);
+  background-image:radial-gradient(circle, rgba(23,63,48,.22) 0 2.5px, transparent 3px);
+  background-size:14px 22px; background-repeat:repeat-y; background-position:8px 10px}
+header.top .book-cap{color:var(--pb-green); font-family:var(--t-f-label); font-weight:700; letter-spacing:.06em}
+header.top .book table{color:var(--t-ink); font-family:var(--t-f-label); width:100%}
+header.top .book thead th{background:var(--pb-page); color:var(--pb-green); border-bottom:2px solid var(--pb-green);
+  box-shadow:none}
+header.top .book td{border-bottom:1px solid var(--pb-rule); font-family:var(--t-f-label)}
+header.top .book td.c{color:var(--pb-green); font-weight:700}
+header.top .book::after{content:"BALANCE\A VERIFIED"; position:absolute; right:34px; bottom:22px;
+  width:94px; height:94px; border-radius:50%; border:3px double var(--pb-stamp); color:var(--pb-stamp);
+  display:grid; place-items:center; text-align:center; padding:14px; line-height:1.15;
+  font-family:var(--t-f-label); font-weight:700; font-size:11px; letter-spacing:.08em; white-space:pre-wrap;
+  transform:rotate(-14deg); opacity:.82; pointer-events:none; mix-blend-mode:multiply}
+@media(max-width:760px){header.top .book{padding:12px 10px 10px 22px; background-size:10px 22px; background-position:5px 10px}}
+
+@media(min-width:1061px){header.top .book table{width:auto; min-width:560px}}
+@media(max-width:1060px){header.top .book::after{display:none}}
+
+body{counter-reset:entry}
+section .eyebrow{counter-increment:entry}
+section .eyebrow::before{content:"Entry " counter(entry, decimal-leading-zero) "\00a0\00b7\00a0"; color:var(--t-ink-3)}
+.eyebrow::after{background:linear-gradient(90deg,var(--pb-green) 0 48px,var(--t-line) 48px)}
+h2{color:#17402F}
+h3{font-family:var(--t-f-body); font-weight:700}
+.lede{color:var(--t-ink-2)}
+
+figure{border:1px solid var(--t-line); border-top:4px solid var(--pb-green); background:var(--t-paper)}
+.fig-title{font-family:var(--t-f-label); font-weight:700; font-size:15px; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--pb-green)}
+figcaption{font-family:var(--t-f-label); font-size:13px}
+.stat b{color:var(--pb-green); font-weight:700}
+.note{border-left:3px solid var(--pb-green); background:var(--t-paper); padding:12px 16px}
+.note.warn{border-left-color:var(--imp); background:var(--pb-warn)}
+blockquote{border-left:3px solid var(--pb-stamp); font-style:italic; color:var(--t-ink-2)}
+blockquote cite{font-family:var(--t-f-label); font-style:normal; letter-spacing:.04em}
+code{background:var(--t-paper-2); border-color:var(--t-line)}
+thead th{color:var(--pb-green); border-bottom:2px solid var(--pb-green)}
+td{font-family:var(--t-f-label)}
+td.p{color:var(--t-ink-3)}
+ul.checks li::marker{color:var(--pb-green)}
+footer a{color:var(--pb-foil)}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#0C1A14; --t-paper:#12241C; --t-paper-2:#183028;
+  --t-ink:#ECE5D0; --t-ink-2:#C9C2AD; --t-ink-3:#A39D88;
+  --t-line:#2A4136; --t-line-2:#6F8478; --t-grid:rgba(236,229,208,.08);
+  --t-accent:#D8B65C; --t-accent-2:#B9A2EC; --t-accent-ink:#0C1A14;
+  --pb-cloth:#10301F; --pb-green:#D2B062; --pb-page:#16271F; --pb-rule:#2E463B; --pb-stamp:#B9A2EC;
+  --pb-warn:#211F14;
+  --t-head-bg:#10301F; --t-head-ink:var(--pb-foil); --t-head-ink-2:#C9D2C5;
+  --t-head-kick:#D2B464; --t-head-rule:6px solid #081510; --t-hero-bg:#10301F;
+  --t-foot-bg:#10301F; --t-foot-ink:#E8E2CC; --t-foot-ink-2:#C9D2C5;
+  --t-label-ink:#D2B062;
+  --t-fig-border:1px solid #2A4136; --t-cap-rule:1px solid #2A4136; --t-tip-border:1px solid #D2B062;
+  --t-chip-on-bg:#D2B062; --t-chip-on-ink:#0C1A14;
+  --res:#4A8BE6; --imp:#DE6234; --cov:#1FA474; --rem:#9C7FE0;
+  --res-wash:rgba(74,139,230,.13); --cov-wash:rgba(31,164,116,.15);
+  --have:#1FA474; --miss:#22362D;
+}
+body{background-image:
+    repeating-radial-gradient(circle at 0 0, transparent 0 13px, rgba(216,182,92,.035) 13px 14px),
+    repeating-radial-gradient(circle at 100% 0, transparent 0 13px, rgba(216,182,92,.03) 13px 14px)}
+h2{color:#E6D7A8}
+header.top .book{box-shadow:0 10px 26px -12px rgba(0,0,0,.8);
+  background-image:radial-gradient(circle, rgba(216,182,92,.28) 0 2.5px, transparent 3px)}
+header.top .book::after{mix-blend-mode:normal; opacity:.9}
+.note{background:var(--t-paper)}
+}
+
+</style>
+</head>
+<body>
+<script>window.RESERVES_DATA={"after":{"a":"2022/23","b":"2025/26","b_chg":0.2918,"b_mult":1.292,"ba":153.936,"bb":198.861,"c_mult":1.96,"ca":10.0,"cb":19.6,"db":-0.2561,"dc":0.6729,"dr":0.929,"r_chg":1.532,"r_mult":2.532,"ra":1539.36,"rb":3897.67,"share_b":-0.3805,"share_r":1.3805},"base_q":[{"q":0.9789,"t":2010.125},{"q":0.9804,"t":2010.2083},{"q":0.9825,"t":2010.2917},{"q":0.9736,"t":2010.375},{"q":0.9796,"t":2010.4583},{"q":0.9819,"t":2010.5417},{"q":0.9855,"t":2010.7083},{"q":0.9874,"t":2010.7917},{"q":0.9793,"t":2010.875},{"q":0.9794,"t":2010.9583},{"q":0.9772,"t":2011.0417},{"q":0.9829,"t":2011.125},{"q":0.9774,"t":2011.2083},{"q":0.9761,"t":2011.2917},{"q":0.984,"t":2011.375},{"q":0.9857,"t":2011.4583},{"q":0.9751,"t":2011.625},{"q":0.9868,"t":2011.7083},{"q":0.9824,"t":2011.7917},{"q":0.9824,"t":2011.875},{"q":0.978,"t":2011.9583},{"q":0.9831,"t":2012.0417},{"q":0.9888,"t":2012.125},{"q":0.9876,"t":2012.2083},{"q":0.9854,"t":2012.2917},{"q":0.9882,"t":2012.375},{"q":0.982,"t":2012.4583},{"q":0.9847,"t":2012.5417},{"q":0.9728,"t":2012.625},{"q":0.9818,"t":2012.7083},{"q":0.9743,"t":2012.7917},{"q":0.9795,"t":2012.875},{"q":0.9787,"t":2012.9583},{"q":0.9772,"t":2013.0417},{"q":0.9791,"t":2013.125},{"q":0.9867,"t":2013.2083},{"q":0.9847,"t":2013.2917},{"q":0.9851,"t":2013.375},{"q":0.9794,"t":2013.4583},{"q":0.9825,"t":2013.5417},{"q":0.9834,"t":2013.625},{"q":0.983,"t":2013.7083},{"q":0.9746,"t":2013.7917},{"q":0.9824,"t":2013.875},{"q":0.9803,"t":2013.9583},{"q":0.9845,"t":2014.0417},{"q":0.9827,"t":2014.125},{"q":0.9842,"t":2014.2083},{"q":0.9844,"t":2014.2917},{"q":0.9862,"t":2014.375},{"q":0.9851,"t":2014.4583},{"q":0.9797,"t":2014.5417},{"q":0.9784,"t":2014.625},{"q":0.9775,"t":2014.7083},{"q":0.9817,"t":2014.7917},{"q":0.9822,"t":2014.875},{"q":0.9754,"t":2014.9583},{"q":0.9803,"t":2015.0417},{"q":0.9809,"t":2015.125},{"q":0.9876,"t":2015.2083},{"q":0.991,"t":2015.2917},{"q":0.9873,"t":2015.375},{"q":0.9841,"t":2015.4583},{"q":0.9817,"t":2015.5417},{"q":0.9756,"t":2015.625},{"q":0.9807,"t":2015.7083},{"q":0.986,"t":2015.7917},{"q":0.9841,"t":2015.875},{"q":0.9848,"t":2015.9583},{"q":0.9824,"t":2016.125},{"q":0.983,"t":2016.2083},{"q":0.9798,"t":2016.2917},{"q":0.9774,"t":2016.375},{"q":0.977,"t":2016.4583},{"q":0.9837,"t":2017.2083},{"q":0.9827,"t":2018.0417},{"q":0.9854,"t":2018.2083},{"q":0.9848,"t":2018.2917},{"q":0.9893,"t":2018.375},{"q":0.9879,"t":2018.4583},{"q":0.9857,"t":2018.5417},{"q":0.9849,"t":2018.625},{"q":0.9916,"t":2018.7083},{"q":0.9784,"t":2018.7917},{"q":0.9733,"t":2018.875},{"q":0.9755,"t":2018.9583},{"q":0.9854,"t":2019.0417},{"q":0.9847,"t":2019.125},{"q":0.9834,"t":2019.2083},{"q":0.9898,"t":2019.2917},{"q":0.9894,"t":2019.375},{"q":0.9914,"t":2019.4583},{"q":0.9875,"t":2019.5417},{"q":0.9779,"t":2019.625},{"q":0.9794,"t":2019.7083},{"q":0.9941,"t":2019.7917},{"q":0.9898,"t":2019.875},{"q":0.9854,"t":2019.9583},{"q":0.986,"t":2020.0417},{"q":0.9848,"t":2020.125},{"q":0.9837,"t":2020.2083},{"q":0.9895,"t":2020.2917},{"q":0.9877,"t":2020.375},{"q":0.9816,"t":2020.4583},{"q":0.9761,"t":2020.5417},{"q":0.9678,"t":2020.625},{"q":0.9716,"t":2020.7083},{"q":0.9674,"t":2020.7917},{"q":0.9719,"t":2020.875},{"q":0.9742,"t":2020.9583},{"q":0.9751,"t":2021.0417},{"q":0.9721,"t":2021.125},{"q":0.9739,"t":2021.2083},{"q":0.9753,"t":2021.2917},{"q":0.9728,"t":2021.375},{"q":0.9783,"t":2021.4583},{"q":0.9735,"t":2021.5417},{"q":0.9658,"t":2021.625},{"q":0.9664,"t":2021.7083},{"q":0.9618,"t":2021.7917},{"q":0.9693,"t":2021.875},{"q":0.9653,"t":2021.9583},{"q":0.9721,"t":2022.0417},{"q":0.967,"t":2022.125},{"q":0.9673,"t":2022.2083},{"q":0.9685,"t":2022.2917},{"q":0.9737,"t":2022.375},{"q":0.975,"t":2022.4583},{"q":0.974,"t":2022.5417},{"q":0.9706,"t":2022.625},{"q":0.9659,"t":2022.7083},{"q":0.9712,"t":2022.7917},{"q":0.9648,"t":2022.875},{"q":0.9722,"t":2022.9583},{"q":0.9733,"t":2023.0417},{"q":0.9754,"t":2023.125},{"q":0.9717,"t":2023.2083},{"q":0.9763,"t":2023.2917},{"q":0.9831,"t":2023.375},{"q":0.9821,"t":2023.4583},{"q":0.9796,"t":2023.5417},{"q":0.9738,"t":2023.625},{"q":0.9771,"t":2023.7083},{"q":0.9749,"t":2023.7917},{"q":0.9738,"t":2023.875},{"q":0.9757,"t":2023.9583},{"q":0.9785,"t":2024.0417},{"q":0.9784,"t":2024.125},{"q":0.9826,"t":2024.2083},{"q":0.9826,"t":2024.2917},{"q":0.987,"t":2024.375},{"q":0.9858,"t":2024.4583},{"q":0.9856,"t":2024.5417},{"q":0.9759,"t":2024.625},{"q":0.9761,"t":2024.7083},{"q":0.9738,"t":2024.7917},{"q":0.9762,"t":2024.875},{"q":0.9763,"t":2024.9583},{"q":0.9771,"t":2025.0417},{"q":0.9753,"t":2025.125},{"q":0.9782,"t":2025.2083},{"q":0.9754,"t":2025.2917},{"q":0.9797,"t":2025.375},{"q":0.9763,"t":2025.4583},{"q":0.9786,"t":2025.5417},{"q":0.9616,"t":2025.625},{"q":0.9586,"t":2025.7083},{"q":0.9597,"t":2025.7917},{"q":0.9641,"t":2025.875},{"q":0.9628,"t":2025.9583},{"q":0.9681,"t":2026.0417},{"q":0.9661,"t":2026.125},{"q":0.9899,"t":2026.2083},{"q":0.968,"t":2026.2917},{"q":0.9684,"t":2026.375},{"q":0.9694,"t":2026.4583},{"q":0.97,"t":2026.5417},{"q":0.9657,"t":2026.625}],"blockade":{"b_fall":0.2836,"ba":73.56,"bb":52.702,"ca":11.2,"cm":23.4,"cms":18.7,"db":0.3334,"dc":0.5126,"dr":0.1792,"label":"mid-December 2015","r":985.52,"ra":823.87,"share_b":0.6504,"share_r":0.3496},"checks":{"base_exact":129,"base_n":145,"base_revised":16,"base_worst":0.02336,"base_worst_case":{"d":0.02336,"fy":2009,"m":12,"own":280.0,"said":286.54},"dup_agree":0,"dup_comparable":0,"dup_n":2,"hold_n":106,"hold_within":106,"hold_worst":1e-05,"prev_exact":86,"prev_n":104,"q_hi":0.9941,"q_lo":0.9586,"q_med":0.9794,"q_n":178,"q_new_hi":0.9941,"q_new_lo":0.9586,"q_new_med":0.9763,"q_new_n":113,"q_old_hi":0.991,"q_old_lo":0.9728,"q_old_med":0.9822,"q_old_n":65,"ratio_bad":[{"label":"the eleven-months issue of 2020/21","ratio":9.192,"said":10.1}],"ratio_bad_n":1,"ratio_n":113,"ratio_ok":112,"revised_fys":["2009/10","2010/11","2015/16"],"same_big_fy":"2010/11","same_big_hi":0.03939,"same_big_lo":0.02138,"same_big_n":10,"same_big_of":"2009/10","same_exact":28,"same_n":50,"same_worst":0.03939,"summ_agree":42,"summ_n":42,"u_exact":73,"u_n":85,"u_worst":0.00256,"yoy_imp_med":0.00026,"yoy_imp_n":155,"yoy_imp_p90":0.0028,"yoy_rem_med":0.00029,"yoy_rem_n":156,"yoy_rem_p90":0.0033},"fall":{"a":"2020/21","b":"2021/22","b_chg":0.2847,"b_mult":1.285,"ba":137.16,"bb":176.203,"c_mult":0.676,"ca":10.2,"cb":6.9,"db":-0.2505,"dc":-0.3909,"dr":-0.1404,"r_chg":-0.131,"r_mult":0.869,"ra":1399.03,"rb":1215.8,"share_b":0.6409,"share_r":0.3591,"usd":{"b_chg":0.2487,"share_b":0.5683,"share_r":0.5331,"share_x":-0.1014,"xa":117.74,"xb":121.12}},"fall10":{"a":"2008/09","b":"2009/10","b_chg":0.265,"b_mult":1.265,"ba":28.866,"bb":36.516,"c_mult":0.753,"ca":9.7,"cb":7.3,"db":-0.2351,"dc":-0.2843,"dr":-0.0492,"r_chg":-0.048,"r_mult":0.952,"ra":280.0,"rb":266.57,"share_b":0.8271,"share_r":0.1729},"fall_m":{"a":"2020/21","b":"2021/22","b_chg":0.2478,"b_mult":1.248,"ba":124.913,"bb":155.872,"c_mult":0.696,"ca":11.2,"cb":7.8,"db":-0.2214,"dc":-0.3618,"dr":-0.1404,"r_chg":-0.131,"r_mult":0.869,"ra":1399.03,"rb":1215.8,"share_b":0.612,"share_r":0.388},"first_up":{"a":"2021/22","b":"2022/23","b_chg":-0.1264,"b_mult":0.874,"ba":176.203,"bb":153.936,"c_mult":1.449,"ca":6.9,"cb":10.0,"db":0.1351,"dc":0.3711,"dr":0.236,"r_chg":0.2661,"r_mult":1.266,"ra":1215.8,"rb":1539.36,"share_b":0.3641,"share_r":0.6359},"flows":[{"fy":2009,"imp":378.8,"label":"2009/10","q":0.6117,"rem":231.73},{"fy":2010,"imp":394.9,"label":"2010/11","q":0.6421,"rem":253.55},{"fy":2011,"imp":461.67,"label":"2011/12","q":0.7788,"rem":359.55},{"fy":2012,"imp":556.74,"label":"2012/13","q":0.7806,"rem":434.58},{"fy":2013,"imp":708.76,"label":"2013/14","q":0.7665,"rem":543.29},{"fy":2014,"imp":774.68,"label":"2014/15","q":0.7968,"rem":617.28},{"fy":2017,"imp":1242.83,"label":"2017/18","q":0.6075,"rem":755.06},{"fy":2018,"imp":1418.54,"label":"2018/19","q":0.6198,"rem":879.27},{"fy":2019,"imp":1196.8,"label":"2019/20","q":0.7311,"rem":875.03},{"fy":2020,"imp":1539.84,"label":"2020/21","q":0.6241,"rem":961.05},{"fy":2021,"imp":1920.45,"label":"2021/22","q":0.5245,"rem":1007.31},{"fy":2022,"imp":1611.73,"label":"2022/23","q":0.7573,"rem":1220.56},{"fy":2023,"imp":1592.99,"label":"2023/24","q":0.9073,"rem":1445.32},{"fy":2024,"imp":1804.12,"label":"2024/25","q":0.9552,"rem":1723.27},{"fy":2025,"imp":2096.38,"label":"2025/26","q":1.1272,"rem":2363.13}],"grid":[{"c":[2,0,2,0,2,2,2,2,2,2,2,2],"fy":2007,"label":"2007/08"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2008,"label":"2008/09"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2009,"label":"2009/10"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2010,"label":"2010/11"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2011,"label":"2011/12"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2012,"label":"2012/13"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2013,"label":"2013/14"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2014,"label":"2014/15"},{"c":[2,2,2,2,2,0,2,2,2,2,2,0],"fy":2015,"label":"2015/16"},{"c":[0,0,0,0,0,0,0,2,0,0,0,0],"fy":2016,"label":"2016/17"},{"c":[0,0,0,0,0,2,2,2,2,2,2,2],"fy":2017,"label":"2017/18"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2018,"label":"2018/19"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2019,"label":"2019/20"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2020,"label":"2020/21"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2021,"label":"2021/22"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2022,"label":"2022/23"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2023,"label":"2023/24"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2024,"label":"2024/25"},{"c":[2,2,2,2,2,2,2,2,2,2,2,2],"fy":2025,"label":"2025/26"},{"c":[2,0,0,0,0,0,0,0,0,0,0,0],"fy":2026,"label":"2026/27"}],"issues":[{"cm":9.9,"cms":7.8,"fy":2007,"m":1,"r":165.03,"t":2007.625,"u":2.51},{"cm":9.6,"cms":7.5,"fy":2007,"m":3,"r":158.08,"t":2007.7917,"u":2.5},{"cm":10.3,"cms":8.0,"fy":2007,"m":5,"r":165.37,"t":2007.9583,"u":2.61},{"cm":10.0,"cms":7.9,"fy":2007,"m":6,"r":164.95,"t":2008.0417,"u":2.62},{"cm":10.2,"cms":8.1,"fy":2007,"m":7,"r":167.06,"t":2008.125,"u":2.64},{"cm":11.3,"cms":8.9,"fy":2007,"m":8,"r":181.98,"t":2008.2083,"u":2.82},{"cm":10.1,"cms":8.1,"fy":2007,"m":9,"r":182.27,"t":2008.2917,"u":2.85},{"cm":10.6,"cms":8.6,"fy":2007,"m":10,"r":197.03,"t":2008.375,"u":2.94},{"cm":11.1,"cms":9.0,"fy":2007,"m":11,"r":206.47,"t":2008.4583,"u":3.02},{"cm":11.3,"cms":9.1,"fy":2007,"m":12,"r":212.6,"t":2008.5417,"u":3.1},{"cm":9.4,"cms":6.9,"fy":2008,"m":1,"r":205.6,"t":2008.625,"u":3.0},{"cm":8.9,"cms":6.9,"fy":2008,"m":2,"r":215.4,"t":2008.7083,"u":2.9},{"cm":10.1,"cms":8.0,"fy":2008,"m":3,"r":230.8,"t":2008.7917,"u":3.0},{"cm":9.9,"cms":8.0,"fy":2008,"m":4,"r":231.3,"t":2008.875,"u":2.94},{"cm":10.2,"cms":8.2,"fy":2008,"m":5,"r":235.6,"t":2008.9583,"u":3.1},{"cm":11.4,"cms":9.1,"fy":2008,"m":6,"r":254.5,"t":2009.0417,"u":3.27},{"cm":11.3,"cms":9.1,"fy":2008,"m":7,"r":251.79,"t":2009.125,"u":3.24},{"cm":12.3,"cms":9.9,"fy":2008,"m":8,"r":270.8,"t":2009.2083,"u":3.3},{"cm":12.4,"cms":10.0,"fy":2008,"m":9,"r":276.05,"t":2009.2917,"u":3.47},{"cm":12.4,"cms":10.1,"fy":2008,"m":10,"r":283.4,"t":2009.375,"u":3.6},{"cm":11.8,"cms":9.6,"fy":2008,"m":11,"r":271.68,"t":2009.4583,"u":3.59},{"cm":11.8,"cms":9.7,"fy":2008,"m":12,"r":280.0,"t":2009.5417,"u":3.59},{"cm":10.8,"cms":8.9,"fy":2009,"m":1,"r":270.17,"t":2009.625,"u":3.51},{"cm":9.5,"cms":8.0,"fy":2009,"m":2,"r":271.79,"t":2009.7083,"u":3.51},{"cm":8.5,"cms":7.2,"fy":2009,"m":3,"r":249.1,"t":2009.7917,"u":3.38},{"cm":8.5,"cms":7.3,"fy":2009,"m":4,"r":248.89,"t":2009.875,"u":3.36},{"cm":8.2,"cms":7.0,"fy":2009,"m":5,"r":245.94,"t":2009.9583,"u":3.3},{"cm":7.8,"cms":6.7,"fy":2009,"m":6,"r":240.83,"t":2010.0417,"u":3.32},{"cm":7.8,"cms":6.7,"fy":2009,"m":7,"r":242.22,"t":2010.125,"u":3.27},{"cm":7.6,"cms":6.6,"fy":2009,"m":8,"r":236.34,"t":2010.2083,"u":3.26},{"cm":7.6,"cms":6.6,"fy":2009,"m":9,"r":235.75,"t":2010.2917,"u":3.33},{"cm":7.9,"cms":6.6,"fy":2009,"m":10,"r":238.34,"t":2010.375,"u":3.32},{"cm":8.1,"cms":6.8,"fy":2009,"m":11,"r":247.42,"t":2010.4583,"u":3.32},{"cm":8.6,"cms":7.3,"fy":2009,"m":12,"r":266.57,"t":2010.5417,"u":3.58},{"cm":8.8,"cms":7.6,"fy":2010,"m":1,"r":267.85,"t":2010.625,"u":3.59},{"cm":8.7,"cms":7.4,"fy":2010,"m":2,"r":261.81,"t":2010.7083,"u":3.54},{"cm":8.4,"cms":7.2,"fy":2010,"m":3,"r":257.06,"t":2010.7917,"u":3.63},{"cm":8.8,"cms":7.5,"fy":2010,"m":4,"r":261.45,"t":2010.875,"u":3.63},{"cm":8.7,"cms":7.4,"fy":2010,"m":5,"r":262.9,"t":2010.9583,"u":3.67},{"cm":8.6,"cms":7.3,"fy":2010,"m":6,"r":260.29,"t":2011.0417,"u":3.62},{"cm":8.4,"cms":7.2,"fy":2010,"m":7,"r":257.81,"t":2011.125,"u":3.54},{"cm":8.3,"cms":7.1,"fy":2010,"m":8,"r":257.05,"t":2011.2083,"u":3.57},{"cm":8.1,"cms":6.9,"fy":2010,"m":9,"r":253.05,"t":2011.2917,"u":3.59},{"cm":8.2,"cms":7.1,"fy":2010,"m":10,"r":259.01,"t":2011.375,"u":3.62},{"cm":8.4,"cms":7.3,"fy":2010,"m":11,"r":269.77,"t":2011.4583,"u":3.77},{"cm":8.4,"cms":7.3,"fy":2010,"m":12,"t":2011.5417,"u":3.84},{"cm":8.9,"cms":7.6,"fy":2011,"m":1,"r":283.77,"t":2011.625,"u":3.94},{"cm":8.7,"cms":7.6,"fy":2011,"m":2,"r":300.14,"t":2011.7083,"u":3.97},{"cm":9.9,"cms":8.6,"fy":2011,"m":3,"r":325.03,"t":2011.7917,"u":4.16},{"cm":10.3,"cms":9.1,"fy":2011,"m":4,"r":342.74,"t":2011.875,"u":4.25},{"cm":10.6,"cms":9.3,"fy":2011,"m":5,"r":368.63,"t":2011.9583,"u":4.31},{"cm":10.2,"cms":9.1,"fy":2011,"m":6,"r":362.13,"t":2012.0417,"u":4.42},{"cm":10.0,"cms":9.0,"fy":2011,"m":7,"r":360.14,"t":2012.125,"u":4.4},{"cm":10.1,"cms":9.0,"fy":2011,"m":8,"r":368.1,"t":2012.2083},{"cm":10.4,"cms":9.3,"fy":2011,"m":9,"r":386.96,"t":2012.2917},{"cm":10.7,"cms":9.6,"fy":2011,"m":10,"r":405.01,"t":2012.375},{"cm":11.4,"cms":10.1,"fy":2011,"m":11,"r":427.01,"t":2012.4583},{"cm":11.6,"cms":10.3,"fy":2011,"m":12,"r":439.46,"t":2012.5417},{"cm":9.8,"cms":8.3,"fy":2012,"m":1,"r":447.86,"t":2012.625,"u":5.05},{"cm":10.0,"cms":8.5,"fy":2012,"m":2,"r":445.02,"t":2012.7083,"u":5.1},{"cm":9.7,"cms":8.2,"fy":2012,"m":3,"r":429.95,"t":2012.7917,"u":5.08},{"cm":10.1,"cms":8.6,"fy":2012,"m":4,"r":442.33,"t":2012.875,"u":5.05},{"cm":10.1,"cms":8.6,"fy":2012,"m":5,"r":445.59,"t":2012.9583,"u":5.14},{"cm":10.2,"cms":8.7,"fy":2012,"m":6,"r":450.8,"t":2013.0417},{"cm":9.9,"cms":8.5,"fy":2012,"m":7,"r":437.85,"t":2013.125,"u":5.13},{"cm":10.2,"cms":8.8,"fy":2012,"m":8,"r":453.61,"t":2013.2083,"u":5.23},{"cm":10.6,"cms":9.2,"fy":2012,"m":9,"r":474.16,"t":2013.2917,"u":5.46},{"cm":10.7,"cms":9.3,"fy":2012,"m":10,"r":483.36,"t":2013.375,"u":5.52},{"cm":11.3,"cms":9.7,"fy":2012,"m":11,"r":511.69,"t":2013.4583,"u":5.52},{"cm":11.7,"cms":10.1,"fy":2012,"m":12,"r":533.3,"t":2013.5417},{"cm":11.5,"cms":9.9,"fy":2013,"m":1,"r":555.87,"t":2013.625,"u":5.67},{"cm":11.7,"cms":10.0,"fy":2013,"m":2,"r":584.61,"t":2013.7083,"u":5.77},{"cm":12.3,"cms":10.4,"fy":2013,"m":3,"r":606.82,"t":2013.7917,"u":6.15},{"cm":12.2,"cms":10.5,"fy":2013,"m":4,"r":623.5,"t":2013.875,"u":6.19},{"cm":11.8,"cms":10.2,"fy":2013,"m":5,"r":625.47,"t":2013.9583,"u":6.31},{"cm":11.4,"cms":10.2,"fy":2013,"m":6,"r":624.6,"t":2014.0417,"u":6.36},{"cm":11.8,"cms":10.3,"fy":2013,"m":7,"r":650.54,"t":2014.125},{"cm":11.6,"cms":10.1,"fy":2013,"m":8,"r":653.42,"t":2014.2083,"u":6.7},{"cm":11.3,"cms":9.8,"fy":2013,"m":9,"r":645.42,"t":2014.2917,"u":6.72},{"cm":11.4,"cms":9.9,"fy":2013,"m":10,"r":653.09,"t":2014.375,"u":6.86},{"cm":11.2,"cms":9.8,"fy":2013,"m":11,"r":647.64,"t":2014.4583,"u":6.79},{"cm":11.5,"cms":10.0,"fy":2013,"m":12,"r":665.41,"t":2014.5417},{"cm":11.8,"cms":10.1,"fy":2014,"m":1,"r":673.8,"t":2014.625,"u":6.95},{"cm":10.7,"cms":9.1,"fy":2014,"m":2,"r":660.8,"t":2014.7083,"u":6.78},{"cm":10.8,"cms":9.3,"fy":2014,"m":3,"r":679.4,"t":2014.7917,"u":6.89},{"cm":10.8,"cms":9.3,"fy":2014,"m":4,"r":681.31,"t":2014.875,"u":6.92},{"cm":11.3,"cms":9.7,"fy":2014,"m":5,"r":702.12,"t":2014.9583,"u":7.07},{"cm":11.4,"cms":9.8,"fy":2014,"m":6,"r":704.44,"t":2015.0417,"u":7.11},{"cm":11.2,"cms":9.6,"fy":2014,"m":7,"r":698.01,"t":2015.125,"u":7.03},{"cm":11.3,"cms":9.7,"fy":2014,"m":8,"r":705.73,"t":2015.2083,"u":7.03},{"cm":11.4,"cms":9.8,"fy":2014,"m":9,"r":724.42,"t":2015.2917,"u":7.29},{"cm":12.6,"cms":10.9,"fy":2014,"m":10,"r":781.33,"t":2015.375,"u":7.65},{"cm":13.1,"cms":11.3,"fy":2014,"m":11,"r":809.48,"t":2015.4583,"u":7.92},{"cm":13.0,"cms":11.2,"fy":2014,"m":12,"r":823.87,"t":2015.5417,"u":8.15},{"cm":13.8,"cms":11.7,"fy":2015,"m":1,"r":842.53,"t":2015.625,"u":8.12},{"cm":17.2,"cms":13.8,"fy":2015,"m":2,"r":876.75,"t":2015.7083,"u":8.28},{"cm":20.8,"cms":16.4,"fy":2015,"m":3,"r":892.07,"t":2015.7917,"u":8.62},{"cm":23.4,"cms":18.4,"fy":2015,"m":4,"r":926.79,"t":2015.875,"u":8.79},{"cm":23.4,"cms":18.7,"fy":2015,"m":5,"r":985.52,"t":2015.9583},{"cm":20.9,"cms":17.2,"fy":2015,"m":7,"r":1014.4,"t":2016.125},{"cm":18.8,"cms":15.8,"fy":2015,"m":8,"r":1006.68,"t":2016.2083},{"cm":17.8,"cms":15.0,"fy":2015,"m":9,"r":1007.61,"t":2016.2917},{"cm":17.3,"cms":14.6,"fy":2015,"m":10,"r":1013.44,"t":2016.375},{"cm":16.8,"cms":14.3,"fy":2015,"m":11,"r":1021.74,"t":2016.4583},{"cm":13.9,"cms":12.0,"fy":2016,"m":8,"r":1074.27,"t":2017.2083},{"cm":12.2,"cms":10.6,"fy":2017,"m":6,"r":1067.34,"t":2018.0417},{"cm":11.3,"cms":9.8,"fy":2017,"m":7,"r":1049.2,"t":2018.125},{"cm":11.1,"cms":9.7,"fy":2017,"m":8,"r":1049.22,"t":2018.2083},{"cm":11.1,"cms":9.7,"fy":2017,"m":9,"r":1064.37,"t":2018.2917},{"cm":11.0,"cms":9.6,"fy":2017,"m":10,"r":1072.85,"t":2018.375},{"cm":11.0,"cms":9.6,"fy":2017,"m":11,"r":1094.0,"t":2018.4583},{"cm":10.8,"cms":9.4,"fy":2017,"m":12,"r":1102.59,"t":2018.5417},{"cm":9.2,"cms":8.0,"fy":2018,"m":1,"r":1092.87,"t":2018.625,"u":9.8},{"cm":9.7,"cms":8.3,"fy":2018,"m":2,"r":1117.46,"t":2018.7083,"u":9.75},{"cm":9.2,"cms":7.9,"fy":2018,"m":3,"r":1120.92,"t":2018.7917,"u":9.56},{"cm":9.2,"cms":7.9,"fy":2018,"m":4,"r":1082.91,"t":2018.875,"u":9.43},{"cm":9.0,"cms":7.8,"fy":2018,"m":5,"r":1065.8,"t":2018.9583,"u":9.29},{"cm":8.9,"cms":7.8,"fy":2018,"m":6,"r":1058.2,"t":2019.0417,"u":9.41},{"cm":9.2,"cms":8.0,"fy":2018,"m":7,"r":1078.36,"t":2019.125,"u":9.49},{"cm":9.1,"cms":7.9,"fy":2018,"m":8,"r":1061.71,"t":2019.2083,"u":9.57},{"cm":9.0,"cms":7.9,"fy":2018,"m":9,"r":1050.85,"t":2019.2917,"u":9.52},{"cm":9.1,"cms":8.0,"fy":2018,"m":10,"r":1060.7,"t":2019.375,"u":9.42},{"cm":8.8,"cms":7.7,"fy":2018,"m":11,"r":1030.88,"t":2019.4583,"u":9.25},{"cm":8.9,"cms":7.8,"fy":2018,"m":12,"r":1038.92,"t":2019.5417,"u":9.5},{"cm":10.2,"cms":8.8,"fy":2019,"m":1,"r":1064.64,"t":2019.625,"u":9.38},{"cm":9.6,"cms":8.4,"fy":2019,"m":2,"r":1078.94,"t":2019.7083,"u":9.44},{"cm":9.8,"cms":8.5,"fy":2019,"m":3,"r":1087.73,"t":2019.7917,"u":9.54},{"cm":9.9,"cms":8.7,"fy":2019,"m":4,"r":1103.12,"t":2019.875,"u":9.63},{"cm":9.5,"cms":8.3,"fy":2019,"m":5,"r":1088.31,"t":2019.9583,"u":9.63},{"cm":9.6,"cms":8.4,"fy":2019,"m":6,"r":1095.98,"t":2020.0417,"u":9.69},{"cm":9.7,"cms":8.5,"fy":2019,"m":7,"r":1096.68,"t":2020.125,"u":9.64},{"cm":10.0,"cms":8.8,"fy":2019,"m":8,"r":1136.51,"t":2020.2083,"u":9.6},{"cm":10.7,"cms":9.5,"fy":2019,"m":9,"r":1155.9,"t":2020.2917,"u":9.49},{"cm":12.2,"cms":10.8,"fy":2019,"m":10,"r":1235.25,"t":2020.375,"u":10.25},{"cm":13.3,"cms":11.7,"fy":2019,"m":11,"r":1306.46,"t":2020.4583,"u":10.79},{"cm":14.4,"cms":12.7,"fy":2019,"m":12,"r":1401.84,"t":2020.5417,"u":11.65},{"cm":17.3,"cms":15.6,"fy":2020,"m":1,"r":1436.73,"t":2020.625,"u":12.02},{"cm":16.5,"cms":14.9,"fy":2020,"m":2,"r":1433.67,"t":2020.7083,"u":12.2},{"cm":15.6,"cms":14.1,"fy":2020,"m":3,"r":1470.26,"t":2020.7917,"u":12.55},{"cm":15.4,"cms":14.0,"fy":2020,"m":4,"r":1506.06,"t":2020.875,"u":12.65},{"cm":14.4,"cms":13.0,"fy":2020,"m":5,"r":1474.34,"t":2020.9583,"u":12.54},{"cm":13.9,"cms":12.6,"fy":2020,"m":6,"r":1493.75,"t":2021.0417,"u":12.78},{"cm":13.1,"cms":11.9,"fy":2020,"m":7,"r":1462.03,"t":2021.125,"u":12.57},{"cm":12.5,"cms":11.3,"fy":2020,"m":8,"r":1436.54,"t":2021.2083,"u":12.37},{"cm":11.9,"cms":10.8,"fy":2020,"m":9,"r":1433.27,"t":2021.2917,"u":11.96},{"cm":11.4,"cms":10.3,"fy":2020,"m":10,"r":1390.84,"t":2021.375,"u":11.87},{"cm":11.1,"cms":10.1,"fy":2020,"m":11,"r":1365.65,"t":2021.4583,"u":11.71},{"cm":11.2,"cms":10.2,"fy":2020,"m":12,"r":1399.03,"t":2021.5417,"u":11.75},{"cm":9.3,"cms":8.3,"fy":2021,"m":1,"r":1353.82,"t":2021.625,"u":11.42},{"cm":8.6,"cms":7.8,"fy":2021,"m":2,"r":1306.95,"t":2021.7083,"u":11.14},{"cm":8.6,"cms":7.8,"fy":2021,"m":3,"r":1319.32,"t":2021.7917,"u":10.98},{"cm":7.9,"cms":7.2,"fy":2021,"m":4,"r":1244.85,"t":2021.875,"u":10.47},{"cm":7.5,"cms":6.8,"fy":2021,"m":5,"r":1214.03,"t":2021.9583,"u":10.03},{"cm":7.2,"cms":6.6,"fy":2021,"m":6,"r":1165.8,"t":2022.0417,"u":9.89},{"cm":7.4,"cms":6.7,"fy":2021,"m":7,"r":1173.02,"t":2022.125,"u":9.75},{"cm":7.4,"cms":6.7,"fy":2021,"m":8,"r":1171.0,"t":2022.2083,"u":9.58},{"cm":7.4,"cms":6.6,"fy":2021,"m":9,"r":1167.92,"t":2022.2917,"u":9.61},{"cm":7.34,"cms":6.57,"fy":2021,"m":10,"r":1146.88,"t":2022.375,"u":9.28},{"cm":7.53,"cms":6.73,"fy":2021,"m":11,"r":1176.84,"t":2022.4583,"u":9.45},{"cm":7.8,"cms":6.9,"fy":2021,"m":12,"r":1215.8,"t":2022.5417,"u":9.54},{"cm":9.4,"cms":8.0,"fy":2022,"m":1,"r":1197.85,"t":2022.625,"u":9.42},{"cm":9.0,"cms":7.7,"fy":2022,"m":2,"r":1189.16,"t":2022.7083,"u":9.35},{"cm":9.6,"cms":8.3,"fy":2022,"m":3,"r":1246.22,"t":2022.7917,"u":9.48},{"cm":9.7,"cms":8.4,"fy":2022,"m":4,"r":1246.27,"t":2022.875,"u":9.63},{"cm":10.0,"cms":8.7,"fy":2022,"m":5,"r":1292.56,"t":2022.9583,"u":9.82},{"cm":10.4,"cms":9.1,"fy":2022,"m":6,"r":1337.29,"t":2023.0417,"u":10.3},{"cm":10.8,"cms":9.4,"fy":2022,"m":7,"r":1383.33,"t":2023.125,"u":10.5},{"cm":10.9,"cms":9.4,"fy":2022,"m":8,"r":1401.21,"t":2023.2083,"u":10.69},{"cm":11.0,"cms":9.4,"fy":2022,"m":9,"r":1433.73,"t":2023.2917,"u":10.94},{"cm":11.2,"cms":9.7,"fy":2022,"m":10,"r":1470.33,"t":2023.375,"u":11.21},{"cm":11.2,"cms":9.6,"fy":2022,"m":11,"r":1480.87,"t":2023.4583,"u":11.3},{"cm":11.7,"cms":10.0,"fy":2022,"m":12,"r":1539.36,"t":2023.5417,"u":11.74},{"cm":12.5,"cms":10.3,"fy":2023,"m":1,"r":1573.12,"t":2023.625,"u":11.85},{"cm":12.6,"cms":10.3,"fy":2023,"m":2,"r":1598.9,"t":2023.7083,"u":12.01},{"cm":12.4,"cms":10.3,"fy":2023,"m":3,"r":1643.09,"t":2023.7917,"u":12.33},{"cm":13.6,"cms":11.3,"fy":2023,"m":4,"r":1696.78,"t":2023.875,"u":12.75},{"cm":14.1,"cms":11.8,"fy":2023,"m":5,"r":1767.04,"t":2023.9583,"u":13.31},{"cm":14.5,"cms":12.1,"fy":2023,"m":6,"r":1816.57,"t":2024.0417,"u":13.69},{"cm":14.7,"cms":12.3,"fy":2023,"m":7,"r":1844.94,"t":2024.125,"u":13.89},{"cm":14.8,"cms":12.4,"fy":2023,"m":8,"r":1872.82,"t":2024.2083,"u":14.14},{"cm":15.0,"cms":12.5,"fy":2023,"m":9,"r":1911.86,"t":2024.2917,"u":14.36},{"cm":15.1,"cms":12.6,"fy":2023,"m":10,"r":1942.4,"t":2024.375,"u":14.54},{"cm":15.1,"cms":12.6,"fy":2023,"m":11,"r":1967.19,"t":2024.4583,"u":14.72},{"cm":15.6,"cms":13.0,"fy":2023,"m":12,"r":2041.1,"t":2024.5417,"u":15.27},{"cm":16.7,"cms":13.5,"fy":2024,"m":1,"r":2092.22,"t":2024.625,"u":15.58},{"cm":16.8,"cms":13.7,"fy":2024,"m":2,"r":2152.53,"t":2024.7083,"u":16.04},{"cm":17.6,"cms":14.6,"fy":2024,"m":3,"r":2232.28,"t":2024.7917,"u":16.6},{"cm":18.0,"cms":15.1,"fy":2024,"m":4,"r":2255.35,"t":2024.875,"u":16.7},{"cm":17.6,"cms":14.6,"fy":2024,"m":5,"r":2273.26,"t":2024.9583,"u":16.76},{"cm":17.3,"cms":14.4,"fy":2024,"m":6,"r":2316.84,"t":2025.0417,"u":16.84},{"cm":17.2,"cms":14.4,"fy":2024,"m":7,"r":2369.08,"t":2025.125,"u":17.05},{"cm":17.2,"cms":14.3,"fy":2024,"m":8,"r":2409.25,"t":2025.2083,"u":17.27},{"cm":17.1,"cms":14.2,"fy":2024,"m":9,"r":2426.84,"t":2025.2917,"u":17.63},{"cm":17.4,"cms":14.6,"fy":2024,"m":10,"r":2512.95,"t":2025.375,"u":18.4},{"cm":17.6,"cms":14.7,"fy":2024,"m":11,"r":2569.38,"t":2025.4583,"u":18.65},{"cm":18.2,"cms":15.4,"fy":2024,"m":12,"r":2677.68,"t":2025.5417,"u":19.5},{"cm":20.4,"cms":16.6,"fy":2025,"m":1,"r":2806.04,"t":2025.625,"u":20.03},{"cm":19.7,"cms":16.0,"fy":2025,"m":2,"r":2881.35,"t":2025.7083,"u":20.41},{"cm":19.9,"cms":16.4,"fy":2025,"m":3,"r":2979.81,"t":2025.7917,"u":21.21},{"cm":20.8,"cms":17.4,"fy":2025,"m":4,"r":3055.52,"t":2025.875,"u":21.52},{"cm":21.7,"cms":18.2,"fy":2025,"m":5,"r":3201.47,"t":2025.9583,"u":22.13},{"cm":21.4,"cms":18.1,"fy":2025,"m":6,"r":3242.45,"t":2026.0417,"u":22.47},{"cm":21.3,"cms":18.0,"fy":2025,"m":7,"r":3302.66,"t":2026.125,"u":22.76},{"cm":21.4,"cms":18.5,"fy":2025,"m":8,"r":3413.77,"t":2026.2083,"u":23.08},{"cm":21.8,"cms":18.4,"fy":2025,"m":9,"r":3494.73,"t":2026.2917,"u":23.55},{"cm":22.6,"cms":19.2,"fy":2025,"m":10,"r":3704.55,"t":2026.375,"u":24.19},{"cm":22.5,"cms":19.1,"fy":2025,"m":11,"r":3755.64,"t":2026.4583,"u":24.68},{"cm":23.0,"cms":19.6,"fy":2025,"m":12,"r":3897.67,"t":2026.5417,"u":25.31},{"cm":21.8,"cms":18.8,"fy":2026,"m":1,"r":3946.23,"t":2026.625,"u":25.84}],"meta":{"bank_from":"the one-month issue of 2015/16","cov_hundredths":2,"cover":209,"cover_one":0,"cover_two":209,"files":212,"first_at":"mid-August 2007","flows_n":15,"full_years":17,"fy_first":"2007/08","fy_last":"2026/27","fys":20,"imp":179,"last_at":"mid-August 2026","missing_annual":["2015/16","2016/17"],"missing_months":19,"n_missing_annual":2,"no_cover":1,"no_cover_slugs":["current-macroeconomic-situation-english-2008-01-text-based-on-first-four-months-data-of-2007-08"],"periods":210,"prosp_from":"the two-months issue of 2015/16","r_npr":208,"r_usd":186,"ratio_from":"the annual issue of 2014/15","record_n":0,"relabelled":2,"rem":183,"restrict_n":1,"retrieved":"2026-10-23","slots":240,"span_months":229,"steps":16,"usd_gap_have":4,"usd_gap_n":18},"open_level":{"label":"mid-July 2007","r":165.11},"rise":{"a":"2021/22","b":"2025/26","b_chg":0.1286,"b_mult":1.129,"ba":176.203,"bb":198.861,"c_mult":2.841,"ca":6.9,"cb":19.6,"db":-0.121,"dc":1.044,"dr":1.165,"r_chg":2.2058,"r_mult":3.206,"ra":1215.8,"rb":3897.67,"share_b":-0.1159,"share_r":1.1159,"usd":{"b_chg":-0.0645,"share_b":0.0638,"share_r":0.9346,"share_x":0.0016,"xa":121.12,"xb":146.12}},"rise_m":{"a":"2021/22","b":"2025/26","b_chg":0.0872,"b_mult":1.087,"ba":155.872,"bb":169.464,"c_mult":2.949,"ca":7.8,"cb":23.0,"db":-0.0836,"dc":1.0814,"dr":1.165,"r_chg":2.2058,"r_mult":3.206,"ra":1215.8,"rb":3897.67,"share_b":-0.0773,"share_r":1.0773},"stats":{"arch_a":"2007/08","arch_b":"2025/26","arch_b_mult":8.51,"arch_ca":9.1,"arch_cb":19.6,"arch_r_mult":18.33,"b_trough_growth":0.2847,"bfi_end":0.1089,"bfi_hi":0.1492,"bfi_hi_at":"mid-June 2016","bfi_lo":0.0943,"bfi_lo_at":"mid-July 2024","bfi_trough_growth":0.0325,"cf_cm":25.01,"cf_cms":22.12,"cush_cms":10.6,"end_cm":23.0,"end_cms":19.6,"end_label":"2025/26","end_r":3897.67,"end_u":25.31,"fall_months":3.3,"falls_import_led":7,"falls_n":7,"flows_first":"2009/10","gain_last":1219.99,"helped":["2019/20","2022/23"],"helped_n":2,"hi_at":"mid-July 2026","hi_cm":23.4,"hi_cm_at":"mid-December 2015","hi_cm_fy":2015,"hi_cm_m":5,"hi_cms":19.6,"imp_end":2096.38,"imp_mult":1.092,"imp_next":1611.73,"imp_next_fall":0.1608,"imp_trough":1920.45,"imp_trough_growth":0.2472,"last_at":"mid-August 2026","last_cm":21.8,"last_cms":18.8,"last_label":"2026/27","lo_at":"mid-May 2022","lo_cm":7.34,"lo_cms":6.57,"lo_fy":"2021/22","lo_m":10,"nrb_only_cm":20.5,"nrb_only_cms":17.47,"nrb_share_end":0.8911,"nrb_trough_growth":-0.1512,"prev_label":"2024/25","prev_x":137.32,"r_all_mult":23.91,"r_down_n":4,"r_first":165.03,"r_first_at":"mid-August 2007","r_gain":2681.87,"r_trough_growth":-0.131,"rem_end":2363.13,"rem_mult":2.346,"rem_over_label":"2025/26","rem_over_n":1,"rem_q_end":1.1272,"rem_q_trough":0.5245,"rem_trough":1007.31,"rem_trough_growth":0.0481,"reval_last":325.26,"reval_share_last":0.2666,"rise_months":12.7,"shrawan_n":17,"shrawan_up":10,"since_imp":7105.22,"since_n":4,"since_rem":6752.28,"steps_n":16,"trough_cm":7.8,"trough_cms":6.9,"trough_label":"2021/22","trough_u":9.54,"u_all_mult":10.29,"u_first":2.51,"u_mult":2.653,"x_all_mult":2.323,"x_end":154.0,"x_first":65.75,"x_first_at":"mid-August 2007","x_last":152.72,"x_last_at":"mid-August 2026","x_mult":1.208,"x_trough":127.44},"steps":[{"a":"2007/08","b":"2008/09","ba":23.363,"bb":28.866,"ca":9.1,"cb":9.7,"db":-0.2115,"dbm":-0.2321,"dc":0.0639,"dcm":0.0433,"dr":0.2754,"fa":2007,"fb":2008,"ra":212.6,"rb":280.0,"span":1},{"a":"2008/09","b":"2009/10","ba":28.866,"bb":36.516,"ca":9.7,"cb":7.3,"db":-0.2351,"dbm":-0.2672,"dc":-0.2843,"dcm":-0.3163,"dr":-0.0492,"fa":2008,"fb":2009,"ra":280.0,"rb":266.57,"span":1},{"a":"2009/10","b":"2010/11","ba":36.516,"bb":37.274,"ca":7.3,"cb":7.3,"db":-0.0205,"dbm":-0.0441,"dc":0.0,"dcm":-0.0235,"dr":0.0205,"fa":2009,"fb":2010,"ra":266.57,"rb":272.1,"span":1},{"a":"2010/11","b":"2011/12","ba":37.274,"bb":42.666,"ca":7.3,"cb":10.3,"db":-0.1351,"dbm":-0.1566,"dc":0.3443,"dcm":0.3228,"dr":0.4794,"fa":2010,"fb":2011,"ra":272.1,"rb":439.46,"span":1},{"a":"2011/12","b":"2012/13","ba":42.666,"bb":52.802,"ca":10.3,"cb":10.1,"db":-0.2131,"dbm":-0.185,"dc":-0.0196,"dcm":0.0086,"dr":0.1935,"fa":2011,"fb":2012,"ra":439.46,"rb":533.3,"span":1},{"a":"2012/13","b":"2013/14","ba":52.802,"bb":66.541,"ca":10.1,"cb":10.0,"db":-0.2313,"dbm":-0.2386,"dc":-0.01,"dcm":-0.0172,"dr":0.2213,"fa":2012,"fb":2013,"ra":533.3,"rb":665.41,"span":1},{"a":"2013/14","b":"2014/15","ba":66.541,"bb":73.56,"ca":10.0,"cb":11.2,"db":-0.1003,"dbm":-0.091,"dc":0.1133,"dcm":0.1226,"dr":0.2136,"fa":2013,"fb":2014,"ra":665.41,"rb":823.87,"span":1},{"a":"2014/15","b":"2017/18","ba":73.56,"bb":117.297,"ca":11.2,"cb":9.4,"db":-0.4666,"dbm":-0.4768,"dc":-0.1752,"dcm":-0.1854,"dr":0.2914,"fa":2014,"fb":2017,"ra":823.87,"rb":1102.59,"span":3},{"a":"2017/18","b":"2018/19","ba":117.297,"bb":133.195,"ca":9.4,"cb":7.8,"db":-0.1271,"dbm":-0.134,"dc":-0.1866,"dcm":-0.1935,"dr":-0.0595,"fa":2017,"fb":2018,"ra":1102.59,"rb":1038.92,"span":1},{"a":"2018/19","b":"2019/20","ba":133.195,"bb":110.381,"ca":7.8,"cb":12.7,"db":0.1879,"dbm":0.1816,"dc":0.4875,"dcm":0.4812,"dr":0.2996,"fa":2018,"fb":2019,"ra":1038.92,"rb":1401.84,"span":1},{"a":"2019/20","b":"2020/21","ba":110.381,"bb":137.16,"ca":12.7,"cb":10.2,"db":-0.2172,"dbm":-0.2493,"dc":-0.2192,"dcm":-0.2513,"dr":-0.002,"fa":2019,"fb":2020,"ra":1401.84,"rb":1399.03,"span":1},{"a":"2020/21","b":"2021/22","ba":137.16,"bb":176.203,"ca":10.2,"cb":6.9,"db":-0.2505,"dbm":-0.2214,"dc":-0.3909,"dcm":-0.3618,"dr":-0.1404,"fa":2020,"fb":2021,"ra":1399.03,"rb":1215.8,"span":1},{"a":"2021/22","b":"2022/23","ba":176.203,"bb":153.936,"ca":6.9,"cb":10.0,"db":0.1351,"dbm":0.1695,"dc":0.3711,"dcm":0.4055,"dr":0.236,"fa":2021,"fb":2022,"ra":1215.8,"rb":1539.36,"span":1},{"a":"2022/23","b":"2023/24","ba":153.936,"bb":157.008,"ca":10.0,"cb":13.0,"db":-0.0198,"dbm":0.0056,"dc":0.2624,"dcm":0.2877,"dr":0.2821,"fa":2022,"fb":2023,"ra":1539.36,"rb":2041.1,"span":1},{"a":"2023/24","b":"2024/25","ba":157.008,"bb":173.875,"ca":13.0,"cb":15.4,"db":-0.102,"dbm":-0.1173,"dc":0.1694,"dcm":0.1542,"dr":0.2715,"fa":2023,"fb":2024,"ra":2041.1,"rb":2677.68,"span":1},{"a":"2024/25","b":"2025/26","ba":173.875,"bb":198.861,"ca":15.4,"cb":19.6,"db":-0.1343,"dbm":-0.1414,"dc":0.2412,"dcm":0.2341,"dr":0.3754,"fa":2024,"fb":2025,"ra":2677.68,"rb":3897.67,"span":1}],"years":[{"bm":18.814,"bms":23.363,"cm":11.3,"cms":9.1,"fy":2007,"issues":11,"label":"2007/08","r":212.6,"rem":142.7,"rp":1,"u":3.1,"x":68.58},{"bm":23.729,"bms":28.866,"cm":11.8,"cms":9.7,"fy":2008,"issues":12,"label":"2008/09","r":280.0,"rp":1,"u":3.59,"x":77.99},{"bm":30.997,"bms":36.516,"cm":8.6,"cms":7.3,"fy":2009,"imp":378.8,"issues":12,"label":"2009/10","r":266.57,"rem":231.73,"rp":1,"u":3.58,"x":74.46},{"bm":32.393,"bms":37.274,"cm":8.4,"cms":7.3,"fy":2010,"imp":394.9,"issues":12,"label":"2010/11","r":272.1,"r_from_m":1,"rem":253.55,"rp":2,"u":3.84,"x":70.86},{"bm":37.884,"bms":42.666,"cm":11.6,"cms":10.3,"fy":2011,"imp":461.67,"issues":12,"label":"2011/12","nrb":375.52,"r":439.46,"rem":359.55,"rp":1},{"bm":45.581,"bms":52.802,"cm":11.7,"cms":10.1,"fy":2012,"imp":556.74,"issues":12,"label":"2012/13","nrb":453.0,"r":533.3,"rem":434.58,"rp":1},{"bm":57.862,"bms":66.541,"cm":11.5,"cms":10.0,"fy":2013,"imp":708.76,"issues":12,"label":"2013/14","nrb":572.4,"r":665.41,"rem":543.29,"rp":1},{"bm":63.375,"bms":73.56,"cm":13.0,"cms":11.2,"fy":2014,"imp":774.68,"issues":12,"label":"2014/15","r":823.87,"rem":617.28,"rp":1,"u":8.15,"x":101.09},{"fy":2015,"issues":10,"label":"2015/16","r":1039.21,"r_from_m":8,"rp":2},{"fy":2016,"issues":1,"label":"2016/17","r":1079.43,"r_from_m":6,"rp":2},{"bm":102.092,"bms":117.297,"cm":10.8,"cms":9.4,"fy":2017,"imp":1242.83,"issues":7,"label":"2017/18","nrb":989.4,"r":1102.59,"rem":755.06,"rp":1,"u":10.08,"up":2,"x":109.38},{"bfi":136.47,"bm":116.733,"bms":133.195,"cm":8.9,"cms":7.8,"fy":2018,"imp":1418.54,"issues":12,"label":"2018/19","nrb":902.44,"r":1038.92,"rem":879.27,"rp":1,"u":9.5,"x":109.36},{"bfi":175.71,"bm":97.35,"bms":110.381,"cm":14.4,"cms":12.7,"fy":2019,"imp":1196.8,"issues":12,"label":"2019/20","nrb":1226.12,"r":1401.84,"rem":875.03,"rp":1,"u":11.65,"x":120.33},{"bfi":154.39,"bm":124.913,"bms":137.16,"cm":11.2,"cms":10.2,"fy":2020,"imp":1539.84,"issues":12,"label":"2020/21","nrb":1244.63,"r":1399.03,"rem":961.05,"rp":1,"u":11.75,"x":119.07},{"bfi":159.41,"bm":155.872,"bms":176.203,"cm":7.8,"cms":6.9,"fy":2021,"imp":1920.45,"issues":12,"label":"2021/22","nrb":1056.39,"r":1215.8,"rem":1007.31,"rp":1,"u":9.54,"x":127.44},{"bfi":193.59,"bm":131.569,"bms":153.936,"cm":11.7,"cms":10.0,"fy":2022,"imp":1611.73,"issues":12,"label":"2022/23","nrb":1345.78,"r":1539.36,"rem":1220.56,"rp":1,"u":11.74,"x":131.12},{"bfi":192.55,"bm":130.84,"bms":157.008,"cm":15.6,"cms":13.0,"fy":2023,"imp":1592.99,"issues":12,"label":"2023/24","nrb":1848.55,"r":2041.1,"rem":1445.32,"rp":1,"u":15.27,"x":133.67},{"bfi":263.04,"bm":147.125,"bms":173.875,"cm":18.2,"cms":15.4,"fy":2024,"imp":1804.12,"issues":12,"label":"2024/25","nrb":2414.64,"r":2677.68,"rem":1723.27,"rp":1,"u":19.5,"x":137.32},{"bfi":424.48,"bm":169.464,"bms":198.861,"cm":23.0,"cms":19.6,"fy":2025,"imp":2096.38,"issues":12,"label":"2025/26","nrb":3473.19,"r":3897.67,"rem":2363.13,"rp":1,"u":25.31,"x":154.0},{"fy":2026,"issues":1,"label":"2026/27"}]};</script>
+
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">Nepal Rastra Bank bulletins &middot; foreign exchange reserves &middot;
+      <span data-n="meta.first_at"></span> to <span data-n="meta.last_at"></span></p>
+    <h1>From Seven Months to Twenty, on Reserves Alone</h1>
+    <p class="sub">At mid-July 2022 Nepal&rsquo;s foreign exchange reserves would have
+      paid for <b data-n="rise.ca" data-fmt="1"></b> months of its imports of goods and
+      services. At mid-July 2026 they would pay for <b data-n="rise.cb" data-fmt="1"></b>.
+      In those four years the reserves rose to <span data-n="rise.r_mult" data-fmt="2"></span>
+      times their rupee level. The monthly import bill they are divided by rose
+      <span data-n="rise.b_chg" data-fmt="pct"></span> in rupees, so imports took some of
+      the cover away. Had the bill stayed where it was, the reserves of
+      mid-July 2026 would cover <span data-n="stats.cf_cms" data-fmt="1"></span> months.</p>
+    <div class="book">
+      <p class="book-cap" id="bookCap"></p>
+      <div id="heroBook"></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Read this first</p>
+    <h2>What the months of cover count</h2>
+    <p class="lede">Every month Nepal Rastra Bank divides the country&rsquo;s foreign
+      exchange reserves by an import bill and prints the answer in months. It prints
+      the reserves too. It does not print the import bill.</p>
+
+    <blockquote data-src="based-on-seven-months-data-of-2021-22">
+      <p>Based on the imports of seven months of 2021/22, the foreign exchange reserves
+        of the banking sector is sufficient to cover the prospective merchandise imports
+        of 7.4 months, and merchandise and services imports of 6.7 months.</p>
+      <cite>NRB, seven months of 2021/22</cite>
+    </blockquote>
+
+    <p>Three things about that sentence decide how far its numbers can be pushed.</p>
+
+    <h3>The import bill is &ldquo;prospective&rdquo;</h3>
+    <p>The word first appears in <span data-n="meta.prosp_from"></span>. Before that the
+      sentence named the months it was based on (&ldquo;the import figures for the first
+      nine months&rdquo;) and called the result the cover of &ldquo;the current level of
+      reserves&rdquo;. Neither wording says what the bill is. Dividing the reserves by the
+      cover recovers it, and <span data-n="checks.q_n" data-fmt="int"></span> issues also
+      state the year&rsquo;s merchandise imports so far in their trade paragraph. In every
+      one of them the implied monthly bill is between
+      <span data-n="checks.q_lo" data-fmt="pct1"></span> and
+      <span data-n="checks.q_hi" data-fmt="pct1"></span> of that total divided by the months
+      elapsed, with a median of <span data-n="checks.q_med" data-fmt="pct1"></span>. So the
+      bill is this fiscal year&rsquo;s imports to date, averaged per month, valued a little
+      below the trade figure. The median was <span data-n="checks.q_old_med" data-fmt="pct1"></span> in the
+      <span data-n="checks.q_old_n" data-fmt="int"></span> issues before the wording changed
+      and <span data-n="checks.q_new_med" data-fmt="pct1"></span> in the
+      <span data-n="checks.q_new_n" data-fmt="int"></span> after it. Whatever
+      &ldquo;prospective&rdquo; changed, it moved the bill by less than one per cent.</p>
+    <p>Because the bill is the year so far, it restarts every Shrawan with a single month,
+      and the cover lurches with it: up in <span data-n="stats.shrawan_up" data-fmt="w"></span>
+      of the <span data-n="stats.shrawan_n" data-fmt="w"></span> Shrawans the archive can
+      compare with the Asar before. So this page compares years at mid-July, where the bill
+      is a whole fiscal year.</p>
+
+    <h3>The reserves are the banking sector&rsquo;s</h3>
+    <p>The cover divides the gross reserves: Nepal Rastra Bank&rsquo;s own, plus the foreign
+      currency held by commercial banks and other financial institutions. Since
+      <span data-n="meta.bank_from"></span> the sentence says so; before, it said &ldquo;the
+      current level of reserves&rdquo;, right after the paragraph giving the same gross
+      figure. In the <span data-n="checks.hold_n" data-fmt="int"></span> bulletins that split
+      the two, the banks&rsquo; share runs from
+      <span data-n="stats.bfi_lo" data-fmt="pct1"></span> (<span data-n="stats.bfi_lo_at"></span>)
+      to <span data-n="stats.bfi_hi" data-fmt="pct1"></span>
+      (<span data-n="stats.bfi_hi_at"></span>); it was
+      <span data-n="stats.bfi_end" data-fmt="pct1"></span> in mid-July 2026. With NRB&rsquo;s
+      reserves alone, the cover then would have been
+      <span data-n="stats.nrb_only_cms" data-fmt="1"></span> months of goods and services,
+      not <span data-n="stats.end_cms" data-fmt="1"></span>.</p>
+
+    <h3>One number a month, and no target</h3>
+    <p>Each issue gives one stock of reserves, counted at the middle of a month, and one
+      cover, rounded to a tenth of a month in all but
+      <span data-n="meta.cov_hundredths" data-fmt="w"></span>, which give hundredths. Nothing
+      inside the month is visible. No bulletin
+      states a target or a floor for the cover. The nearest is a judgment in the
+      six-months issue of 2017/18, after a sentence putting the reserves at
+      <span data-n="stats.cush_cms" data-fmt="1"></span> months of imports of goods and
+      services:</p>
+    <blockquote data-src="based-on-six-months-data-of-2017-18">
+      <p>This level of international reserves is adequate to provide a cushion for external
+        sector stability at least in the near term.</p>
+      <cite>NRB, six months of 2017/18</cite>
+    </blockquote>
+    <p>No bulletin calls a level of reserves or cover a record. None mentions the import
+      restrictions of 2022 either: the word &ldquo;restrict&rdquo; appears in
+      <span data-n="meta.restrict_n" data-fmt="w"></span> of the
+      <span data-n="meta.files" data-fmt="int"></span> bulletins, about an Indian blockade
+      in 1970/71.</p>
+
+    <p class="note warn"><b>Read the cover as NRB&rsquo;s ratio, on NRB&rsquo;s terms.</b> It
+      counts the banks&rsquo; foreign currency as reserves and divides by imports already
+      paid for this year. It is not a forecast of how long the reserves would last.</p>
+
+    <p>The page reads the same <span data-n="meta.files" data-fmt="int"></span> bulletins
+      as the <a href="https://aabeshkarmacharya.github.io/remittances/">remittance</a>,
+      <a href="https://aabeshkarmacharya.github.io/spread/">interest-rate spread</a> and
+      <a href="https://aabeshkarmacharya.github.io/asar/">Asar</a> pages. They cover
+      <span data-n="meta.periods" data-fmt="int"></span> of the
+      <span data-n="meta.span_months" data-fmt="int"></span> months from
+      <span data-n="meta.first_at"></span> to <span data-n="meta.last_at"></span>, and
+      <span data-n="meta.cover" data-fmt="int"></span> of them state the cover in both
+      definitions. The <span data-n="meta.missing_months" data-fmt="int"></span> missing
+      months are almost all in 2016/17, which has one issue, and the first five months of
+      2017/18. So mid-July 2016 and mid-July 2017 have no cover; their reserves are known
+      from later bulletins.</p>
+
+    <div class="stats">
+      <div class="stat"><b data-n="meta.files" data-fmt="int"></b><span>Bulletins read</span></div>
+      <div class="stat"><b data-n="meta.cover" data-fmt="int"></b><span>Months with the cover stated</span></div>
+      <div class="stat"><b data-n="meta.full_years" data-fmt="int"></b><span>Mid-Julys with cover and reserves</span></div>
+      <div class="stat"><b data-n="checks.base_n" data-fmt="int"></b><span>Restated levels checked</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The record</p>
+    <h2>Cover since 2007, month by month</h2>
+    <p>The cover of goods and services was lowest at <span data-n="stats.lo_at"></span>,
+      at <span data-n="stats.lo_cms" data-fmt="2"></span> months, and is highest in the
+      latest annual issue, <span data-n="stats.hi_cms" data-fmt="1"></span> months at
+      <span data-n="stats.hi_at"></span>. Counting merchandise alone, the highest is still
+      <span data-n="stats.hi_cm" data-fmt="1"></span> months at
+      <span data-n="stats.hi_cm_at"></span>, against
+      <span data-n="stats.end_cm" data-fmt="1"></span> in mid-July 2026. The two peaks were
+      made in opposite ways, and the rest of this page measures how.</p>
+  </div>
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Months of imports the reserves would pay for</p>
+        <p class="fig-note">One point per bulletin. The solid line divides by imports of
+          goods and services, the dashed one by merchandise alone. Dots mark the annual
+          issues, at each mid-July. Breaks are months the archive does not have.</p>
+      </div>
+      <div class="legend" style="padding-top:12px">
+        <span><i style="background:var(--cov)"></i>Goods and services</span>
+        <span><i class="dash"></i>Merchandise only</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-cover"></div>
+      </div>
+      <figcaption id="coverNote"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The split</p>
+    <h2>Each year&rsquo;s change, in two parts</h2>
+    <p class="lede">Months of cover is reserves divided by a monthly import bill. So its
+      logarithm is the logarithm of the reserves minus the logarithm of the bill, and a
+      year&rsquo;s change in the cover splits exactly into two parts.</p>
+    <p>The reserves&rsquo; part is the change in the log of the reserves. The import
+      bill&rsquo;s part is the change in the log of the bill with its sign turned over, so
+      a shrinking bill raises the cover. The two add up to NRB&rsquo;s own change in the
+      cover, to the rounding of the printed figure. A change of 0.1 in the log is about a
+      tenth. The split is done in rupees, the currency NRB divides in; the section on the
+      rupee below does it again in dollars.</p>
+  </div>
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">What moved the cover, each year to mid-July</p>
+        <p class="fig-note">Change in the natural log of months of cover, goods and
+          services. Each step is one fiscal year, except 2015/16 to 2017/18, which is one
+          three-year step because the archive has no cover for mid-July 2016 or 2017.</p>
+      </div>
+      <div class="legend" style="padding-top:12px">
+        <span><i class="sw" style="background:var(--res)"></i>Reserves&rsquo; part</span>
+        <span><i class="sw" style="background:var(--imp)"></i>Import bill&rsquo;s part</span>
+        <span><i class="disc" style="background:var(--ink)"></i>Net change in cover</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-split"></div>
+      </div>
+      <figcaption id="splitNote"></figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <p>Across the <span data-n="stats.steps_n" data-fmt="w"></span> steps the reserves
+      rose in all but <span data-n="stats.r_down_n" data-fmt="w"></span>. The import bill
+      shrank in only <span data-n="stats.helped_n" data-fmt="w"></span>:
+      <span data-n="stats.helped.0"></span>, the year of the first COVID-19 lockdown, and
+      <span data-n="stats.helped.1"></span>, the year after the trough. All
+      <span data-n="stats.falls_n" data-fmt="w"></span> falls in the cover were led by the
+      bill: in each, its part pulled the cover down by more than the reserves&rsquo; part
+      did. Over the whole record, from <span data-n="stats.arch_a"></span> to
+      <span data-n="stats.arch_b"></span>, the reserves rose to
+      <span data-n="stats.arch_r_mult" data-fmt="1"></span> times their level and the bill
+      to <span data-n="stats.arch_b_mult" data-fmt="1"></span> times, and the cover went
+      from <span data-n="stats.arch_ca" data-fmt="1"></span> to
+      <span data-n="stats.arch_cb" data-fmt="1"></span> months.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The trough</p>
+    <h2>The fall to mid-July 2022</h2>
+    <p class="lede">From mid-July 2021 to mid-July 2022 the cover fell from
+      <span data-n="fall.ca" data-fmt="1"></span> to <span data-n="fall.cb" data-fmt="1"></span>
+      months. The import bill made <span data-n="fall.share_b" data-fmt="pct"></span> of the
+      fall, and the reserves <span data-n="fall.share_r" data-fmt="pct"></span>.</p>
+    <p>The bill NRB divided by rose <span data-n="stats.b_trough_growth" data-fmt="pct1"></span>.
+      Merchandise imports for the year, as the trade paragraph states them, rose
+      <span data-n="stats.imp_trough_growth" data-fmt="pct1"></span>, to
+      Rs <span data-n="stats.imp_trough" data-fmt="c2"></span> billion, while remittance
+      inflows rose <span data-n="stats.rem_trough_growth" data-fmt="pct1"></span>. The
+      reserves fell <span data-n="stats.r_trough_growth" data-fmt="apct1"></span>, to
+      Rs <span data-n="fall.rb" data-fmt="c2"></span> billion. All of the fall was
+      NRB&rsquo;s: its own reserves fell <span data-n="stats.nrb_trough_growth" data-fmt="apct1"></span>,
+      while the banks&rsquo; rose <span data-n="stats.bfi_trough_growth" data-fmt="pct1"></span>.
+      The lowest single month came before the year ended, at
+      <span data-n="stats.lo_at"></span>: <span data-n="stats.lo_cms" data-fmt="2"></span>
+      months of goods and services, <span data-n="stats.lo_cm" data-fmt="2"></span> of
+      merchandise.</p>
+    <p>A fall like it had happened before. In the year to mid-July 2010 the cover fell from
+      <span data-n="fall10.ca" data-fmt="1"></span> to <span data-n="fall10.cb" data-fmt="1"></span>
+      months, the import bill making <span data-n="fall10.share_b" data-fmt="pct"></span> of
+      the fall, and NRB said then what it did not say in 2022:</p>
+    <blockquote data-src="2010-04-text-based-on-first-seven-months-data-of-2009-10">
+      <p>The widening of the current account deficit resulted in the drawdown of foreign
+        exchange reserves in the review period.</p>
+      <cite>NRB, seven months of 2009/10</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The rise</p>
+    <h2>Since 2022, the reserves made the rise</h2>
+    <p class="lede">From mid-July 2022 to mid-July 2026 the cover rose from
+      <span data-n="rise.ca" data-fmt="1"></span> to <span data-n="rise.cb" data-fmt="1"></span>
+      months. Counted in rupees, the reserves made
+      <span data-n="rise.share_r" data-fmt="pct"></span> of the rise. The import bill&rsquo;s
+      part was minus
+      <span data-n="rise.share_b" data-fmt="apct"></span>: the bill grew, so it took cover
+      away, and the reserves&rsquo; part is larger than the whole.</p>
+    <p>The reserves went from Rs <span data-n="rise.ra" data-fmt="c2"></span> billion to
+      Rs <span data-n="rise.rb" data-fmt="c2"></span> billion. The monthly bill went from
+      Rs <span data-n="rise.ba" data-fmt="1"></span> billion to
+      Rs <span data-n="rise.bb" data-fmt="1"></span> billion. Imports helped once. In
+      2022/23 merchandise imports fell <span data-n="stats.imp_next_fall" data-fmt="pct1"></span>,
+      to Rs <span data-n="stats.imp_next" data-fmt="c2"></span> billion, and the bill made
+      <span data-n="first_up.share_b" data-fmt="pct"></span> of that year&rsquo;s rise from
+      <span data-n="first_up.ca" data-fmt="1"></span> to
+      <span data-n="first_up.cb" data-fmt="1"></span> months. In the three years after, the
+      bill grew <span data-n="after.b_chg" data-fmt="pct"></span> and the reserves rose to
+      <span data-n="after.r_mult" data-fmt="2"></span> times their level.</p>
+  </div>
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Reserves, and the monthly import bill they are divided by</p>
+        <p class="fig-note">Rupees on a logarithmic scale, so the height of the shaded gap
+          between the two lines is the months of cover. One point per bulletin; the bill is
+          the reserves divided by the stated cover of goods and services. Breaks are months
+          the archive does not have, or that do not state the reserves.</p>
+      </div>
+      <div class="legend" style="padding-top:12px">
+        <span><i style="background:var(--res)"></i>Reserves</span>
+        <span><i style="background:var(--imp)"></i>Import bill a month</span>
+        <span><i class="sw" style="background:var(--cov-wash);border:1px solid var(--cov)"></i>Cover, the gap</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-gap"></div>
+      </div>
+      <figcaption id="gapNote"></figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <p>The blockade of 2015 made the other kind of peak. From mid-July 2015 to
+      <span data-n="blockade.label"></span> the cover of goods and services rose from
+      <span data-n="blockade.ca" data-fmt="1"></span> to
+      <span data-n="blockade.cms" data-fmt="1"></span> months. The import bill fell
+      <span data-n="blockade.b_fall" data-fmt="pct"></span> and made
+      <span data-n="blockade.share_b" data-fmt="pct"></span> of the rise. NRB put the fall in
+      imports down to the border:</p>
+    <blockquote data-src="2072-10-text-based-on-the-five-months-data-of-2072-73">
+      <p>The decrease in imports is attributed mainly to a decrease in imports of goods
+        including petroleum products on account of unrest in southern plains along with
+        obstruction at customs points.</p>
+      <cite>NRB, five months of 2015/16</cite>
+    </blockquote>
+    <p>A month earlier it had called the result satisfactory:</p>
+    <blockquote data-src="2072-9-text-based-on-the-four-months-data-of-2072-73">
+      <p>The reserve adequacy indicators remained satisfactory in the review period.</p>
+      <cite>NRB, four months of 2015/16</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The rupee</p>
+    <h2>What the rupee&rsquo;s fall adds</h2>
+    <p>Every bulletin counts the reserves in rupees, and
+      <span data-n="meta.r_usd" data-fmt="int"></span> of the
+      <span data-n="meta.periods" data-fmt="int"></span> months count them again in dollars;
+      from 2015/16 to 2017/18 only <span data-n="meta.usd_gap_have" data-fmt="w"></span> of
+      <span data-n="meta.usd_gap_n" data-fmt="int"></span> issues do. The two together give
+      the exchange rate each bulletin used: Rs
+      <span data-n="stats.x_first" data-fmt="2"></span> to the dollar at
+      <span data-n="stats.x_first_at"></span>, Rs <span data-n="stats.x_last" data-fmt="2"></span>
+      at <span data-n="stats.x_last_at"></span>. In rupees the reserves rose to
+      <span data-n="stats.r_all_mult" data-fmt="1"></span> times their first figure; in
+      dollars, to <span data-n="stats.u_all_mult" data-fmt="1"></span> times.</p>
+    <p>Since mid-July 2022 the rupee figure rose to <span data-n="rise.r_mult" data-fmt="2"></span>
+      times its level and the dollar figure to <span data-n="stats.u_mult" data-fmt="2"></span>
+      times, from $<span data-n="stats.trough_u" data-fmt="2"></span> billion to
+      $<span data-n="stats.end_u" data-fmt="2"></span> billion, as the rupee went from
+      <span data-n="stats.x_trough" data-fmt="2"></span> to
+      <span data-n="stats.x_end" data-fmt="2"></span> to the dollar. In
+      <span data-n="stats.end_label"></span> alone, valuing the dollars already held at the
+      new rate added Rs <span data-n="stats.reval_last" data-fmt="0"></span> billion:
+      <span data-n="stats.reval_share_last" data-fmt="pct"></span> of that year&rsquo;s rupee
+      gain of Rs <span data-n="stats.gain_last" data-fmt="0"></span> billion.</p>
+    <p>That part of the gain does not carry into the cover. The import bill is counted in
+      the same rupees and is raised by the same fall, so the ratio sheds most of it. In
+      dollars, with no exchange rate in it at all, the reserves still rose to
+      <span data-n="stats.u_mult" data-fmt="2"></span> times their 2022 level.</p>
+    <p>Most of it, not all, because reserves are counted at one day&rsquo;s rate and a
+      year&rsquo;s imports at many. So the split was done again in dollars, with each
+      year&rsquo;s import bill converted at the average of the rates its twelve issues
+      imply. That adds a third part, the mid-July rate against the year&rsquo;s average,
+      and it moves the shares without changing the story. The rise since 2022 was
+      <span data-n="rise.usd.share_r" data-fmt="pct"></span> the reserves and
+      <span data-n="rise.usd.share_b" data-fmt="pct"></span> the import bill, which was
+      <span data-n="rise.usd.b_chg" data-fmt="apct1"></span> lower in dollars in
+      <span data-n="stats.end_label"></span> than in <span data-n="stats.trough_label"></span>.
+      The fall to 2022 was <span data-n="fall.usd.share_b" data-fmt="pct"></span> the bill
+      and <span data-n="fall.usd.share_r" data-fmt="pct"></span> the reserves, with the
+      third part offsetting <span data-n="fall.usd.share_x" data-fmt="apct"></span>. In
+      either currency the reserves made more than nine-tenths of the rise, and the bill
+      the larger part of the fall.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The flows</p>
+    <h2>Remittances caught up with imports</h2>
+    <p>The bulletins do not say where each rupee of new reserves came from, and this page
+      does not split it. They do give remittance inflows and merchandise imports for every
+      year. In <span data-n="stats.trough_label"></span> remittance inflows were
+      <span data-n="stats.rem_q_trough" data-fmt="pct"></span> of merchandise imports. In
+      <span data-n="stats.end_label"></span> they were
+      <span data-n="stats.rem_q_end" data-fmt="pct"></span>: Rs
+      <span data-n="stats.rem_end" data-fmt="c2"></span> billion against Rs
+      <span data-n="stats.imp_end" data-fmt="c2"></span> billion. That is the first of the
+      <span data-n="meta.flows_n" data-fmt="int"></span> years the archive gives both in
+      which remittances were the larger. From <span data-n="stats.trough_label"></span> to
+      <span data-n="stats.end_label"></span> remittances rose to
+      <span data-n="stats.rem_mult" data-fmt="2"></span> times their level and imports to
+      <span data-n="stats.imp_mult" data-fmt="2"></span> times.
+      <a href="https://aabeshkarmacharya.github.io/remittances/">The remittance essay</a>
+      follows the same inflow month by month against exports.</p>
+  </div>
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Remittance inflows and merchandise imports, each fiscal year</p>
+        <p class="fig-note">Rupees, from each year&rsquo;s annual issue: remittance inflows
+          and merchandise imports as its paragraphs on them state. Breaks are years the
+          archive has no annual issue for.</p>
+      </div>
+      <div class="legend" style="padding-top:12px">
+        <span><i style="background:var(--rem)"></i>Remittance inflows</span>
+        <span><i style="background:var(--imp)"></i>Merchandise imports</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-flows"></div>
+      </div>
+      <figcaption id="flowsNote"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Method</p>
+    <h2>How the numbers were checked</h2>
+    <p>The text layer of these PDFs puts spaces inside words and numbers, so every pattern
+      is matched against the text with all whitespace removed. The adequacy sentence is
+      worded many ways across the <span data-n="meta.fys" data-fmt="int"></span> fiscal
+      years, from &ldquo;adequate for financing merchandise imports&rdquo; to
+      &ldquo;sufficient to cover the prospective merchandise imports&rdquo;. Each figure
+      was then held against another statement of the same thing.</p>
+    <ul class="checks">
+      <li>A bulletin restates the reserves at an earlier mid-July
+        <span data-n="checks.base_n" data-fmt="int"></span> times in the archive.
+        <span data-n="checks.base_exact" data-fmt="int"></span> of those match that
+        mid-July&rsquo;s own annual issue to the paisa. The other
+        <span data-n="checks.base_revised" data-fmt="int"></span> are revisions, in the
+        restatements made during <span data-n="checks.revised_fys.0"></span>,
+        <span data-n="checks.revised_fys.1"></span> and
+        <span data-n="checks.revised_fys.2"></span>; the largest is
+        <span data-n="checks.base_worst" data-fmt="pct1"></span>, for mid-July 2009, first
+        printed as Rs <span data-n="checks.base_worst_case.own" data-fmt="2"></span> billion
+        and a year later as Rs <span data-n="checks.base_worst_case.said" data-fmt="2"></span>
+        billion.</li>
+      <li>A bulletin restates the reserves of the same month a year earlier
+        <span data-n="checks.same_n" data-fmt="int"></span> times, and
+        <span data-n="checks.same_exact" data-fmt="int"></span> match that month&rsquo;s own
+        issue exactly. The largest differences are one revision: the
+        <span data-n="checks.same_big_fy"></span> issues restate all
+        <span data-n="checks.same_big_n" data-fmt="w"></span> months of
+        <span data-n="checks.same_big_of"></span> they mention between
+        <span data-n="checks.same_big_lo" data-fmt="pct1"></span> and
+        <span data-n="checks.same_big_hi" data-fmt="pct1"></span> higher than first printed.
+        The page keeps every first print, because the cover in the same issue was computed
+        from it.</li>
+      <li>Each bulletin gives this year&rsquo;s merchandise imports and remittances so far
+        with a growth rate on the same months of last year. Divided out, the rate gives back
+        last year&rsquo;s figure, which a different bulletin printed: for
+        <span data-n="checks.yoy_imp_n" data-fmt="int"></span> import figures the median gap
+        is <span data-n="checks.yoy_imp_med" data-fmt="pct2"></span> and nine in ten are within
+        <span data-n="checks.yoy_imp_p90" data-fmt="pct2"></span>; for
+        <span data-n="checks.yoy_rem_n" data-fmt="int"></span> remittance figures,
+        <span data-n="checks.yoy_rem_med" data-fmt="pct2"></span> and
+        <span data-n="checks.yoy_rem_p90" data-fmt="pct2"></span>.</li>
+      <li>The dollar figure for a mid-July is restated
+        <span data-n="checks.u_n" data-fmt="int"></span> times:
+        <span data-n="checks.u_exact" data-fmt="int"></span> exactly, the rest within
+        <span data-n="checks.u_worst" data-fmt="pct1"></span>.</li>
+      <li>From <span data-n="meta.ratio_from"></span> on,
+        <span data-n="checks.ratio_n" data-fmt="int"></span> bulletins also print reserves as a
+        percentage of a year&rsquo;s imports. Twelve times that ratio is the cover in
+        months, and it matches the printed cover to rounding in
+        <span data-n="checks.ratio_ok" data-fmt="int"></span>. The exception is
+        <span data-n="checks.ratio_bad.0.label"></span>, whose ratio implies
+        <span data-n="checks.ratio_bad.0.ratio" data-fmt="2"></span> months against the
+        <span data-n="checks.ratio_bad.0.said" data-fmt="1"></span> it prints; the issues
+        either side of it agree with their own covers.</li>
+      <li>In all <span data-n="checks.hold_n" data-fmt="int"></span> bulletins that split the
+        reserves between NRB and the banks, the two parts add up to the total.</li>
+      <li>A first-page summary repeats a level from the body
+        <span data-n="checks.summ_n" data-fmt="int"></span> times, and all
+        <span data-n="checks.summ_agree" data-fmt="int"></span> agree.</li>
+      <li>The build reads every cover and every rupee level a second time, with the
+        whitespace kept and each phrase matched loosely, and refuses to write the page
+        unless the two readings agree on every bulletin both can read. Each quotation on
+        the page is found word for word in the bulletin it cites.</li>
+    </ul>
+    <details>
+      <summary>Every mid-July in the archive</summary>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Mid-July of</th><th>Reserves, Rs bn</th><th>$ bn</th><th>Rs per $</th>
+            <th>Bill a month, Rs bn</th><th>Cover, goods and services</th><th>Cover, merchandise</th>
+            <th>Imports, Rs bn</th><th>Remittances, Rs bn</th><th>Reserves from</th></tr></thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs" id="srcs"></p>
+  </div>
+</footer>
+
+<div id="tip"></div>
+
+<script>
+(function(){
+"use strict";
+
+var D = window.RESERVES_DATA;
+var M = D.meta, ST = D.stats, CK = D.checks, Y = D.years, IS = D.issues, SP = D.steps, FL = D.flows;
+
+function el(id){ return document.getElementById(id); }
+
+/* ---------------------------------------------------------------- numbers */
+
+function fFix(v, dp){ return Number(v).toFixed(dp); }
+function fInt(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function fPct(v){ return (100 * v).toFixed(0) + "%"; }
+function fPct1(v){ return (100 * v).toFixed(1) + "%"; }
+function fSigned(v, dp){ return (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(dp); }
+function fBn(v, dp){
+  var p = Number(v).toFixed(dp).split(".");
+  return "Rs " + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (p[1] ? "." + p[1] : "") + " bn";
+}
+/* Small counts in the prose are spelled out. */
+var WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+             "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+             "eighteen", "nineteen", "twenty"];
+function fWord(v){ return v >= 0 && v <= 20 && v === Math.round(v) ? WORDS[v] : fInt(v); }
+/* A cover as printed: a tenth of a month, or a hundredth where the issue gave one. */
+function fCov(v){ return v.toFixed(Math.round(v * 100) % 10 ? 2 : 1); }
+function esc(s){
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+var GREG = ["January", "February", "March", "April", "May", "June", "July", "August",
+            "September", "October", "November", "December"];
+var NM = ["Shrawan", "Bhadra", "Ashoj", "Kartik", "Mangsir", "Poush",
+          "Magh", "Falgun", "Chaitra", "Baisakh", "Jestha", "Asar"];
+function fyLabel(fy){ return fy + "/" + String((fy + 1) % 100).replace(/^(\d)$/, "0$1"); }
+/* Issue m of fiscal year fy counts its reserves at mid-(July + m). */
+function midOf(fy, m){
+  var k = 6 + m;
+  return "mid-" + GREG[k % 12] + " " + (fy + (k >= 12 ? 1 : 0));
+}
+
+/* Every number in the prose is a path into the payload, so re-running
+   build_data.py updates the sentences and a renamed field fails the build
+   (assemble.py) instead of blanking a number mid-clause. */
+function dig(path){
+  var node = D, parts = path.split("."), i;
+  for (i = 0; i < parts.length; i++){
+    if (node === null || node === undefined) return undefined;
+    node = node[parts[i]];
+  }
+  return node;
+}
+
+function fillNumbers(){
+  var nodes = document.querySelectorAll("[data-n]"), missing = [], i;
+  for (i = 0; i < nodes.length; i++){
+    var n = nodes[i], v = dig(n.getAttribute("data-n")), f = n.getAttribute("data-fmt");
+    if (v === undefined || v === null){ missing.push(n.getAttribute("data-n")); continue; }
+    n.textContent = f === "int" ? fInt(v)
+                  : f === "w" ? fWord(v)
+                  : f === "c2" ? fBn(v, 2).replace(/^Rs /, "").replace(/ bn$/, "")
+                  : f === "pct" ? fPct(v)
+                  : f === "pct1" ? fPct1(v)
+                  : f === "pct2" ? (100 * v).toFixed(2) + "%"
+                  : f === "apct" ? fPct(Math.abs(v))
+                  : f === "apct1" ? fPct1(Math.abs(v))
+                  : (f && /^\d$/.test(f)) ? (+f === 0 ? fInt(v) : fFix(v, +f))
+                  : String(v);
+  }
+  if (missing.length) console.warn("unresolved data-n paths:", missing);
+}
+
+/* ---------------------------------------------------------------- tooltip */
+
+var tip = el("tip");
+function showTip(ev, html){
+  tip.innerHTML = html;
+  tip.classList.add("on");
+  var pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  var x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - pad;
+  tip.style.left = Math.max(8, x) + "px";
+  tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip(){ tip.classList.remove("on"); }
+function row(k, v, cls){
+  return '<div class="r"><span>' + (cls ? '<i style="background:var(--' + cls + ')"></i>' : "") +
+         k + '</span><span class="v">' + v + "</span></div>";
+}
+
+/* ============================================================== chart frame
+   Every figure sizes its viewBox to the column it lands in and redraws on
+   resize, so eleven-pixel type stays eleven pixels on a phone.  Below 640
+   units each one drops to a shorter set of labels. */
+
+var REDRAW = [];
+var NARROW = 640;
+
+function fig(hostId, build, wire){
+  var host = el(hostId);
+  function go(){
+    if (!host) return;
+    var w = Math.max(280, Math.round(host.clientWidth || 640));
+    host.innerHTML = build(w);
+    // an id on every chart, so the QA audit can find its text
+    var sv = host.querySelector("svg");
+    if (sv) sv.id = hostId + "-svg";
+    if (wire){ wire(host, w); }
+  }
+  REDRAW.push(go);
+  return { draw: go };
+}
+
+function ticks(lo, hi, want){
+  var span = hi - lo, raw = span / Math.max(1, want);
+  var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+  var step = [1, 2, 2.5, 5, 10].map(function(m){ return m * mag; })
+    .filter(function(s){ return s >= raw; })[0] || mag * 10;
+  var out = [], v;
+  for (v = Math.ceil(lo / step - 1e-9) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+
+function svgOpen(w, h, label){
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '">';
+}
+
+/* Contiguous runs of points: a gap of more than six weeks breaks the line. */
+function runs(pts, key){
+  var out = [], cur = [];
+  pts.forEach(function(p){
+    if (p[key] === undefined || p[key] === null){ if (cur.length) out.push(cur); cur = []; return; }
+    if (cur.length && p.t - cur[cur.length - 1].t > 1.5 / 12){ out.push(cur); cur = []; }
+    cur.push(p);
+  });
+  if (cur.length) out.push(cur);
+  return out;
+}
+function pathOf(pts, X, Yf){
+  return pts.map(function(p, i){
+    return (i ? "L" : "M") + X(p.t).toFixed(1) + "," + Yf(p).toFixed(1);
+  }).join("");
+}
+
+/* A horizontal bar from x0 to x1, its outer end rounded and its foot square. */
+function hbar(x0, x1, y, th, r){
+  var left = Math.min(x0, x1), right = Math.max(x0, x1), w = right - left;
+  if (w < 0.5) return "";
+  r = Math.max(0, Math.min(r, w, th / 2));
+  if (x1 >= x0){
+    return "M" + left.toFixed(1) + "," + y.toFixed(1) + "H" + (right - r).toFixed(1) +
+      "Q" + right.toFixed(1) + "," + y.toFixed(1) + " " + right.toFixed(1) + "," + (y + r).toFixed(1) +
+      "V" + (y + th - r).toFixed(1) +
+      "Q" + right.toFixed(1) + "," + (y + th).toFixed(1) + " " + (right - r).toFixed(1) + "," + (y + th).toFixed(1) +
+      "H" + left.toFixed(1) + "Z";
+  }
+  return "M" + right.toFixed(1) + "," + y.toFixed(1) + "H" + (left + r).toFixed(1) +
+    "Q" + left.toFixed(1) + "," + y.toFixed(1) + " " + left.toFixed(1) + "," + (y + r).toFixed(1) +
+    "V" + (y + th - r).toFixed(1) +
+    "Q" + left.toFixed(1) + "," + (y + th).toFixed(1) + " " + (left + r).toFixed(1) + "," + (y + th).toFixed(1) +
+    "H" + right.toFixed(1) + "Z";
+}
+
+/* The time axis every dated figure shares: a tick per year, labelled every
+   second year on a wide column and every fourth on a phone. */
+function timeAxis(s, X, t0, t1, yBase, narrow){
+  var every = narrow ? 4 : 2, y;
+  for (y = Math.ceil(t0); y <= Math.floor(t1); y++){
+    var x = X(y);
+    s.push('<line class="ax" x1="' + x.toFixed(1) + '" y1="' + yBase + '" x2="' + x.toFixed(1) +
+           '" y2="' + (yBase + 4) + '"/>');
+    if (y % every === 0){
+      s.push('<text class="tk" x="' + x.toFixed(1) + '" y="' + (yBase + 17) +
+             '" text-anchor="middle">' + y + '</text>');
+    }
+  }
+}
+
+function nearestIssue(list, t){
+  var best = null, d = 1e9;
+  list.forEach(function(p){ var e = Math.abs(p.t - t); if (e < d){ d = e; best = p; } });
+  return d < 0.2 ? best : null;
+}
+
+function yearOf(fy){
+  for (var i = 0; i < Y.length; i++) if (Y[i].fy === fy) return Y[i];
+  return null;
+}
+
+/* ================================================================== figures */
+
+/* ---- 0. the balance lines under the headline -----------------------------
+   One line per mid-July from the year before the trough to the latest annual
+   issue, set the way a passbook prints a running balance. */
+
+var book = (function(){
+  var tfy = +ST.trough_label.slice(0, 4);
+  var rows = Y.filter(function(y){ return y.fy >= tfy - 1 && y.cms !== undefined; });
+  function build(w){
+    var narrow = w < NARROW;
+    var s = ['<table><thead><tr><th>' + (narrow ? "Mid-July" : "Mid-July of") + '</th><th>' +
+             (narrow ? "Reserves" : "Reserves, Rs bn") + '</th><th>' +
+             (narrow ? "Bill a month" : "Import bill a month, Rs bn") + '</th><th>' +
+             (narrow ? "Cover" : "Months of cover") + '</th></tr></thead><tbody>'];
+    rows.forEach(function(y){
+      s.push("<tr><td>" + (y.fy + 1) + "</td><td>" + fInt(y.r) + "</td><td>" + y.bms.toFixed(1) +
+             '</td><td class="c">' + y.cms.toFixed(1) + "</td></tr>");
+    });
+    s.push("</tbody></table>");
+    return s.join("");
+  }
+  var f = fig("heroBook", build);
+  return { draw: function(){
+    f.draw();
+    el("bookCap").textContent = "The balance at each mid-July: reserves, the import bill they are divided by, and the months of goods and services they cover";
+  } };
+})();
+
+/* ---- 1. months of cover, every bulletin ---------------------------------- */
+
+var cover = (function(){
+  var pts = IS;
+  function build(w){
+    var narrow = w < NARROW;
+    var h = narrow ? 290 : 380;
+    var L = narrow ? 30 : 40, R = narrow ? 12 : 22, T = 26, B = 28;
+    var iw = w - L - R, ih = h - T - B;
+    var t0 = Math.floor(pts[0].t), t1 = pts[pts.length - 1].t + 0.15;
+    var X = function(t){ return L + (t - t0) / (t1 - t0) * iw; };
+    var top = 25;
+    var Yv = function(v){ return T + ih - v / top * ih; };
+    var s = [svgOpen(w, h, "Months of imports the foreign exchange reserves would pay for, " +
+                     M.first_at + " to " + M.last_at)];
+    ticks(0, top, narrow ? 5 : 5).forEach(function(v){
+      s.push('<line class="gl" x1="' + L + '" y1="' + Yv(v).toFixed(1) + '" x2="' + (w - R) + '" y2="' + Yv(v).toFixed(1) + '"/>');
+      s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Yv(v) + 4).toFixed(1) + '" text-anchor="end">' + v + '</text>');
+    });
+    s.push('<text class="axlab" x="' + L + '" y="' + (T - 12) + '">Months</text>');
+    s.push('<line class="ax" x1="' + L + '" y1="' + (T + ih) + '" x2="' + (w - R) + '" y2="' + (T + ih) + '"/>');
+    timeAxis(s, X, t0, t1, T + ih, narrow);
+    // A run of one issue (2016/17 has a single bulletin) is a dot, not an
+    // invisible zero-length line.
+    runs(pts, "cm").forEach(function(seg){
+      if (seg.length === 1){
+        s.push('<circle class="dot cov" style="fill:var(--surface);stroke:var(--cov);stroke-width:1.5" cx="' +
+               X(seg[0].t).toFixed(1) + '" cy="' + Yv(seg[0].cm).toFixed(1) + '" r="3"/>');
+        return;
+      }
+      s.push('<path class="ln cov merch" d="' + pathOf(seg, X, function(p){ return Yv(p.cm); }) + '"/>');
+    });
+    runs(pts, "cms").forEach(function(seg){
+      if (seg.length === 1){
+        s.push('<circle class="dot cov" cx="' + X(seg[0].t).toFixed(1) + '" cy="' + Yv(seg[0].cms).toFixed(1) + '" r="3"/>');
+        return;
+      }
+      s.push('<path class="ln cov" d="' + pathOf(seg, X, function(p){ return Yv(p.cms); }) + '"/>');
+    });
+    pts.forEach(function(p){
+      if (p.m === 12) s.push('<circle class="dot cov" cx="' + X(p.t).toFixed(1) + '" cy="' + Yv(p.cms).toFixed(1) + '" r="4"/>');
+    });
+    // Three points the prose names: the low, the blockade's peak, the latest annual issue.
+    var lo = pts.filter(function(p){ return p.fy === +ST.lo_fy.slice(0, 4) && p.m === ST.lo_m; })[0];
+    var pk = pts.filter(function(p){ return p.fy === ST.hi_cm_fy && p.m === ST.hi_cm_m; })[0];
+    var hi = pts.filter(function(p){ return p.cms === ST.hi_cms && p.m === 12; })[0];
+    function note(p, v, txt, anchor, dy, lead){
+      var x = X(p.t), y = Yv(v);
+      if (lead !== undefined){
+        // a leader up to the label, which sits clear of both lines
+        s.push('<line class="rule-v" x1="' + x.toFixed(1) + '" y1="' + (y - 6).toFixed(1) + '" x2="' + x.toFixed(1) +
+               '" y2="' + (lead + 4).toFixed(1) + '"/>');
+        y = lead; dy = 0;
+      }
+      s.push('<circle class="dot cov" cx="' + x.toFixed(1) + '" cy="' + Yv(v).toFixed(1) + '" r="4.5"/>');
+      s.push('<text class="dlab strong halo" x="' + (x + (anchor === "end" && lead !== undefined ? 4 : 0)).toFixed(1) +
+             '" y="' + (y + dy).toFixed(1) + '" text-anchor="' + anchor + '">' + txt + '</text>');
+    }
+    if (lo) note(lo, lo.cms, (narrow ? "" : "low, ") + lo.cms.toFixed(2), "middle", 20);
+    if (pk) note(pk, pk.cm, narrow ? pk.cm.toFixed(1) : "blockade, " + pk.cm.toFixed(1) + " (merchandise)",
+                 X(pk.t) > w * 0.5 ? "end" : "start", -10);
+    if (hi) note(hi, hi.cms, (narrow ? "" : "mid-July " + (hi.fy + 1) + ", ") + hi.cms.toFixed(1), "end", 0, T + 2);
+    s.push('<line class="cross" id="coverX" x1="0" y1="' + T + '" x2="0" y2="' + (T + ih) + '" style="display:none"/>');
+    s.push('<rect class="hit" x="' + L + '" y="' + T + '" width="' + iw + '" height="' + ih + '"/>');
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var svg = host.querySelector("svg");
+    if (!svg) return;
+    var narrow = w < NARROW;
+    var L = narrow ? 30 : 40, R = narrow ? 12 : 22;
+    var iw = w - L - R;
+    var t0 = Math.floor(pts[0].t), t1 = pts[pts.length - 1].t + 0.15;
+    var line = svg.querySelector("#coverX");
+    svg.addEventListener("mousemove", function(ev){
+      var box = svg.getBoundingClientRect();
+      var t = t0 + (ev.clientX - box.left - L) / iw * (t1 - t0);
+      var p = nearestIssue(pts, t);
+      if (!p){ hideTip(); line.style.display = "none"; return; }
+      var x = L + (p.t - t0) / (t1 - t0) * iw;
+      line.setAttribute("x1", x); line.setAttribute("x2", x); line.style.display = "";
+      showTip(ev, "<b>" + midOf(p.fy, p.m) + "</b>" +
+        '<div class="n" style="margin:0 0 4px">' + fyLabel(p.fy) + ", " + NM[p.m - 1] + " issue</div>" +
+        row("Goods and services", fCov(p.cms) + " months", "cov") +
+        row("Merchandise", p.cm !== undefined && p.cm !== null ? fCov(p.cm) + " months" : "&ndash;") +
+        (p.r ? row("Reserves", fBn(p.r, 2)) : ""));
+    });
+    svg.addEventListener("mouseleave", function(){ hideTip(); line.style.display = "none"; });
+  }
+  var f = fig("fig-cover", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("coverNote").textContent = "Computed from " + fInt(M.cover) + " bulletins that state the cover, " +
+      M.first_at + " to " + M.last_at + ". Every Shrawan the import bill restarts with a single month, " +
+      "which is why the line lurches at the start of each fiscal year.";
+  } };
+})();
+
+/* ---- 2. each year's change, split ------------------------------------------ */
+
+var split = (function(){
+  var tfy = +ST.trough_label.slice(0, 4);
+  function label(s, narrow){
+    if (s.span > 1){
+      var a = fyLabel(s.fa + 1);
+      return narrow ? a.slice(2) + "\u2013" + s.b.slice(2) : a + "\u2013" + s.b;
+    }
+    return s.b;
+  }
+  function build(w){
+    var narrow = w < NARROW;
+    var rh = narrow ? 25 : 27, th = narrow ? 13 : 15;
+    var labW = narrow ? 88 : 128;
+    var L = labW, R = narrow ? 12 : 24, T = 30, B = 34;
+    var iw = w - L - R, h = T + SP.length * rh + B;
+    var lo = 0, hi = 0;
+    SP.forEach(function(s){
+      var pos = 0, neg = 0;
+      [s.dr, s.db].forEach(function(v){ if (v >= 0) pos += v; else neg += v; });
+      lo = Math.min(lo, neg, s.dc); hi = Math.max(hi, pos, s.dc);
+    });
+    lo = Math.floor(lo * 10 - 0.5) / 10; hi = Math.ceil(hi * 10 + 0.5) / 10;
+    var X = function(v){ return L + (v - lo) / (hi - lo) * iw; };
+    var s = [svgOpen(w, h, "Each year's change in months of cover, split into the reserves' part and the import bill's part")];
+    ticks(lo, hi, narrow ? 4 : 7).forEach(function(v){
+      s.push('<line class="gl" x1="' + X(v).toFixed(1) + '" y1="' + T + '" x2="' + X(v).toFixed(1) + '" y2="' + (h - B) + '"/>');
+      s.push('<text class="tk" x="' + X(v).toFixed(1) + '" y="' + (h - B + 16) + '" text-anchor="middle">' +
+             (v === 0 ? "0" : fSigned(v, 1)) + '</text>');
+    });
+    s.push('<text class="axlab" x="' + (X(0) - 8).toFixed(1) + '" y="' + (T - 12) + '" text-anchor="end">' +
+           (narrow ? "\u2190 lower" : "\u2190 lowered the cover") + '</text>');
+    s.push('<text class="axlab" x="' + (X(0) + 8).toFixed(1) + '" y="' + (T - 12) + '">' +
+           (narrow ? "higher \u2192" : "raised the cover \u2192") + '</text>');
+    SP.forEach(function(st, i){
+      var y = T + i * rh, yb = y + (rh - th) / 2;
+      var focus = st.fb >= tfy;
+      s.push('<text class="tk" x="' + (L - 10) + '" y="' + (y + rh / 2 + 4).toFixed(1) +
+             '" text-anchor="end"' + (focus ? ' style="fill:var(--ink);font-weight:600"' : "") + '>' +
+             label(st, narrow) + '</text>');
+      var pos = 0, neg = 0;
+      [[st.dr, "res"], [st.db, "imp"]].forEach(function(part){
+        var v = part[0], a, b;
+        if (v >= 0){ a = X(pos) + (pos > 0 ? 2 : 0); b = X(pos + v); pos += v; }
+        else { a = X(neg) - (neg < 0 ? 2 : 0); b = X(neg + v); neg += v; }
+        if (Math.abs(b - a) >= 0.5 && (v >= 0 ? b > a : b < a)){
+          s.push('<path class="bar ' + part[1] + '" d="' + hbar(a, b, yb, th, 4) + '"/>');
+        }
+      });
+      s.push('<circle class="dot net" cx="' + X(st.dc).toFixed(1) + '" cy="' + (yb + th / 2).toFixed(1) + '" r="4.5"/>');
+      s.push('<rect class="hit" data-i="' + i + '" x="0" y="' + y + '" width="' + w + '" height="' + rh + '"/>');
+    });
+    s.push('<line class="ln zero" x1="' + X(0).toFixed(1) + '" y1="' + (T - 4) + '" x2="' + X(0).toFixed(1) + '" y2="' + (h - B) + '"/>');
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg");
+    if (!svg) return;
+    svg.addEventListener("mousemove", function(ev){
+      var t = ev.target;
+      if (!t || !t.getAttribute || t.getAttribute("data-i") === null){ hideTip(); return; }
+      var st = SP[+t.getAttribute("data-i")];
+      showTip(ev, "<b>Mid-July " + (st.fa + 1) + " to mid-July " + (st.fb + 1) + "</b>" +
+        row("Cover", st.ca.toFixed(1) + " \u2192 " + st.cb.toFixed(1) + " months") +
+        row("Reserves&rsquo; part", fSigned(st.dr, 3), "res") +
+        row("Import bill&rsquo;s part", fSigned(st.db, 3), "imp") +
+        row("Net change", fSigned(st.dc, 3)) +
+        '<div class="n">Reserves ' + fBn(st.ra, 0) + " \u2192 " + fBn(st.rb, 0) + "; bill " +
+        fBn(st.ba, 1) + " \u2192 " + fBn(st.bb, 1) + " a month</div>");
+    });
+    svg.addEventListener("mouseleave", hideTip);
+  }
+  var f = fig("fig-split", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("splitNote").textContent = "The parts are exact: log(cover) = log(reserves) \u2212 log(import bill), " +
+      "with the bill recovered as reserves divided by the printed cover. A change of " +
+      fSigned(0.1, 1) + " is a rise of about 10.5%. Bold years are the trough and the rise after it.";
+  } };
+})();
+
+/* ---- 3. reserves against the monthly bill, log scale ---------------------- */
+
+var gap = (function(){
+  var pts = IS.filter(function(p){ return p.r && p.cms; }).map(function(p){
+    return { t: p.t, fy: p.fy, m: p.m, r: p.r, b: p.r / p.cms, cms: p.cms };
+  });
+  function build(w){
+    var narrow = w < NARROW;
+    var h = narrow ? 300 : 390;
+    var L = narrow ? 40 : 50, R = narrow ? 12 : 128, T = 26, B = 28;
+    var iw = w - L - R, ih = h - T - B;
+    var t0 = Math.floor(pts[0].t), t1 = pts[pts.length - 1].t + 0.15;
+    var X = function(t){ return L + (t - t0) / (t1 - t0) * iw; };
+    var lmin = Math.log(10), lmax = Math.log(5000);
+    var Yv = function(v){ return T + ih - (Math.log(v) - lmin) / (lmax - lmin) * ih; };
+    var s = [svgOpen(w, h, "Foreign exchange reserves and the monthly import bill, rupees on a log scale")];
+    (narrow ? [10, 100, 1000] : [10, 20, 50, 100, 200, 500, 1000, 2000, 5000]).forEach(function(v){
+      s.push('<line class="gl" x1="' + L + '" y1="' + Yv(v).toFixed(1) + '" x2="' + (w - R) + '" y2="' + Yv(v).toFixed(1) + '"/>');
+      s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Yv(v) + 4).toFixed(1) + '" text-anchor="end">' + fInt(v) + '</text>');
+    });
+    s.push('<text class="axlab" x="' + L + '" y="' + (T - 12) + '">Rs billion, log scale</text>');
+    s.push('<line class="ax" x1="' + L + '" y1="' + (T + ih) + '" x2="' + (w - R) + '" y2="' + (T + ih) + '"/>');
+    timeAxis(s, X, t0, t1, T + ih, narrow);
+    runs(pts, "r").forEach(function(seg){
+      if (seg.length === 1){
+        var q = seg[0];
+        s.push('<line class="rule-v" x1="' + X(q.t).toFixed(1) + '" y1="' + Yv(q.r).toFixed(1) + '" x2="' + X(q.t).toFixed(1) +
+               '" y2="' + Yv(q.b).toFixed(1) + '"/>');
+        s.push('<circle class="dot res" cx="' + X(q.t).toFixed(1) + '" cy="' + Yv(q.r).toFixed(1) + '" r="3"/>');
+        s.push('<circle class="dot imp" cx="' + X(q.t).toFixed(1) + '" cy="' + Yv(q.b).toFixed(1) + '" r="3"/>');
+        return;
+      }
+      var up = seg.map(function(p){ return X(p.t).toFixed(1) + "," + Yv(p.r).toFixed(1); });
+      var dn = seg.slice().reverse().map(function(p){ return X(p.t).toFixed(1) + "," + Yv(p.b).toFixed(1); });
+      s.push('<polygon class="gap" points="' + up.concat(dn).join(" ") + '"/>');
+      s.push('<path class="ln imp" d="' + pathOf(seg, X, function(p){ return Yv(p.b); }) + '"/>');
+      s.push('<path class="ln res" d="' + pathOf(seg, X, function(p){ return Yv(p.r); }) + '"/>');
+    });
+    // The two mid-Julys the essay compares, with the gap labelled in months.
+    var tfy = +ST.trough_label.slice(0, 4), efy = +ST.end_label.slice(0, 4);
+    [tfy, efy].forEach(function(fy, k){
+      var p = pts.filter(function(q){ return q.fy === fy && q.m === 12; })[0];
+      if (!p) return;
+      var x = X(p.t);
+      s.push('<line class="rule-v" x1="' + x.toFixed(1) + '" y1="' + Yv(p.r).toFixed(1) + '" x2="' + x.toFixed(1) +
+             '" y2="' + Yv(p.b).toFixed(1) + '"/>');
+      var ym = (Yv(p.r) + Yv(p.b)) / 2;
+      var anchor = k === 0 ? "end" : (narrow ? "end" : "start");
+      var dx = k === 0 ? -7 : (narrow ? -7 : 7);
+      s.push('<text class="dlab strong halo" x="' + (x + dx).toFixed(1) + '" y="' + (ym + 4).toFixed(1) +
+             '" text-anchor="' + anchor + '">' + p.cms.toFixed(1) + (narrow ? " mo" : " months") + '</text>');
+      s.push('<circle class="dot res" cx="' + x.toFixed(1) + '" cy="' + Yv(p.r).toFixed(1) + '" r="4"/>');
+      s.push('<circle class="dot imp" cx="' + x.toFixed(1) + '" cy="' + Yv(p.b).toFixed(1) + '" r="4"/>');
+    });
+    var last = pts[pts.length - 1];
+    if (!narrow){
+      s.push('<text class="dlab" x="' + (X(last.t) + 8).toFixed(1) + '" y="' + (Yv(last.r) + 4).toFixed(1) + '">Reserves</text>');
+      s.push('<text class="dlab" x="' + (X(last.t) + 8).toFixed(1) + '" y="' + (Yv(last.b) + 4).toFixed(1) + '">Bill a month</text>');
+    }
+    s.push('<line class="cross" id="gapX" x1="0" y1="' + T + '" x2="0" y2="' + (T + ih) + '" style="display:none"/>');
+    s.push('<rect class="hit" x="' + L + '" y="' + T + '" width="' + iw + '" height="' + ih + '"/>');
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var svg = host.querySelector("svg");
+    if (!svg) return;
+    var narrow = w < NARROW;
+    var L = narrow ? 40 : 50, R = narrow ? 12 : 128, iw = w - L - R;
+    var t0 = Math.floor(pts[0].t), t1 = pts[pts.length - 1].t + 0.15;
+    var line = svg.querySelector("#gapX");
+    svg.addEventListener("mousemove", function(ev){
+      var box = svg.getBoundingClientRect();
+      var t = t0 + (ev.clientX - box.left - L) / iw * (t1 - t0);
+      var p = nearestIssue(pts, t);
+      if (!p){ hideTip(); line.style.display = "none"; return; }
+      var x = L + (p.t - t0) / (t1 - t0) * iw;
+      line.setAttribute("x1", x); line.setAttribute("x2", x); line.style.display = "";
+      showTip(ev, "<b>" + midOf(p.fy, p.m) + "</b>" +
+        row("Reserves", fBn(p.r, 2), "res") +
+        row("Import bill a month", fBn(p.b, 1), "imp") +
+        row("Cover", fCov(p.cms) + " months", "cov"));
+    });
+    svg.addEventListener("mouseleave", function(){ hideTip(); line.style.display = "none"; });
+  }
+  var f = fig("fig-gap", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("gapNote").textContent = "Reserves as each bulletin states them; the bill is those reserves divided by the " +
+      "cover the same bulletin prints. From mid-July " + (+ST.trough_label.slice(0, 4) + 1) + " to mid-July " +
+      (+ST.end_label.slice(0, 4) + 1) + " the reserves rose " + fPct(D.rise.r_chg) + " and the bill " +
+      fPct(D.rise.b_chg) + ".";
+  } };
+})();
+
+/* ---- 4. remittances and imports, each fiscal year ------------------------- */
+
+var flows = (function(){
+  function build(w){
+    var narrow = w < NARROW;
+    var h = narrow ? 270 : 330;
+    var L = narrow ? 42 : 52, R = narrow ? 14 : 150, T = 26, B = 30;
+    var iw = w - L - R, ih = h - T - B;
+    var f0 = FL[0].fy, f1 = FL[FL.length - 1].fy;
+    var X = function(fy){ return L + (fy - f0) / (f1 - f0) * iw; };
+    var top = 0;
+    FL.forEach(function(f){ top = Math.max(top, f.rem, f.imp); });
+    top = Math.ceil(top / 500) * 500;
+    var Yv = function(v){ return T + ih - v / top * ih; };
+    var s = [svgOpen(w, h, "Remittance inflows and merchandise imports by fiscal year, rupees")];
+    ticks(0, top, 5).forEach(function(v){
+      s.push('<line class="gl" x1="' + L + '" y1="' + Yv(v).toFixed(1) + '" x2="' + (w - R) + '" y2="' + Yv(v).toFixed(1) + '"/>');
+      s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Yv(v) + 4).toFixed(1) + '" text-anchor="end">' + fInt(v) + '</text>');
+    });
+    s.push('<text class="axlab" x="' + L + '" y="' + (T - 12) + '">Rs billion a year</text>');
+    s.push('<line class="ax" x1="' + L + '" y1="' + (T + ih) + '" x2="' + (w - R) + '" y2="' + (T + ih) + '"/>');
+    FL.forEach(function(f){
+      if ((f.fy - f0) % (narrow ? 4 : 2) === 0 || f.fy === f1){
+        var lastTick = f.fy === f1 && X(f.fy) + 30 > w;
+        s.push('<text class="tk" x="' + (lastTick ? w - 2 : X(f.fy)).toFixed(1) + '" y="' + (T + ih + 17) +
+               '" text-anchor="' + (lastTick ? "end" : "middle") + '">' +
+               (narrow ? fyLabel(f.fy).slice(2) : fyLabel(f.fy)) + '</text>');
+      }
+    });
+    function line(key, cls){
+      var seg = [], segs = [];
+      FL.forEach(function(f){
+        if (seg.length && f.fy - seg[seg.length - 1].fy > 1){ segs.push(seg); seg = []; }
+        seg.push(f);
+      });
+      if (seg.length) segs.push(seg);
+      segs.forEach(function(sg){
+        s.push('<path class="ln ' + cls + '" d="' + sg.map(function(f, i){
+          return (i ? "L" : "M") + X(f.fy).toFixed(1) + "," + Yv(f[key]).toFixed(1);
+        }).join("") + '"/>');
+      });
+      FL.forEach(function(f){
+        s.push('<circle class="dot ' + cls + '" cx="' + X(f.fy).toFixed(1) + '" cy="' + Yv(f[key]).toFixed(1) + '" r="4"/>');
+      });
+    }
+    line("imp", "imp");
+    line("rem", "rem");
+    var e = FL[FL.length - 1];
+    if (!narrow){
+      var yr = Yv(e.rem), yi = Yv(e.imp);
+      if (Math.abs(yr - yi) < 16){ var mid = (yr + yi) / 2; yr = mid - 8; yi = mid + 8; }
+      s.push('<text class="dlab strong" x="' + (X(e.fy) + 10).toFixed(1) + '" y="' + (yr + 4).toFixed(1) + '">Remittances ' + fInt(e.rem) + '</text>');
+      s.push('<text class="dlab" x="' + (X(e.fy) + 10).toFixed(1) + '" y="' + (yi + 4).toFixed(1) + '">Imports ' + fInt(e.imp) + '</text>');
+    }
+    FL.forEach(function(f, i){
+      var x0 = i ? (X(FL[i - 1].fy) + X(f.fy)) / 2 : L;
+      var x1 = i < FL.length - 1 ? (X(f.fy) + X(FL[i + 1].fy)) / 2 : w - R;
+      s.push('<rect class="hit" data-i="' + i + '" x="' + x0.toFixed(1) + '" y="' + T + '" width="' + (x1 - x0).toFixed(1) + '" height="' + ih + '"/>');
+    });
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg");
+    if (!svg) return;
+    svg.addEventListener("mousemove", function(ev){
+      var t = ev.target;
+      if (!t || !t.getAttribute || t.getAttribute("data-i") === null){ hideTip(); return; }
+      var f = FL[+t.getAttribute("data-i")];
+      showTip(ev, "<b>" + f.label + "</b>" +
+        row("Remittance inflows", fBn(f.rem, 2), "rem") +
+        row("Merchandise imports", fBn(f.imp, 2), "imp") +
+        row("Remittances / imports", fPct(f.q)));
+    });
+    svg.addEventListener("mouseleave", hideTip);
+  }
+  var f = fig("fig-flows", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("flowsNote").textContent = "Annual issues only: " + fInt(M.flows_n) + " fiscal years from " +
+      ST.flows_first + " to " + ST.end_label + " state both. Remittances overtook merchandise imports in " +
+      ST.rem_over_label + ".";
+  } };
+})();
+
+/* ------------------------------------------------------------------ table */
+
+function buildTable(){
+  var body = el("tblBody");
+  if (!body) return;
+  var out = [], i;
+  var cell = function(v, dp){ return v === undefined || v === null ? "&ndash;" : (dp === 0 ? fInt(v) : v.toFixed(dp)); };
+  for (i = Y.length - 1; i >= 0; i--){
+    var y = Y[i];
+    if (y.r === undefined) continue;
+    out.push("<tr><td>" + (y.fy + 1) + "</td><td>" + cell(y.r, 2) + "</td><td>" + cell(y.u, 2) +
+      "</td><td>" + cell(y.x, 2) + "</td><td>" + cell(y.bms, 1) + "</td><td>" + cell(y.cms, 1) +
+      "</td><td>" + cell(y.cm, 1) + "</td><td>" + cell(y.imp, 2) + "</td><td>" + cell(y.rem, 2) +
+      '</td><td class="p">' + (y.rp === 1 ? "annual issue" : "a later issue") + "</td></tr>");
+  }
+  body.innerHTML = out.join("");
+}
+
+/* ------------------------------------------------------------------- wire */
+
+fillNumbers();
+buildTable();
+
+el("srcs").innerHTML = "Every figure computed from Nepal Rastra Bank&rsquo;s monthly bulletin, " +
+  "&ldquo;Current Macroeconomic and Financial Situation&rdquo;, read out of the PDFs themselves: " +
+  fInt(M.files) + " English issues, " + fInt(M.periods) + " months from " + esc(M.first_at) + " to " +
+  esc(M.last_at) + ", " + fInt(M.cover) + " with the cover stated. The bulletins were downloaded for " +
+  "<a href=\"https://aabeshkarmacharya.github.io/remittances/\">the remittance essay</a> and are also read by " +
+  "<a href=\"https://aabeshkarmacharya.github.io/spread/\">the interest-rate spread page</a> and " +
+  "<a href=\"https://aabeshkarmacharya.github.io/asar/\">the Asar page</a>; this page fetches nothing of its own. " +
+  "Imports are merchandise imports as the bulletins&rsquo; trade paragraphs state them; remittances are the bulletins&rsquo; " +
+  "remittance inflows. Parser, checks and figures are in <code>reserves/</code>. Built " + esc(M.retrieved) + ".";
+
+var t = null;
+window.addEventListener("resize", function(){
+  clearTimeout(t);
+  t = setTimeout(function(){ REDRAW.forEach(function(f){ f(); }); }, 120);
+});
+
+book.draw();
+cover.draw();
+split.draw();
+gap.draw();
+flows.draw();
+})();
+</script>
+</body>
+</html>

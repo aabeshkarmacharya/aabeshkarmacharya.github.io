@@ -1,0 +1,1424 @@
+<!doctype html>
+<html lang="en" data-look="patro" data-page="calendar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF8F0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1D1B17">
+<meta name="description" content="Seven Months in Thirteen Hundred">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%23D42A1F%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23FFFFFF%27%3EBS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>Seven Months in Thirteen Hundred</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Roboto+Condensed:wght@400;500;700&amp;display=swap">
+<style>
+/* An essay column with wide figures, in the house layout.  The colours do
+   three jobs.  The Surya Siddhanta's sun, the one the calendar turns out to
+   be printed by, takes the calendar's own red; the real sun, from JPL's
+   ephemeris, a blue; the March equinox an ochre.  What the tables print is
+   ink.  The three hues were run through the colour-blind validator against
+   both surfaces. */
+:root{
+  color-scheme: light;
+  --ground:#F2EEE4; --surface:#FFFDF7; --surface-2:#F7F3EA; --sunk:#E9E3D4;
+  --ink:#1B1A17; --ink-2:#4F4B43; --ink-3:#7A746A; --rule:#DED7C7; --rule-2:#B9B09E;
+  --ss:#C21F2B; --ss-wash:rgba(194,31,43,.10); --true:#2B5FC4; --eq:#A8730F;
+  --print:#1B1A17; --match:#9E9581; --okcell:#D6CEBC; --pale:#ECE6D8;
+  --accent:#C21F2B;
+  --shadow:0 1px 2px rgba(27,26,23,.05),0 10px 30px -16px rgba(27,26,23,.2);
+  --grid:rgba(27,26,23,.075);
+  --measure:65ch; --wide:1120px; --gutter:24px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#151411; --surface:#1C1B18; --surface-2:#23211D; --sunk:#0F0E0C;
+    --ink:#EEE9DE; --ink-2:#B3AC9F; --ink-3:#8C867B; --rule:#33302A; --rule-2:#4A463E;
+    --ss:#E8524F; --ss-wash:rgba(232,82,79,.12); --true:#5B8BE6; --eq:#B88A1E;
+    --print:#EEE9DE; --match:#6F685B; --okcell:#3A362F; --pale:#26241F;
+    --accent:#E8524F;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px -16px rgba(0,0,0,.72);
+    --grid:rgba(238,233,222,.08);
+  }
+}
+:root[data-theme="dark"][data-look-off]{
+  color-scheme: dark;
+  --ground:#151411; --surface:#1C1B18; --surface-2:#23211D; --sunk:#0F0E0C;
+  --ink:#EEE9DE; --ink-2:#B3AC9F; --ink-3:#8C867B; --rule:#33302A; --rule-2:#4A463E;
+  --ss:#E8524F; --ss-wash:rgba(232,82,79,.12); --true:#5B8BE6; --eq:#B88A1E;
+  --print:#EEE9DE; --match:#6F685B; --okcell:#3A362F; --pale:#26241F;
+  --accent:#E8524F;
+  --grid:rgba(238,233,222,.08);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--t-f-body);
+  font-weight:400; font-size:18.5px; line-height:1.66; -webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0; font-family:var(--t-f-display); text-wrap:balance; letter-spacing:-.012em}
+.mono,code{font-family:var(--t-f-label)}
+code{font-size:.88em; background:var(--surface-2); border:1px solid var(--rule);
+  border-radius:2px; padding:.08em .34em}
+.tnum{font-variant-numeric:tabular-nums}
+.wrap,.wide{margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+.wrap{max-width:calc(var(--measure) + 2 * var(--gutter))}
+.wide{max-width:calc(var(--wide) + 2 * var(--gutter))}
+section{padding-block:clamp(40px,6vw,74px)}
+section+section{border-top:1px solid var(--rule)}
+p{margin:0 0 1.1em}
+a{color:inherit; text-decoration:underline; text-decoration-color:var(--rule-2); text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+.eyebrow{font-family:var(--t-f-label); font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink-3); display:flex; align-items:center; gap:12px; margin-bottom:16px}
+.eyebrow::after{content:""; flex:1; height:1px; background:var(--rule)}
+h2{font-size:clamp(28px,4vw,40px); line-height:1.06; font-weight:700; margin-bottom:.48em}
+h3{font-size:21px; line-height:1.24; font-weight:600; margin:2em 0 .5em}
+.lede{font-size:20.5px; line-height:1.56; color:var(--ink-2)}
+.small{font-size:16px; color:var(--ink-2)}
+
+header.top{background:var(--sunk); border-bottom:1px solid var(--rule);
+  padding-block:clamp(44px,8vw,96px) clamp(36px,6vw,64px)}
+h1{font-size:clamp(40px,7.2vw,88px); line-height:.97; font-weight:800; max-width:13ch; margin-bottom:.3em}
+.sub{max-width:62ch; font-size:clamp(16px,1.7vw,19.5px); color:var(--ink-2); line-height:1.55}
+.kicker{font-family:var(--t-f-label); font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink-3); margin-bottom:22px}
+
+/* The header's month: a page of the wall calendar for the month the reader
+   is in, worked out from the payload in their browser. */
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(24px,4vw,56px); align-items:start}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.patro{background:var(--surface); border:1px solid var(--rule-2); max-width:560px}
+.patro-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:12px 14px 8px;
+  border-bottom:2px solid var(--ink)}
+.patro-head b{font-family:var(--t-f-display); font-size:24px; font-weight:700; letter-spacing:.01em}
+.patro-head span{font-family:var(--t-f-label); font-size:11.5px; color:var(--ink-3); text-align:right}
+.patro-days{display:grid; grid-template-columns:repeat(7,minmax(0,1fr))}
+.patro-days .wd{font-family:var(--t-f-label); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+  text-align:center; padding:5px 0; color:var(--ink-2); border-bottom:1px solid var(--rule)}
+.patro-days .wd.sat{color:var(--ss)}
+.pday{position:relative; min-height:clamp(42px,6.4vw,62px); border-right:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  padding:3px 5px 2px; display:flex; align-items:flex-end; justify-content:flex-start}
+.pday:nth-child(7n){border-right:0}
+.pday b{font-family:var(--t-f-display); font-weight:700; font-size:clamp(20px,3.2vw,30px); line-height:1; color:var(--ink)}
+.pday i{position:absolute; top:3px; right:5px; font-style:normal; font-family:var(--t-f-label);
+  font-size:10px; color:var(--ink-3)}
+.pday.sat b,.pday.fest b{color:var(--ss)}
+.pday.blank{background:var(--surface-2)}
+.pday.today{box-shadow:inset 0 0 0 2px var(--ss)}
+.patro-foot{font-family:var(--t-f-label); font-size:11px; color:var(--ink-3); padding:8px 14px 10px; line-height:1.5}
+
+figure{margin:0; background:var(--surface); border:1px solid var(--rule); border-radius:3px; box-shadow:var(--shadow); overflow:hidden}
+.fig-head{padding:20px 22px 0}
+.fig-title{font-family:var(--t-f-display); font-weight:600; font-size:17px; margin-bottom:4px}
+.fig-note{font-size:14px; color:var(--ink-2); line-height:1.45; max-width:80ch; margin:0}
+.fig-body{padding:14px 22px 20px}
+figcaption{padding:14px 22px 18px; border-top:1px solid var(--rule); font-size:13.5px; color:var(--ink-3);
+  line-height:1.5; background:var(--surface-2)}
+.figspace{margin-block:clamp(28px,3.6vw,46px)}
+svg{display:block; width:100%; height:auto; overflow:visible}
+.gl{stroke:var(--grid); stroke-width:1; fill:none}
+.ax{stroke:var(--rule-2); stroke-width:1; fill:none}
+.tk{font-family:var(--t-f-label); font-size:11px; fill:var(--ink-3); font-variant-numeric:tabular-nums}
+.axlab{font-family:var(--t-f-label); font-size:10.5px; fill:var(--ink-3); letter-spacing:.12em; text-transform:uppercase}
+.dlab{font-family:var(--t-f-label); font-size:11.5px; fill:var(--ink-2); font-variant-numeric:tabular-nums}
+.dlab.strong{fill:var(--ink); font-weight:500}
+.halo{paint-order:stroke; stroke:var(--surface); stroke-width:3.5px; stroke-linejoin:round}
+.ln{fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round}
+.ln.ss{stroke:var(--ss)} .ln.true{stroke:var(--true)} .ln.eq{stroke:var(--eq)} .ln.print{stroke:var(--print)}
+.ln.thin{stroke-width:1.4}
+.dot.ss{fill:var(--ss); stroke:var(--surface); stroke-width:2}
+.dot.true{fill:var(--true); stroke:var(--surface); stroke-width:2}
+.dot.print{fill:var(--print); stroke:var(--surface); stroke-width:2}
+.dot.match{fill:var(--match)}
+.dot.miss{fill:var(--ss); stroke:var(--surface); stroke-width:1.5}
+.dot.eq{fill:var(--eq); stroke:var(--surface); stroke-width:2}
+.bar.print{fill:var(--print); opacity:.3}
+.rule-v{stroke:var(--ink-3); stroke-width:1; stroke-dasharray:3 3}
+.band{fill:var(--ss-wash)}
+.hit{fill:transparent; stroke:none}
+.cell{shape-rendering:crispEdges}
+.cell.ok{fill:var(--okcell)} .cell.miss{fill:var(--ss)}
+.cell.disp{fill:var(--surface); stroke:var(--ss); stroke-width:1.2}
+.cell.fok{fill:var(--pale)} .cell.fsplit{fill:var(--true); opacity:.45} .cell.fnone{fill:var(--true)}
+.cell.sel{stroke:var(--ink); stroke-width:1.5}
+
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; font-family:var(--t-f-label);
+  font-size:11.5px; color:var(--ink-2); padding:0 22px 14px}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.legend i{width:16px; height:3px; border-radius:2px; flex:none; font-style:normal}
+.legend i.disc{width:11px; height:11px; border-radius:50%}
+.legend i.box{width:12px; height:12px; border-radius:1px}
+.legend i.ring{width:12px; height:12px; border-radius:1px; background:var(--surface); border:1.5px solid var(--ss)}
+
+.ctl{display:flex; flex-wrap:wrap; gap:9px 14px; align-items:center; padding:12px 22px; border-bottom:1px solid var(--rule);
+  background:var(--surface-2); font-family:var(--t-f-label); font-size:12px; color:var(--ink-2)}
+.chip{border:1px solid var(--rule-2); background:transparent; color:var(--ink-2); font:inherit; padding:5px 12px;
+  border-radius:3px; cursor:pointer; min-height:32px}
+.chip:hover{border-color:var(--ink-3)}
+select.yr{font:inherit; font-size:14px; padding:5px 8px; border:1px solid var(--rule-2); background:var(--surface);
+  color:var(--ink); border-radius:3px; min-height:32px}
+
+/* The year as a strip of twelve calendar leaves. */
+.strip{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px}
+@media (max-width:860px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){.strip{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}}
+.leaf{background:var(--surface); border:1px solid var(--rule-2); padding:8px 9px 9px; position:relative; min-width:0}
+.leaf h4{margin:0; font-family:var(--t-f-label); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-2); font-weight:500}
+.leaf .ad{position:absolute; top:8px; right:9px; font-family:var(--t-f-label); font-size:10px; color:var(--ink-3)}
+.leaf .big{display:block; font-family:var(--t-f-display); font-weight:700; font-size:clamp(34px,5vw,46px); line-height:1.05; margin-top:2px}
+.leaf .vs{font-family:var(--t-f-label); font-size:11px; line-height:1.55; color:var(--ink-2)}
+.leaf .vs b{font-weight:500}
+.leaf .vs .s{color:var(--ss)} .leaf .vs .j{color:var(--true)}
+.leaf .when{font-family:var(--t-f-label); font-size:10.5px; color:var(--ink-3); margin-top:4px; line-height:1.4}
+.leaf.miss{box-shadow:inset 0 0 0 2px var(--ss)}
+.leaf.disp{border-style:dashed; border-color:var(--ss)}
+.leaf.fut{background:var(--surface-2)}
+.leaf .flag{display:block; font-family:var(--t-f-label); font-size:10px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ss); margin-top:4px}
+.stripnote{font-size:15px; color:var(--ink-2); margin:14px 0 0}
+
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1px; background:var(--rule);
+  border:1px solid var(--rule); border-radius:3px; overflow:hidden; margin-block:30px}
+.stat{background:var(--surface); padding:16px 18px; min-width:0}
+.stat b{display:block; font-family:var(--t-f-body); font-weight:600; font-size:clamp(25px,3.1vw,33px);
+  line-height:1.05; margin-bottom:5px; letter-spacing:-.02em}
+.stat span{font-family:var(--t-f-label); font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); line-height:1.4; display:block}
+.stat.s b{color:var(--ss)} .stat.j b{color:var(--true)}
+.stat span span{display:inline; font:inherit; letter-spacing:inherit}
+
+#tip{position:fixed; z-index:40; pointer-events:none; opacity:0; transition:opacity .11s; background:var(--surface);
+  border:1px solid var(--rule-2); border-radius:3px; box-shadow:var(--shadow); padding:9px 12px; font-size:13px;
+  line-height:1.45; max-width:300px; color:var(--ink)}
+#tip.on{opacity:1}
+#tip b{font-family:var(--t-f-label); font-size:11px; letter-spacing:.1em; color:var(--ink-3); font-weight:400;
+  display:block; margin-bottom:3px}
+#tip .r{display:flex; justify-content:space-between; gap:18px; font-variant-numeric:tabular-nums}
+
+details{border:1px solid var(--rule); border-radius:3px; background:var(--surface); padding:0 18px; margin-block:26px}
+summary{cursor:pointer; padding:14px 0; font-family:var(--t-f-label); font-size:12px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-2)}
+.tablewrap{overflow-x:auto; padding-bottom:18px}
+table{border-collapse:collapse; font-size:14px; width:100%; min-width:600px}
+th,td{text-align:right; padding:6px 10px; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--t-f-label); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:400; white-space:nowrap}
+td.best{color:var(--ss); font-weight:600}
+td.l{text-align:left}
+
+.srcs{font-size:14px; color:var(--ink-3); line-height:1.6}
+footer{background:var(--sunk); border-top:1px solid var(--rule); padding-block:44px}
+.note{border-left:2px solid var(--rule-2); padding-left:16px; margin-block:1.5em; color:var(--ink-2); font-size:16.5px}
+ul.limits{padding-left:1.1em; margin:0 0 1.1em}
+ul.limits li{margin-bottom:.5em}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  :root{--gutter:16px}
+  .fig-head,.fig-body,.ctl,.legend,figcaption{padding-left:16px; padding-right:16px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important; transition-duration:.01ms !important}
+}
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#F2EDE1; --t-paper:#FBF8F0; --t-paper-2:#F3EEE2;
+  --t-ink:#1A1916; --t-ink-2:#45413A; --t-ink-3:#6B655B;
+  --t-line:#DCD4C3; --t-line-2:#A1977F; --t-grid:rgba(26,25,22,.075);
+  --t-accent:#C21F2B; --t-accent-2:#2B5FC4; --t-accent-ink:#FFF9EE;
+  --pt-red:#C21F2B; --pt-red-2:#9C1820; --pt-band:#C21F2B; --pt-band-ink:#FFF6E6;
+  --pt-tin:linear-gradient(180deg,#8D8A84 0%,#D9D6CF 38%,#9C9891 62%,#6D6A64 100%);
+  --pt-hole:#3B3833; --pt-wall:#E6DFCF;
+  --t-head-bg:#FBF8F0; --t-head-ink:#1A1916; --t-head-ink-2:#45413A;
+  --t-head-kick:#C21F2B; --t-head-rule:2px solid #1A1916; --t-hero-bg:#FBF8F0;
+  --t-foot-bg:#1F1D19; --t-foot-ink:rgba(251,248,240,.92); --t-foot-ink-2:rgba(251,248,240,.72);
+  --t-f-display:"Oswald","Arial Narrow",sans-serif;
+  --t-f-body:"Noto Serif",Georgia,serif; --t-f-label:"Roboto Condensed","Arial Narrow",sans-serif;
+  --t-f-num:"Oswald","Arial Narrow",sans-serif; --t-f-chart:"Roboto Condensed","Arial Narrow",sans-serif;
+  --t-body-size:18px; --t-body-lh:1.66;
+  --t-h1-size:clamp(42px,7vw,86px); --t-h1-weight:600; --t-h1-case:uppercase; --t-h1-track:.005em; --t-h1-lh:1.0;
+  --t-h2-size:clamp(28px,3.8vw,42px); --t-h2-weight:600; --t-h2-lh:1.08;
+  --t-label-size:12.5px; --t-label-track:.16em; --t-label-weight:700; --t-label-ink:#C21F2B;
+  --t-fig-border:1px solid #CFC6B2; --t-cap-rule:1px solid #DCD4C3; --t-tip-border:2px solid #1A1916;
+  --t-chip-on-bg:#1A1916; --t-chip-on-ink:#FBF8F0;
+
+  
+  --ss:#C21F2B; --ss-wash:rgba(194,31,43,.09); --true:#2B5FC4; --eq:#A8730F;
+  --print:#1A1916; --match:#9E9581; --okcell:#D6CEBC; --pale:#ECE6D8;
+}
+
+header.top{position:relative; border-top:52px solid var(--pt-band);
+  background:
+    repeating-linear-gradient(0deg, rgba(26,25,22,.018) 0 1px, transparent 1px 4px),
+    var(--t-head-bg)}
+header.top .look-art{display:block; position:absolute; left:0; right:0; top:-52px; height:16px;
+  background:var(--pt-tin); box-shadow:0 1px 0 rgba(0,0,0,.25)}
+header.top .look-art::after{content:""; position:absolute; left:50%; top:3px; width:18px; height:18px;
+  margin-left:-9px; border-radius:50%; background:var(--pt-hole);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.6), 0 0 0 2px #CFCBC3}
+header.top::before{content:"BIKRAM SAMBAT \00B7  NEPAL"; position:absolute; left:0; right:0; top:-26px; line-height:1;
+  text-align:center; font-family:var(--t-f-label); font-weight:700; font-size:13px; letter-spacing:.32em;
+  color:var(--pt-band-ink)}
+header.top h1{color:var(--t-ink)}
+header.top .kicker{letter-spacing:.18em}
+
+.patro{border:2px solid var(--t-ink); background:var(--t-paper)}
+.patro-head{background:var(--pt-red); border-bottom:0; padding:9px 14px 8px}
+.patro-head b{font-family:var(--t-f-display); font-weight:600; font-size:26px; text-transform:uppercase;
+  letter-spacing:.04em; color:var(--pt-band-ink)}
+.patro-head span{font-family:var(--t-f-label); color:var(--pt-band-ink); font-size:12px}
+.patro-days .wd{font-family:var(--t-f-label); font-weight:700; color:var(--t-ink); border-bottom:2px solid var(--t-ink)}
+.patro-days .wd.sat{color:var(--pt-red)}
+.pday{border-color:var(--t-line)}
+.pday b{font-family:var(--t-f-num); font-weight:500; font-size:clamp(22px,3.4vw,34px)}
+.pday i{font-family:var(--t-f-label); font-size:10.5px; color:var(--t-ink-3)}
+.pday.blank{background:repeating-linear-gradient(135deg, transparent 0 5px, rgba(26,25,22,.05) 5px 6px)}
+.pday.today{box-shadow:inset 0 0 0 3px var(--pt-red)}
+.patro-foot{font-family:var(--t-f-label); border-top:1px solid var(--t-line)}
+
+section .eyebrow{color:var(--pt-red)}
+.eyebrow::after{background:linear-gradient(90deg,var(--pt-red) 0 44px,var(--t-line) 44px)}
+h2{color:var(--t-ink)}
+figure{border:1px solid #CFC6B2; border-top:3px solid var(--t-ink)}
+.fig-title{font-family:var(--t-f-label); font-weight:700; font-size:15px; letter-spacing:.08em; text-transform:uppercase}
+figcaption{font-family:var(--t-f-label); font-size:13.5px}
+.stats{border:2px solid var(--t-ink); background:var(--t-line)}
+.stat b{font-family:var(--t-f-num); font-weight:600; color:var(--t-ink)}
+.stat.s b{color:var(--pt-red)} .stat.j b{color:var(--true)}
+thead th{color:var(--t-ink); font-weight:700; border-bottom:2px solid var(--t-ink)}
+td.best{color:var(--pt-red)}
+.chip{border-color:var(--t-line-2); font-family:var(--t-f-label)}
+select.yr{font-family:var(--t-f-label)}
+.note{border-left:3px solid var(--pt-red)}
+ul.limits li::marker{color:var(--pt-red)}
+
+.leaf{border:1px solid #CFC6B2; border-top:4px solid var(--t-ink); background:var(--t-paper)}
+.leaf h4{font-family:var(--t-f-label); font-weight:700; color:var(--t-ink)}
+.leaf .big{font-family:var(--t-f-num); font-weight:500}
+.leaf .vs,.leaf .when,.leaf .ad,.leaf .flag{font-family:var(--t-f-label)}
+.leaf.miss{border-top-color:var(--pt-red)}
+.leaf.fut{background:var(--t-paper-2)}
+footer a{color:#FFF6E6}
+
+@media(max-width:760px){
+  header.top{border-top-width:44px}
+  header.top .look-art{top:-44px}
+  header.top::before{top:-21px; font-size:11px; letter-spacing:.2em}
+}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#141311; --t-paper:#1D1B17; --t-paper-2:#24221D;
+  --t-ink:#EEE8DB; --t-ink-2:#C9C2B4; --t-ink-3:#A39B8C;
+  --t-line:#38342D; --t-line-2:#7D7464; --t-grid:rgba(238,232,219,.08);
+  --t-accent:#EE6662; --t-accent-2:#7CA2EE; --t-accent-ink:#141311;
+  --pt-red:#EE6662; --pt-red-2:#F4948F; --pt-band:#8F1A20; --pt-band-ink:#FFF0E0;
+  --pt-tin:linear-gradient(180deg,#3A3936 0%,#6B6964 38%,#45433F 62%,#2A2926 100%);
+  --pt-hole:#050505; --pt-wall:#0E0D0B;
+  --t-head-bg:#1D1B17; --t-head-ink:#EEE8DB; --t-head-ink-2:#C9C2B4;
+  --t-head-kick:#EE6662; --t-head-rule:2px solid #EEE8DB; --t-hero-bg:#1D1B17;
+  --t-foot-bg:#0B0A09; --t-foot-ink:rgba(238,232,219,.9); --t-foot-ink-2:rgba(238,232,219,.7);
+  --t-label-ink:#EE6662;
+  --t-fig-border:1px solid #3F3A32; --t-cap-rule:1px solid #38342D; --t-tip-border:2px solid #EEE8DB;
+  --t-chip-on-bg:#EEE8DB; --t-chip-on-ink:#141311;
+  --ss:#E8524F; --ss-wash:rgba(232,82,79,.12); --true:#5B8BE6; --eq:#B88A1E;
+  --print:#EEE8DB; --match:#6F685B; --okcell:#3A362F; --pale:#26241F;
+}
+figure,.leaf{border-color:#3F3A32}
+.patro-head b,.patro-head span{color:#FFF0E0}
+.patro-head{background:#8F1A20}
+header.top .look-art::after{box-shadow:inset 0 2px 3px rgba(0,0,0,.8), 0 0 0 2px #55534E}
+}
+
+</style>
+</head>
+<body>
+<script>window.CAL_DATA={"meta":{"sources":[{"name":"nepali-datetime","registry":"PyPI","version":"1.0.8.5","published":"2026-05-07","repo":"https://github.com/amitgaru/nepali-datetime","file":"nepali_datetime/data/calendar_bs.csv","first":1975,"last":2100,"anchor_bs":1975,"anchor_ad":"1918-04-13","future_ok":140,"future_n":204,"future_sure":62,"future_close":2,"future_years":"2084\u20132100"},{"name":"py-nepali","registry":"PyPI (as nepali)","version":"1.2.0","published":"2026-02-02","repo":"https://github.com/opensource-nepal/py-nepali","file":"nepali/date_converter.py","first":2000,"last":2099,"anchor_bs":2000,"anchor_ad":"1943-04-14","future_ok":192,"future_n":193,"future_sure":0,"future_close":1,"future_years":"2084\u20132099"},{"name":"bikram-sambat","registry":"npm","version":"1.8.1","published":"2026-06-09","repo":"https://github.com/medic/bikram-sambat","file":"package/src/index.js","first":1970,"last":2090,"anchor_bs":1970,"anchor_ad":"1913-04-13","future_ok":54,"future_n":85,"future_sure":30,"future_close":1,"future_years":"2084\u20132090"},{"name":"nepali-date-converter","registry":"npm","version":"3.4.0","published":"2025-04-06","repo":"https://github.com/subeshb1/Nepali-Date","file":"package/dist/lib/date-config.js","first":2000,"last":2090,"anchor_bs":2000,"anchor_ad":"1943-04-14","future_ok":69,"future_n":85,"future_sure":15,"future_close":1,"future_years":"2084\u20132090"},{"name":"nepali-date","registry":"npm","version":"0.1.3","published":"2018-07-08","repo":"https://github.com/sharingapples/nepali-date","file":"package/cjs/config.js","first":2000,"last":2088,"anchor_bs":2000,"anchor_ad":"1943-04-14","future_ok":36,"future_n":61,"future_sure":24,"future_close":1,"future_years":"2084\u20132088"}],"months":["Baisakh","Jestha","Asar","Shrawan","Bhadra","Ashwin","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra"],"signs":["Mesha","Vrishabha","Mithuna","Karka","Simha","Kanya","Tula","Vrishchika","Dhanu","Makara","Kumbha","Meena"],"lahiri":{"true_t0":23.250182777777777,"t0_jd":2435553.5,"dpsi_t0_arcsec":16.777905560023385,"mean_t0":23.245522248455547,"mean_j2000":23.857089810521046},"known":[{"bs":"1 Baisakh 2080","ad":"2023-04-14","what":"New Year 2080","n":5,"ad_text":"14 April 2023"},{"bs":"1 Baisakh 2081","ad":"2024-04-13","what":"New Year 2081","n":5,"ad_text":"13 April 2024"},{"bs":"1 Baisakh 2082","ad":"2025-04-14","what":"New Year 2082","n":5,"ad_text":"14 April 2025"},{"bs":"1 Baisakh 2083","ad":"2026-04-14","what":"New Year 2083","n":5,"ad_text":"14 April 2026"},{"bs":"15 Jestha 2065","ad":"2008-05-28","what":"the republic declared, 15 Jestha 2065","n":5,"ad_text":"28 May 2008"},{"bs":"12 Baisakh 2072","ad":"2015-04-25","what":"the Gorkha earthquake, 12 Baisakh 2072","n":5,"ad_text":"25 April 2015"},{"bs":"3 Ashwin 2072","ad":"2015-09-20","what":"the constitution promulgated, 3 Ashwin 2072","n":5,"ad_text":"20 September 2015"}]},"stats":{"n_past":1353,"n_disputed":15,"n_disputed_sun":15,"n_ok":1346,"n_miss":7,"pct":99.5,"max_miss_min":21.0,"first":1970,"now":2083,"last":2100,"n_far":1300,"near30":53,"near30_miss":7,"near10":18,"near10_miss":3,"jpl_best":1112,"jpl_best_rule":"tamil","jpl_best_pct":82.2,"jpl_best_hour":18.17,"jpl_best_hour_n":1101,"ss_best_hour":24.0,"ss_mid":1292,"ss_mid_miss":61,"ss_mid_miss_4":25,"ss_mid_miss_10":32,"ss_mid_miss_other":4,"ss_orissa":1024,"ss_tamil":1015,"proj_n":10,"proj_sun":10,"proj_old":0,"fut_n":204,"fut_all":138,"fut_none":2,"fut_none_sure":2,"fut_split":64,"eq_ss":525,"eq_lah":286,"rate_ss":61.5,"rate_sid":72.1,"rate_ss_season":60.4,"rate_sid_season":70.6,"tab_rate":63,"ss_year":365.258756,"sid_year":365.256363,"kepler_corr":1.0,"n_split_past":15,"n_split_future":64,"meeus_max_min":13.7,"ss_jpl_med_h":5.7,"ss_jpl_lo_h":-3.9,"ss_jpl_hi_h":16.7,"shift_best":-2,"n_disp_pre2000":4,"kep_close":0.013,"ss_jpl_lo_neg":3.9,"shift_p10_loss":9,"shift_m10_loss":3,"disp_old":5,"disp_clear_mg":69.2,"disp_close_n":4,"disp_close_max":9.8,"fut_pyn_ok":192,"fut_pyn_n":193,"fut_pyn_mg":0.8,"fut_other_lo":16,"fut_other_hi":64,"meeus_best":1111,"lahiri_j2000":"23\u00b051\u203225.5\u2033","ss_longer_min":3.45,"pat4_night":23,"pat10_night":31,"near30_mid":44,"near30_rise":4,"near30_set":5,"tab_lo":57,"tab_hi":71,"h1_n":680,"h1_plain":29,"h1_sol":29,"h2_n":673,"h2_ok":667,"h2_jpl":562,"half":2026,"jpl_best_clock":"18:10","lahiri_mean_shift":6.8},"years":[{"y":1970,"s":2419871,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[376.7,281.7,-553.4,60.8,-381.6,-353.8,282.5,129.3,-603.8,249.5,498.4,240.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[377,282,887,375,1058,1086,283,129,836,1294,498,241],"nt":1},{"y":1971,"s":2420236,"L":[31,31,32,31,32,30,30,29,30,29,30,30],"sun":[31,31,32,31,32,30,30,29,30,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-690.7,654.3,-180.8,433.6,-9.0,18.8,655.2,501.9,-231.2,622.3,-569.0,613.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[749,654,1259,747,1431,19,655,502,1209,227,871,613],"nt":1},{"y":1972,"s":2420601,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-318.1,-413.1,191.8,-634.3,363.6,391.4,-412.2,-565.5,141.5,-445.7,-196.4,-454.3],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1122,1027,192,1120,364,391,1028,874,141,599,1244,986],"nt":1},{"y":1973,"s":2420967,"L":[30,32,31,32,31,30,30,30,29,30,29,31],"sun":[30,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[54.6,-40.5,564.4,-261.5,-703.8,-676.0,-39.6,-192.9,514.1,-72.9,176.2,-81.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[55,1400,564,52,736,764,1400,1247,514,972,176,1358],"nt":1},{"y":1974,"s":2421332,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[427.2,332.1,-503.0,111.2,-331.2,-303.4,333.0,179.7,-553.3,299.9,548.8,291.0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[427,332,937,425,1109,1137,333,180,887,1345,549,291],"nt":1},{"y":1975,"s":2421697,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-640.2,704.7,-130.4,483.9,41.4,69.2,705.6,552.3,-180.7,672.7,-518.6,663.6],"sp":[0,0,0,0,0,1,0,0,0,0,0,0],"t":[800,705,1310,798,41,69,706,552,1259,277,921,664],"nt":2},{"y":1976,"s":2422062,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,32,31,31,31,31,30,30,29,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-267.6,-362.7,242.2,-583.8,414.0,441.9,-361.8,-515.1,191.9,-395.3,-157.2,-415.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1172,1077,242,1170,414,442,1078,925,192,639,1283,1025],"nt":2},{"y":1977,"s":2422428,"L":[30,32,31,32,31,30,30,30,29,30,29,31],"sun":[30,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[93.7,-1.3,603.6,-211.1,-664.7,-636.8,-0.5,-153.7,553.2,-22.5,215.4,-42.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[94,1439,604,92,775,803,0,1286,553,1011,215,1398],"nt":2},{"y":1978,"s":2422793,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[466.3,371.3,-463.8,161.6,-292.1,-264.2,372.2,218.9,-514.1,350.3,588.0,330.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[466,371,976,464,1148,1176,372,219,926,1384,588,330],"nt":2},{"y":1979,"s":2423158,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-601.1,-696.1,-91.2,534.4,80.6,108.4,-695.2,591.5,-141.5,-717.6,-479.4,702.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[839,744,1349,837,81,108,745,591,1298,316,961,703],"nt":2},{"y":1980,"s":2423523,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,32,31,31,31,31,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-228.5,-323.5,281.4,-533.4,453.2,481.0,-322.6,-475.9,231.1,-344.8,-106.8,-364.6],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1212,1116,281,1209,453,481,1117,964,231,689,1333,1075],"nt":2},{"y":1981,"s":2423889,"L":[31,31,31,32,31,31,29,30,30,29,30,30],"sun":[31,31,31,32,31,31,29,30,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[144.2,49.1,654.0,-160.7,-614.2,-586.4,50.0,-103.3,603.7,28.0,265.8,8.0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[144,49,654,142,826,854,50,1337,604,1062,266,8],"nt":2},{"y":1982,"s":2424254,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[516.8,421.7,-413.4,212.0,-241.6,-213.8,422.6,269.3,-463.7,400.8,638.4,380.6],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[517,422,1027,515,1198,1226,423,269,976,1434,638,381],"nt":2},{"y":1983,"s":2424619,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-550.6,-645.7,-40.8,584.7,131.0,158.9,-644.8,641.9,-91.1,-667.2,-429.0,-686.8],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[889,794,1399,887,131,159,795,642,1349,367,1011,753],"nt":2},{"y":1984,"s":2424984,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[30,32,31,31,31,31,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-178.0,-273.1,331.8,-483.0,503.6,531.5,-272.2,-425.5,281.5,-294.4,-56.4,-314.2],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1262,1167,332,1260,504,531,1168,1015,282,740,1384,1126],"nt":2},{"y":1985,"s":2425350,"L":[31,31,31,32,31,31,29,30,30,29,30,30],"sun":[31,31,31,32,31,31,29,30,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[194.6,99.5,704.4,-110.3,-563.8,-535.9,100.4,-52.8,654.1,78.4,316.3,58.4],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[195,100,704,192,876,904,100,1387,654,1112,316,58],"nt":2},{"y":1986,"s":2425715,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[567.2,472.1,-362.9,262.4,-191.2,-163.3,473.0,319.8,-413.3,451.2,688.9,431.0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[567,472,1077,565,1249,1277,473,320,1027,45,689,431],"nt":2},{"y":1987,"s":2426080,"L":[31,32,31,32,31,30,30,29,30,29,30,30],"sun":[31,32,31,32,31,30,30,29,30,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-500.2,-595.2,9.7,635.2,181.4,209.3,-594.4,692.4,-40.6,-616.8,-378.5,-636.4],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[940,845,10,938,181,209,846,692,1399,417,1061,804],"nt":2},{"y":1988,"s":2426445,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[30,32,31,31,31,31,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-127.6,-222.6,382.3,-432.6,554.0,581.9,-221.7,-375.0,332.0,-244.0,-5.9,-263.8],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1312,1217,382,1310,554,582,1218,1065,332,790,1434,1176],"nt":2},{"y":1989,"s":2426811,"L":[31,31,31,32,31,31,29,30,30,29,30,30],"sun":[31,31,31,32,31,31,29,30,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[245.0,150.0,-685.1,-59.9,-513.4,-485.5,150.9,-2.4,704.6,128.8,366.7,108.8],"sp":[0,0,0,0,0,0,0,1,0,0,0,0],"t":[245,150,755,243,927,955,151,1438,705,1163,367,109],"nt":2},{"y":1990,"s":2427176,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[617.6,522.6,-312.5,312.9,-140.8,-112.9,523.5,370.2,-362.8,501.6,-700.7,481.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[618,523,1127,615,1299,1327,523,370,1077,95,739,481],"nt":2},{"y":1991,"s":2427541,"L":[31,32,31,32,31,30,30,30,29,29,30,30],"sun":[31,32,31,32,31,30,30,30,29,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-449.8,-544.8,60.1,685.5,231.9,259.7,-543.9,-697.2,9.8,-566.4,-328.1,-585.9],"sp":[0,0,0,0,0,0,0,0,1,0,0,0],"t":[990,895,60,988,232,260,896,743,10,468,1112,854],"nt":2},{"y":1992,"s":2427906,"L":[31,32,31,32,31,30,30,30,29,30,29,31],"sun":[31,32,31,32,31,30,30,30,29,30,29,31],"jpl":[30,32,31,32,31,30,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-77.1,-172.2,432.7,-382.2,604.5,632.3,-171.3,-324.6,382.4,-193.5,44.5,-213.3],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1363,1268,433,1361,604,632,1269,1115,382,840,45,1227],"nt":2},{"y":1993,"s":2428272,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,31,32,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,1,0,0,0,0,0,0,0,0],"mg":[295.5,200.4,-634.7,-9.5,-462.9,-435.1,201.3,48.0,-685.0,179.3,417.1,159.3],"sp":[0,0,0,1,0,0,0,0,0,0,0,0],"t":[295,200,805,293,977,1005,201,48,755,1213,417,159],"nt":2},{"y":1994,"s":2428637,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[668.1,573.0,-262.1,363.2,-90.3,-62.4,573.9,420.7,-312.4,552.1,-650.3,531.9],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[668,573,1178,666,1350,1378,574,421,1128,146,790,532],"nt":2},{"y":1995,"s":2429002,"L":[31,32,31,32,31,30,30,30,29,29,30,30],"sun":[31,32,31,32,31,30,30,30,29,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-399.3,-494.4,110.5,-704.5,282.3,310.2,-493.5,-646.7,60.2,-515.9,-277.6,-535.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1041,946,111,1038,282,310,947,793,60,518,1162,905],"nt":2},{"y":1996,"s":2429367,"L":[31,32,31,32,31,30,30,30,29,30,29,31],"sun":[31,32,31,32,31,30,30,30,29,30,29,31],"jpl":[30,32,31,32,31,30,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-26.7,-121.8,483.1,-331.8,654.9,682.8,-120.9,-274.1,432.9,-143.1,95.0,-162.9],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1413,1318,483,1411,655,683,1319,1166,433,891,95,1277],"nt":2},{"y":1997,"s":2429733,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[345.9,250.8,-584.3,40.9,-412.5,-384.6,251.7,98.5,-634.5,229.7,467.6,209.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[346,251,856,344,1028,1055,252,98,805,1263,468,210],"nt":2},{"y":1998,"s":2430098,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[718.5,623.4,-211.7,413.6,-39.9,-12.0,624.3,471.1,-261.9,602.5,-599.8,582.3],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[719,623,1228,716,1400,1428,624,471,1178,196,840,582],"nt":2},{"y":1999,"s":2430463,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-348.9,-444.0,161.0,-654.2,332.7,360.6,-443.0,-596.3,110.7,-465.5,-227.2,-485.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1091,996,161,1089,333,361,997,844,111,569,1213,955],"nt":2},{"y":2000,"s":2430829,"L":[30,32,31,32,31,30,30,30,29,30,29,31],"sun":[30,32,31,32,31,30,30,30,29,30,29,31],"jpl":[30,32,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[23.7,-71.3,533.6,-281.4,705.3,-706.8,-70.4,-223.7,483.3,-92.7,145.4,-112.4],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[24,1369,534,22,705,733,1370,1216,483,941,145,1328],"nt":5},{"y":2001,"s":2431194,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[396.3,301.3,-533.8,91.3,-362.1,-334.2,302.2,148.9,-584.1,280.1,518.0,260.2],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[396,301,906,394,1078,1106,302,149,856,1314,518,260],"nt":5},{"y":2002,"s":2431559,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-671.1,673.9,-161.2,464.0,10.5,38.4,674.8,521.5,-211.5,652.9,-549.4,632.8],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[769,674,1279,767,11,38,675,522,1229,247,891,633],"nt":5},{"y":2003,"s":2431924,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-298.4,-393.5,211.4,-603.7,383.1,411.0,-392.6,-545.9,161.1,-415.1,-176.8,-434.6],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1142,1046,211,1139,383,411,1047,894,161,619,1263,1005],"nt":5},{"y":2004,"s":2432290,"L":[30,32,31,32,31,30,30,30,29,30,29,31],"sun":[30,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[74.2,-20.9,584.0,-231.0,-684.2,-656.4,-20.0,-173.2,533.7,-42.3,195.9,-62.0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[74,1419,584,72,756,784,1420,1267,534,992,196,1378],"nt":5},{"y":2005,"s":2432655,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[446.8,351.7,-483.4,141.7,-311.6,-283.8,352.6,199.4,-533.7,330.5,568.5,310.6],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[447,352,957,445,1128,1156,353,199,906,1364,568,311],"nt":5},{"y":2006,"s":2433020,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-620.6,-715.7,-110.8,514.5,61.0,88.9,-714.8,572.0,-161.0,703.4,-498.9,683.2],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[819,724,1329,817,61,89,725,572,1279,297,941,683],"nt":5},{"y":2007,"s":2433385,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-248.0,-343.1,261.8,-553.3,433.6,461.5,-342.2,-495.4,211.6,-364.6,-126.3,-384.2],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1192,1097,262,1190,434,461,1098,945,212,670,1314,1056],"nt":5},{"y":2008,"s":2433751,"L":[31,31,31,32,31,31,29,30,30,29,29,31],"sun":[31,31,31,32,31,31,29,30,30,29,29,31],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[124.6,29.5,634.4,-180.6,-633.8,-605.9,30.4,-122.8,584.2,8.2,246.3,-11.6],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[125,30,634,122,806,834,30,1317,584,1042,246,1428],"nt":5},{"y":2009,"s":2434116,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[497.2,402.1,-433.0,192.1,-261.2,-233.3,403.1,249.8,-483.2,381.0,618.9,361.0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[497,402,1007,495,1179,1207,403,250,957,1415,619,361],"nt":5},{"y":2010,"s":2434481,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-570.2,-665.3,-60.4,564.8,111.4,139.3,-664.3,622.4,-110.6,-687.0,-448.5,-706.4],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[870,775,1380,868,111,139,776,622,1329,347,992,734],"nt":5},{"y":2011,"s":2434846,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-197.6,-292.7,312.2,-502.9,484.0,511.9,-291.7,-445.0,262.0,-314.2,-75.9,-333.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1242,1147,312,1240,484,512,1148,995,262,720,1364,1106],"nt":5},{"y":2012,"s":2435212,"L":[31,31,31,32,31,31,29,30,30,29,30,30],"sun":[31,31,31,32,31,31,29,30,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[175.0,80.0,684.8,-130.2,-583.4,-555.5,80.9,-72.4,634.6,58.6,296.7,38.9],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[175,80,685,173,857,885,81,1368,635,1093,297,39],"nt":5},{"y":2013,"s":2435577,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[547.6,452.6,-382.5,242.5,-210.8,-182.9,453.5,300.3,-432.8,431.4,669.3,411.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[548,453,1057,545,1229,1257,453,300,1007,25,669,411],"nt":5},{"y":2014,"s":2435942,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-519.7,-614.8,-9.9,615.3,161.8,189.7,-613.9,672.9,-60.2,-636.6,-398.0,-655.9],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[920,825,1430,918,162,190,826,673,1380,398,1042,784],"nt":5},{"y":2015,"s":2436307,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-147.1,-242.2,362.7,-452.5,534.4,562.3,-241.3,-394.5,312.5,-263.8,-25.4,-283.3],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1293,1198,363,1291,534,562,1199,1045,312,770,1415,1157],"nt":5},{"y":2016,"s":2436673,"L":[31,31,31,32,31,31,29,30,30,29,30,30],"sun":[31,31,31,32,31,31,29,30,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[225.5,130.4,-704.7,-79.8,-532.9,-505.1,131.3,-21.9,685.1,109.0,347.2,89.3],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[225,130,735,223,907,935,131,1418,685,1143,347,89],"nt":5},{"y":2017,"s":2437038,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[598.1,503.0,-332.1,292.9,-160.3,-132.4,503.9,350.7,-382.3,481.8,719.8,461.9],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[598,503,1108,596,1280,1308,504,351,1058,76,720,462],"nt":5},{"y":2018,"s":2437403,"L":[31,32,31,32,31,30,30,29,30,29,30,30],"sun":[31,32,31,32,31,30,30,29,30,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-469.3,-564.4,40.5,665.6,212.3,240.2,-563.5,-716.7,-9.7,-586.1,-347.6,-605.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[971,876,40,968,212,240,877,723,1430,448,1092,835],"nt":5},{"y":2019,"s":2437768,"L":[31,32,31,32,31,30,30,30,29,30,29,31],"sun":[31,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,32,31,31,31,31,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-96.7,-191.8,413.1,-402.1,584.9,612.8,-190.8,-344.1,362.9,-213.3,25.0,-232.9],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1343,1248,413,1341,585,613,1249,1096,363,821,25,1207],"nt":5},{"y":2020,"s":2438134,"L":[31,31,31,32,31,31,30,29,30,29,30,30],"sun":[31,31,31,32,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[275.9,180.8,-654.3,-29.4,-482.5,-454.6,181.8,28.5,-704.5,159.5,397.6,139.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[276,181,786,274,957,985,182,29,736,1194,398,140],"nt":5},{"y":2021,"s":2438499,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[648.5,553.4,-281.7,343.3,-109.9,-82.0,554.4,401.1,-331.9,532.3,-669.8,512.4],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[649,553,1158,646,1330,1358,554,401,1108,126,770,512],"nt":5},{"y":2022,"s":2438864,"L":[31,32,31,32,31,30,30,30,29,29,30,30],"sun":[31,32,31,32,31,30,30,30,29,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-418.9,-514.0,90.9,716.1,262.7,290.6,-513.0,-666.3,40.7,-535.7,-297.2,-555.0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1021,926,91,1019,263,291,927,774,41,499,1143,885],"nt":5},{"y":2023,"s":2439229,"L":[31,32,31,32,31,30,30,30,29,30,29,31],"sun":[31,32,31,32,31,30,30,30,29,30,29,31],"jpl":[30,32,31,31,31,31,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-46.3,-141.4,463.5,-351.7,635.3,663.2,-140.4,-293.6,413.3,-162.9,75.5,-182.4],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1394,1299,464,1391,635,663,1300,1146,413,871,75,1258],"nt":5},{"y":2024,"s":2439595,"L":[31,31,31,32,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,-1,0,0,0,0,0,0,0,0],"mg":[326.3,231.3,-603.9,21.0,-432.1,-404.2,232.2,79.0,-654.0,209.9,448.1,190.2],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[326,231,836,324,1008,1036,232,79,786,1244,448,190],"nt":5},{"y":2025,"s":2439960,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[699.0,603.9,-231.3,393.8,-59.5,-31.6,604.8,451.6,-281.4,582.7,-619.3,562.8],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[699,604,1209,697,1381,1408,605,452,1159,177,821,563],"nt":5},{"y":2026,"s":2440325,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,31,32,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-368.4,-463.5,141.4,-674.0,313.1,341.0,-462.6,-615.8,91.2,-485.3,-246.7,-504.6],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1072,976,141,1069,313,341,977,824,91,549,1193,935],"nt":5},{"y":2027,"s":2440691,"L":[30,32,31,32,31,30,30,30,29,30,29,31],"sun":[30,32,31,32,31,30,30,30,29,30,29,31],"jpl":[30,32,31,31,31,31,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[4.2,-90.9,514.0,-301.3,685.7,713.6,-90.0,-243.2,463.8,-112.5,125.9,-132.0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[4,1349,514,2,686,714,1350,1197,464,922,126,1308],"nt":5},{"y":2028,"s":2441056,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[376.8,281.7,-553.4,71.4,-381.7,-353.7,282.6,129.4,-603.6,260.3,498.5,240.6],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[377,282,887,375,1058,1086,283,129,836,1294,499,241],"nt":5},{"y":2029,"s":2441421,"L":[31,31,32,31,32,30,30,29,30,29,30,30],"sun":[31,31,32,31,32,30,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-690.6,654.3,-180.8,444.1,-9.0,18.9,655.2,502.0,-231.0,633.1,-568.9,613.2],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[749,654,1259,747,1431,19,655,502,1209,227,871,613],"nt":5},{"y":2030,"s":2441786,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,31,32,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-318.0,-413.1,191.8,-623.6,363.6,391.5,-412.1,-565.4,141.6,-434.8,-196.3,-454.2],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1122,1027,192,1120,364,391,1028,875,142,600,1244,986],"nt":5},{"y":2031,"s":2442152,"L":[30,32,31,32,31,30,30,30,29,30,29,31],"sun":[30,32,31,32,31,30,30,30,29,30,29,31],"jpl":[30,32,31,32,31,30,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[54.6,-40.5,564.4,-250.9,-703.8,-675.9,-39.5,-192.8,514.2,-62.0,176.3,-81.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[55,1400,564,52,736,764,1400,1247,514,972,176,1358],"nt":5},{"y":2032,"s":2442517,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[427.2,332.1,-503.0,121.8,-331.2,-303.3,333.1,179.9,-553.2,310.8,549.0,291.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[427,332,937,425,1109,1137,333,180,887,1345,549,291],"nt":5},{"y":2033,"s":2442882,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,31,32,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-640.2,704.7,-130.4,494.5,41.4,69.3,705.7,552.5,-180.5,683.6,-518.4,663.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[800,705,1310,798,41,69,706,552,1259,277,922,664],"nt":5},{"y":2034,"s":2443247,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,31,32,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-267.6,-362.7,242.2,-573.3,414.0,441.9,-361.7,-514.9,192.1,-384.4,-145.8,-403.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1172,1077,242,1170,414,442,1078,925,192,650,1294,1036],"nt":5},{"y":2035,"s":2443613,"L":[30,32,31,32,31,31,29,30,30,29,29,31],"sun":[31,31,31,32,31,31,29,30,29,30,29,31],"jpl":[30,32,31,32,31,30,30,30,29,30,29,31],"d":[0,-1,0,0,0,0,0,0,0,1,0,0],"mg":[105.0,9.9,614.8,-200.5,-653.4,-625.5,10.9,-142.3,564.7,-11.6,226.8,-31.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[105,10,615,103,787,815,11,1298,565,1023,227,1409],"nt":5},{"y":2036,"s":2443978,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[477.7,382.6,-452.6,172.2,-280.8,-252.9,383.5,230.3,-502.7,361.2,599.4,341.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[478,383,987,475,1159,1187,384,230,937,1395,599,342],"nt":5},{"y":2037,"s":2444343,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,31,32,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-589.7,-684.8,-80.0,545.0,91.8,119.7,-683.9,602.9,-130.1,-706.8,-468.0,714.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[850,755,1360,848,92,120,756,603,1310,328,972,714],"nt":5},{"y":2038,"s":2444708,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-217.1,-312.2,292.6,-522.8,464.4,492.3,-311.3,-464.5,242.5,-334.0,-95.4,-353.3],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1223,1128,293,1221,464,492,1129,976,243,701,1345,1087],"nt":5},{"y":2039,"s":2445074,"L":[31,31,31,32,31,31,29,30,30,29,30,30],"sun":[31,31,31,32,31,31,29,30,30,29,30,30],"jpl":[30,32,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[155.5,60.4,665.3,-150.1,-603.0,-575.1,61.3,-91.9,615.1,38.8,277.2,19.3],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[155,60,665,153,837,865,61,1348,615,1073,277,19],"nt":5},{"y":2040,"s":2445439,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[528.1,433.0,-402.1,222.6,-230.4,-202.4,434.0,280.7,-452.3,411.6,649.8,391.9],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[528,433,1038,526,1210,1238,434,281,988,6,650,392],"nt":5},{"y":2041,"s":2445804,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-539.3,-634.4,-29.5,595.4,142.3,170.2,-633.4,653.3,-79.7,-656.4,-417.6,-675.4],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[901,806,1410,898,142,170,807,653,1360,378,1022,765],"nt":5},{"y":2042,"s":2446169,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-166.7,-261.8,343.1,-472.4,514.9,542.8,-260.8,-414.0,293.0,-283.6,-29.9,-287.8],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1273,1178,343,1271,515,543,1179,1026,293,766,1410,1152],"nt":5},{"y":2043,"s":2446535,"L":[31,31,31,32,31,31,29,30,30,29,30,30],"sun":[31,31,31,32,31,31,29,30,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[220.9,125.8,-709.3,-99.7,-537.5,-509.6,126.8,-26.4,680.6,89.3,342.7,84.8],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[221,126,731,219,902,930,127,1414,681,1139,343,85],"nt":5},{"y":2044,"s":2446900,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[593.5,498.4,-336.7,273.0,-164.9,-137.0,499.4,346.2,-386.8,462.1,715.3,457.4],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[594,498,1103,591,1275,1303,499,346,1053,71,715,457],"nt":5},{"y":2045,"s":2447265,"L":[31,32,31,32,31,30,30,29,30,29,30,30],"sun":[31,32,31,32,31,30,30,29,30,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-473.9,-569.0,35.9,645.7,207.7,235.6,-568.0,718.8,-14.2,-605.9,-352.1,-610.0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[966,871,36,964,208,236,872,719,1426,444,1088,830],"nt":5},{"y":2046,"s":2447630,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,-1,0],"mg":[-101.3,-196.4,408.5,-422.0,580.3,608.2,-195.4,-348.6,358.4,-233.1,20.5,-237.4],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1339,1244,409,1336,580,608,1245,1091,358,816,20,1203],"nt":5},{"y":2047,"s":2447996,"L":[31,31,31,32,31,31,30,29,30,29,30,30],"sun":[31,31,31,32,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[271.4,176.2,-658.9,-49.3,-487.1,-459.2,177.2,24.0,-709.0,139.7,393.1,135.2],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[271,176,781,269,953,981,177,24,731,1189,393,135],"nt":5},{"y":2048,"s":2448361,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[644.0,548.9,-286.3,323.4,-114.5,-86.6,549.8,396.6,-336.4,512.5,-674.3,507.8],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[644,549,1154,642,1326,1353,550,397,1104,122,766,508],"nt":5},{"y":2049,"s":2448726,"L":[31,32,31,32,31,30,30,30,29,29,30,30],"sun":[31,32,31,32,31,30,30,30,29,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-423.4,-518.5,86.3,696.2,258.1,286.0,-517.6,-670.8,36.2,-555.5,-301.7,-559.6],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1017,921,86,1014,258,286,922,769,36,494,1138,880],"nt":5},{"y":2050,"s":2449091,"L":[31,32,31,32,31,30,30,30,29,30,29,31],"sun":[31,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-50.8,-145.9,458.9,-371.6,630.7,658.6,-144.9,-298.2,408.8,-182.7,70.9,-187.0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1389,1294,459,1387,631,659,1295,1142,409,867,71,1253],"nt":5},{"y":2051,"s":2449457,"L":[31,31,31,32,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,-1,0,0,0,0,0,0,0,0],"mg":[321.8,226.7,-608.5,1.1,-436.7,-408.7,227.7,74.5,-658.5,190.1,443.6,185.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[322,227,832,320,1003,1031,228,74,781,1239,444,186],"nt":5},{"y":2052,"s":2449822,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[694.4,599.3,-235.8,373.8,-64.1,-36.1,600.3,447.1,-285.9,562.9,-623.8,558.3],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[694,599,1204,692,1376,1404,600,447,1154,172,816,558],"nt":5},{"y":2053,"s":2450187,"L":[31,32,31,32,31,30,30,30,29,29,30,30],"sun":[31,32,31,32,31,30,30,30,29,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-373.0,-468.1,136.8,-694.0,308.5,336.5,-467.1,-620.3,86.7,-505.1,-251.2,-509.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1067,972,137,1065,309,336,973,820,87,545,1189,931],"nt":5},{"y":2054,"s":2450552,"L":[31,32,31,32,31,30,30,30,29,30,29,31],"sun":[31,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,32,31,31,31,31,30,30,29,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-0.4,-95.5,509.4,-321.2,681.2,709.1,-94.5,-247.7,459.3,-132.3,121.4,-136.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[0,1344,509,1437,681,709,1345,1192,459,917,121,1303],"nt":5},{"y":2055,"s":2450918,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[372.2,277.1,-558.0,51.5,-386.2,-358.3,278.1,124.9,-608.1,240.6,494.0,236.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[372,277,882,370,1054,1082,278,125,832,1290,494,236],"nt":5},{"y":2056,"s":2451283,"L":[31,31,32,31,32,30,30,29,30,29,30,30],"sun":[31,31,32,31,32,30,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-695.2,649.7,-185.4,424.2,-13.6,14.3,650.7,497.5,-235.5,613.3,-573.4,608.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[745,650,1255,743,1426,14,651,498,1205,223,867,609],"nt":5},{"y":2057,"s":2451648,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-322.6,-417.7,187.2,-643.5,359.0,386.9,-416.7,-569.9,137.1,-454.6,-200.8,-458.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1117,1022,187,1115,359,387,1023,870,137,595,1239,981],"nt":5},{"y":2058,"s":2452014,"L":[30,32,31,32,31,30,30,30,29,30,29,31],"sun":[30,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,32,31,31,31,31,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[50.1,-45.1,559.8,-270.8,-708.4,-680.5,-44.1,-197.3,509.7,-81.8,171.8,-86.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[50,1395,560,48,732,760,1396,1243,510,968,172,1354],"nt":5},{"y":2059,"s":2452379,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[422.7,327.5,-507.6,101.9,-335.8,-307.9,328.5,175.3,-557.7,291.0,544.4,286.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[423,328,932,420,1104,1132,329,175,882,1340,544,287],"nt":5},{"y":2060,"s":2452744,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-644.7,700.1,-135.0,474.6,36.8,64.7,701.2,547.9,-185.0,663.8,-523.0,659.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[795,700,1305,793,37,65,701,548,1255,273,917,659],"nt":5},{"y":2061,"s":2453109,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,31,32,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-272.1,-367.2,237.6,-593.1,409.4,437.3,-366.2,-519.4,187.6,-404.2,-150.3,-408.2],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1168,1073,238,1166,409,437,1074,921,188,646,1290,1032],"nt":5},{"y":2062,"s":2453475,"L":[30,32,31,32,31,31,29,30,29,30,29,31],"sun":[31,31,31,32,31,31,29,30,29,30,29,31],"jpl":[30,32,31,31,31,31,30,30,29,30,29,31],"d":[0,-1,0,0,0,0,0,0,0,0,0,0],"mg":[100.5,5.4,610.2,-220.4,-658.0,-630.0,6.4,-146.8,560.2,-31.4,222.3,-35.6],"sp":[0,1,0,0,0,0,0,0,0,0,0,0],"t":[100,5,610,98,782,810,6,1293,560,1018,222,1404],"nt":5},{"y":2063,"s":2453840,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[473.1,378.0,-457.2,152.3,-285.4,-257.4,379.0,225.8,-507.2,341.4,594.9,337.0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[473,378,983,471,1155,1183,379,226,933,1391,595,337],"nt":5},{"y":2064,"s":2454205,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-594.3,-689.4,-84.6,525.0,87.2,115.2,-688.4,598.4,-134.6,714.2,-472.5,709.6],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[846,751,1355,843,87,115,752,598,1305,323,967,710],"nt":5},{"y":2065,"s":2454570,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,31,32,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-221.7,-316.8,288.0,-542.7,459.8,487.8,-315.8,-469.0,238.0,-353.8,-99.9,-357.8],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1218,1123,288,1216,460,488,1124,971,238,696,1340,1082],"nt":5},{"y":2066,"s":2454936,"L":[31,31,31,32,31,31,29,30,30,29,29,31],"sun":[31,31,31,32,31,31,29,30,30,29,30,30],"jpl":[30,32,31,31,31,31,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,-1],"mg":[150.9,55.8,660.7,-170.0,-607.5,-579.6,56.8,-96.4,610.6,19.0,272.7,14.8],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[151,56,661,149,832,860,57,1344,611,1069,273,15],"nt":5},{"y":2067,"s":2455301,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[523.5,428.4,-406.7,202.7,-234.9,-207.0,429.4,276.2,-456.8,391.8,645.3,387.4],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[524,428,1033,521,1205,1233,429,276,983,1,645,387],"nt":5},{"y":2068,"s":2455666,"L":[31,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,31,32,31,31,29,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-543.9,-639.0,-34.1,575.4,137.7,165.6,-638.0,648.8,-84.2,-676.2,-422.1,-680.0],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[896,801,1406,894,138,166,802,649,1356,374,1018,760],"nt":5},{"y":2069,"s":2456031,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,31,32,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-171.2,-266.4,338.5,-492.3,510.3,538.2,-265.4,-418.6,288.5,-303.4,-49.5,-307.4],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1269,1174,338,1266,510,538,1175,1021,288,746,1391,1133],"nt":5},{"y":2070,"s":2456397,"L":[31,31,31,32,31,31,29,30,30,29,30,30],"sun":[31,31,31,32,31,31,29,30,30,29,30,30],"jpl":[30,32,31,32,31,30,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[201.4,106.2,711.1,-119.6,-557.1,-529.2,107.2,-45.9,661.1,69.4,323.2,65.2],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[201,106,711,199,883,911,107,1394,661,1119,323,65],"nt":5},{"y":2071,"s":2456762,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[574.0,478.8,-356.3,253.1,-184.5,-156.6,479.9,326.7,-406.3,442.3,695.8,437.9],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[574,479,1084,572,1255,1283,480,327,1034,52,696,438],"nt":5},{"y":2072,"s":2457127,"L":[31,32,31,32,31,30,30,29,30,29,30,30],"sun":[31,32,31,32,31,30,30,29,30,29,30,30],"jpl":[31,31,31,32,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-493.4,-588.6,16.3,625.8,188.1,216.0,-587.5,699.3,-33.7,-625.8,-371.6,-629.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[947,851,16,944,188,216,852,699,1406,424,1068,810],"nt":5},{"y":2073,"s":2457492,"L":[31,32,31,32,31,30,30,30,29,29,30,31],"sun":[31,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,31,32,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,-1,0],"mg":[-120.8,-215.9,388.9,-441.9,560.7,588.6,-214.9,-368.1,338.9,-252.9,1.0,-256.9],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1319,1224,389,1317,561,589,1225,1072,339,797,1,1183],"nt":5},{"y":2074,"s":2457858,"L":[31,31,31,32,31,31,30,29,30,29,30,30],"sun":[31,31,31,32,31,31,30,29,30,29,30,30],"jpl":[30,32,31,32,31,30,30,30,29,30,29,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[251.8,156.7,-678.5,-69.2,-506.7,-478.7,157.7,4.5,711.5,119.9,373.6,115.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[252,157,762,249,933,961,158,4,712,1170,374,116],"nt":5},{"y":2075,"s":2458223,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[624.4,529.3,-305.9,303.5,-134.1,-106.1,530.3,377.1,-355.9,492.7,-693.8,488.3],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[624,529,1134,622,1306,1334,530,377,1084,102,746,488],"nt":5},{"y":2076,"s":2458588,"L":[31,32,31,32,31,30,30,30,29,29,30,30],"sun":[31,32,31,32,31,30,30,30,29,29,30,30],"jpl":[31,31,31,32,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-443.0,-538.1,66.7,676.2,238.5,266.5,-537.1,-690.3,16.7,-575.3,-321.2,-579.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[997,902,67,995,239,266,903,750,17,475,1119,861],"nt":5},{"y":2077,"s":2458953,"L":[31,32,31,32,31,30,30,30,29,30,29,31],"sun":[31,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-70.4,-165.5,439.3,-391.5,611.1,639.1,-164.5,-317.7,389.3,-202.5,51.4,-206.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1370,1274,439,1367,611,639,1276,1122,389,847,51,1234],"nt":5},{"y":2078,"s":2459319,"L":[31,31,31,32,31,31,30,29,30,29,30,30],"sun":[31,31,31,32,31,31,30,29,30,29,30,30],"jpl":[30,32,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[302.2,207.1,-628.1,-18.8,-456.3,-428.3,208.1,54.9,-678.0,170.3,424.0,166.1],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[302,207,812,300,984,1012,208,55,762,1220,424,166],"nt":5},{"y":2079,"s":2459684,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[674.8,579.7,-255.4,353.9,-83.6,-55.7,580.7,427.5,-305.4,543.1,-643.4,538.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[675,580,1185,673,1356,1384,581,428,1135,153,797,539],"nt":5},{"y":2080,"s":2460049,"L":[31,32,31,32,31,30,30,30,29,29,30,30],"sun":[31,32,31,32,31,30,30,30,29,29,30,30],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-392.5,-487.7,117.2,-713.9,289.0,316.9,-486.7,-639.8,67.2,-524.9,-270.7,-528.7],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1047,952,117,1045,289,317,953,800,67,525,1169,911],"nt":5},{"y":2081,"s":2460414,"L":[31,32,31,32,31,30,30,30,29,30,29,31],"sun":[31,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-19.9,-115.1,489.8,-341.1,661.6,689.5,-114.0,-267.2,439.8,-152.1,101.9,-156.0],"sp":[0,0,1,0,0,0,0,0,0,0,0,1],"t":[1420,1325,490,1418,662,690,1326,1173,440,898,102,1284],"nt":5},{"y":2082,"s":2460780,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[352.7,257.5,-577.6,31.6,-405.8,-377.9,258.6,105.4,-627.6,220.7,474.5,216.6],"sp":[0,1,0,1,0,0,1,1,0,1,0,0],"t":[353,258,862,350,1034,1062,259,105,812,1270,474,217],"nt":5},{"y":2083,"s":2461145,"L":[31,31,32,31,31,31,30,29,30,29,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,0,0,0,0,0],"mg":[-714.7,630.1,-205.0,404.3,-33.2,-5.3,631.2,478.0,-255.0,593.5,-592.9,589.2],"sp":[0,0,0,0,0,0,1,1,0,1,0,0],"t":[725,630,1235,723,1407,1435,631,478,1185,203,847,589],"nt":5},{"y":2084,"s":2461510,"L":[31,31,32,31,31,30,30,30,29,30,30,30],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[0,0,-1,0,-1,-1,-1,-1,-1,-1,0,0],"mg":[-342.1,-437.3,167.6,-663.5,339.4,367.3,-436.2,-589.4,117.6,-474.4,-220.3,-478.2],"sp":[0,0,1,0,1,1,1,1,1,1,0,0],"t":[1098,1003,168,1096,339,367,1004,851,118,576,1220,962],"nt":5},{"y":2085,"s":2461875,"L":[31,32,31,32,30,31,30,30,29,30,30,30],"sun":[30,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[-1,0,0,0,0,-1,0,0,0,0,0,1],"mg":[30.5,-64.6,540.2,-290.7,712.0,-700.0,-63.6,-216.8,490.2,-101.7,152.3,-105.6],"sp":[1,0,0,0,0,1,0,0,0,0,0,1],"t":[30,1375,540,28,712,740,1376,1223,490,948,152,1334],"nt":5},{"y":2086,"s":2462241,"L":[30,32,31,32,31,30,30,30,29,30,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,-1,0,-1,0,0,-1,-1,0,-1,0,0],"mg":[403.1,308.0,-527.2,82.0,-355.4,-327.4,309.0,155.8,-577.2,271.1,524.9,267.0],"sp":[0,1,0,1,0,0,1,1,0,1,0,0],"t":[403,308,913,401,1085,1113,309,156,863,1321,525,267],"nt":5},{"y":2087,"s":2462606,"L":[31,31,32,31,31,31,30,30,29,30,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,-1,-1,0,0,1,0,1,1],"mg":[-664.3,680.6,-154.6,454.7,17.2,45.2,681.6,528.4,-204.5,644.0,-542.5,639.6],"sp":[0,0,0,0,1,1,0,0,1,0,1,1],"t":[776,681,1285,773,17,45,682,528,1235,253,898,640],"nt":5},{"y":2088,"s":2462972,"L":[30,31,32,32,30,31,30,30,29,30,30,30],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[1,0,-1,0,0,-1,0,0,0,0,1,1],"mg":[-291.7,-386.8,218.0,-613.1,389.8,417.8,-385.8,-539.0,168.1,-424.0,-169.9,-427.8],"sp":[1,0,1,0,0,1,0,0,0,0,1,1],"t":[1148,1053,218,1146,390,418,1054,901,168,626,1270,1012],"nt":5},{"y":2089,"s":2463337,"L":[30,32,31,32,31,30,30,30,29,30,30,30],"sun":[30,32,31,32,31,30,30,30,29,30,29,31],"jpl":[31,32,31,31,31,31,30,29,30,29,30,31],"d":[0,0,0,0,0,0,0,0,0,0,0,1],"mg":[80.9,-14.2,590.6,-240.3,-677.6,-649.6,-13.2,-166.3,540.7,-51.2,202.8,-55.2],"sp":[0,0,0,0,0,0,0,0,0,0,0,1],"t":[81,1426,591,79,762,790,1427,1274,541,999,203,1385],"nt":5},{"y":2090,"s":2463702,"L":[30,32,31,32,31,30,30,30,29,30,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,-1,0,-1,0,0,-1,-1,0,-1,0,0],"mg":[453.5,358.4,-476.8,132.4,-305.0,-277.0,359.4,206.3,-526.7,321.6,575.4,317.4],"sp":[0,1,0,1,0,0,1,1,0,1,0,0],"t":[454,358,963,451,1135,1163,359,206,913,1371,575,317],"nt":4},{"y":2091,"s":2464067,"L":[31,31,32,31,31,31,30,30,29,30,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,-1,-1,0,0,1,0,1,1],"mg":[-613.8,-709.0,-104.2,505.1,67.7,95.6,-707.9,578.9,-154.1,694.4,-492.0,690.1],"sp":[0,0,0,0,1,1,0,0,1,0,1,1],"t":[826,731,1336,824,68,96,732,579,1286,304,948,690],"nt":4},{"y":2092,"s":2464433,"L":[30,31,32,32,31,30,30,30,29,30,30,30],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[1,0,-1,0,0,0,0,0,0,0,1,1],"mg":[-241.2,-336.4,268.5,-562.7,440.3,468.2,-335.3,-488.5,218.5,-373.6,-119.4,-377.3],"sp":[1,0,1,0,0,0,0,0,0,0,1,1],"t":[1199,1104,268,1196,440,468,1105,951,219,677,1321,1063],"nt":2},{"y":2093,"s":2464798,"L":[30,32,31,32,31,30,30,30,29,30,30,30],"sun":[31,31,31,32,31,31,29,30,29,30,29,31],"jpl":[31,32,31,31,31,31,30,30,29,30,29,31],"d":[0,-1,0,0,0,0,-1,0,0,0,0,1],"mg":[131.4,36.2,641.1,-189.9,-627.1,-599.2,37.3,-115.9,591.1,-0.8,253.2,-4.7],"sp":[0,1,0,0,0,0,1,0,0,1,0,1],"t":[131,36,641,129,813,841,37,1324,591,1049,253,1435],"nt":2},{"y":2094,"s":2465163,"L":[31,31,32,31,31,30,30,30,29,30,30,30],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,29,30,30,30],"d":[0,0,0,0,0,0,-1,-1,0,-1,0,0],"mg":[504.0,408.8,-426.3,182.8,-254.5,-226.6,409.9,256.7,-476.3,372.0,625.8,367.9],"sp":[0,0,0,0,0,0,1,1,0,1,0,0],"t":[504,409,1014,502,1185,1213,410,257,964,1422,626,368],"nt":2},{"y":2095,"s":2465528,"L":[31,31,32,31,31,31,30,29,30,30,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,-1,-1,0,0,0,0,1,1],"mg":[-563.4,-658.6,-53.7,555.5,118.1,146.0,-657.5,629.3,-103.7,-695.9,-441.6,-699.5],"sp":[0,0,0,0,1,1,0,0,0,0,1,1],"t":[877,781,1386,874,118,146,782,629,1336,354,998,740],"nt":2},{"y":2096,"s":2465894,"L":[30,31,32,32,31,30,30,29,30,29,30,30],"sun":[31,32,31,32,31,30,30,30,29,29,30,31],"jpl":[31,31,32,31,31,31,30,29,30,29,30,30],"d":[1,0,-1,0,0,0,0,0,-1,0,0,0],"mg":[-190.8,-286.0,318.9,-512.2,490.7,518.7,-284.9,-438.1,269.0,-323.2,-69.0,-326.9],"sp":[1,0,1,0,0,0,0,0,1,0,0,0],"t":[1249,1154,319,1247,491,519,1155,1002,269,727,1371,1113],"nt":2},{"y":2097,"s":2466258,"L":[31,32,31,32,31,30,30,30,29,30,30,30],"sun":[31,31,31,32,31,31,29,30,30,29,30,30],"jpl":[31,32,31,31,31,31,30,30,29,30,29,31],"d":[-1,-1,0,0,0,0,-1,0,0,-1,0,0],"mg":[181.8,86.7,691.5,-139.5,-576.7,-548.7,87.7,-65.5,641.6,49.6,303.6,45.7],"sp":[1,1,0,0,0,0,1,0,0,1,0,0],"t":[182,87,691,179,863,891,88,1375,642,1100,304,46],"nt":2},{"y":2098,"s":2466624,"L":[31,31,32,31,31,31,29,30,29,30,29,31],"sun":[31,31,32,31,31,31,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,0,0,0,-1,0,-1,0,-1],"mg":[554.4,459.3,-375.9,233.2,-204.1,-176.1,460.3,307.1,-425.8,422.5,676.2,418.3],"sp":[0,0,0,0,0,0,0,1,0,1,0,1],"t":[554,459,1064,552,1236,1264,460,307,1014,32,676,418],"nt":2},{"y":2099,"s":2466989,"L":[31,31,32,31,31,31,30,29,29,30,30,30],"sun":[31,31,32,32,31,30,30,29,30,29,30,30],"jpl":[31,31,31,32,31,30,30,30,30,29,30,30],"d":[0,0,0,0,-1,-1,0,0,0,-1,0,0],"mg":[-513.0,-608.1,-3.3,605.9,168.5,196.5,-607.1,679.8,-53.2,-645.6,-391.1,-649.1],"sp":[0,0,0,0,1,1,0,0,0,1,0,0],"t":[927,832,1437,925,169,196,833,680,1387,405,1049,791],"nt":2},{"y":2100,"s":2467354,"L":[31,32,31,32,30,31,30,29,30,29,30,30],"sun":[31,32,31,32,31,30,30,30,29,29,30,null],"jpl":[31,31,32,31,31,31,30,29,30,29,30,null],"d":[0,0,0,0,0,-1,0,0,-1,0,0,0],"mg":[-140.4,-235.5,369.3,-461.9,541.1,569.1,-234.5,-387.6,319.4,-272.7,-18.5,-276.5],"sp":[0,0,0,0,0,0,0,0,0,0,0,0],"t":[1300,1204,369,1297,541,569,1206,1052,319,777,1421,1164],"nt":2}],"misses":[{"y":2024,"m":4,"month":"Shrawan","table":"1967-07-16","sun":"1967-07-17","d":-1,"mg":21.0,"split":false,"agree":[]},{"y":2035,"m":2,"month":"Jestha","table":"1978-05-14","sun":"1978-05-15","d":-1,"mg":9.9,"split":false,"agree":[]},{"y":2035,"m":10,"month":"Magh","table":"1979-01-15","sun":"1979-01-14","d":1,"mg":-11.6,"split":false,"agree":[]},{"y":2046,"m":11,"month":"Falgun","table":"1990-02-12","sun":"1990-02-13","d":-1,"mg":20.5,"split":false,"agree":[]},{"y":2051,"m":4,"month":"Shrawan","table":"1994-07-16","sun":"1994-07-17","d":-1,"mg":1.1,"split":false,"agree":[]},{"y":2066,"m":12,"month":"Chaitra","table":"2010-03-14","sun":"2010-03-15","d":-1,"mg":14.8,"split":false,"agree":[]},{"y":2073,"m":11,"month":"Falgun","table":"2017-02-12","sun":"2017-02-13","d":-1,"mg":1.0,"split":false,"agree":[]}],"disputed":[{"y":1975,"m":6,"month":"Ashwin","mg":69.2,"sun":"1918-09-17","sides":{"1918-09-17":["nepali-datetime"],"1918-09-16":["bikram-sambat"]},"with_sun":["nepali-datetime"]},{"y":1989,"m":8,"month":"Mangsir","mg":-2.4,"sun":"1932-11-15","sides":{"1932-11-15":["nepali-datetime"],"1932-11-16":["bikram-sambat"]},"with_sun":["nepali-datetime"]},{"y":1991,"m":9,"month":"Poush","mg":9.8,"sun":"1934-12-16","sides":{"1934-12-16":["nepali-datetime"],"1934-12-15":["bikram-sambat"]},"with_sun":["nepali-datetime"]},{"y":1993,"m":4,"month":"Shrawan","mg":-9.5,"sun":"1936-07-15","sides":{"1936-07-16":["nepali-datetime"],"1936-07-15":["bikram-sambat"]},"with_sun":["bikram-sambat"]},{"y":2062,"m":2,"month":"Jestha","mg":5.4,"sun":"2005-05-15","sides":{"2005-05-14":["bikram-sambat","nepali-date","nepali-date-converter","py-nepali"],"2005-05-15":["nepali-datetime"]},"with_sun":["nepali-datetime"]},{"y":2081,"m":3,"month":"Asar","mg":489.8,"sun":"2024-06-15","sides":{"2024-06-15":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"],"2024-06-14":["nepali-date"]},"with_sun":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"]},{"y":2081,"m":12,"month":"Chaitra","mg":-156.0,"sun":"2025-03-14","sides":{"2025-03-14":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"],"2025-03-15":["nepali-date"]},"with_sun":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"]},{"y":2082,"m":2,"month":"Jestha","mg":257.5,"sun":"2025-05-15","sides":{"2025-05-15":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"],"2025-05-14":["nepali-date"]},"with_sun":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"]},{"y":2082,"m":4,"month":"Shrawan","mg":31.6,"sun":"2025-07-17","sides":{"2025-07-17":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"],"2025-07-16":["nepali-date"]},"with_sun":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"]},{"y":2082,"m":7,"month":"Kartik","mg":258.6,"sun":"2025-10-18","sides":{"2025-10-18":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"],"2025-10-17":["nepali-date"]},"with_sun":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"]},{"y":2082,"m":8,"month":"Mangsir","mg":105.4,"sun":"2025-11-17","sides":{"2025-11-17":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"],"2025-11-16":["nepali-date"]},"with_sun":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"]},{"y":2082,"m":10,"month":"Magh","mg":220.7,"sun":"2026-01-15","sides":{"2026-01-15":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"],"2026-01-14":["nepali-date"]},"with_sun":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"]},{"y":2083,"m":7,"month":"Kartik","mg":631.2,"sun":"2026-10-18","sides":{"2026-10-18":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"],"2026-10-17":["nepali-date"]},"with_sun":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"]},{"y":2083,"m":8,"month":"Mangsir","mg":478.0,"sun":"2026-11-17","sides":{"2026-11-17":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"],"2026-11-16":["nepali-date"]},"with_sun":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"]},{"y":2083,"m":10,"month":"Magh","mg":593.5,"sun":"2027-01-15","sides":{"2027-01-15":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"],"2027-01-14":["nepali-date"]},"with_sun":["bikram-sambat","nepali-date-converter","nepali-datetime","py-nepali"]}],"kepler":[{"m":1,"n":114,"mean":30.921,"counts":[0,9,105,0],"true":30.872,"ss":30.934,"au":1.00712,"rule":-0.013},{"m":2,"n":112,"mean":31.429,"counts":[0,0,64,48],"true":31.277,"ss":31.42,"au":1.01378,"rule":0.009},{"m":3,"n":113,"mean":31.434,"counts":[0,0,64,49],"true":31.454,"ss":31.644,"au":1.01668,"rule":-0.21},{"m":4,"n":112,"mean":31.696,"counts":[0,0,34,78],"true":31.35,"ss":31.475,"au":1.01498,"rule":0.221},{"m":5,"n":114,"mean":31.026,"counts":[0,0,111,3],"true":30.996,"ss":31.019,"au":1.00916,"rule":0.007},{"m":6,"n":113,"mean":30.451,"counts":[0,62,51,0],"true":30.496,"ss":30.442,"au":1.0009,"rule":0.009},{"m":7,"n":112,"mean":29.893,"counts":[12,100,0,0],"true":29.989,"ss":29.894,"au":0.99246,"rule":-0.001},{"m":8,"n":111,"mean":29.486,"counts":[57,54,0,0],"true":29.608,"ss":29.491,"au":0.98605,"rule":-0.005},{"m":9,"n":113,"mean":29.619,"counts":[43,70,0,0],"true":29.446,"ss":29.318,"au":0.98332,"rule":0.301},{"m":10,"n":112,"mean":29.143,"counts":[96,16,0,0],"true":29.541,"ss":29.447,"au":0.98492,"rule":-0.304},{"m":11,"n":114,"mean":29.833,"counts":[19,95,0,0],"true":29.871,"ss":29.821,"au":0.99048,"rule":0.012},{"m":12,"n":113,"mean":30.345,"counts":[0,74,39,0],"true":30.356,"ss":30.353,"au":0.99858,"rule":-0.008}],"shift":[[-60,1305],[-58,1307],[-56,1308],[-54,1312],[-52,1312],[-50,1315],[-48,1318],[-46,1318],[-44,1319],[-42,1319],[-40,1324],[-38,1327],[-36,1329],[-34,1330],[-32,1330],[-30,1331],[-28,1333],[-26,1334],[-24,1336],[-22,1337],[-20,1335],[-18,1339],[-16,1341],[-14,1341],[-12,1341],[-10,1343],[-8,1344],[-6,1346],[-4,1348],[-2,1348],[0,1346],[2,1343],[4,1343],[6,1341],[8,1341],[10,1337],[12,1337],[14,1335],[16,1334],[18,1334],[20,1331],[22,1329],[24,1328],[26,1327],[28,1325],[30,1322],[32,1319],[34,1317],[36,1315],[38,1314],[40,1311],[42,1307],[44,1305],[46,1302],[48,1301],[50,1299],[52,1298],[54,1297],[56,1296],[58,1295],[60,1293]],"grid":{"ss":{"nepal":1346,"midnight":1292,"bengal":32,"orissa":1024,"dawn":327,"tamil":1015,"malayali":742,"noon":671},"jpl":{"nepal":1024,"midnight":1016,"bengal":321,"orissa":723,"dawn":630,"tamil":1112,"malayali":1011,"noon":972},"jpl_mean":{"nepal":1028,"midnight":1023,"bengal":314,"orissa":726,"dawn":627,"tamil":1112,"malayali":1005,"noon":960},"meeus":{"nepal":1022,"midnight":1015,"bengal":322,"orissa":719,"dawn":634,"tamil":1111,"malayali":1013,"noon":972}},"future":[{"y":2084,"m":3,"sun":2461573,"mg":167.6,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2084,"m":5,"sun":2461636,"mg":339.4,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2084,"m":6,"sun":2461667,"mg":367.3,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2084,"m":7,"sun":2461697,"mg":-436.2,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2084,"m":8,"sun":2461727,"mg":-589.4,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2084,"m":9,"sun":2461757,"mg":117.6,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2084,"m":10,"sun":2461786,"mg":-474.4,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2085,"m":1,"sun":2461876,"mg":30.5,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2085,"m":6,"sun":2462032,"mg":-700.0,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2085,"m":12,"sun":2462210,"mg":-105.6,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2086,"m":2,"sun":2462272,"mg":308.0,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2086,"m":4,"sun":2462335,"mg":82.0,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2086,"m":7,"sun":2462428,"mg":309.0,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2086,"m":8,"sun":2462458,"mg":155.8,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2086,"m":10,"sun":2462517,"mg":271.1,"agree":["nepali-date-converter","py-nepali"],"n_tables":5,"split":true},{"y":2087,"m":5,"sun":2462732,"mg":17.2,"agree":["py-nepali"],"n_tables":5,"split":true},{"y":2087,"m":6,"sun":2462763,"mg":45.2,"agree":["py-nepali"],"n_tables":5,"split":true},{"y":2087,"m":9,"sun":2462852,"mg":-204.5,"agree":["nepali-datetime","py-nepali"],"n_tables":5,"split":true},{"y":2087,"m":11,"sun":2462911,"mg":-542.5,"agree":["py-nepali"],"n_tables":5,"split":true},{"y":2087,"m":12,"sun":2462941,"mg":639.6,"agree":["py-nepali"],"n_tables":5,"split":true},{"y":2088,"m":1,"sun":2462971,"mg":-291.7,"agree":["py-nepali"],"n_tables":5,"split":true},{"y":2088,"m":3,"sun":2463034,"mg":218.0,"agree":["py-nepali"],"n_tables":5,"split":true},{"y":2088,"m":6,"sun":2463128,"mg":417.8,"agree":["py-nepali"],"n_tables":5,"split":true},{"y":2088,"m":11,"sun":2463276,"mg":-169.9,"agree":["py-nepali"],"n_tables":5,"split":true},{"y":2088,"m":12,"sun":2463306,"mg":-427.8,"agree":["py-nepali"],"n_tables":5,"split":true},{"y":2089,"m":12,"sun":2463671,"mg":-55.2,"agree":["py-nepali"],"n_tables":4,"split":true},{"y":2090,"m":2,"sun":2463733,"mg":358.4,"agree":["py-nepali"],"n_tables":4,"split":true},{"y":2090,"m":4,"sun":2463796,"mg":132.4,"agree":["py-nepali"],"n_tables":4,"split":true},{"y":2090,"m":7,"sun":2463889,"mg":359.4,"agree":["py-nepali"],"n_tables":4,"split":true},{"y":2090,"m":8,"sun":2463919,"mg":206.3,"agree":["py-nepali"],"n_tables":4,"split":true},{"y":2090,"m":10,"sun":2463978,"mg":321.6,"agree":["py-nepali"],"n_tables":4,"split":true},{"y":2091,"m":5,"sun":2464193,"mg":67.7,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2091,"m":6,"sun":2464224,"mg":95.6,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2091,"m":9,"sun":2464313,"mg":-154.1,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2091,"m":11,"sun":2464372,"mg":-492.0,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2091,"m":12,"sun":2464402,"mg":690.1,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2092,"m":1,"sun":2464432,"mg":-241.2,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2092,"m":3,"sun":2464495,"mg":268.5,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2092,"m":11,"sun":2464737,"mg":-119.4,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2092,"m":12,"sun":2464767,"mg":-377.3,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2093,"m":2,"sun":2464829,"mg":36.2,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2093,"m":7,"sun":2464985,"mg":37.3,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2093,"m":10,"sun":2465073,"mg":-0.8,"agree":["nepali-datetime"],"n_tables":2,"split":true},{"y":2093,"m":12,"sun":2465132,"mg":-4.7,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2094,"m":7,"sun":2465350,"mg":409.9,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2094,"m":8,"sun":2465380,"mg":256.7,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2094,"m":10,"sun":2465439,"mg":372.0,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2095,"m":5,"sun":2465654,"mg":118.1,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2095,"m":6,"sun":2465685,"mg":146.0,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2095,"m":11,"sun":2465833,"mg":-441.6,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2095,"m":12,"sun":2465863,"mg":-699.5,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2096,"m":1,"sun":2465893,"mg":-190.8,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2096,"m":3,"sun":2465956,"mg":318.9,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2096,"m":9,"sun":2466140,"mg":269.0,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2097,"m":1,"sun":2466259,"mg":181.8,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2097,"m":2,"sun":2466290,"mg":86.7,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2097,"m":7,"sun":2466446,"mg":87.7,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2097,"m":10,"sun":2466535,"mg":49.6,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2098,"m":8,"sun":2466841,"mg":307.1,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2098,"m":10,"sun":2466900,"mg":422.5,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2098,"m":12,"sun":2466959,"mg":418.3,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2099,"m":5,"sun":2467115,"mg":168.5,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2099,"m":6,"sun":2467146,"mg":196.5,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2099,"m":10,"sun":2467265,"mg":-645.6,"agree":["py-nepali"],"n_tables":2,"split":true},{"y":2100,"m":6,"sun":2467511,"mg":569.1,"agree":[],"n_tables":1,"split":false},{"y":2100,"m":9,"sun":2467601,"mg":319.4,"agree":[],"n_tables":1,"split":false}],"drift":[[1,80,71,76],[11,80,72,76],[21,79,71,76],[31,80,72,76],[41,79,71,76],[51,80,72,76],[61,79,72,76],[71,80,72,77],[81,79,72,76],[91,79,72,77],[101,80,73,77],[111,80,73,78],[121,80,73,77],[131,80,74,78],[141,80,73,78],[151,80,74,78],[161,79,73,78],[171,80,74,78],[181,79,74,78],[191,80,74,78],[201,80,75,79],[211,81,75,79],[221,80,75,79],[231,80,76,80],[241,80,75,79],[251,80,76,80],[261,80,75,79],[271,80,76,80],[281,79,75,79],[291,80,76,80],[301,80,77,81],[311,81,77,81],[321,80,77,81],[331,81,77,81],[341,80,77,81],[351,80,78,81],[361,80,77,81],[371,80,78,82],[381,80,77,81],[391,80,78,82],[401,80,78,81],[411,80,78,82],[421,79,78,81],[431,80,78,82],[441,79,78,81],[451,80,78,82],[461,79,78,82],[471,80,79,82],[481,79,78,82],[491,79,79,82],[501,80,79,83],[511,80,80,83],[521,80,80,83],[531,80,80,84],[541,79,80,83],[551,80,80,84],[561,79,80,83],[571,80,81,84],[581,79,80,83],[591,80,81,84],[601,80,81,84],[611,80,82,85],[621,80,81,85],[631,80,82,85],[641,80,82,85],[651,80,82,85],[661,80,82,85],[671,80,82,85],[681,79,82,85],[691,80,83,86],[701,80,83,86],[711,81,84,87],[721,80,83,86],[731,81,84,87],[741,80,83,86],[751,80,84,87],[761,80,84,87],[771,80,84,87],[781,80,84,87],[791,80,84,87],[801,79,84,87],[811,80,85,87],[821,79,84,87],[831,80,85,87],[841,79,84,87],[851,80,85,88],[861,79,85,87],[871,79,85,88],[881,79,85,87],[891,79,85,88],[901,80,86,88],[911,80,86,89],[921,80,86,89],[931,80,87,89],[941,79,86,89],[951,80,87,89],[961,79,86,89],[971,80,87,89],[981,79,87,89],[991,80,87,90],[1001,80,88,90],[1011,80,88,91],[1021,80,88,90],[1031,80,89,91],[1041,80,88,90],[1051,80,89,91],[1061,79,88,90],[1071,80,89,91],[1081,79,88,91],[1091,80,89,91],[1101,80,90,92],[1111,81,90,92],[1121,80,90,92],[1131,80,90,92],[1141,80,90,92],[1151,80,91,93],[1161,80,90,92],[1171,80,91,93],[1181,80,90,92],[1191,80,91,93],[1201,79,91,92],[1211,80,91,93],[1221,79,91,92],[1231,80,91,93],[1241,79,91,93],[1251,80,91,93],[1261,79,91,93],[1271,79,92,93],[1281,79,91,93],[1291,79,92,93],[1301,80,92,94],[1311,80,93,95],[1321,79,93,94],[1331,80,93,95],[1341,79,93,94],[1351,80,93,95],[1361,79,93,94],[1371,80,94,95],[1381,79,93,95],[1391,79,94,95],[1401,80,94,96],[1411,80,95,96],[1421,80,94,96],[1431,80,95,96],[1441,80,95,96],[1451,80,95,96],[1461,79,95,96],[1471,80,95,97],[1481,79,95,96],[1491,80,96,97],[1501,80,96,97],[1511,81,97,98],[1521,80,96,97],[1531,80,97,98],[1541,80,97,98],[1551,80,97,98],[1561,80,97,98],[1571,80,97,98],[1581,79,97,98],[1591,80,97,98],[1601,79,97,98],[1611,80,98,98],[1621,79,97,98],[1631,80,98,99],[1641,79,97,98],[1651,79,98,99],[1661,79,98,98],[1671,79,98,99],[1681,79,98,98],[1691,79,98,99],[1701,80,99,100],[1711,80,99,100],[1721,79,99,100],[1731,80,100,100],[1741,79,99,100],[1751,80,100,100],[1761,79,99,100],[1771,80,100,101],[1781,79,100,100],[1791,79,100,101],[1801,80,101,101],[1811,80,101,102],[1821,80,101,101],[1831,80,102,102],[1841,80,101,101],[1851,80,102,102],[1861,79,101,102],[1871,80,102,102],[1881,79,101,102],[1891,80,102,102],[1901,80,103,103],[1911,80,103,103],[1921,80,103,103],[1931,80,103,104],[1941,80,103,103],[1951,80,104,104],[1961,80,103,103],[1971,80,104,104],[1981,79,103,103],[1991,80,104,104],[2001,79,104,103],[2011,80,104,104],[2021,79,104,104],[2031,80,104,104],[2041,79,104,104],[2051,79,104,104],[2061,79,104,104],[2071,79,105,104],[2081,79,104,104],[2091,79,105,105],[2101,80,105,105],[2111,80,106,106],[2121,79,106,105],[2131,80,106,106],[2141,79,106,105],[2151,80,106,106],[2161,79,106,106],[2171,79,107,106],[2181,79,106,106],[2191,79,107,106],[2201,80,107,107],[2211,80,108,107],[2221,80,107,107],[2231,80,108,107],[2241,79,108,107],[2251,80,108,108],[2261,79,108,107],[2271,80,108,108],[2281,79,108,107],[2291,80,109,108],[2301,80,109,108],[2311,80,110,109],[2321,80,109,109],[2331,80,110,109],[2341,80,110,109],[2351,80,110,109],[2361,80,110,109],[2371,80,110,109],[2381,79,110,109],[2391,80,110,109],[2401,79,110,109],[2411,80,111,110],[2421,79,110,109],[2431,80,111,110],[2441,79,110,109],[2451,79,111,110],[2461,79,111,109],[2471,79,111,110],[2481,79,111,110],[2491,79,111,110],[2501,79,112,111],[2511,80,112,111],[2521,79,112,111],[2531,80,113,111],[2541,79,112,111],[2551,80,113,111],[2561,79,112,111],[2571,79,113,112],[2581,79,113,111],[2591,79,113,112],[2601,80,114,112],[2611,80,114,113],[2621,80,114,112],[2631,80,115,113],[2641,79,114,113],[2651,80,115,113],[2661,79,114,113],[2671,80,115,113],[2681,79,114,113],[2691,80,115,113],[2701,80,116,114],[2711,80,116,114],[2721,80,116,114],[2731,80,116,115],[2741,80,116,114],[2751,80,117,115],[2761,79,116,114],[2771,80,117,115],[2781,79,116,114],[2791,80,117,115],[2801,79,117,115],[2811,80,117,115],[2821,79,117,115],[2831,79,117,115],[2841,79,117,115],[2851,79,117,115],[2861,79,117,115],[2871,79,118,116],[2881,79,117,115],[2891,79,118,116],[2901,79,118,116],[2911,80,119,117],[2921,79,119,116],[2931,80,119,117],[2941,79,119,116],[2951,80,119,117],[2961,79,119,117],[2971,79,120,117],[2981,79,119,117],[2991,79,120,117]]};</script>
+
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wide hero-grid">
+    <div>
+      <p class="kicker">Bikram Sambat &middot; five converter tables &middot; three suns &middot;
+        <span data-n="stats.first"></span>&ndash;<span data-n="stats.last"></span> BS</p>
+      <h1>Seven Months in Thirteen Hundred</h1>
+      <p class="sub">Nepal&rsquo;s calendar starts each month at a sankranti, the
+        moment the sun enters the next sign of the zodiac, and nobody publishes
+        how that moment becomes a date. Five converter tables agree on
+        <span data-n="stats.n_past" data-fmt="int"></span> month starts from
+        <span data-n="stats.first"></span> to <span data-n="stats.now"></span> BS.
+        The sun of the Surya Siddhanta, a Sanskrit astronomy text, with one rule
+        for the two solstice months, puts
+        <b data-n="stats.n_ok" data-fmt="int"></b> of them on the printed day.
+        All <span data-n="stats.n_miss"></span> it misses fall within
+        <span data-n="stats.max_miss_min" data-fmt="0"></span> minutes of the
+        line between two days. The real sun, from JPL&rsquo;s ephemeris, gets
+        <span data-n="stats.jpl_best" data-fmt="int"></span>.</p>
+    </div>
+    <div class="patro" id="patro" aria-label="This month on the Bikram Sambat calendar"></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Read this first</p>
+    <h2>Five copies, and no method</h2>
+    <p class="lede">Nobody converts a Gregorian date to Bikram Sambat with a
+      formula. Every converter, in every language, carries a table of month
+      lengths that someone typed in, and one anchor: a New Year&rsquo;s Day whose
+      Gregorian date it knows. This page reads five such tables from five
+      packages on PyPI and npm. What it cannot know:</p>
+    <ul class="limits">
+      <li><b>Where the tables come from.</b> None names its source. At best they
+        are transcriptions of printed calendars, and where they agree it may be
+        because one was copied from another.</li>
+      <li><b>How the calendar is computed.</b> The committee that fixes Nepal&rsquo;s
+        calendar does not publish its method. The day rule on this page, which
+        decides the date a sankranti belongs to, is inferred from the data.
+        Nobody states it.</li>
+      <li><b>The early years, with confidence.</b> Before 2000 BS only two
+        tables reach back (to 1970 and 1975), and they disagree on
+        <span data-n="stats.n_disp_pre2000"></span> of those months.</li>
+      <li><b>The future, at all.</b> Today is Kartik 2083. Every year after
+        2083 in every table is a projection nobody has printed, so this page
+        scores only the past and treats the rest as predictions.</li>
+    </ul>
+    <p>The tables do agree with each other and with the dates people know. All
+      five, each counting from its own anchor, put New Year 2081 on
+      <span data-n="meta.known.1.ad_text"></span> and New Year 2082 on
+      <span data-n="meta.known.2.ad_text"></span>, and every table that reaches
+      them puts the Gorkha earthquake on 12 Baisakh 2072
+      (<span data-n="meta.known.5.ad_text"></span>) and the constitution on
+      3 Ashwin 2072 (<span data-n="meta.known.6.ad_text"></span>).</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Kepler on the wall</p>
+    <h2>Asar is long because the Earth is far</h2>
+    <p class="lede">A Bikram Sambat month lasts as long as the sun takes to cross
+      thirty degrees of the zodiac, measured against the stars. That is not a
+      fixed time. The Earth moves slowest when it is farthest from the sun, in
+      early July, so the sun crawls through Mithuna, the sign that makes Asar,
+      in <span data-n="kepler.2.true" data-fmt="2"></span> days on average, and
+      races through Dhanu, which makes Poush, in
+      <span data-n="kepler.8.true" data-fmt="2"></span>.</p>
+    <p>That is Kepler&rsquo;s second law, printed on a wall. In mid-Asar the
+      Earth is <span data-n="kepler.2.au" data-fmt="4"></span> astronomical
+      units from the sun; in mid-Poush, <span data-n="kepler.8.au" data-fmt="4"></span>.
+      Every table shows the wave: Asar and Shrawan run 31 or 32 days, Poush and
+      Magh 29 or 30, and no month is ever shorter than 29 or longer than 32.</p>
+    <figure class="figspace" id="fig-kepler-box">
+      <div class="fig-head">
+        <div class="fig-title">How long each month lasts</div>
+        <p class="fig-note">Mean length of each month, <span data-n="stats.first"></span>
+          to <span data-n="stats.now"></span> BS. The lower panel is the
+          Earth&rsquo;s distance from the sun in the middle of the month.</p>
+      </div>
+      <div class="fig-body"><div id="fig-kepler"></div></div>
+      <div class="legend">
+        <span><i class="disc" style="background:var(--print)"></i>printed, mean</span>
+        <span><i class="box" style="background:var(--print);opacity:.3;width:18px;height:6px"></i>printed lengths, wider for more years</span>
+        <span><i style="background:var(--ss)"></i>Surya Siddhanta sun</span>
+        <span><i style="background:var(--true)"></i>real sun (JPL)</span>
+      </div>
+      <figcaption>The printed months follow the Surya Siddhanta to within
+        <span data-n="stats.kep_close" data-fmt="2"></span> days in eight months.
+        Beside the solstices they part by a quarter of a day: that is the day
+        rule below, not the sun.</figcaption>
+    </figure>
+    <p>The printed months carry one more mark. In the tables Shrawan, not Asar,
+      is the longest month (<span data-n="kepler.3.mean" data-fmt="2"></span>
+      days on average against Asar&rsquo;s <span data-n="kepler.2.mean" data-fmt="2"></span>),
+      and Magh, not Poush, is the shortest
+      (<span data-n="kepler.9.mean" data-fmt="2"></span> against
+      <span data-n="kepler.8.mean" data-fmt="2"></span>). No sun does that. A
+      rule about days does: it moves about a quarter of a day a year from Asar
+      into Shrawan, and from Magh into Poush.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Which sun</p>
+    <h2>An old text&rsquo;s sun, not the real one</h2>
+    <p class="lede">A sankranti is an instant, and a month starts on a day. To
+      score a sun against the tables it needs a rule for which day an instant
+      belongs to, and Hindu calendars use several.</p>
+    <p>The Orissa rule starts the month on the sunrise-to-sunrise day the
+      sankranti falls in; the Tamil rule on that day if it comes before sunset,
+      otherwise the next; the Bengal rule on the day after; the Malayali rule on
+      that day if it comes before three fifths of the daylight has passed. This
+      page scores three suns under eight rules against the
+      <span data-n="stats.n_past" data-fmt="int"></span> month starts the tables
+      agree on, using Kathmandu&rsquo;s own sunrise and sunset and the clock
+      Nepal kept: local mean time until 1920, five and a half hours ahead of
+      Greenwich until 1986, five and three quarters since.</p>
+    <p>The real sun, from JPL&rsquo;s DE440s ephemeris on the Lahiri zodiac
+      India uses, never gets more than <b data-n="stats.jpl_best" data-fmt="int"></b>
+      (<span data-n="stats.jpl_best_pct" data-fmt="1"></span>%). A second,
+      independent computation of it, from Meeus&rsquo;s formulae, agrees to
+      within <span data-n="stats.meeus_max_min" data-fmt="0"></span> minutes and
+      gets <span data-n="stats.meeus_best" data-fmt="int"></span>. Tried with every
+      clock time as the cutoff, five minutes apart, the real sun does best at
+      <span data-n="stats.jpl_best_clock"></span> and gets
+      <span data-n="stats.jpl_best_hour_n" data-fmt="int"></span>. The sun of the Surya Siddhanta sits
+      <span data-n="stats.ss_jpl_med_h" data-fmt="1"></span> hours later in
+      the median month, and from <span data-n="stats.ss_jpl_lo_neg" data-fmt="1"></span>
+      hours earlier to <span data-n="stats.ss_jpl_hi_h" data-fmt="1"></span>
+      later depending on the month and the decade: its year is longer and its
+      equation of centre larger. Its best clock time as a cutoff is exactly
+      midnight: with the month starting on the date its sankranti falls on, it
+      gets <b data-n="stats.ss_mid" data-fmt="int"></b>.</p>
+    <p>Its <span data-n="stats.ss_mid_miss"></span> misses are not scattered.
+      <span data-n="stats.ss_mid_miss_4"></span> are Shrawan and
+      <span data-n="stats.ss_mid_miss_10"></span> are Magh, the months that
+      begin at the two solstitial sankrantis, Karka and Makara.
+      <span data-n="stats.pat4_night"></span> of the Shrawan misses are
+      sankrantis between midnight and sunrise that the table puts on the day
+      before, and <span data-n="stats.pat10_night"></span> of the Magh misses
+      are sankrantis between sunset and midnight that the table puts on the day
+      after. So let a Karka sankranti in the night count for the
+      day before the night, a Makara sankranti in the night for the day after
+      it, and midnight decide the other ten months. Then the Surya Siddhanta
+      puts <b data-n="stats.n_ok" data-fmt="int"></b> of
+      <span data-n="stats.n_past" data-fmt="int"></span> month starts on the
+      printed day, <span data-n="stats.pct" data-fmt="1"></span>%. The Makara
+      half of that rule is the one ritual calendars give for Makar Sankranti,
+      which after dark is kept the next morning. The Karka half is its mirror
+      image.</p>
+    <p>That rule was read off the misses, so <span data-n="stats.n_ok" data-fmt="int"></span>
+      is a fit, not a test. But all <span data-n="stats.h1_plain"></span> misses
+      the plain midnight rule makes from <span data-n="stats.first"></span> to
+      <span data-n="stats.half"></span> are Shrawan or Magh, so the rule could have been read off those years alone. On the
+      <span data-n="stats.h2_n" data-fmt="int"></span> month starts after them it
+      puts <b data-n="stats.h2_ok" data-fmt="int"></b> on the printed day; the
+      real sun&rsquo;s best there, under whichever rule suits it, is
+      <span data-n="stats.h2_jpl" data-fmt="int"></span>.</p>
+    <div class="stats">
+      <div class="stat s"><b data-n="stats.n_ok" data-fmt="int"></b><span>month starts the Surya Siddhanta gets right</span></div>
+      <div class="stat"><b data-n="stats.n_miss"></b><span>it misses, all within <span data-n="stats.max_miss_min" data-fmt="0"></span> minutes of a cutoff</span></div>
+      <div class="stat j"><b data-n="stats.jpl_best" data-fmt="int"></b><span>the real sun&rsquo;s best, under any of eight rules</span></div>
+      <div class="stat"><b data-n="stats.n_far" data-fmt="int"></b><span>months more than 30 minutes from a cutoff: all right</span></div>
+    </div>
+    <div class="tablewrap">
+      <table id="rules">
+        <thead><tr><th>Day rule</th><th>Surya Siddhanta</th><th>JPL, Lahiri</th><th>JPL, Lahiri as mean</th><th>Meeus, Lahiri</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="small">Month starts matched, of <span data-n="stats.n_past" data-fmt="int"></span>,
+      by sun and day rule. &ldquo;Lahiri as mean&rdquo; reads the standard&rsquo;s
+      23&deg;15&prime;00.658&Prime; as a mean rather than a true ayanamsa, as some
+      panchang software does; it moves every sankranti about
+      <span data-n="stats.lahiri_mean_shift" data-fmt="0"></span> minutes later.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The misses</p>
+    <h2>Seven near ties</h2>
+    <p class="lede">Each sankranti lands some distance from the cutoff that
+      decides its day: midnight for ten months, sunrise for Shrawan, sunset for
+      Magh. Far from the cutoff, any sun that is roughly right gets the day
+      right. Near it, minutes decide.</p>
+    <p><span data-n="stats.near30" data-fmt="int"></span> month starts fell
+      within half an hour of their cutoff (<span data-n="stats.near30_mid"></span>
+      of midnight, <span data-n="stats.near30_rise"></span> of a Shrawan sunrise,
+      <span data-n="stats.near30_set"></span> of a Magh sunset), and only those
+      can tell one rule from a near neighbour. All <span data-n="stats.n_miss"></span>
+      misses are among them, the farthest <span data-n="stats.max_miss_min" data-fmt="0"></span>
+      minutes out. The other <span data-n="stats.n_far" data-fmt="int"></span>,
+      every one more than half an hour from a cutoff, all match. The fit is also
+      sharp: moving every Surya Siddhanta sankranti ten minutes later costs
+      <span data-n="stats.shift_p10_loss"></span> matches, and ten minutes
+      earlier costs <span data-n="stats.shift_m10_loss"></span>.</p>
+    <figure class="figspace" id="fig-margin-box">
+      <div class="fig-head">
+        <div class="fig-title">Where each sankranti fell, against its cutoff</div>
+        <p class="fig-note">One dot per month start, <span data-n="stats.first"></span>
+          to <span data-n="stats.now"></span> BS, at the hours between the Surya
+          Siddhanta&rsquo;s sankranti and the cutoff that decides its day
+          (left of the line: before it). The lower panel is the hour either side
+          of the cutoff.</p>
+      </div>
+      <div class="fig-body"><div id="fig-margin"></div></div>
+      <div class="legend">
+        <span><i class="disc" style="background:var(--match)"></i>sun gives the printed day</span>
+        <span><i class="disc" style="background:var(--ss)"></i>table prints another day</span>
+      </div>
+      <figcaption>Six of the seven misses are sankrantis a few minutes after the
+        cutoff that the table puts on the earlier day. The committee&rsquo;s own
+        sankrantis may run a few minutes earlier than these, or its sunrise
+        later (Kathmandu&rsquo;s horizon is hills, and this page&rsquo;s
+        sunrise has none), or a table may hold a slip. Seven points cannot say
+        which.</figcaption>
+    </figure>
+    <div class="tablewrap">
+      <table id="misses">
+        <thead><tr><th>Month</th><th>Tables</th><th>Surya Siddhanta</th><th>Cutoff</th><th>Sankranti, minutes from it</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Disputes, and the years nobody has printed</p>
+    <h2>Where the tables disagree, the sun takes a side</h2>
+    <p class="lede">The five tables disagree on <span data-n="stats.n_disputed"></span>
+      past months. In <span data-n="stats.proj_n"></span> of them, all in 2081
+      to 2083, the odd one out is the oldest package, published in July 2018,
+      when those years were still projections. The four published since agree
+      with each other, and the sun sides with them in all
+      <span data-n="stats.proj_sun"></span>.</p>
+    <p>Of the <span data-n="stats.disp_old"></span> older disputes one is
+      clear: in Ashwin 1975 the sankranti fell
+      <span data-n="stats.disp_clear_mg" data-fmt="0"></span> minutes from
+      midnight, and the sun sides with nepali-datetime against bikram-sambat.
+      The other <span data-n="stats.disp_close_n"></span> fell within
+      <span data-n="stats.disp_close_max" data-fmt="0"></span> minutes of their
+      cutoffs, too close to call.</p>
+    <figure class="figspace" id="fig-grid-box">
+      <div class="fig-head">
+        <div class="fig-title">Every month start, <span data-n="stats.first"></span> to <span data-n="stats.last"></span> BS</div>
+        <p class="fig-note">One column per year, one row per month. Select a
+          column to read that year leaf by leaf below.</p>
+      </div>
+      <div class="fig-body"><div id="fig-grid"></div></div>
+      <div class="legend">
+        <span><i class="box" style="background:var(--okcell)"></i>sun gives the printed day</span>
+        <span><i class="box" style="background:var(--ss)"></i>it does not</span>
+        <span><i class="ring"></i>tables disagree</span>
+        <span><i class="box" style="background:var(--pale);outline:1px solid var(--rule-2)"></i>future: every table agrees with the sun</span>
+        <span><i class="box" style="background:var(--true)"></i>future: a table disagrees</span>
+      </div>
+    </figure>
+    <p>After 2083 nothing is printed, and the tables come apart: they disagree
+      among themselves on <span data-n="stats.fut_split"></span> of the
+      <span data-n="stats.fut_n"></span> months to 2100. If the committee keeps
+      doing what it has done since 1913, the sun&rsquo;s dates are the ones it
+      will print. One table, py-nepali, agrees with the sun on
+      <b data-n="stats.fut_pyn_ok"></b> of its <span data-n="stats.fut_pyn_n"></span>
+      future months, and its one exception falls
+      <span data-n="stats.fut_pyn_mg" data-fmt="1"></span> minutes from a
+      cutoff. The other four disagree with the sun on
+      <span data-n="stats.fut_other_lo"></span> to
+      <span data-n="stats.fut_other_hi"></span> future months each, almost all
+      of them more than half an hour from a cutoff, where the past never
+      missed. Those are predictions: if the method holds, those rows will be
+      wrong when calendars for those years are printed.</p>
+    <div class="tablewrap">
+      <table id="future">
+        <thead><tr><th>Table</th><th>Published</th><th>Years</th><th>Future months</th><th>Same as sun</th><th>Differ, over 30 min</th><th>Differ, within 30 min</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The drift</p>
+    <h2>A day every sixty-one years</h2>
+    <p class="lede">Bikram Sambat counts sidereal years, measured against the
+      stars, and the seasons keep the shorter tropical year, so 1 Baisakh
+      slides later through the seasons. This page set out expecting the
+      textbook rate, a day every 71 or 72 years. The printed calendar drifts
+      faster.</p>
+    <p>On the real sidereal year 1 Baisakh would move a day later every
+      <span data-n="stats.rate_sid" data-fmt="1"></span> years against the
+      Gregorian calendar. The calendar Nepal prints keeps the Surya
+      Siddhanta&rsquo;s year instead, <span data-n="stats.ss_year" data-fmt="6"></span>
+      days, about three and a half minutes longer, and on it 1 Baisakh moves a
+      day every <b data-n="stats.rate_ss" data-fmt="1"></b> years
+      (<span data-n="stats.rate_ss_season" data-fmt="1"></span> against the
+      March equinox). The tables bear that out on their own: from
+      <span data-n="stats.first"></span> to <span data-n="stats.now"></span> their
+      1 Baisakh moves a day every <span data-n="stats.tab_rate"></span> years
+      (<span data-n="stats.tab_lo"></span> to <span data-n="stats.tab_hi"></span>
+      at 95 per cent), too fast for the real sidereal year.</p>
+    <figure class="figspace" id="fig-drift-box">
+      <div class="fig-head">
+        <div class="fig-title">The Gregorian date of 1 Baisakh, 1 to 3000 CE</div>
+        <p class="fig-note">Proleptic Gregorian dates, Kathmandu local mean
+          time, every tenth year. The tables start in 1913; everything else is
+          the model run backwards and forwards.</p>
+      </div>
+      <div class="fig-body"><div id="fig-drift"></div></div>
+      <div class="legend">
+        <span><i style="background:var(--ss)"></i>1 Baisakh, Surya Siddhanta</span>
+        <span><i style="background:var(--true)"></i>1 Baisakh, real sidereal sun</span>
+        <span><i style="background:var(--eq)"></i>March equinox</span>
+      </div>
+      <figcaption>The saw teeth are the Gregorian leap-year rule. The model puts
+        1 Baisakh on the equinox in about <span data-n="stats.eq_ss"></span> CE,
+        when the Surya Siddhanta&rsquo;s first point of Mesha sat there; on the
+        Lahiri zodiac the two met in about <span data-n="stats.eq_lah"></span> CE.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Any year</p>
+    <h2>One year, leaf by leaf</h2>
+    <p class="lede">Each leaf is a month. The big numeral is the length the
+      tables print; beside it are the lengths the Surya Siddhanta (the old sun)
+      and the real sun give under the same day rule, the Gregorian date the month starts in the corner, and the
+      Kathmandu clock time of the old sun&rsquo;s sankranti.</p>
+    <figure class="figspace" id="fig-strip-box">
+      <div class="ctl">
+        <button class="chip" id="yr-prev" type="button" aria-label="Previous year">&larr;</button>
+        <label for="yr-sel">Year (BS)</label>
+        <select class="yr" id="yr-sel"></select>
+        <button class="chip" id="yr-next" type="button" aria-label="Next year">&rarr;</button>
+        <span id="yr-sum"></span>
+      </div>
+      <div class="fig-body">
+        <div class="strip" id="strip"></div>
+        <p class="stripnote" id="strip-note"></p>
+      </div>
+    </figure>
+    <p>The same sun converts any single day, either way, from 1970 to 2200 BS,
+      and says how sure each answer is:
+      <a href="https://aabeshkarmacharya.github.io/bsdate/">What Is the Date in Bikram Sambat?</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Method</p>
+    <h2>How the suns were computed</h2>
+    <p><b>The tables.</b> fetch.py downloads the five packages at pinned
+      versions, unpacks each into its own directory and reads its table out of
+      the source text with a regular expression; none of their code is run.
+      Each table is walked forward from its own anchor. A month counts as
+      printed past only if every table that reaches it gives the same first
+      day.</p>
+    <details>
+      <summary>The five tables</summary>
+      <div class="tablewrap">
+        <table id="sources">
+          <thead><tr><th>Package</th><th>Registry</th><th>Version</th><th>Published</th><th>Years (BS)</th><th>Anchor</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+    <p><b>The real sun.</b> sun.py takes the sun&rsquo;s apparent geocentric
+      longitude from JPL&rsquo;s DE440s ephemeris through Skyfield, on the true
+      ecliptic and equinox of date, and subtracts the Lahiri ayanamsa as the
+      Indian Astronomical Ephemeris defines it: a true ayanamsa of
+      23&deg;15&prime;00.658&Prime; at 0h on 21 March 1956, carried by the IAU
+      1976 precession. That gives <span data-n="stats.lahiri_j2000"></span> at
+      J2000. Each sankranti is found to well under a second. The check is a
+      second sun from Meeus&rsquo;s <i>Astronomical Algorithms</i>, chapter 25,
+      which shares nothing with the first but the ayanamsa.</p>
+    <p><b>The Surya Siddhanta&rsquo;s sun.</b> A mean motion from the text&rsquo;s
+      sidereal year of 365&nbsp;+&nbsp;279457/1080000 days, counted from the
+      Kali Yuga epoch at Ujjain, less one equation of centre computed with the
+      text&rsquo;s own 24-entry sine table, an epicycle of 14 degrees shrinking
+      to 13&deg;40&prime; at the quadrants, and an apogee that turns 387 times
+      in a kalpa. The procedure is the one Reingold and Dershowitz give for the
+      modern Hindu calendars in <i>Calendrical Calculations</i>; the code is
+      this page&rsquo;s own.</p>
+    <p><b>Days.</b> Sunrise, sunset and the sun&rsquo;s transit are computed
+      for 27.7172&deg;N, 85.3240&deg;E with standard refraction and no terrain.
+      The clock is Kathmandu&rsquo;s civil time in each year. Every number on
+      this page comes out of build_data.py. Before it writes the page,
+      assemble.py computes the Surya Siddhanta&rsquo;s sun a second time,
+      written differently, walks the five tables from their anchors again,
+      and refuses to go on unless it gets the same
+      <span data-n="stats.n_ok" data-fmt="int"></span>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs" id="srcs"></p>
+  </div>
+</footer>
+
+<div id="tip"></div>
+
+<script>
+(function(){
+"use strict";
+var D = window.CAL_DATA, M = D.meta, ST = D.stats, Y = D.years;
+var NS = "http://www.w3.org/2000/svg";
+var MONTHS = M.months, SIGNS = M.signs;
+var SHORT = ["Bai", "Jes", "Asa", "Shr", "Bha", "Ash", "Kar", "Man", "Pou", "Mag", "Fal", "Cha"];
+var GM = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+var RULE_NAMES = {
+  nepal: "Inferred: midnight, but Shrawan by sunrise and Magh by sunset",
+  midnight: "Midnight: the date the sankranti falls on",
+  bengal: "Bengal: the day after",
+  orissa: "Orissa: the sunrise-to-sunrise day it falls in",
+  dawn: "The first day to dawn after it",
+  tamil: "Tamil: that day if before sunset",
+  malayali: "Malayali: that day if before three fifths of daylight",
+  noon: "That day if before noon"
+};
+
+function el(id){ return document.getElementById(id); }
+function mk(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) if (attrs[k] !== undefined) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function text(parent, x, y, s, cls, anchor){
+  var t = mk("text", {x: x, y: y, "class": cls || "tk", "text-anchor": anchor || "start"}, parent);
+  t.textContent = s;
+  return t;
+}
+function fig(id){
+  var host = el(id);
+  host.innerHTML = "";
+  var w = Math.max(280, Math.round(host.getBoundingClientRect().width));
+  return {host: host, w: w, narrow: w < 640};
+}
+function svgFor(f, h, label){
+  var s = mk("svg", {viewBox: "0 0 " + f.w + " " + h, width: f.w, height: h, role: "img", "aria-label": label});
+  s.id = f.host.id + "-svg";
+  f.host.appendChild(s);
+  return s;
+}
+function dig(path){
+  var node = D, parts = path.split(".");
+  for (var i = 0; i < parts.length; i++){
+    if (node === null || node === undefined) return null;
+    node = node[parts[i]];
+  }
+  return node;
+}
+function fmt(v, f){
+  if (v === null || v === undefined) return "\u2013";
+  if (f === "int") return Math.round(v).toLocaleString("en-US");
+  if (f && /^\d$/.test(f)) return Number(v).toFixed(+f);
+  return String(v);
+}
+function fillNumbers(){
+  var nodes = document.querySelectorAll("[data-n]");
+  for (var i = 0; i < nodes.length; i++){
+    var n = nodes[i];
+    n.textContent = fmt(dig(n.getAttribute("data-n")), n.getAttribute("data-fmt"));
+  }
+}
+
+// ---------------------------------------------------------------- dates
+function jdnToDate(n){
+  var a = n + 32044, b = Math.floor((4 * a + 3) / 146097), c = a - Math.floor(146097 * b / 4);
+  var d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor(1461 * d / 4), m = Math.floor((5 * e + 2) / 153);
+  return {d: e - Math.floor((153 * m + 2) / 5) + 1, m: m + 3 - 12 * Math.floor(m / 10),
+          y: 100 * b + d - 4800 + Math.floor(m / 10)};
+}
+function dateToJdn(y, m, d){
+  var a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) +
+         Math.floor(yy / 400) - 32045;
+}
+function weekday(n){ return (n + 1) % 7; }
+function adShort(n){ var g = jdnToDate(n); return g.d + " " + GM[g.m - 1]; }
+function adLong(n){ var g = jdnToDate(n); return g.d + " " + GM[g.m - 1] + " " + g.y; }
+function clock(mins){
+  if (mins === null || mins === undefined) return "\u2013";
+  var h = Math.floor(mins / 60), m = mins % 60;
+  return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+}
+var BYYEAR = {};
+Y.forEach(function(r){ BYYEAR[r.y] = r; });
+// the printed first day of every month of a year, and the sun's
+function starts(r){
+  var out = [], n = r.s;
+  for (var m = 0; m < 12; m++){ out.push(n); n += (r.L[m] || 0); }
+  return out;
+}
+function sunStarts(r){
+  var s = starts(r);
+  return s.map(function(n, m){ return r.d[m] === null ? null : n - r.d[m]; });
+}
+function isPast(r){ return r.y <= ST.now; }
+
+// ---------------------------------------------------------------- tooltip
+var tip = el("tip");
+function showTip(evt, html){
+  tip.innerHTML = html;
+  tip.className = "on";
+  var x = evt.clientX + 14, y = evt.clientY + 14;
+  var box = tip.getBoundingClientRect();
+  if (x + box.width > window.innerWidth - 8) x = evt.clientX - box.width - 14;
+  if (y + box.height > window.innerHeight - 8) y = evt.clientY - box.height - 14;
+  tip.style.left = Math.max(8, x) + "px";
+  tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip(){ tip.className = ""; }
+function row(k, v){ return '<div class="r"><span>' + k + "</span><span>" + v + "</span></div>"; }
+
+// ---------------------------------------------------- the header's month
+var patro = (function(){
+  function draw(){
+    var host = el("patro");
+    var now = new Date();
+    var today = dateToJdn(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    var yr = null, mi = 0;
+    for (var i = 0; i < Y.length; i++){
+      var r = Y[i], st = starts(r), end = st[11] + r.L[11];
+      if (today >= st[0] && today < end){
+        yr = r;
+        for (var m = 11; m >= 0; m--) if (today >= st[m]){ mi = m; break; }
+        break;
+      }
+    }
+    if (!yr){ yr = BYYEAR[ST.now]; mi = 6; today = null; }
+    var s0 = starts(yr)[mi], len = yr.L[mi];
+    var g0 = jdnToDate(s0), g1 = jdnToDate(s0 + len - 1);
+    var adSpan = GM[g0.m - 1] + (g1.m !== g0.m ? "/" + GM[g1.m - 1] : "") + " " + g0.y +
+                 (g1.y !== g0.y ? "/" + g1.y : "");
+    var h = '<div class="patro-head"><b>' + MONTHS[mi] + " " + yr.y + "</b><span>" + adSpan +
+            "<br>" + len + " days</span></div>";
+    h += '<div class="patro-days">';
+    for (var w = 0; w < 7; w++) h += '<div class="wd' + (w === 6 ? " sat" : "") + '">' + WD[w] + "</div>";
+    var lead = weekday(s0);
+    for (var b = 0; b < lead; b++) h += '<div class="pday blank"></div>';
+    for (var d = 0; d < len; d++){
+      var n = s0 + d, g = jdnToDate(n), cls = "pday";
+      if (weekday(n) === 6) cls += " sat";
+      if (d === 0 && (mi === 0 || mi === 3 || mi === 9)) cls += " fest";
+      if (today !== null && n === today) cls += " today";
+      h += '<div class="' + cls + '"><i>' + (g.d === 1 ? g.d + " " + GM[g.m - 1] : g.d) + "</i><b>" + (d + 1) + "</b></div>";
+    }
+    var tail = (7 - (lead + len) % 7) % 7;
+    for (var t = 0; t < tail; t++) h += '<div class="pday blank"></div>';
+    h += "</div>";
+    var foot = "Saturdays in red. The Surya Siddhanta&rsquo;s sun entered " + SIGNS[mi] + " at " +
+               clock(yr.t[mi]) + ", Kathmandu time" + (today === null ? "." : "; today is outlined.");
+    if (yr.y > ST.now) foot += " This year is a projection: nobody has printed it.";
+    h += '<div class="patro-foot">' + foot + "</div>";
+    host.innerHTML = h;
+  }
+  return {draw: draw};
+})();
+
+// ------------------------------------------------------- figure: Kepler
+var kepler = (function(){
+  function draw(){
+    var f = fig("fig-kepler"), K = D.kepler;
+    var mL = f.narrow ? 38 : 50, mR = 14, top = 10, h1 = f.narrow ? 230 : 270, gap = 46, h2 = 92, H = top + h1 + gap + h2 + 34;
+    var svg = svgFor(f, H, "Mean length of each Bikram Sambat month, printed and computed, with the Earth-Sun distance");
+    var pw = f.w - mL - mR, bw = pw / 12;
+    var y0 = 28.6, y1 = 32.4;
+    function yv(v){ return top + h1 - (v - y0) / (y1 - y0) * h1; }
+    function xc(i){ return mL + bw * (i + 0.5); }
+    // the printed lengths as shaded cells: how many years had 29, 30, 31, 32 days
+    [29, 30, 31, 32].forEach(function(d){
+      mk("line", {x1: mL, x2: mL + pw, y1: yv(d), y2: yv(d), "class": "gl"}, svg);
+      text(svg, mL - 6, yv(d) + 4, String(d), "tk", "end");
+    });
+    text(svg, mL - (f.narrow ? 34 : 46), top + 2, "days", "axlab", "start");
+    // how often each whole length occurs: a bar at that length, as wide as its share of the years
+    K.forEach(function(k, i){
+      k.counts.forEach(function(c, j){
+        if (!c) return;
+        var wdt = Math.max(2, bw * 0.84 * c / k.n);
+        mk("rect", {x: xc(i) - wdt / 2, width: wdt, y: yv(29 + j) - 4, height: 8, rx: 2, "class": "bar print"}, svg);
+      });
+    });
+    function line(key, cls){
+      var d = K.map(function(k, i){ return (i ? "L" : "M") + xc(i).toFixed(1) + " " + yv(k[key]).toFixed(1); }).join(" ");
+      mk("path", {d: d, "class": "ln " + cls}, svg);
+    }
+    line("true", "true thin");
+    line("ss", "ss thin");
+    K.forEach(function(k, i){
+      mk("circle", {cx: xc(i), cy: yv(k.true), r: 3.6, "class": "dot true"}, svg);
+      mk("circle", {cx: xc(i), cy: yv(k.ss), r: 3.6, "class": "dot ss"}, svg);
+      mk("circle", {cx: xc(i), cy: yv(k.mean), r: 5, "class": "dot print"}, svg);
+    });
+    // direct labels on the two months the rule moves
+    if (!f.narrow){
+      text(svg, xc(3) + 9, yv(K[3].mean) + 4, "Shrawan, printed", "dlab strong halo", "start");
+      text(svg, xc(9) + 9, yv(K[9].mean) + 13, "Magh, printed", "dlab strong halo", "start");
+    }
+    // the distance panel
+    var t2 = top + h1 + gap, a0 = 0.981, a1 = 1.019;
+    function ya(v){ return t2 + h2 - (v - a0) / (a1 - a0) * h2; }
+    [0.985, 1.0, 1.015].forEach(function(v){
+      mk("line", {x1: mL, x2: mL + pw, y1: ya(v), y2: ya(v), "class": "gl"}, svg);
+      text(svg, mL - 6, ya(v) + 4, v.toFixed(3), "tk", "end");
+    });
+    text(svg, mL - (f.narrow ? 34 : 46), t2 - 12, "Earth-Sun distance, AU", "axlab", "start");
+    mk("path", {d: K.map(function(k, i){ return (i ? "L" : "M") + xc(i).toFixed(1) + " " + ya(k.au).toFixed(1); }).join(" "),
+                "class": "ln print thin"}, svg);
+    K.forEach(function(k, i){ mk("circle", {cx: xc(i), cy: ya(k.au), r: 3, "class": "dot print"}, svg); });
+    K.forEach(function(k, i){
+      text(svg, xc(i), H - 10, f.narrow ? SHORT[i] : MONTHS[i], "tk", "middle");
+      var hit = mk("rect", {x: mL + bw * i, y: top, width: bw, height: H - top - 20, "class": "hit"}, svg);
+      hit.addEventListener("mousemove", function(evt){
+        var c = k.counts, parts = [];
+        [29, 30, 31, 32].forEach(function(d, j){ if (c[j]) parts.push(d + " days: " + c[j] + " yrs"); });
+        showTip(evt, "<b>" + MONTHS[i].toUpperCase() + " (" + SIGNS[i] + ")</b>" +
+          row("printed, mean", k.mean.toFixed(2)) + row("Surya Siddhanta", k.ss.toFixed(2)) +
+          row("real sun", k.true.toFixed(2)) + row("Earth-Sun, AU", k.au.toFixed(4)) +
+          '<div class="r"><span>' + parts.join(", ") + "</span></div>");
+      });
+      hit.addEventListener("mouseleave", hideTip);
+    });
+  }
+  return {draw: draw};
+})();
+
+// ------------------------------------------------- figure: the margins
+var margin = (function(){
+  function past(){
+    var out = [];
+    Y.forEach(function(r){
+      if (!isPast(r)) return;
+      for (var m = 0; m < 12; m++){
+        if (r.sp[m] || r.d[m] === null || r.mg[m] === null) continue;
+        out.push({y: r.y, m: m, mg: r.mg[m], miss: r.d[m] !== 0, d: r.d[m]});
+      }
+    });
+    return out;
+  }
+  function draw(){
+    var f = fig("fig-margin"), P = past();
+    var mL = f.narrow ? 34 : 64, mR = 14, rowH = f.narrow ? 13 : 15, top = 22;
+    var hA = rowH * 12, gap = 58, hB = rowH * 12, H = top + hA + gap + hB + 34;
+    var svg = svgFor(f, H, "Minutes between each sankranti and the cutoff that decides its day");
+    var pw = f.w - mL - mR;
+    function panel(t0, lo, hi, ticks, unit, label, keep){
+      function xv(v){ return mL + (v - lo) / (hi - lo) * pw; }
+      text(svg, mL, t0 - 9, label, "axlab", "start");
+      ticks.forEach(function(v){
+        mk("line", {x1: xv(v), x2: xv(v), y1: t0, y2: t0 + rowH * 12, "class": v === 0 ? "rule-v" : "gl"}, svg);
+        text(svg, xv(v), t0 + rowH * 12 + 15, signed(v / unit, 0) + (unit === 60 ? "h" : "m"), "tk", "middle");
+      });
+      for (var m = 0; m < 12; m++){
+        if (!f.narrow || m % 3 === 0) text(svg, mL - 6, t0 + rowH * (m + 0.5) + 4, f.narrow ? SHORT[m] : MONTHS[m], "tk", "end");
+      }
+      var pts = P.filter(keep);
+      // matches first, misses on top
+      pts.sort(function(a, b){ return (a.miss ? 1 : 0) - (b.miss ? 1 : 0); });
+      pts.forEach(function(p, i){
+        var jit = ((p.y * 7919) % 97) / 97 - 0.5;
+        var cy = t0 + rowH * (p.m + 0.5) + jit * rowH * 0.6;
+        var c = mk("circle", {cx: xv(Math.max(lo, Math.min(hi, p.mg))), cy: cy, r: p.miss ? 4.5 : 2.2,
+                              "class": "dot " + (p.miss ? "miss" : "match")}, svg);
+        c.addEventListener("mousemove", function(evt){
+          var cut = p.m === 3 ? "sunrise" : p.m === 9 ? "sunset" : "midnight";
+          showTip(evt, "<b>" + MONTHS[p.m].toUpperCase() + " " + p.y + "</b>" +
+            row("from " + cut, signed(p.mg, 1) + " min") +
+            row("the tables", p.miss ? (p.d < 0 ? "a day earlier" : "a day later") : "same day as the sun"));
+        });
+        c.addEventListener("mouseleave", hideTip);
+      });
+    }
+    panel(top, -720, 720, f.narrow ? [-720, -360, 0, 360, 720] : [-720, -540, -360, -180, 0, 180, 360, 540, 720], 60,
+          "all " + P.length + " months, hours from the cutoff", function(){ return true; });
+    panel(top + hA + gap, -60, 60, f.narrow ? [-60, -30, 0, 30, 60] : [-60, -45, -30, -15, 0, 15, 30, 45, 60], 1,
+          "the hour around the cutoff, minutes", function(p){ return Math.abs(p.mg) <= 60; });
+  }
+  return {draw: draw};
+})();
+
+// ------------------------------------------------------ figure: the grid
+var selected = ST.now;
+var grid = (function(){
+  function kind(r, m){
+    if (r.L[m] === null || r.L[m] === undefined) return null;
+    if (isPast(r)) return r.sp[m] ? "disp" : (r.d[m] === 0 ? "ok" : "miss");
+    if (r.sp[m]) return "fsplit";
+    return r.d[m] === 0 ? "fok" : "fnone";
+  }
+  function draw(){
+    var f = fig("fig-grid");
+    var mL = f.narrow ? 30 : 64, mR = 8, top = 16, rh = f.narrow ? 12 : 15;
+    var n = Y.length, cw = (f.w - mL - mR) / n, H = top + rh * 12 + 40;
+    var svg = svgFor(f, H, "Every month start from " + Y[0].y + " to " + Y[n - 1].y + " BS, coloured by whether the sun gives the printed day");
+    var x0 = function(i){ return mL + i * cw; };
+    Y.forEach(function(r, i){
+      for (var m = 0; m < 12; m++){
+        var k = kind(r, m);
+        if (!k) continue;
+        var c = mk("rect", {x: x0(i) + 0.3, y: top + m * rh + 0.5, width: Math.max(1, cw - 0.6), height: rh - 1,
+                            "class": "cell " + k}, svg);
+        (function(r, m, k){
+          c.addEventListener("mousemove", function(evt){
+            var s = starts(r)[m], ss = sunStarts(r)[m];
+            var what = {ok: "the sun gives the printed day", miss: "the tables print another day",
+                        disp: "the tables disagree", fok: "projection: every table agrees with the sun",
+                        fsplit: "projection: the tables disagree", fnone: "projection: no table agrees with the sun"}[k];
+            showTip(evt, "<b>" + MONTHS[m].toUpperCase() + " " + r.y + "</b>" + row("tables", adLong(s)) +
+              row("Surya Siddhanta", ss === null ? "\u2013" : adLong(ss)) + '<div class="r"><span>' + what + "</span></div>");
+          });
+          c.addEventListener("mouseleave", hideTip);
+          c.addEventListener("click", function(){ pick(r.y); });
+        })(r, m, k);
+      }
+      if (r.y === selected){
+        mk("rect", {x: x0(i), y: top - 3, width: Math.max(2, cw), height: rh * 12 + 6, "class": "cell sel", fill: "none"}, svg);
+      }
+      var step = f.narrow ? 30 : 10;
+      if ((r.y - 1970) % step === 0) text(svg, x0(i) + cw / 2, top + rh * 12 + 16, String(r.y), "tk", "middle");
+    });
+    for (var m = 0; m < 12; m++){
+      if (!f.narrow || m % 3 === 0) text(svg, mL - 6, top + rh * (m + 0.5) + 4, f.narrow ? SHORT[m] : MONTHS[m], "tk", "end");
+    }
+    // the line between printed and projected years
+    var iNow = Y.findIndex(function(r){ return r.y === ST.now; }) + 1;
+    mk("line", {x1: x0(iNow), x2: x0(iNow), y1: top - 6, y2: top + rh * 12 + 4, "class": "rule-v"}, svg);
+    text(svg, x0(iNow) - 4, H - 6, "printed", "tk", "end");
+    text(svg, x0(iNow) + 4, H - 6, "projected", "tk", "start");
+  }
+  return {draw: draw};
+})();
+
+// ------------------------------------------------------ figure: the drift
+var drift = (function(){
+  function doyLabel(d){
+    var j = dateToJdn(2001, 1, 1) + d - 1, g = jdnToDate(j);
+    return g.d + " " + GM[g.m - 1];
+  }
+  function draw(){
+    var f = fig("fig-drift"), R = D.drift;
+    var mL = f.narrow ? 46 : 58, mR = f.narrow ? 12 : 16, top = 14, h = f.narrow ? 250 : 320, H = top + h + 36;
+    var svg = svgFor(f, H, "The Gregorian date of 1 Baisakh and of the March equinox, 1 to 3000 CE");
+    var pw = f.w - mL - mR, x0 = 0, x1 = 3000, y0 = 72, y1 = 120;
+    function xv(v){ return mL + (v - x0) / (x1 - x0) * pw; }
+    function yv(v){ return top + h - (v - y0) / (y1 - y0) * h; }
+    [74, 80, 91, 105, 115].forEach(function(d){
+      mk("line", {x1: mL, x2: mL + pw, y1: yv(d), y2: yv(d), "class": "gl"}, svg);
+      text(svg, mL - 6, yv(d) + 4, doyLabel(d), "tk", "end");
+    });
+    (f.narrow ? [0, 1000, 2000, 3000] : [0, 500, 1000, 1500, 2000, 2500, 3000]).forEach(function(v){
+      text(svg, xv(v), top + h + 18, v === 0 ? "1 CE" : String(v), "tk", "middle");
+      mk("line", {x1: xv(v), x2: xv(v), y1: top, y2: top + h, "class": "gl"}, svg);
+    });
+    function path(j, cls){
+      mk("path", {d: R.map(function(r, i){ return (i ? "L" : "M") + xv(r[0]).toFixed(1) + " " + yv(r[j]).toFixed(1); }).join(" "),
+                  "class": "ln " + cls}, svg);
+    }
+    path(1, "eq thin");
+    path(3, "true thin");
+    path(2, "ss");
+    // today, and the two meetings with the equinox
+    var nowR = R.reduce(function(a, b){ return Math.abs(b[0] - 2026) < Math.abs(a[0] - 2026) ? b : a; });
+    mk("circle", {cx: xv(nowR[0]), cy: yv(nowR[2]), r: 4.5, "class": "dot ss"}, svg);
+    text(svg, xv(nowR[0]) - 8, yv(nowR[2]) - 9, "today: " + doyLabel(nowR[2]), "dlab strong halo", "end");
+    [[ST.eq_ss, "ss"], [ST.eq_lah, "true"]].forEach(function(p){
+      var near = R.reduce(function(a, b){ return Math.abs(b[0] - p[0]) < Math.abs(a[0] - p[0]) ? b : a; });
+      mk("circle", {cx: xv(p[0]), cy: yv(near[1]), r: 4.5, "class": "dot " + p[1]}, svg);
+      text(svg, xv(p[0]) + 8, yv(near[1]) + (p[1] === "ss" ? 18 : -12),
+           (f.narrow ? "" : "on the equinox, ") + "about " + p[0] + " CE", "dlab halo", "start");
+    });
+    var cross = mk("line", {x1: 0, x2: 0, y1: top, y2: top + h, "class": "rule-v", visibility: "hidden"}, svg);
+    var hit = mk("rect", {x: mL, y: top, width: pw, height: h, "class": "hit"}, svg);
+    hit.addEventListener("mousemove", function(evt){
+      var b = svg.getBoundingClientRect(), xx = (evt.clientX - b.left) * f.w / b.width;
+      var yr = x0 + (xx - mL) / pw * (x1 - x0);
+      var r = R.reduce(function(a, c){ return Math.abs(c[0] - yr) < Math.abs(a[0] - yr) ? c : a; });
+      cross.setAttribute("x1", xv(r[0])); cross.setAttribute("x2", xv(r[0])); cross.setAttribute("visibility", "visible");
+      showTip(evt, "<b>" + r[0] + " CE</b>" + row("1 Baisakh, Surya Siddhanta", doyLabel(r[2])) +
+        row("1 Baisakh, real sidereal", doyLabel(r[3])) + row("March equinox", doyLabel(r[1])));
+    });
+    hit.addEventListener("mouseleave", function(){ hideTip(); cross.setAttribute("visibility", "hidden"); });
+  }
+  return {draw: draw};
+})();
+
+// ------------------------------------------------ the year, leaf by leaf
+var DISP = {}, FUTX = {};
+D.disputed.forEach(function(x){ DISP[x.y + "-" + x.m] = x; });
+D.future.forEach(function(x){ FUTX[x.y + "-" + x.m] = x; });
+function signed(v, dp){ return (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(dp); }
+function cutName(m){ return m === 3 ? "sunrise" : m === 9 ? "sunset" : "midnight"; }
+function names(list){
+  if (!list.length) return "none of them";
+  return list.length === 1 ? list[0] : list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
+}
+var strip = (function(){
+  function draw(){
+    var r = BYYEAR[selected], host = el("strip"), st = starts(r), ss = sunStarts(r);
+    var h = "", notes = [], groups = {}, order = [];
+    for (var m = 0; m < 12; m++){
+      var cls = "leaf", flag = "";
+      if (!isPast(r)) cls += " fut";
+      if (r.sp[m]){ cls += " disp"; flag = "tables differ"; }
+      else if (r.d[m] !== 0 && r.d[m] !== null){ cls += isPast(r) ? " miss" : ""; flag = "sun differs"; }
+      var ssL = r.sun[m], jL = r.jpl[m];
+      h += '<div class="' + cls + '"><h4>' + MONTHS[m] + '</h4><span class="ad">' + adShort(st[m]) + "</span>" +
+           '<span class="big">' + (r.L[m] === null ? "\u2013" : r.L[m]) + "</span>" +
+           '<div class="vs"><span class="s">old sun <b>' + (ssL === null ? "\u2013" : ssL) + '</b></span><br><span class="j">real sun <b>' +
+           (jL === null ? "\u2013" : jL) + "</b></span></div>" +
+           '<div class="when">' + SIGNS[m] + " " + clock(r.t[m]) + "</div>" +
+           (flag ? '<span class="flag">' + flag + "</span>" : "") + "</div>";
+      if (isPast(r) && r.d[m] !== 0 && r.d[m] !== null && !r.sp[m]){
+        notes.push(MONTHS[m] + ": the tables start it on " + adShort(st[m]) + ", the Surya Siddhanta on " + adShort(ss[m]) +
+                   " (its sankranti fell " + Math.abs(r.mg[m]) + " minutes " + (r.mg[m] > 0 ? "after " : "before ") + cutName(m) + ").");
+      }
+      var key = r.y + "-" + (m + 1);
+      var side = r.sp[m] ? (DISP[key] ? DISP[key].with_sun : (FUTX[key] ? FUTX[key].agree : null)) : null;
+      if (side){
+        // months whose disputes split the same way share one sentence
+        var g = names(side);
+        if (!groups[g]){ groups[g] = []; order.push(g); }
+        groups[g].push(MONTHS[m] + " (" + adShort(ss[m]) + ")");
+      } else if (!isPast(r) && FUTX[key] && !FUTX[key].agree.length){
+        notes.push(MONTHS[m] + ": " + (FUTX[key].n_tables === 1 ? "the one table that reaches it" : "every table") +
+                   " starts it on " + adShort(st[m]) + "; the old sun gives " + adShort(ss[m]) + ", " +
+                   Math.abs(r.mg[m]) + " minutes from " + cutName(m) + ".");
+      }
+    }
+    order.forEach(function(g){
+      notes.push(names(groups[g]) + ": the tables disagree on the first day, and the old sun gives the date in brackets, with " +
+                 g + ".");
+    });
+    host.innerHTML = h;
+    var total = r.L.reduce(function(a, b){ return a + (b || 0); }, 0);
+    el("yr-sum").textContent = total + " days \u00b7 1 Baisakh = " + adLong(st[0]) + (isPast(r) ? "" : " \u00b7 projected");
+    el("strip-note").textContent = notes.length ? notes.join(" ") :
+      (isPast(r) ? "Every month of " + r.y + " starts on the day the Surya Siddhanta gives." :
+                   "Every table that reaches " + r.y + " agrees with the Surya Siddhanta here.");
+    el("yr-sel").value = String(r.y);
+  }
+  return {draw: draw};
+})();
+function pick(y){
+  if (!BYYEAR[y]) return;
+  selected = y;
+  strip.draw();
+  grid.draw();
+}
+
+// --------------------------------------------------------------- tables
+function tables(){
+  var tb = el("rules").querySelector("tbody"), cols = ["ss", "jpl", "jpl_mean", "meeus"], best = 0;
+  Object.keys(RULE_NAMES).forEach(function(k){ cols.forEach(function(c){ best = Math.max(best, D.grid[c][k]); }); });
+  tb.innerHTML = Object.keys(RULE_NAMES).map(function(k){
+    return "<tr><td class=\"l\">" + RULE_NAMES[k] + "</td>" + cols.map(function(c){
+      var v = D.grid[c][k];
+      return "<td" + (v === best ? ' class="best"' : "") + ">" + v.toLocaleString("en-US") + "</td>";
+    }).join("") + "</tr>";
+  }).join("");
+  el("misses").querySelector("tbody").innerHTML = D.misses.map(function(x){
+    var td = x.table.split("-"), sd = x.sun.split("-");
+    return "<tr><td>" + x.month + " " + x.y + "</td><td>" + (+td[2]) + " " + GM[+td[1] - 1] + " " + td[0] +
+           "</td><td>" + (+sd[2]) + " " + GM[+sd[1] - 1] + " " + sd[0] + "</td><td>" + cutName(x.m - 1) +
+           "</td><td>" + signed(x.mg, 1) + "</td></tr>";
+  }).join("");
+  el("future").querySelector("tbody").innerHTML = M.sources.map(function(s){
+    return "<tr><td>" + s.name + "</td><td>" + s.published + "</td><td>" + s.future_years + "</td><td>" + s.future_n +
+           "</td><td>" + s.future_ok + "</td><td>" + s.future_sure + "</td><td>" + s.future_close + "</td></tr>";
+  }).join("");
+  el("sources").querySelector("tbody").innerHTML = M.sources.map(function(s){
+    return '<tr><td><a href="' + s.repo + '">' + s.name + "</a></td><td>" + s.registry + "</td><td>" + s.version +
+           "</td><td>" + s.published + "</td><td>" + s.first + "\u2013" + s.last + "</td><td>1 Baisakh " + s.anchor_bs +
+           " = " + s.anchor_ad + "</td></tr>";
+  }).join("");
+  el("srcs").innerHTML = "Tables: " + M.sources.map(function(s){
+      return '<a href="' + s.repo + '">' + s.name + "</a> " + s.version; }).join(", ") +
+    '. The real sun: JPL&rsquo;s <a href="https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/">DE440s</a> ephemeris through ' +
+    '<a href="https://rhodesmill.org/skyfield/">Skyfield</a>, checked against Jean Meeus, <i>Astronomical Algorithms</i> (1998), chapter 25. ' +
+    "The Surya Siddhanta&rsquo;s sun follows Edward Reingold and Nachum Dershowitz, <i>Calendrical Calculations</i>. " +
+    "Kathmandu&rsquo;s clock history is the tz database&rsquo;s. Code: fetch.py, sun.py, build_data.py and assemble.py in calendar/.";
+}
+
+function controls(){
+  var sel = el("yr-sel");
+  sel.innerHTML = Y.map(function(r){ return '<option value="' + r.y + '">' + r.y + (r.y > ST.now ? " (projected)" : "") + "</option>"; }).join("");
+  sel.addEventListener("change", function(){ pick(+sel.value); });
+  el("yr-prev").addEventListener("click", function(){ pick(selected - 1); });
+  el("yr-next").addEventListener("click", function(){ pick(selected + 1); });
+}
+
+fillNumbers();
+tables();
+controls();
+patro.draw();
+kepler.draw();
+margin.draw();
+grid.draw();
+drift.draw();
+strip.draw();
+var lastW = window.innerWidth, timer = null;
+window.addEventListener("resize", function(){
+  if (window.innerWidth === lastW) return;
+  lastW = window.innerWidth;
+  clearTimeout(timer);
+  timer = setTimeout(function(){ kepler.draw(); margin.draw(); grid.draw(); drift.draw(); }, 120);
+});
+})();
+</script>
+</body>
+</html>

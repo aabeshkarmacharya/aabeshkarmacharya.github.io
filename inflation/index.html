@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="en" data-look="banknote" data-page="inflation">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ECE7D1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101A16">
+<meta name="description" content="Two Points Either Way">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%23D42A1F%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23FFFFFF%27%3EPG%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>Two Points Either Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Space+Mono:wght@400;700&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<style>
+/* An essay column with wide figures, in the house layout: a header band,
+   ruled sections, and figures that size themselves to the column. */
+:root{
+  color-scheme: light;
+  --ground:#F7F5EC; --surface:#FFFEF8; --surface-2:#F1EEDF; --sunk:#E9E5D2;
+  --ink:#1E2A26; --ink-2:#465049; --ink-3:#69726C; --rule:#DDD8C6; --rule-2:#8E907F;
+
+  /* Two countries, one ink each, as a banknote prints each denomination in
+     its own colour.  Nepal is the subject and takes the carmine; India is
+     the reference and takes the blue-green.  India's second index is the same
+     ink, dashed: the same country, measured another way.  Both pairs were run
+     through the colour-blind validator on this paper and on the dark one. */
+  --nep:#B0213E; --nep-wash:rgba(176,33,62,.10);
+  --ind:#0B6F95; --ind-wash:rgba(11,111,149,.10);
+  --band:rgba(30,42,38,.075); --band-edge:rgba(30,42,38,.28);
+  --grid:rgba(30,42,38,.075);
+  --accent:#0B6F95;
+  --shadow:none;
+  --measure:65ch; --wide:1120px;
+  --gutter:24px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#111915; --surface:#18211D; --surface-2:#1E2924; --sunk:#0C120F;
+    --ink:#E9EEE6; --ink-2:#B9C3BA; --ink-3:#8E9A91; --rule:#2C3832; --rule-2:#6E7B72;
+    --nep:#E2566F; --nep-wash:rgba(226,86,111,.13);
+    --ind:#2E98C2; --ind-wash:rgba(46,152,194,.13);
+    --band:rgba(233,238,230,.07); --band-edge:rgba(233,238,230,.3);
+    --grid:rgba(233,238,230,.08);
+    --accent:#2E98C2;
+  }
+}
+:root[data-theme="dark"][data-look-off]{
+  color-scheme: dark;
+  --ground:#111915; --surface:#18211D; --surface-2:#1E2924; --sunk:#0C120F;
+  --ink:#E9EEE6; --ink-2:#B9C3BA; --ink-3:#8E9A91; --rule:#2C3832; --rule-2:#6E7B72;
+  --nep:#E2566F; --nep-wash:rgba(226,86,111,.13);
+  --ind:#2E98C2; --ind-wash:rgba(46,152,194,.13);
+  --band:rgba(233,238,230,.07); --band-edge:rgba(233,238,230,.3);
+  --grid:rgba(233,238,230,.08);
+  --accent:#2E98C2;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"Spectral",Georgia,serif;
+  font-weight:400; font-size:18.5px; line-height:1.66;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0; font-family:"Cormorant Garamond",Georgia,serif; text-wrap:balance}
+.mono,code{font-family:"Space Mono",ui-monospace,Menlo,monospace}
+code{font-size:.86em; background:var(--surface-2); border:1px solid var(--rule);
+  padding:.06em .34em; white-space:nowrap}
+.tnum{font-variant-numeric:tabular-nums}
+
+.wrap,.wide{margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+.wrap{max-width:calc(var(--measure) + 2 * var(--gutter))}
+.wide{max-width:calc(var(--wide) + 2 * var(--gutter))}
+section{padding-block:clamp(40px,6vw,74px)}
+section+section{border-top:1px solid var(--rule)}
+p{margin:0 0 1.1em}
+a{color:inherit; text-decoration:underline; text-decoration-color:var(--rule-2); text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+.eyebrow{font-family:"Cinzel",serif; font-size:12px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3);
+  display:flex; align-items:center; gap:12px; margin-bottom:16px}
+.eyebrow::after{content:""; flex:1; height:1px; background:var(--rule)}
+h2{font-size:clamp(30px,4vw,44px); line-height:1.06; font-weight:700; margin-bottom:.48em}
+h3{font-size:22px; line-height:1.24; font-weight:700; margin:2em 0 .5em}
+.lede{font-size:20.5px; line-height:1.56; color:var(--ink-2)}
+.small{font-size:16px; color:var(--ink-2)}
+
+header.top{background:var(--sunk); border-bottom:1px solid var(--rule);
+  padding-block:clamp(52px,9vw,104px) clamp(40px,6vw,64px)}
+h1{font-size:clamp(44px,7.6vw,96px); line-height:.98; font-weight:700; max-width:13ch; margin-bottom:.32em}
+.sub{max-width:60ch; font-size:clamp(16.5px,1.8vw,20px); color:var(--ink-2); line-height:1.55}
+.kicker{font-family:"Cinzel",serif; font-size:12px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:22px}
+.serial{font-family:"Space Mono",monospace; font-size:13px; letter-spacing:.14em; color:var(--nep);
+  margin:26px 0 0}
+
+figure{margin:0; background:var(--surface); border:1px solid var(--rule); overflow:hidden}
+.fig-head{padding:20px 22px 0}
+.fig-title{font-family:"Cormorant Garamond",Georgia,serif; font-weight:700; font-size:20px; line-height:1.25; margin-bottom:6px}
+.fig-note{font-size:15px; color:var(--ink-2); line-height:1.45; max-width:90ch; margin:0}
+.fig-body{padding:14px 22px 20px}
+figcaption{padding:14px 22px 18px; border-top:1px solid var(--rule);
+  font-size:14px; color:var(--ink-3); line-height:1.5; background:var(--surface-2)}
+.figspace{margin-block:clamp(28px,3.6vw,46px)}
+svg{display:block; width:100%; height:auto; overflow:visible}
+.gl{stroke:var(--grid); stroke-width:1; fill:none}
+.ax{stroke:var(--rule-2); stroke-width:1; fill:none}
+.zero{stroke:var(--ink-3); stroke-width:1; fill:none}
+.tk{font-family:"Space Mono",monospace; font-size:11px; fill:var(--ink-3); font-variant-numeric:tabular-nums}
+.axlab{font-family:"Space Mono",monospace; font-size:10.5px; fill:var(--ink-3); letter-spacing:.06em}
+.dlab{font-family:"Space Mono",monospace; font-size:11.5px; fill:var(--ink-2); font-variant-numeric:tabular-nums}
+.dlab.strong{fill:var(--ink); font-weight:700}
+.halo{paint-order:stroke; stroke:var(--surface); stroke-width:4px; stroke-linejoin:round}
+
+.ln{fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round}
+.ln.nep{stroke:var(--nep)} .ln.ind{stroke:var(--ind)}
+.ln.ind.alt{stroke-dasharray:5 4}
+.ln.ink{stroke:var(--ink-2)} .ln.ink.thin{stroke-width:1.4; stroke-dasharray:4 3}
+.ln.fit{stroke:var(--ink-2); stroke-width:1.6}
+.ln.eq{stroke:var(--rule-2); stroke-width:1.2; stroke-dasharray:4 4}
+.dot{stroke:var(--surface); stroke-width:1.2}
+.dot.nep{fill:var(--nep)} .dot.ind{fill:var(--ind)}
+.dot.plain{fill:var(--ink-3); fill-opacity:.55; stroke:none}
+.dot.hot{fill:var(--nep); stroke:var(--surface); stroke-width:1.5}
+.dot.later{fill:var(--surface); stroke:var(--nep); stroke-width:1.5}
+.bar.pos{fill:var(--nep)} .bar.neg{fill:var(--ind)}
+.bar.ink{fill:var(--ink-2)} .bar.ink-2{fill:var(--rule-2)}
+.band{fill:var(--band)} .band-edge{stroke:var(--band-edge); stroke-width:1; stroke-dasharray:2 3}
+.wash{fill:var(--nep-wash)}
+.hit{fill:transparent; stroke:none}
+.cross{stroke:var(--ink-3); stroke-width:1; stroke-dasharray:2 3}
+.brk{stroke:var(--ink-3); stroke-width:1; fill:none}
+
+.ctl{display:flex; flex-wrap:wrap; gap:9px 16px; align-items:center; padding:12px 22px;
+  border-bottom:1px solid var(--rule); background:var(--surface-2);
+  font-family:"Space Mono",monospace; font-size:12px; color:var(--ink-2)}
+.chip{border:1px solid var(--rule-2); background:transparent; color:var(--ink-2);
+  font:inherit; padding:4px 11px; cursor:pointer; display:inline-flex;
+  align-items:center; gap:7px}
+.chip[aria-pressed="true"]{border-color:var(--ink-2); background:var(--surface); color:var(--ink)}
+
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center;
+  font-family:"Space Mono",monospace; font-size:12px; color:var(--ink-2); padding:0 22px 12px}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.legend i{width:18px; height:3px; flex:none}
+.legend i.nep{background:var(--nep)} .legend i.ind{background:var(--ind)}
+.legend i.dash{height:0; border-top:2px dashed var(--ind); background:none}
+.legend i.sw{height:11px; width:14px}
+.legend i.ring{width:10px; height:10px; border-radius:50%; background:var(--surface); border:1.5px solid var(--nep)}
+
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1px;
+  background:var(--rule); border:1px solid var(--rule); margin-block:30px}
+.stat{background:var(--surface); padding:16px 18px; min-width:0}
+.stat b{display:block; font-family:"Cormorant Garamond",Georgia,serif; font-weight:700;
+  font-size:clamp(30px,3.4vw,40px); line-height:1.02; margin-bottom:5px}
+.stat span{font-family:"Cinzel",serif; font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3); line-height:1.45; display:block}
+.stat.n b{color:var(--nep)} .stat.i b{color:var(--ind)}
+
+blockquote{margin:1.6em 0; padding:2px 0 2px 18px; border-left:2px solid var(--nep);
+  color:var(--ink-2); font-size:17px}
+blockquote p{margin:0 0 .5em}
+blockquote cite{display:block; font-style:normal; font-family:"Space Mono",monospace;
+  font-size:11.5px; letter-spacing:.04em; color:var(--ink-3)}
+
+#tip{position:fixed; z-index:40; pointer-events:none; opacity:0; transition:opacity .11s;
+  background:var(--surface); border:1px solid var(--rule-2);
+  padding:9px 12px; font-size:14px; line-height:1.45; max-width:300px; color:var(--ink)}
+#tip.on{opacity:1}
+#tip b{font-family:"Space Mono",monospace; font-size:11.5px; letter-spacing:.06em;
+  color:var(--ink-3); font-weight:400; display:block; margin-bottom:3px}
+#tip .r{display:flex; justify-content:space-between; gap:18px; font-variant-numeric:tabular-nums}
+#tip .n{color:var(--ink-3); font-size:12.5px; margin-top:4px}
+
+details{border:1px solid var(--rule); background:var(--surface); padding:0 18px; margin-block:26px}
+summary{cursor:pointer; padding:14px 0; font-family:"Cinzel",serif;
+  font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2)}
+.tablewrap{overflow-x:auto; padding-bottom:18px}
+table{border-collapse:collapse; font-size:14.5px; width:100%; min-width:620px}
+th,td{text-align:right; padding:6px 10px; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+td.p{font-family:"Space Mono",monospace; font-size:11.5px; color:var(--ink-3)}
+thead th{font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.06em;
+  color:var(--ink-3); font-weight:400; white-space:nowrap}
+
+.srcs{font-size:14.5px; color:var(--ink-3); line-height:1.6}
+footer{background:var(--sunk); border-top:1px solid var(--rule); padding-block:44px}
+.note{border-left:2px solid var(--rule-2); padding-left:16px; margin-block:1.5em;
+  color:var(--ink-2); font-size:17px}
+.note.warn{border-left-color:var(--nep)}
+ul.plain{margin:0 0 1.1em; padding-left:1.1em}
+ul.plain li{margin-bottom:.45em}
+
+@media (max-width:760px){
+  body{font-size:17.5px}
+  :root{--gutter:16px}
+  .fig-head,.fig-body,.ctl,.legend,figcaption{padding-left:14px; padding-right:14px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.01ms !important}
+}
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#F5F2E6; --t-paper:#FFFEF7; --t-paper-2:#F0ECDB;
+  --t-ink:#1D2924; --t-ink-2:#414C46; --t-ink-3:#5F6963;
+  --t-line:#DCD6C2; --t-line-2:#8A8D7C; --t-grid:rgba(29,41,36,.07);
+  --t-accent:#0B6F95; --t-accent-2:#B0213E; --t-accent-ink:#FFFEF7;
+  --bn-green:#1F4F43; --bn-rose:#B0213E; --bn-tint:#ECE7D1;
+  --bn-line-a:rgba(31,79,67,.07); --bn-line-b:rgba(176,33,62,.05); --bn-glow:rgba(255,255,255,.55);
+  --bn-ring:rgba(31,79,67,.25);
+  --t-head-bg:#ECE7D1; --t-head-ink:#1D2924; --t-head-ink-2:#36423B;
+  --t-head-kick:#1F4F43; --t-head-rule:1px solid #1F4F43; --t-hero-bg:#ECE7D1;
+  --t-foot-bg:#1F4F43; --t-foot-ink:#F3F0E2; --t-foot-ink-2:#CBD6CE;
+  --t-f-display:"Cormorant Garamond",Georgia,serif; --t-f-body:"Spectral",Georgia,serif;
+  --t-f-label:"Cinzel",Georgia,serif; --t-f-num:"Cormorant Garamond",Georgia,serif;
+  --t-f-chart:"Space Mono",ui-monospace,monospace; --t-f-mono:"Space Mono",ui-monospace,monospace;
+  --t-body-size:18.5px; --t-body-lh:1.66;
+  --t-h1-size:clamp(46px,7.6vw,98px); --t-h1-weight:700; --t-h1-track:-.005em; --t-h1-lh:.96;
+  --t-h2-size:clamp(30px,4vw,46px); --t-h2-weight:700; --t-h2-lh:1.05;
+  --t-label-size:12px; --t-label-track:.16em; --t-label-weight:700; --t-label-ink:#1F4F43;
+  --t-fig-border:1px solid #8A8D7C; --t-cap-rule:1px solid #DCD6C2; --t-tip-border:1px solid #1F4F43;
+  --t-chip-on-bg:#1F4F43; --t-chip-on-ink:#FFFEF7;
+  --bn-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14' width='40' height='14'%3E%3Cpath d='M0.0 7.0 1.0 7.9 2.0 8.7 3.0 9.5 4.0 10.2 5.0 10.9 6.0 11.4 7.0 11.9 8.0 12.2 9.0 12.4 10.0 12.5 11.0 12.4 12.0 12.2 13.0 11.9 14.0 11.4 15.0 10.9 16.0 10.2 17.0 9.5 18.0 8.7 19.0 7.9 20.0 7.0 21.0 6.1 22.0 5.3 23.0 4.5 24.0 3.8 25.0 3.1 26.0 2.6 27.0 2.1 28.0 1.8 29.0 1.6 30.0 1.5 31.0 1.6 32.0 1.8 33.0 2.1 34.0 2.6 35.0 3.1 36.0 3.8 37.0 4.5 38.0 5.3 39.0 6.1 40.0 7.0' fill='none' stroke='rgba(31,79,67,.55)' stroke-width='.7'/%3E%3Cpath d='M0.0 7.0 1.0 6.1 2.0 5.3 3.0 4.5 4.0 3.8 5.0 3.1 6.0 2.6 7.0 2.1 8.0 1.8 9.0 1.6 10.0 1.5 11.0 1.6 12.0 1.8 13.0 2.1 14.0 2.6 15.0 3.1 16.0 3.8 17.0 4.5 18.0 5.3 19.0 6.1 20.0 7.0 21.0 7.9 22.0 8.7 23.0 9.5 24.0 10.2 25.0 10.9 26.0 11.4 27.0 11.9 28.0 12.2 29.0 12.4 30.0 12.5 31.0 12.4 32.0 12.2 33.0 11.9 34.0 11.4 35.0 10.9 36.0 10.2 37.0 9.5 38.0 8.7 39.0 7.9 40.0 7.0' fill='none' stroke='rgba(31,79,67,.55)' stroke-width='.7'/%3E%3Cpath d='M0.0 10.0 1.0 10.0 2.0 9.9 3.0 9.7 4.0 9.4 5.0 9.1 6.0 8.8 7.0 8.4 8.0 7.9 9.0 7.5 10.0 7.0 11.0 6.5 12.0 6.1 13.0 5.6 14.0 5.2 15.0 4.9 16.0 4.6 17.0 4.3 18.0 4.1 19.0 4.0 20.0 4.0 21.0 4.0 22.0 4.1 23.0 4.3 24.0 4.6 25.0 4.9 26.0 5.2 27.0 5.6 28.0 6.1 29.0 6.5 30.0 7.0 31.0 7.5 32.0 7.9 33.0 8.4 34.0 8.8 35.0 9.1 36.0 9.4 37.0 9.7 38.0 9.9 39.0 10.0 40.0 10.0' fill='none' stroke='rgba(31,79,67,.55)' stroke-width='.4'/%3E%3C/svg%3E");
+  --bn-rosette:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='96' fill='none' stroke='%23000' stroke-width='.8'/%3E%3Ccircle cx='100' cy='100' r='92' fill='none' stroke='%23000' stroke-width='.5'/%3E%3Ccircle cx='100' cy='100' r='9' fill='none' stroke='%23000' stroke-width='.6'/%3E%3Cpath d='M181.9 100.0 181.8 98.4 181.4 96.9 180.8 95.3 180.0 93.9 178.9 92.5 177.6 91.1 176.1 89.9 174.4 88.8 172.5 87.9 170.4 87.1 168.1 86.4 165.7 85.9 163.1 85.6 160.5 85.5 157.7 85.6 154.8 85.9 151.8 86.4 148.8 87.1 145.8 88.0 142.8 89.2 139.7 90.5 136.7 92.1 133.7 93.8 130.8 95.8 127.9 97.9 125.1 100.2 122.5 102.7 119.9 105.4 117.5 108.2 115.3 111.1 113.2 114.2 111.3 117.3 109.5 120.5 108.0 123.8 106.6 127.2 105.5 130.6 104.5 133.9 103.8 137.3 103.2 140.7 102.9 144.0 102.8 147.3 102.8 150.4 103.1 153.5 103.5 156.5 104.1 159.3 104.9 162.0 105.9 164.5 106.9 166.8 108.1 169.0 109.5 170.9 110.9 172.7 112.4 174.2 113.9 175.5 115.6 176.5 117.2 177.4 118.9 178.0 120.5 178.3 122.2 178.4 123.8 178.3 125.3 177.9 126.8 177.3 128.1 176.5 129.4 175.4 130.6 174.2 131.6 172.7 132.4 171.1 133.1 169.3 133.6 167.3 133.9 165.2 134.0 162.9 134.0 160.6 133.7 158.1 133.2 155.6 132.4 153.0 131.5 150.4 130.3 147.8 128.9 145.1 127.3 142.5 125.5 139.9 123.5 137.3 121.3 134.8 118.9 132.4 116.3 130.1 113.5 127.9 110.6 125.9 107.5 124.0 104.3 122.2 101.0 120.6 97.6 119.2 94.2 118.0 90.6 116.9 87.0 116.1 83.4 115.4 79.8 115.0 76.2 114.7 72.6 114.7 69.1 114.8 65.7 115.1 62.3 115.7 59.0 116.4 55.9 117.2 52.9 118.3 50.1 119.5 47.4 120.8 44.9 122.3 42.6 123.8 40.5 125.5 38.6 127.2 36.9 129.0 35.5 130.9 34.2 132.8 33.3 134.7 32.5 136.6 32.0 138.4 31.7 140.3 31.7 142.0 31.9 143.7 32.3 145.3 32.9 146.8 33.7 148.1 34.8 149.3 36.0 150.4 37.4 151.3 38.9 152.0 40.6 152.5 42.4 152.8 44.4 152.9 46.4 152.7 48.5 152.4 50.7 151.8 52.9 151.0 55.1 150.0 57.4 148.7 59.6 147.2 61.8 145.5 64.0 143.6 66.1 141.5 68.1 139.1 70.0 136.6 71.8 133.9 73.5 131.0 75.0 128.0 76.4 124.8 77.6 121.5 78.7 118.1 79.5 114.6 80.2 111.0 80.7 107.4 81.0 103.7 81.1 100.0 81.0 96.3 80.7 92.6 80.2 89.0 79.5 85.4 78.7 81.9 77.6 78.5 76.4 75.2 75.0 72.0 73.5 69.0 71.8 66.1 70.0 63.4 68.1 60.9 66.1 58.5 64.0 56.4 61.8 54.5 59.6 52.8 57.4 51.3 55.1 50.0 52.9 49.0 50.7 48.2 48.5 47.6 46.4 47.3 44.4 47.1 42.4 47.2 40.6 47.5 38.9 48.0 37.4 48.7 36.0 49.6 34.8 50.7 33.7 51.9 32.9 53.2 32.3 54.7 31.9 56.3 31.7 58.0 31.7 59.7 32.0 61.6 32.5 63.4 33.3 65.3 34.2 67.2 35.5 69.1 36.9 71.0 38.6 72.8 40.5 74.5 42.6 76.2 44.9 77.7 47.4 79.2 50.1 80.5 52.9 81.7 55.9 82.8 59.1 83.6 62.3 84.3 65.7 84.9 69.1 85.2 72.6 85.3 76.2 85.3 79.8 85.0 83.4 84.6 87.0 83.9 90.6 83.1 94.2 82.0 97.6 80.8 101.0 79.4 104.3 77.8 107.5 76.0 110.6 74.1 113.5 72.1 116.3 69.9 118.9 67.6 121.3 65.2 123.5 62.7 125.5 60.1 127.3 57.5 128.9 54.9 130.3 52.2 131.5 49.6 132.4 47.0 133.2 44.4 133.7 41.9 134.0 39.4 134.0 37.1 133.9 34.8 133.6 32.7 133.1 30.7 132.4 28.9 131.6 27.3 130.6 25.8 129.4 24.6 128.1 23.5 126.8 22.7 125.3 22.1 123.8 21.7 122.2 21.6 120.5 21.7 118.9 22.0 117.2 22.6 115.6 23.5 113.9 24.5 112.4 25.8 110.9 27.3 109.5 29.1 108.1 31.0 106.9 33.2 105.9 35.5 104.9 38.0 104.1 40.7 103.5 43.5 103.1 46.5 102.8 49.6 102.8 52.7 102.9 56.0 103.2 59.3 103.8 62.7 104.5 66.1 105.5 69.4 106.6 72.8 108.0 76.2 109.5 79.5 111.3 82.7 113.2 85.8 115.3 88.9 117.5 91.8 119.9 94.6 122.5 97.3 125.1 99.8 127.9 102.1 130.8 104.2 133.7 106.2 136.7 107.9 139.7 109.5 142.8 110.8 145.8 112.0 148.8 112.9 151.8 113.6 154.8 114.1 157.7 114.4 160.5 114.5 163.1 114.4 165.7 114.1 168.1 113.6 170.4 112.9 172.5 112.1 174.4 111.2 176.1 110.1 177.6 108.9 178.9 107.5 180.0 106.1 180.8 104.7 181.4 103.1 181.8 101.6 181.9 100.0' fill='none' stroke='%23000' stroke-width='.45'/%3E%3Cpath d='M166.3 148.1 167.1 146.8 167.7 145.3 168.1 143.7 168.3 142.0 168.3 140.3 168.0 138.4 167.5 136.6 166.7 134.7 165.8 132.8 164.5 130.9 163.1 129.0 161.4 127.2 159.5 125.5 157.4 123.8 155.1 122.3 152.6 120.8 149.9 119.5 147.1 118.3 144.1 117.2 141.0 116.4 137.7 115.7 134.3 115.1 130.9 114.8 127.4 114.7 123.8 114.7 120.2 115.0 116.6 115.4 113.0 116.1 109.4 116.9 105.8 118.0 102.4 119.2 99.0 120.6 95.7 122.2 92.5 124.0 89.4 125.9 86.5 127.9 83.7 130.1 81.1 132.4 78.7 134.8 76.5 137.3 74.5 139.9 72.7 142.5 71.1 145.1 69.7 147.8 68.5 150.4 67.6 153.0 66.8 155.6 66.3 158.1 66.0 160.6 66.0 162.9 66.1 165.2 66.4 167.3 66.9 169.3 67.6 171.1 68.4 172.7 69.4 174.2 70.6 175.4 71.9 176.5 73.2 177.3 74.7 177.9 76.2 178.3 77.8 178.4 79.5 178.3 81.1 178.0 82.8 177.4 84.4 176.5 86.1 175.5 87.6 174.2 89.1 172.7 90.5 170.9 91.9 169.0 93.1 166.8 94.1 164.5 95.1 162.0 95.9 159.3 96.5 156.5 96.9 153.5 97.2 150.4 97.2 147.3 97.1 144.0 96.8 140.7 96.2 137.3 95.5 133.9 94.5 130.6 93.4 127.2 92.0 123.8 90.5 120.5 88.7 117.3 86.8 114.2 84.7 111.1 82.5 108.2 80.1 105.4 77.5 102.7 74.9 100.2 72.1 97.9 69.2 95.8 66.3 93.8 63.3 92.1 60.3 90.5 57.2 89.2 54.2 88.0 51.2 87.1 48.2 86.4 45.2 85.9 42.3 85.6 39.5 85.5 36.9 85.6 34.3 85.9 31.9 86.4 29.6 87.1 27.5 87.9 25.6 88.8 23.9 89.9 22.4 91.1 21.1 92.5 20.0 93.9 19.2 95.3 18.6 96.9 18.2 98.4 18.1 100.0 18.2 101.6 18.6 103.1 19.2 104.7 20.0 106.1 21.1 107.5 22.4 108.9 23.9 110.1 25.6 111.2 27.5 112.1 29.6 112.9 31.9 113.6 34.3 114.1 36.9 114.4 39.5 114.5 42.3 114.4 45.2 114.1 48.2 113.6 51.2 112.9 54.2 112.0 57.2 110.8 60.3 109.5 63.3 107.9 66.3 106.2 69.2 104.2 72.1 102.1 74.9 99.8 77.5 97.3 80.1 94.6 82.5 91.8 84.7 88.9 86.8 85.8 88.7 82.7 90.5 79.5 92.0 76.2 93.4 72.8 94.5 69.4 95.5 66.1 96.2 62.7 96.8 59.3 97.1 56.0 97.2 52.7 97.2 49.6 96.9 46.5 96.5 43.5 95.9 40.7 95.1 38.0 94.1 35.5 93.1 33.2 91.9 31.0 90.5 29.1 89.1 27.3 87.6 25.8 86.1 24.5 84.4 23.5 82.8 22.6 81.1 22.0 79.5 21.7 77.8 21.6 76.2 21.7 74.7 22.1 73.2 22.7 71.9 23.5 70.6 24.6 69.4 25.8 68.4 27.3 67.6 28.9 66.9 30.7 66.4 32.7 66.1 34.8 66.0 37.1 66.0 39.4 66.3 41.9 66.8 44.4 67.6 47.0 68.5 49.6 69.7 52.2 71.1 54.9 72.7 57.5 74.5 60.1 76.5 62.7 78.7 65.2 81.1 67.6 83.7 69.9 86.5 72.1 89.4 74.1 92.5 76.0 95.7 77.8 99.0 79.4 102.4 80.8 105.8 82.0 109.4 83.1 113.0 83.9 116.6 84.6 120.2 85.0 123.8 85.3 127.4 85.3 130.9 85.2 134.3 84.9 137.7 84.3 141.0 83.6 144.1 82.8 147.1 81.7 149.9 80.5 152.6 79.2 155.1 77.7 157.4 76.2 159.5 74.5 161.4 72.8 163.1 71.0 164.5 69.1 165.8 67.2 166.7 65.3 167.5 63.4 168.0 61.6 168.3 59.7 168.3 58.0 168.1 56.3 167.7 54.7 167.1 53.2 166.3 51.9 165.2 50.7 164.0 49.6 162.6 48.7 161.1 48.0 159.4 47.5 157.6 47.2 155.6 47.1 153.6 47.3 151.5 47.6 149.3 48.2 147.1 49.0 144.9 50.0 142.6 51.3 140.4 52.8 138.2 54.5 136.0 56.4 133.9 58.5 131.9 60.9 130.0 63.4 128.2 66.1 126.5 69.0 125.0 72.0 123.6 75.2 122.4 78.5 121.3 81.9 120.5 85.4 119.8 89.0 119.3 92.6 119.0 96.3 118.9 100.0 119.0 103.7 119.3 107.4 119.8 111.0 120.5 114.6 121.3 118.1 122.4 121.5 123.6 124.8 125.0 128.0 126.5 131.0 128.2 133.9 130.0 136.6 131.9 139.1 133.9 141.5 136.0 143.6 138.2 145.5 140.4 147.2 142.6 148.7 144.9 150.0 147.1 151.0 149.3 151.8 151.5 152.4 153.6 152.7 155.6 152.9 157.6 152.8 159.4 152.5 161.1 152.0 162.6 151.3 164.0 150.4 165.2 149.3 166.3 148.1' fill='none' stroke='%23000' stroke-width='.45'/%3E%3Cpath d='M187.5 100.0 187.3 97.5 186.6 95.0 185.5 92.7 184.0 90.5 182.1 88.5 179.8 86.8 177.2 85.4 174.3 84.3 171.1 83.6 167.8 83.2 164.3 83.3 160.7 83.8 157.0 84.7 153.4 86.1 149.8 87.9 146.4 90.0 143.1 92.6 140.1 95.6 137.3 98.8 134.8 102.4 132.7 106.2 130.9 110.2 129.5 114.4 128.5 118.6 127.9 123.0 127.8 127.3 128.0 131.5 128.7 135.7 129.8 139.6 131.2 143.4 133.0 146.9 135.0 150.1 137.4 152.9 139.9 155.4 142.7 157.5 145.5 159.2 148.4 160.4 151.4 161.2 154.2 161.5 157.0 161.4 159.7 160.9 162.1 160.0 164.4 158.7 166.3 157.1 167.9 155.1 169.1 152.9 169.9 150.5 170.4 147.9 170.4 145.2 169.9 142.4 169.0 139.6 167.7 136.9 165.9 134.3 163.8 131.8 161.2 129.5 158.3 127.4 155.0 125.6 151.5 124.2 147.7 123.1 143.8 122.4 139.7 122.1 135.5 122.2 131.2 122.7 127.0 123.6 122.9 125.0 118.8 126.8 115.0 128.9 111.4 131.4 108.0 134.2 105.0 137.3 102.3 140.6 100.0 144.2 98.1 147.8 96.5 151.6 95.5 155.4 94.8 159.2 94.6 163.0 94.8 166.6 95.3 170.0 96.3 173.2 97.6 176.2 99.2 178.8 101.1 181.1 103.2 183.0 105.5 184.5 107.9 185.6 110.4 186.2 113.0 186.4 115.5 186.1 117.9 185.4 120.2 184.3 122.3 182.7 124.1 180.8 125.7 178.6 127.0 176.0 127.9 173.1 128.4 170.1 128.5 166.8 128.2 163.4 127.5 160.0 126.3 156.5 124.8 153.1 122.7 149.8 120.3 146.6 117.5 143.7 114.4 140.9 110.9 138.4 107.2 136.3 103.3 134.5 99.1 133.1 94.8 132.1 90.5 131.5 86.1 131.3 81.8 131.5 77.5 132.2 73.4 133.2 69.4 134.7 65.7 136.4 62.3 138.5 59.2 140.9 56.5 143.5 54.1 146.3 52.2 149.3 50.6 152.3 49.5 155.4 48.9 158.5 48.7 161.5 48.9 164.4 49.5 167.1 50.5 169.6 51.9 171.9 53.6 173.8 55.5 175.3 57.7 176.5 60.2 177.3 62.7 177.7 65.3 177.6 68.0 177.1 70.7 176.1 73.2 174.7 75.7 172.9 78.0 170.6 80.0 168.0 81.8 165.1 83.3 161.8 84.4 158.3 85.2 154.5 85.6 150.6 85.5 146.5 85.1 142.4 84.2 138.3 82.9 134.2 81.2 130.3 79.1 126.4 76.6 122.8 73.8 119.4 70.7 116.3 67.3 113.6 63.7 111.1 60.0 109.1 56.1 107.5 52.1 106.3 48.1 105.5 44.2 105.1 40.3 105.2 36.6 105.7 33.1 106.5 29.9 107.7 26.9 109.3 24.3 111.1 22.0 113.1 20.1 115.4 18.7 117.9 17.7 120.4 17.1 123.0 16.9 125.5 17.2 128.0 18.0 130.4 19.1 132.7 20.7 134.7 22.6 136.5 24.9 137.9 27.4 139.1 30.2 139.8 33.2 140.2 36.3 140.1 39.5 139.6 42.8 138.7 46.0 137.3 49.2 135.5 52.3 133.3 55.2 130.7 57.9 127.8 60.3 124.5 62.4 120.9 64.2 117.0 65.6 112.9 66.7 108.7 67.3 104.4 67.5 100.0 67.3 95.6 66.7 91.3 65.6 87.1 64.2 83.0 62.4 79.1 60.3 75.5 57.9 72.2 55.2 69.3 52.3 66.7 49.2 64.5 46.0 62.7 42.8 61.3 39.5 60.4 36.3 59.9 33.2 59.8 30.2 60.2 27.4 60.9 24.9 62.1 22.6 63.5 20.7 65.3 19.1 67.3 18.0 69.6 17.2 72.0 16.9 74.5 17.1 77.0 17.7 79.6 18.7 82.1 20.1 84.6 22.0 86.9 24.3 88.9 26.9 90.7 29.9 92.3 33.1 93.5 36.6 94.3 40.3 94.8 44.2 94.9 48.1 94.5 52.1 93.7 56.1 92.5 60.0 90.9 63.7 88.9 67.3 86.4 70.7 83.7 73.8 80.6 76.6 77.2 79.1 73.6 81.2 69.7 82.9 65.8 84.2 61.7 85.1 57.6 85.5 53.5 85.6 49.4 85.2 45.5 84.4 41.7 83.3 38.2 81.8 34.9 80.0 32.0 78.0 29.4 75.7 27.1 73.2 25.3 70.7 23.9 68.0 22.9 65.3 22.4 62.7 22.3 60.2 22.7 57.7 23.5 55.5 24.7 53.6 26.2 51.9 28.1 50.5 30.4 49.5 32.9 48.9 35.6 48.7 38.5 48.9 41.5 49.5 44.6 50.6 47.7 52.2 50.7 54.1 53.7 56.5 56.5 59.2 59.1 62.3 61.5 65.7 63.6 69.4 65.3 73.4 66.8 77.5 67.8 81.8 68.5 86.1 68.7 90.5 68.5 94.8 67.9 99.1 66.9 103.3 65.5 107.2 63.7 110.9 61.6 114.4 59.1 117.5 56.3 120.3 53.4 122.7 50.2 124.8 46.9 126.3 43.5 127.5 40.0 128.2 36.6 128.5 33.2 128.4 29.9 127.9 26.9 127.0 24.0 125.7 21.4 124.1 19.2 122.3 17.3 120.2 15.7 117.9 14.6 115.5 13.9 113.0 13.6 110.4 13.8 107.9 14.4 105.5 15.5 103.2 17.0 101.1 18.9 99.2 21.2 97.6 23.8 96.3 26.8 95.3 30.0 94.8 33.4 94.6 37.0 94.8 40.8 95.5 44.6 96.5 48.4 98.1 52.2 100.0 55.8 102.3 59.4 105.0 62.7 108.0 65.8 111.4 68.6 115.0 71.1 118.8 73.2 122.9 75.0 127.0 76.4 131.2 77.3 135.5 77.8 139.7 77.9 143.8 77.6 147.7 76.9 151.5 75.8 155.0 74.4 158.3 72.6 161.2 70.5 163.8 68.2 165.9 65.7 167.7 63.1 169.0 60.4 169.9 57.6 170.4 54.8 170.4 52.1 169.9 49.5 169.1 47.1 167.9 44.9 166.3 42.9 164.4 41.3 162.1 40.0 159.7 39.1 157.0 38.6 154.2 38.5 151.4 38.8 148.4 39.6 145.5 40.8 142.7 42.5 139.9 44.6 137.4 47.1 135.0 49.9 133.0 53.1 131.2 56.6 129.8 60.4 128.7 64.3 128.0 68.5 127.8 72.7 127.9 77.0 128.5 81.4 129.5 85.6 130.9 89.8 132.7 93.8 134.8 97.6 137.3 101.2 140.1 104.4 143.1 107.4 146.4 110.0 149.8 112.1 153.4 113.9 157.0 115.3 160.7 116.2 164.3 116.7 167.8 116.8 171.1 116.4 174.3 115.7 177.2 114.6 179.8 113.2 182.1 111.5 184.0 109.5 185.5 107.3 186.6 105.0 187.3 102.5 187.5 100.0' fill='none' stroke='%23000' stroke-width='.45'/%3E%3Cpath d='M161.5 100.0 161.4 99.2 161.1 98.3 160.7 97.5 160.1 96.7 159.3 96.0 158.3 95.3 157.2 94.6 155.9 94.0 154.4 93.4 152.8 93.0 151.1 92.6 149.2 92.2 147.2 92.0 145.1 91.9 142.8 91.8 140.5 91.9 138.0 92.0 135.5 92.3 132.9 92.7 130.2 93.1 127.5 93.7 124.7 94.4 121.9 95.3 119.1 96.2 116.3 97.2 113.4 98.4 110.6 99.6 107.8 100.9 105.0 102.4 102.3 103.9 99.6 105.5 96.9 107.2 94.4 109.0 91.9 110.8 89.5 112.7 87.1 114.6 84.9 116.6 82.8 118.6 80.8 120.7 78.9 122.8 77.2 124.8 75.6 126.9 74.1 129.0 72.7 131.0 71.5 133.0 70.4 135.0 69.5 136.9 68.7 138.7 68.0 140.5 67.5 142.2 67.1 143.9 66.9 145.4 66.7 146.8 66.7 148.1 66.9 149.3 67.1 150.4 67.5 151.3 68.0 152.1 68.6 152.8 69.2 153.3 70.0 153.6 70.9 153.8 71.8 153.8 72.8 153.7 73.8 153.3 74.9 152.9 76.1 152.2 77.3 151.4 78.5 150.4 79.7 149.3 80.9 148.0 82.1 146.5 83.3 144.9 84.5 143.1 85.7 141.2 86.8 139.1 87.9 136.9 88.9 134.6 89.9 132.2 90.8 129.6 91.7 126.9 92.4 124.2 93.1 121.4 93.8 118.5 94.3 115.5 94.7 112.4 95.1 109.4 95.3 106.3 95.5 103.1 95.5 100.0 95.5 96.9 95.3 93.7 95.1 90.6 94.7 87.6 94.3 84.5 93.8 81.5 93.1 78.6 92.4 75.8 91.7 73.1 90.8 70.4 89.9 67.8 88.9 65.4 87.9 63.1 86.8 60.9 85.7 58.8 84.5 56.9 83.3 55.1 82.1 53.5 80.9 52.0 79.7 50.7 78.5 49.6 77.3 48.6 76.1 47.8 74.9 47.1 73.8 46.7 72.8 46.3 71.8 46.2 70.9 46.2 70.0 46.4 69.2 46.7 68.6 47.2 68.0 47.9 67.5 48.7 67.1 49.6 66.9 50.7 66.7 51.9 66.7 53.2 66.9 54.6 67.1 56.1 67.5 57.8 68.0 59.5 68.7 61.3 69.5 63.1 70.4 65.0 71.5 67.0 72.7 69.0 74.1 71.0 75.6 73.1 77.2 75.2 78.9 77.2 80.8 79.3 82.8 81.4 84.9 83.4 87.1 85.4 89.5 87.3 91.9 89.2 94.4 91.0 96.9 92.8 99.6 94.5 102.3 96.1 105.0 97.6 107.8 99.1 110.6 100.4 113.4 101.6 116.3 102.8 119.1 103.8 121.9 104.7 124.7 105.6 127.5 106.3 130.2 106.9 132.9 107.3 135.5 107.7 138.0 108.0 140.5 108.1 142.8 108.2 145.1 108.1 147.2 108.0 149.2 107.8 151.1 107.4 152.8 107.0 154.4 106.6 155.9 106.0 157.2 105.4 158.3 104.7 159.3 104.0 160.1 103.3 160.7 102.5 161.1 101.7 161.4 100.8 161.5 100.0' fill='none' stroke='%23000' stroke-width='.45'/%3E%3C/svg%3E");
+
+  
+  --nep:#B0213E; --nep-wash:rgba(176,33,62,.10); --ind:#0B6F95; --ind-wash:rgba(11,111,149,.10);
+  --band:rgba(31,79,67,.08); --band-edge:rgba(31,79,67,.3);
+}
+
+header.top{position:relative; overflow:hidden;
+  background:
+    repeating-linear-gradient(118deg, var(--bn-line-a) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(62deg, var(--bn-line-b) 0 1px, transparent 1px 8px),
+    var(--bn-tint)}
+
+header.top::before{content:""; position:absolute; inset:12px; pointer-events:none;
+  border:1px solid var(--bn-green);
+  box-shadow:inset 0 0 0 4px var(--bn-tint), inset 0 0 0 5px var(--bn-green);
+  background:var(--bn-wave) left 0 top 9px / 40px 14px repeat-x,
+             var(--bn-wave) left 0 bottom 9px / 40px 14px repeat-x;
+  opacity:.8}
+
+header.top::after{content:""; position:absolute; right:85px; top:calc(66% - 145px); width:230px; height:290px;
+  border-radius:50%; border:1px solid var(--bn-ring); pointer-events:none;
+  background:radial-gradient(closest-side, var(--bn-glow) 0 84%, transparent 100%)}
+
+header.top .look-art{display:block; position:absolute; right:100px; top:46px;
+  width:200px; aspect-ratio:1; pointer-events:none;
+  background:var(--bn-green); opacity:.85;
+  -webkit-mask:var(--bn-rosette) center / contain no-repeat;
+  mask:var(--bn-rosette) center / contain no-repeat}
+header.top .wrap{position:relative; z-index:1}
+header.top h1{color:var(--bn-green); max-width:12ch}
+header.top .kicker{letter-spacing:.2em}
+header.top .serial{font-family:var(--t-f-mono); color:var(--bn-rose); letter-spacing:.22em; font-size:14px}
+
+@media(max-width:1140px){header.top::after{display:none}
+  header.top .look-art{width:150px; right:52px; top:150px}}
+@media(max-width:860px){header.top .look-art{display:none}}
+@media(max-width:760px){header.top::before{inset:7px}}
+
+.eyebrow::after{height:3px; background:none; border-top:1px solid var(--bn-green); border-bottom:1px solid var(--bn-green); opacity:.45}
+h2{color:var(--bn-green)}
+section+section{border-top:1px solid var(--t-line)}
+figure{border:1px solid var(--t-line-2); outline:1px solid var(--t-line); outline-offset:3px}
+.fig-title{font-family:var(--t-f-display); font-weight:700; font-size:21px; line-height:1.25; color:var(--bn-green)}
+figcaption{font-family:var(--t-f-body); font-size:14px}
+.stats{gap:1px}
+.stat b{color:var(--bn-green); font-weight:700}
+.stat.n b{color:var(--nep)} .stat.i b{color:var(--ind)}
+.stat span{font-family:var(--t-f-label)}
+.note{border-left:2px solid var(--bn-green)}
+.note.warn{border-left-color:var(--bn-rose)}
+blockquote{border-left:2px solid var(--bn-rose); font-style:italic}
+blockquote cite{font-style:normal}
+code{background:var(--t-paper-2); border-color:var(--t-line)}
+thead th{color:var(--bn-green); border-bottom:1px solid var(--bn-green)}
+summary{color:var(--bn-green)}
+footer a{color:var(--t-foot-ink)}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#0E1512; --t-paper:#141E1A; --t-paper-2:#1A2620;
+  --t-ink:#E8EEE6; --t-ink-2:#BCC7BE; --t-ink-3:#97A49B;
+  --t-line:#2B3832; --t-line-2:#66756C; --t-grid:rgba(232,238,230,.08);
+  --t-accent:#2E98C2; --t-accent-2:#E2566F; --t-accent-ink:#0E1512;
+  --bn-green:#93C6B2; --bn-rose:#E2566F; --bn-tint:#101A16;
+  --bn-line-a:rgba(147,198,178,.075); --bn-line-b:rgba(226,86,111,.05); --bn-glow:rgba(147,198,178,.06);
+  --bn-ring:rgba(147,198,178,.25);
+  --t-head-bg:#101A16; --t-head-ink:#EEF2EA; --t-head-ink-2:#C3CEC5;
+  --t-head-kick:#93C6B2; --t-head-rule:1px solid #93C6B2; --t-hero-bg:#101A16;
+  --t-foot-bg:#0A100D; --t-foot-ink:#E8EEE6; --t-foot-ink-2:#A9B7AD;
+  --t-label-ink:#93C6B2;
+  --t-fig-border:1px solid #66756C; --t-cap-rule:1px solid #2B3832; --t-tip-border:1px solid #93C6B2;
+  --t-chip-on-bg:#93C6B2; --t-chip-on-ink:#0E1512;
+  --bn-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14' width='40' height='14'%3E%3Cpath d='M0.0 7.0 1.0 7.9 2.0 8.7 3.0 9.5 4.0 10.2 5.0 10.9 6.0 11.4 7.0 11.9 8.0 12.2 9.0 12.4 10.0 12.5 11.0 12.4 12.0 12.2 13.0 11.9 14.0 11.4 15.0 10.9 16.0 10.2 17.0 9.5 18.0 8.7 19.0 7.9 20.0 7.0 21.0 6.1 22.0 5.3 23.0 4.5 24.0 3.8 25.0 3.1 26.0 2.6 27.0 2.1 28.0 1.8 29.0 1.6 30.0 1.5 31.0 1.6 32.0 1.8 33.0 2.1 34.0 2.6 35.0 3.1 36.0 3.8 37.0 4.5 38.0 5.3 39.0 6.1 40.0 7.0' fill='none' stroke='rgba(147,198,178,.5)' stroke-width='.7'/%3E%3Cpath d='M0.0 7.0 1.0 6.1 2.0 5.3 3.0 4.5 4.0 3.8 5.0 3.1 6.0 2.6 7.0 2.1 8.0 1.8 9.0 1.6 10.0 1.5 11.0 1.6 12.0 1.8 13.0 2.1 14.0 2.6 15.0 3.1 16.0 3.8 17.0 4.5 18.0 5.3 19.0 6.1 20.0 7.0 21.0 7.9 22.0 8.7 23.0 9.5 24.0 10.2 25.0 10.9 26.0 11.4 27.0 11.9 28.0 12.2 29.0 12.4 30.0 12.5 31.0 12.4 32.0 12.2 33.0 11.9 34.0 11.4 35.0 10.9 36.0 10.2 37.0 9.5 38.0 8.7 39.0 7.9 40.0 7.0' fill='none' stroke='rgba(147,198,178,.5)' stroke-width='.7'/%3E%3Cpath d='M0.0 10.0 1.0 10.0 2.0 9.9 3.0 9.7 4.0 9.4 5.0 9.1 6.0 8.8 7.0 8.4 8.0 7.9 9.0 7.5 10.0 7.0 11.0 6.5 12.0 6.1 13.0 5.6 14.0 5.2 15.0 4.9 16.0 4.6 17.0 4.3 18.0 4.1 19.0 4.0 20.0 4.0 21.0 4.0 22.0 4.1 23.0 4.3 24.0 4.6 25.0 4.9 26.0 5.2 27.0 5.6 28.0 6.1 29.0 6.5 30.0 7.0 31.0 7.5 32.0 7.9 33.0 8.4 34.0 8.8 35.0 9.1 36.0 9.4 37.0 9.7 38.0 9.9 39.0 10.0 40.0 10.0' fill='none' stroke='rgba(147,198,178,.5)' stroke-width='.4'/%3E%3C/svg%3E");
+  --nep:#E2566F; --nep-wash:rgba(226,86,111,.13); --ind:#2E98C2; --ind-wash:rgba(46,152,194,.13);
+  --band:rgba(147,198,178,.08); --band-edge:rgba(147,198,178,.3);
+}
+}
+
+</style>
+</head>
+<body>
+<script>window.PEG_DATA={"meta":{"source":"Nepal Rastra Bank, Current Macroeconomic and Financial Situation (monthly)","listed":212,"first":"2006-08","last":"2026-08","span":241,"months":224,"own":203,"later":21,"missing":17,"relabelled":2,"conflicts":1,"conflict_list":[{"month":"2017-12","said":[["2018-01",3.2],["2018-12",4.2]]}],"food_months":218,"nonfood_months":219,"iw_first":"1958-01","iw_last":"2025-03","c_first":"2012-01","c_last":"2025-12","mospi_retrieved":"2026-10-23","mospi_worst":0.005,"retrieved":"2026-10-23","blockade":{"start":"2015-09-23","end":"2016-02-05"},"roll":36,"baskets":[{"base":"1995/96","food":53.2,"nonfood":46.8,"told":"2010-08"},{"base":"2005/06","food":46.82,"nonfood":53.18,"told":"2010-08","since":"2010-08"},{"base":"2014/15","food":43.91,"nonfood":56.09,"told":"2015-08","since":"2015-08"},{"base":"2023/24","food":35.49,"nonfood":64.51,"told":"2024-08","since":"2024-08"}],"fp_old":{"n":169,"still":29,"min_step":0.304},"fp_new":{"n":55,"still":2,"min_step":0.07}},"checks":{"n":230,"months":164,"agree":215,"disagree":15,"rebase_n":11,"rebase_mean":-0.5636,"rebase_med":-1.1,"rebase_down":10,"rebase_up":[{"month":"2010-04","own":10.8,"other":14.3}],"rebase_min":-1.4,"rebase_max":3.5,"other":[{"month":"2021-11","own":5.32,"other":6.04,"src":"2022-11"},{"month":"2021-11","own":5.32,"other":6.04,"src":"2022-11"},{"month":"2022-02","own":5.97,"other":6.24,"src":"2023-02"},{"month":"2022-02","own":5.97,"other":6.24,"src":"2023-02"}],"other_n":2,"food_n":169,"food_agree":141,"nonfood_n":173,"nonfood_agree":142},"quotes":{"n":60,"n_c":53,"c_ok":40,"n_iw":47,"iw_ok":1,"c_close":52,"iw_close":7,"c_med":0.0,"iw_med":1.15,"c_worst":"2018-09","beyond":7,"first":"2015-10","last":"2026-08","named":46,"earlier":9,"earlier_first":"2022-04","rows":[{"nepal":"2016-02","india":"2016-02","v":5.2,"c":5.26,"iw":5.53},{"nepal":"2016-03","india":"2016-03","v":4.8,"c":4.83,"iw":5.51},{"nepal":"2016-04","india":"2016-04","v":5.4,"c":5.47,"iw":5.86},{"nepal":"2016-05","india":"2016-05","v":5.8,"c":5.76,"iw":6.59},{"nepal":"2016-06","india":"2016-06","v":5.8,"c":5.77,"iw":6.13},{"nepal":"2018-07","india":"2018-07","v":4.2,"c":4.17,"iw":5.61},{"nepal":"2020-07","india":"2020-07","v":6.93,"c":6.73,"iw":5.33},{"nepal":"2021-07","india":"2021-07","v":5.59,"c":5.59,"iw":5.26},{"nepal":"2024-07","india":"2024-07","v":3.54,"c":3.6,"iw":2.15},{"nepal":"2025-07","india":"2025-07","v":1.55,"c":1.61,"iw":null},{"nepal":"2026-07","india":"2026-07","v":4.45,"c":null,"iw":null},{"nepal":"2019-03","india":"2019-03","v":2.9,"c":2.86,"iw":7.67},{"nepal":"2026-03","india":"2026-02","v":3.21,"c":null,"iw":null},{"nepal":"2018-06","india":"2018-06","v":5.0,"c":4.92,"iw":3.93},{"nepal":"2019-06","india":"2019-06","v":3.18,"c":3.18,"iw":8.59},{"nepal":"2022-06","india":"2022-05","v":7.04,"c":7.04,"iw":6.97},{"nepal":"2026-06","india":"2026-05","v":3.93,"c":null,"iw":null},{"nepal":"2018-12","india":"2018-12","v":2.2,"c":2.11,"iw":5.24},{"nepal":"2021-12","india":"2021-12","v":5.59,"c":5.66,"iw":5.56},{"nepal":"2022-12","india":"2022-12","v":5.72,"c":5.72,"iw":5.5},{"nepal":"2024-12","india":"2024-12","v":5.22,"c":5.22,"iw":3.53},{"nepal":"2018-11","india":"2018-11","v":2.3,"c":2.33,"iw":4.86},{"nepal":"2021-11","india":"2021-11","v":4.91,"c":4.91,"iw":4.84},{"nepal":"2022-11","india":"2022-11","v":5.88,"c":5.88,"iw":5.41},{"nepal":"2023-11","india":"2023-11","v":5.55,"c":5.55,"iw":4.98},{"nepal":"2024-11","india":"2024-11","v":5.48,"c":5.48,"iw":3.88},{"nepal":"2025-11","india":"2025-11","v":0.71,"c":0.71,"iw":null},{"nepal":"2018-04","india":"2018-04","v":4.6,"c":4.58,"iw":3.97},{"nepal":"2019-04","india":"2019-04","v":2.9,"c":2.99,"iw":8.33},{"nepal":"2022-04","india":"2022-03","v":6.95,"c":6.95,"iw":5.35},{"nepal":"2026-04","india":"2026-03","v":3.4,"c":null,"iw":null},{"nepal":"2018-08","india":"2018-08","v":3.7,"c":3.69,"iw":5.61},{"nepal":"2021-08","india":"2021-08","v":5.3,"c":5.3,"iw":4.81},{"nepal":"2022-08","india":"2022-08","v":7.0,"c":7.0,"iw":5.85},{"nepal":"2023-08","india":"2023-08","v":6.83,"c":6.83,"iw":6.91},{"nepal":"2024-08","india":"2024-08","v":3.65,"c":3.65,"iw":2.44},{"nepal":"2025-08","india":"2025-08","v":2.07,"c":2.07,"iw":null},{"nepal":"2026-08","india":"2026-08","v":4.82,"c":null,"iw":null},{"nepal":"2018-02","india":"2018-02","v":4.4,"c":4.44,"iw":4.74},{"nepal":"2019-02","india":"2019-02","v":2.6,"c":2.57,"iw":6.97},{"nepal":"2026-02","india":"2026-01","v":2.75,"c":null,"iw":null},{"nepal":"2019-01","india":"2019-01","v":2.05,"c":1.97,"iw":6.6},{"nepal":"2026-01","india":"2025-12","v":1.33,"c":1.33,"iw":null},{"nepal":"2019-05","india":"2019-05","v":3.1,"c":3.05,"iw":8.65},{"nepal":"2022-05","india":"2022-04","v":7.79,"c":7.79,"iw":6.33},{"nepal":"2026-05","india":"2026-04","v":3.48,"c":null,"iw":null},{"nepal":"2024-10","india":"2024-10","v":6.21,"c":6.21,"iw":4.41},{"nepal":"2018-10","india":"2018-10","v":3.3,"c":3.38,"iw":5.23},{"nepal":"2021-10","india":"2021-10","v":4.48,"c":4.48,"iw":4.52},{"nepal":"2022-10","india":"2022-10","v":6.77,"c":6.77,"iw":6.08},{"nepal":"2025-10","india":"2025-10","v":0.25,"c":0.25,"iw":null},{"nepal":"2023-09","india":"2023-09","v":5.02,"c":5.02,"iw":4.72},{"nepal":"2024-09","india":"2024-09","v":5.49,"c":5.49,"iw":4.22},{"nepal":"2018-09","india":"2018-09","v":3.3,"c":3.7,"iw":5.61},{"nepal":"2021-09","india":"2021-09","v":4.35,"c":4.35,"iw":4.4},{"nepal":"2022-09","india":"2022-09","v":7.41,"c":7.41,"iw":6.49},{"nepal":"2025-09","india":"2025-09","v":1.54,"c":1.44,"iw":null},{"nepal":"2015-12","india":"2015-12","v":5.6,"c":5.61,"iw":6.32},{"nepal":"2015-10","india":"2015-10","v":5.0,"c":5.0,"iw":6.32},{"nepal":"2015-11","india":"2015-11","v":5.4,"c":5.41,"iw":6.72}]},"iw":{"name":"CPI-IW","n":207,"first":"2006-08","last":"2025-03","r":0.7205,"r2":0.5191,"lags":[{"lag":-12,"r":0.4548,"n":195},{"lag":-11,"r":0.4634,"n":196},{"lag":-10,"r":0.4886,"n":197},{"lag":-9,"r":0.519,"n":198},{"lag":-8,"r":0.5554,"n":199},{"lag":-7,"r":0.5879,"n":200},{"lag":-6,"r":0.621,"n":201},{"lag":-5,"r":0.6404,"n":202},{"lag":-4,"r":0.6568,"n":203},{"lag":-3,"r":0.6582,"n":204},{"lag":-2,"r":0.6708,"n":205},{"lag":-1,"r":0.694,"n":206},{"lag":0,"r":0.7205,"n":207},{"lag":1,"r":0.7321,"n":208},{"lag":2,"r":0.7197,"n":209},{"lag":3,"r":0.6917,"n":210},{"lag":4,"r":0.6625,"n":211},{"lag":5,"r":0.6384,"n":212},{"lag":6,"r":0.622,"n":213},{"lag":7,"r":0.5982,"n":214},{"lag":8,"r":0.5719,"n":215},{"lag":9,"r":0.5553,"n":216},{"lag":10,"r":0.5411,"n":217},{"lag":11,"r":0.5254,"n":218},{"lag":12,"r":0.509,"n":219}],"best_lag":1,"best_r":0.7321,"slope":0.7248,"icpt":2.3487,"gap_mean":0.4262,"gap_sd":2.0982,"gap_med":0.5396,"gap_abs":1.7145,"gap_absmed":1.3879,"within1":0.3623,"within2":0.6618,"n_within1":75,"n_within2":137,"above":0.599,"nmean":7.4115,"imean":6.9854,"nsd":2.8144,"isd":2.7976,"d_r0":0.1987,"d_n":195,"d_best_lag":1,"d_best_r":0.2848,"d_lags":[{"lag":-6,"r":0.1673,"n":189},{"lag":-5,"r":0.0609,"n":190},{"lag":-4,"r":-0.0009,"n":191},{"lag":-3,"r":-0.1498,"n":192},{"lag":-2,"r":-0.1535,"n":193},{"lag":-1,"r":-0.0821,"n":194},{"lag":0,"r":0.1987,"n":195},{"lag":1,"r":0.2848,"n":196},{"lag":2,"r":0.2038,"n":197},{"lag":3,"r":0.068,"n":198},{"lag":4,"r":-0.079,"n":199},{"lag":5,"r":-0.1347,"n":200},{"lag":6,"r":-0.0889,"n":201}],"phases":[{"m":1,"r":0.7145,"n":18},{"m":2,"r":0.7557,"n":19},{"m":3,"r":0.6627,"n":19},{"m":4,"r":0.6752,"n":17},{"m":5,"r":0.5941,"n":17},{"m":6,"r":0.6703,"n":18},{"m":7,"r":0.8691,"n":12},{"m":8,"r":0.7902,"n":18},{"m":9,"r":0.7439,"n":17},{"m":10,"r":0.755,"n":18},{"m":11,"r":0.7267,"n":17},{"m":12,"r":0.7057,"n":17}],"ph_med":0.7206,"ph_min":0.5941,"ph_max":0.8691,"ph_n":17,"roll":[{"k":"2009-07","r":0.8768,"n":33},{"k":"2009-08","r":0.8327,"n":33},{"k":"2009-09","r":0.7901,"n":34},{"k":"2009-10","r":0.7501,"n":34},{"k":"2009-11","r":0.6905,"n":35},{"k":"2009-12","r":0.647,"n":35},{"k":"2010-01","r":0.6142,"n":35},{"k":"2010-02","r":0.6086,"n":35},{"k":"2010-03","r":0.5863,"n":35},{"k":"2010-04","r":0.5804,"n":36},{"k":"2010-05","r":0.5474,"n":36},{"k":"2010-06","r":0.495,"n":36},{"k":"2010-07","r":0.465,"n":36},{"k":"2010-08","r":0.4455,"n":36},{"k":"2010-09","r":0.4163,"n":36},{"k":"2010-10","r":0.3689,"n":36},{"k":"2010-11","r":0.3236,"n":36},{"k":"2010-12","r":0.2471,"n":36},{"k":"2011-01","r":0.1396,"n":36},{"k":"2011-02","r":0.0197,"n":36},{"k":"2011-03","r":-0.0467,"n":36},{"k":"2011-04","r":-0.0897,"n":36},{"k":"2011-05","r":-0.1099,"n":36},{"k":"2011-06","r":-0.0772,"n":36},{"k":"2011-07","r":-0.0629,"n":35},{"k":"2011-08","r":0.0072,"n":35},{"k":"2011-09","r":0.0387,"n":35},{"k":"2011-10","r":0.0674,"n":35},{"k":"2011-11","r":0.1027,"n":35},{"k":"2011-12","r":0.2187,"n":35},{"k":"2012-01","r":0.3425,"n":35},{"k":"2012-02","r":0.4292,"n":35},{"k":"2012-03","r":0.5311,"n":35},{"k":"2012-04","r":0.567,"n":35},{"k":"2012-05","r":0.6597,"n":35},{"k":"2012-06","r":0.7258,"n":35},{"k":"2012-07","r":0.7282,"n":34},{"k":"2012-08","r":0.6892,"n":34},{"k":"2012-09","r":0.6543,"n":34},{"k":"2012-10","r":0.6467,"n":34},{"k":"2012-11","r":0.6431,"n":34},{"k":"2012-12","r":0.6255,"n":34},{"k":"2013-01","r":0.5852,"n":34},{"k":"2013-02","r":0.5329,"n":34},{"k":"2013-03","r":0.5009,"n":34},{"k":"2013-04","r":0.4732,"n":34},{"k":"2013-05","r":0.4697,"n":34},{"k":"2013-06","r":0.4696,"n":34},{"k":"2013-07","r":0.4591,"n":33},{"k":"2013-08","r":0.4185,"n":33},{"k":"2013-09","r":0.3906,"n":33},{"k":"2013-10","r":0.3644,"n":33},{"k":"2013-11","r":0.3669,"n":33},{"k":"2013-12","r":0.3548,"n":33},{"k":"2014-01","r":0.3458,"n":33},{"k":"2014-02","r":0.3594,"n":33},{"k":"2014-03","r":0.377,"n":33},{"k":"2014-04","r":0.363,"n":33},{"k":"2014-05","r":0.3349,"n":33},{"k":"2014-06","r":0.3027,"n":33},{"k":"2014-07","r":0.3027,"n":33},{"k":"2014-08","r":0.3396,"n":33},{"k":"2014-09","r":0.3818,"n":33},{"k":"2014-10","r":0.4223,"n":33},{"k":"2014-11","r":0.4716,"n":33},{"k":"2014-12","r":0.4844,"n":33},{"k":"2015-01","r":0.458,"n":33},{"k":"2015-02","r":0.4761,"n":33},{"k":"2015-03","r":0.5132,"n":33},{"k":"2015-04","r":0.5741,"n":33},{"k":"2015-05","r":0.6017,"n":33},{"k":"2015-06","r":0.6079,"n":33},{"k":"2015-07","r":0.6079,"n":33},{"k":"2015-08","r":0.6291,"n":33},{"k":"2015-09","r":0.658,"n":33},{"k":"2015-10","r":0.6545,"n":33},{"k":"2015-11","r":0.6026,"n":33},{"k":"2015-12","r":0.4757,"n":33},{"k":"2016-01","r":0.3472,"n":33},{"k":"2016-02","r":0.2392,"n":33},{"k":"2016-03","r":0.1585,"n":33},{"k":"2016-04","r":0.1211,"n":33},{"k":"2016-05","r":0.1174,"n":33},{"k":"2016-06","r":0.1254,"n":33},{"k":"2016-07","r":0.1254,"n":33},{"k":"2016-08","r":0.1771,"n":32},{"k":"2016-09","r":0.2388,"n":31},{"k":"2016-10","r":0.3117,"n":30},{"k":"2019-09","r":0.6716,"n":30},{"k":"2019-10","r":0.6927,"n":31},{"k":"2019-11","r":0.7081,"n":32},{"k":"2019-12","r":0.738,"n":33},{"k":"2020-01","r":0.7441,"n":34},{"k":"2020-02","r":0.7302,"n":34},{"k":"2020-03","r":0.6901,"n":34},{"k":"2020-04","r":0.6607,"n":34},{"k":"2020-05","r":0.65,"n":35},{"k":"2020-06","r":0.6141,"n":35},{"k":"2020-07","r":0.5674,"n":35},{"k":"2020-08","r":0.4984,"n":35},{"k":"2020-09","r":0.4581,"n":35},{"k":"2020-10","r":0.3973,"n":35},{"k":"2020-11","r":0.3779,"n":35},{"k":"2020-12","r":0.4306,"n":36},{"k":"2021-01","r":0.4592,"n":36},{"k":"2021-02","r":0.484,"n":36},{"k":"2021-03","r":0.5148,"n":36},{"k":"2021-04","r":0.5482,"n":36},{"k":"2021-05","r":0.5486,"n":36},{"k":"2021-06","r":0.5466,"n":36},{"k":"2021-07","r":0.5497,"n":36},{"k":"2021-08","r":0.5497,"n":36},{"k":"2021-09","r":0.5628,"n":36},{"k":"2021-10","r":0.5667,"n":36},{"k":"2021-11","r":0.5474,"n":36},{"k":"2021-12","r":0.5034,"n":36},{"k":"2022-01","r":0.5032,"n":36},{"k":"2022-02","r":0.4946,"n":36},{"k":"2022-03","r":0.4913,"n":36},{"k":"2022-04","r":0.5344,"n":36},{"k":"2022-05","r":0.5741,"n":36},{"k":"2022-06","r":0.5577,"n":36},{"k":"2022-07","r":0.5362,"n":36},{"k":"2022-08","r":0.5145,"n":36},{"k":"2022-09","r":0.5159,"n":36},{"k":"2022-10","r":0.5118,"n":36},{"k":"2022-11","r":0.5333,"n":36},{"k":"2022-12","r":0.616,"n":36},{"k":"2023-01","r":0.64,"n":36},{"k":"2023-02","r":0.6533,"n":36},{"k":"2023-03","r":0.6575,"n":36},{"k":"2023-04","r":0.6347,"n":36},{"k":"2023-05","r":0.585,"n":36},{"k":"2023-06","r":0.5831,"n":36},{"k":"2023-07","r":0.5808,"n":36},{"k":"2023-08","r":0.6085,"n":36},{"k":"2023-09","r":0.5751,"n":36},{"k":"2023-10","r":0.5698,"n":36},{"k":"2023-11","r":0.5775,"n":36},{"k":"2023-12","r":0.5399,"n":36},{"k":"2024-01","r":0.5031,"n":36},{"k":"2024-02","r":0.4769,"n":36},{"k":"2024-03","r":0.5367,"n":36},{"k":"2024-04","r":0.5717,"n":36},{"k":"2024-05","r":0.6156,"n":36},{"k":"2024-06","r":0.673,"n":36},{"k":"2024-07","r":0.7251,"n":36},{"k":"2024-08","r":0.748,"n":36},{"k":"2024-09","r":0.7571,"n":36},{"k":"2024-10","r":0.7627,"n":36},{"k":"2024-11","r":0.7651,"n":36},{"k":"2024-12","r":0.7549,"n":36},{"k":"2025-01","r":0.7702,"n":36},{"k":"2025-02","r":0.7865,"n":36},{"k":"2025-03","r":0.7995,"n":36}],"roll_min":{"k":"2011-05","r":-0.1099,"n":36},"roll_max":{"k":"2009-07","r":0.8768,"n":33},"n_eff":17},"c":{"name":"CPI-C","n":155,"first":"2012-01","last":"2025-12","r":0.7051,"r2":0.4972,"lags":[{"lag":-12,"r":0.3212,"n":154},{"lag":-11,"r":0.324,"n":154},{"lag":-10,"r":0.3531,"n":154},{"lag":-9,"r":0.3957,"n":154},{"lag":-8,"r":0.4445,"n":154},{"lag":-7,"r":0.4859,"n":154},{"lag":-6,"r":0.5343,"n":154},{"lag":-5,"r":0.5715,"n":155},{"lag":-4,"r":0.6172,"n":155},{"lag":-3,"r":0.6287,"n":155},{"lag":-2,"r":0.6475,"n":155},{"lag":-1,"r":0.6741,"n":155},{"lag":0,"r":0.7051,"n":155},{"lag":1,"r":0.7153,"n":155},{"lag":2,"r":0.7009,"n":155},{"lag":3,"r":0.6593,"n":155},{"lag":4,"r":0.6114,"n":155},{"lag":5,"r":0.5733,"n":155},{"lag":6,"r":0.5404,"n":155},{"lag":7,"r":0.5002,"n":156},{"lag":8,"r":0.4617,"n":156},{"lag":9,"r":0.4366,"n":155},{"lag":10,"r":0.413,"n":154},{"lag":11,"r":0.396,"n":153},{"lag":12,"r":0.3867,"n":152}],"best_lag":1,"best_r":0.7153,"slope":0.7793,"icpt":1.8924,"gap_mean":0.655,"gap_sd":1.8759,"gap_med":0.54,"gap_abs":1.4992,"gap_absmed":1.22,"within1":0.4516,"within2":0.7355,"n_within1":70,"n_within2":114,"above":0.6258,"nmean":6.2608,"imean":5.6059,"nsd":2.5463,"isd":2.304,"d_r0":0.1956,"d_n":147,"d_best_lag":2,"d_best_r":0.3178,"d_lags":[{"lag":-6,"r":0.1193,"n":146},{"lag":-5,"r":0.0323,"n":147},{"lag":-4,"r":0.1443,"n":147},{"lag":-3,"r":-0.0952,"n":147},{"lag":-2,"r":-0.1267,"n":147},{"lag":-1,"r":-0.1172,"n":147},{"lag":0,"r":0.1956,"n":147},{"lag":1,"r":0.2544,"n":147},{"lag":2,"r":0.3178,"n":147},{"lag":3,"r":0.0843,"n":147},{"lag":4,"r":-0.1508,"n":147},{"lag":5,"r":-0.1116,"n":147},{"lag":6,"r":-0.0543,"n":148}],"phases":[{"m":1,"r":0.6439,"n":13},{"m":2,"r":0.6737,"n":14},{"m":3,"r":0.6465,"n":14},{"m":4,"r":0.7289,"n":14},{"m":5,"r":0.6529,"n":13},{"m":6,"r":0.6712,"n":14},{"m":7,"r":0.7643,"n":9},{"m":8,"r":0.7576,"n":13},{"m":9,"r":0.7317,"n":13},{"m":10,"r":0.6795,"n":13},{"m":11,"r":0.7137,"n":13},{"m":12,"r":0.7646,"n":12}],"ph_med":0.6966,"ph_min":0.6439,"ph_max":0.7646,"ph_n":13,"roll":[{"k":"2014-12","r":0.5686,"n":33},{"k":"2015-01","r":0.581,"n":33},{"k":"2015-02","r":0.6169,"n":33},{"k":"2015-03","r":0.6744,"n":33},{"k":"2015-04","r":0.734,"n":33},{"k":"2015-05","r":0.7578,"n":33},{"k":"2015-06","r":0.7615,"n":33},{"k":"2015-07","r":0.7615,"n":33},{"k":"2015-08","r":0.7766,"n":33},{"k":"2015-09","r":0.7882,"n":33},{"k":"2015-10","r":0.7804,"n":33},{"k":"2015-11","r":0.7008,"n":33},{"k":"2015-12","r":0.5649,"n":33},{"k":"2016-01","r":0.4458,"n":33},{"k":"2016-02","r":0.3528,"n":33},{"k":"2016-03","r":0.2886,"n":33},{"k":"2016-04","r":0.2623,"n":33},{"k":"2016-05","r":0.2492,"n":33},{"k":"2016-06","r":0.2441,"n":33},{"k":"2016-07","r":0.2441,"n":33},{"k":"2016-08","r":0.2851,"n":32},{"k":"2016-09","r":0.3399,"n":31},{"k":"2016-10","r":0.3966,"n":30},{"k":"2019-09","r":0.1823,"n":30},{"k":"2019-10","r":0.2334,"n":31},{"k":"2019-11","r":0.2868,"n":32},{"k":"2019-12","r":0.3952,"n":33},{"k":"2020-01","r":0.482,"n":34},{"k":"2020-02","r":0.5373,"n":34},{"k":"2020-03","r":0.5802,"n":34},{"k":"2020-04","r":0.6074,"n":34},{"k":"2020-05","r":0.6145,"n":35},{"k":"2020-06","r":0.5526,"n":35},{"k":"2020-07","r":0.4966,"n":35},{"k":"2020-08","r":0.4065,"n":35},{"k":"2020-09","r":0.3476,"n":35},{"k":"2020-10","r":0.2495,"n":35},{"k":"2020-11","r":0.2118,"n":35},{"k":"2020-12","r":0.2062,"n":36},{"k":"2021-01","r":0.2228,"n":36},{"k":"2021-02","r":0.2021,"n":36},{"k":"2021-03","r":0.1853,"n":36},{"k":"2021-04","r":0.1941,"n":36},{"k":"2021-05","r":0.169,"n":36},{"k":"2021-06","r":0.1572,"n":36},{"k":"2021-07","r":0.1493,"n":36},{"k":"2021-08","r":0.1388,"n":36},{"k":"2021-09","r":0.1342,"n":36},{"k":"2021-10","r":0.137,"n":36},{"k":"2021-11","r":0.1199,"n":36},{"k":"2021-12","r":0.0915,"n":36},{"k":"2022-01","r":0.09,"n":36},{"k":"2022-02","r":0.0821,"n":36},{"k":"2022-03","r":0.0986,"n":36},{"k":"2022-04","r":0.1412,"n":36},{"k":"2022-05","r":0.1973,"n":36},{"k":"2022-06","r":0.2868,"n":36},{"k":"2022-07","r":0.3554,"n":36},{"k":"2022-08","r":0.4783,"n":36},{"k":"2022-09","r":0.5579,"n":36},{"k":"2022-10","r":0.5948,"n":36},{"k":"2022-11","r":0.5726,"n":36},{"k":"2022-12","r":0.548,"n":36},{"k":"2023-01","r":0.5435,"n":36},{"k":"2023-02","r":0.5391,"n":36},{"k":"2023-03","r":0.5263,"n":36},{"k":"2023-04","r":0.4576,"n":36},{"k":"2023-05","r":0.3962,"n":36},{"k":"2023-06","r":0.3794,"n":36},{"k":"2023-07","r":0.4114,"n":36},{"k":"2023-08","r":0.4557,"n":36},{"k":"2023-09","r":0.4566,"n":36},{"k":"2023-10","r":0.5106,"n":36},{"k":"2023-11","r":0.5625,"n":36},{"k":"2023-12","r":0.537,"n":36},{"k":"2024-01","r":0.5074,"n":36},{"k":"2024-02","r":0.5014,"n":36},{"k":"2024-03","r":0.5248,"n":36},{"k":"2024-04","r":0.495,"n":36},{"k":"2024-05","r":0.5631,"n":36},{"k":"2024-06","r":0.6106,"n":36},{"k":"2024-07","r":0.6627,"n":36},{"k":"2024-08","r":0.691,"n":36},{"k":"2024-09","r":0.6562,"n":36},{"k":"2024-10","r":0.6143,"n":36},{"k":"2024-11","r":0.6085,"n":36},{"k":"2024-12","r":0.6123,"n":36},{"k":"2025-01","r":0.6249,"n":36},{"k":"2025-02","r":0.6555,"n":36},{"k":"2025-03","r":0.6832,"n":36},{"k":"2025-04","r":0.7195,"n":36},{"k":"2025-05","r":0.7416,"n":36},{"k":"2025-06","r":0.7546,"n":36},{"k":"2025-07","r":0.7744,"n":36},{"k":"2025-08","r":0.7885,"n":36},{"k":"2025-09","r":0.7944,"n":36},{"k":"2025-10","r":0.8037,"n":36},{"k":"2025-11","r":0.824,"n":36},{"k":"2025-12","r":0.8343,"n":36}],"roll_min":{"k":"2022-02","r":0.0821,"n":36},"roll_max":{"k":"2025-12","r":0.8343,"n":36},"n_eff":12},"iw_common":{"name":"CPI-IW, same months","n":146,"first":"2012-01","last":"2025-03","r":0.6495,"r2":0.4218,"lags":[{"lag":-12,"r":0.0196,"n":134},{"lag":-11,"r":0.0597,"n":135},{"lag":-10,"r":0.1365,"n":136},{"lag":-9,"r":0.2194,"n":137},{"lag":-8,"r":0.2994,"n":138},{"lag":-7,"r":0.3653,"n":139},{"lag":-6,"r":0.432,"n":140},{"lag":-5,"r":0.4858,"n":141},{"lag":-4,"r":0.5322,"n":142},{"lag":-3,"r":0.5402,"n":143},{"lag":-2,"r":0.561,"n":144},{"lag":-1,"r":0.5993,"n":145},{"lag":0,"r":0.6495,"n":146},{"lag":1,"r":0.6863,"n":146},{"lag":2,"r":0.6891,"n":146},{"lag":3,"r":0.6591,"n":146},{"lag":4,"r":0.6256,"n":146},{"lag":5,"r":0.6061,"n":146},{"lag":6,"r":0.5979,"n":146},{"lag":7,"r":0.5734,"n":146},{"lag":8,"r":0.5469,"n":146},{"lag":9,"r":0.5372,"n":146},{"lag":10,"r":0.523,"n":146},{"lag":11,"r":0.5072,"n":146},{"lag":12,"r":0.4779,"n":146}],"best_lag":2,"best_r":0.6891,"slope":0.6804,"icpt":2.4003,"gap_mean":0.4662,"gap_sd":1.9581,"gap_med":0.6133,"gap_abs":1.6194,"gap_absmed":1.4183,"within1":0.363,"within2":0.6781,"n_within1":53,"n_within2":99,"above":0.6096,"nmean":6.5177,"imean":6.0516,"nsd":2.39,"isd":2.2813,"d_r0":0.1091,"d_n":138,"d_best_lag":2,"d_best_r":0.3559,"d_lags":[{"lag":-6,"r":0.1352,"n":132},{"lag":-5,"r":0.144,"n":133},{"lag":-4,"r":0.1365,"n":134},{"lag":-3,"r":-0.1423,"n":135},{"lag":-2,"r":-0.2202,"n":136},{"lag":-1,"r":-0.1836,"n":137},{"lag":0,"r":0.1091,"n":138},{"lag":1,"r":0.2485,"n":138},{"lag":2,"r":0.3559,"n":138},{"lag":3,"r":0.0979,"n":138},{"lag":4,"r":-0.1509,"n":138},{"lag":5,"r":-0.1562,"n":138},{"lag":6,"r":-0.1262,"n":138}],"phases":[{"m":1,"r":0.5674,"n":13},{"m":2,"r":0.6413,"n":14},{"m":3,"r":0.592,"n":14},{"m":4,"r":0.5239,"n":13},{"m":5,"r":0.5553,"n":12},{"m":6,"r":0.6582,"n":13},{"m":7,"r":0.8034,"n":8},{"m":8,"r":0.7809,"n":12},{"m":9,"r":0.6862,"n":12},{"m":10,"r":0.6669,"n":12},{"m":11,"r":0.6803,"n":12},{"m":12,"r":0.6354,"n":11}],"ph_med":0.6498,"ph_min":0.5239,"ph_max":0.8034,"ph_n":12,"roll":[{"k":"2014-12","r":0.4844,"n":33},{"k":"2015-01","r":0.458,"n":33},{"k":"2015-02","r":0.4761,"n":33},{"k":"2015-03","r":0.5132,"n":33},{"k":"2015-04","r":0.5741,"n":33},{"k":"2015-05","r":0.6017,"n":33},{"k":"2015-06","r":0.6079,"n":33},{"k":"2015-07","r":0.6079,"n":33},{"k":"2015-08","r":0.6291,"n":33},{"k":"2015-09","r":0.658,"n":33},{"k":"2015-10","r":0.6545,"n":33},{"k":"2015-11","r":0.6026,"n":33},{"k":"2015-12","r":0.4757,"n":33},{"k":"2016-01","r":0.3472,"n":33},{"k":"2016-02","r":0.2392,"n":33},{"k":"2016-03","r":0.1585,"n":33},{"k":"2016-04","r":0.1211,"n":33},{"k":"2016-05","r":0.1174,"n":33},{"k":"2016-06","r":0.1254,"n":33},{"k":"2016-07","r":0.1254,"n":33},{"k":"2016-08","r":0.1771,"n":32},{"k":"2016-09","r":0.2388,"n":31},{"k":"2016-10","r":0.3117,"n":30},{"k":"2019-09","r":0.6716,"n":30},{"k":"2019-10","r":0.6927,"n":31},{"k":"2019-11","r":0.7081,"n":32},{"k":"2019-12","r":0.738,"n":33},{"k":"2020-01","r":0.7441,"n":34},{"k":"2020-02","r":0.7302,"n":34},{"k":"2020-03","r":0.6901,"n":34},{"k":"2020-04","r":0.6607,"n":34},{"k":"2020-05","r":0.65,"n":35},{"k":"2020-06","r":0.6141,"n":35},{"k":"2020-07","r":0.5674,"n":35},{"k":"2020-08","r":0.4984,"n":35},{"k":"2020-09","r":0.4581,"n":35},{"k":"2020-10","r":0.3973,"n":35},{"k":"2020-11","r":0.3779,"n":35},{"k":"2020-12","r":0.4306,"n":36},{"k":"2021-01","r":0.4592,"n":36},{"k":"2021-02","r":0.484,"n":36},{"k":"2021-03","r":0.5148,"n":36},{"k":"2021-04","r":0.5482,"n":36},{"k":"2021-05","r":0.5486,"n":36},{"k":"2021-06","r":0.5466,"n":36},{"k":"2021-07","r":0.5497,"n":36},{"k":"2021-08","r":0.5497,"n":36},{"k":"2021-09","r":0.5628,"n":36},{"k":"2021-10","r":0.5667,"n":36},{"k":"2021-11","r":0.5474,"n":36},{"k":"2021-12","r":0.5034,"n":36},{"k":"2022-01","r":0.5032,"n":36},{"k":"2022-02","r":0.4946,"n":36},{"k":"2022-03","r":0.4913,"n":36},{"k":"2022-04","r":0.5344,"n":36},{"k":"2022-05","r":0.5741,"n":36},{"k":"2022-06","r":0.5577,"n":36},{"k":"2022-07","r":0.5362,"n":36},{"k":"2022-08","r":0.5145,"n":36},{"k":"2022-09","r":0.5159,"n":36},{"k":"2022-10","r":0.5118,"n":36},{"k":"2022-11","r":0.5333,"n":36},{"k":"2022-12","r":0.616,"n":36},{"k":"2023-01","r":0.64,"n":36},{"k":"2023-02","r":0.6533,"n":36},{"k":"2023-03","r":0.6575,"n":36},{"k":"2023-04","r":0.6347,"n":36},{"k":"2023-05","r":0.585,"n":36},{"k":"2023-06","r":0.5831,"n":36},{"k":"2023-07","r":0.5808,"n":36},{"k":"2023-08","r":0.6085,"n":36},{"k":"2023-09","r":0.5751,"n":36},{"k":"2023-10","r":0.5698,"n":36},{"k":"2023-11","r":0.5775,"n":36},{"k":"2023-12","r":0.5399,"n":36},{"k":"2024-01","r":0.5031,"n":36},{"k":"2024-02","r":0.4769,"n":36},{"k":"2024-03","r":0.5367,"n":36},{"k":"2024-04","r":0.5717,"n":36},{"k":"2024-05","r":0.6156,"n":36},{"k":"2024-06","r":0.673,"n":36},{"k":"2024-07","r":0.7251,"n":36},{"k":"2024-08","r":0.748,"n":36},{"k":"2024-09","r":0.7571,"n":36},{"k":"2024-10","r":0.7627,"n":36},{"k":"2024-11","r":0.7651,"n":36},{"k":"2024-12","r":0.7549,"n":36},{"k":"2025-01","r":0.7702,"n":36},{"k":"2025-02","r":0.7865,"n":36},{"k":"2025-03","r":0.7995,"n":36}],"roll_min":{"k":"2016-05","r":0.1174,"n":33},"roll_max":{"k":"2025-03","r":0.7995,"n":36},"n_eff":12},"c_common":{"name":"CPI-C, same months","n":146,"first":"2012-01","last":"2025-03","r":0.6428,"r2":0.4132,"lags":[{"lag":-12,"r":0.2449,"n":143},{"lag":-11,"r":0.2618,"n":144},{"lag":-10,"r":0.3087,"n":145},{"lag":-9,"r":0.3669,"n":146},{"lag":-8,"r":0.4172,"n":146},{"lag":-7,"r":0.4534,"n":146},{"lag":-6,"r":0.4952,"n":146},{"lag":-5,"r":0.5261,"n":146},{"lag":-4,"r":0.5708,"n":146},{"lag":-3,"r":0.5761,"n":146},{"lag":-2,"r":0.5885,"n":146},{"lag":-1,"r":0.6113,"n":146},{"lag":0,"r":0.6428,"n":146},{"lag":1,"r":0.6529,"n":145},{"lag":2,"r":0.6382,"n":144},{"lag":3,"r":0.5932,"n":143},{"lag":4,"r":0.5461,"n":142},{"lag":5,"r":0.5155,"n":141},{"lag":6,"r":0.4962,"n":140},{"lag":7,"r":0.4651,"n":140},{"lag":8,"r":0.4324,"n":139},{"lag":9,"r":0.4102,"n":138},{"lag":10,"r":0.3925,"n":137},{"lag":11,"r":0.3767,"n":136},{"lag":12,"r":0.3691,"n":135}],"best_lag":1,"best_r":0.6529,"slope":0.7166,"icpt":2.3288,"gap_mean":0.6724,"gap_sd":1.929,"gap_med":0.555,"gap_abs":1.5627,"gap_absmed":1.32,"within1":0.4247,"within2":0.7192,"n_within1":62,"n_within2":105,"above":0.6164,"nmean":6.5177,"imean":5.8453,"nsd":2.39,"isd":2.1437,"d_r0":0.1902,"d_n":138,"d_best_lag":2,"d_best_r":0.3154,"d_lags":[{"lag":-6,"r":0.1159,"n":138},{"lag":-5,"r":0.012,"n":138},{"lag":-4,"r":0.1679,"n":138},{"lag":-3,"r":-0.0743,"n":138},{"lag":-2,"r":-0.1179,"n":138},{"lag":-1,"r":-0.1073,"n":138},{"lag":0,"r":0.1902,"n":138},{"lag":1,"r":0.2315,"n":137},{"lag":2,"r":0.3154,"n":136},{"lag":3,"r":0.0832,"n":135},{"lag":4,"r":-0.1722,"n":134},{"lag":5,"r":-0.1377,"n":133},{"lag":6,"r":-0.0591,"n":133}],"phases":[{"m":1,"r":0.6439,"n":13},{"m":2,"r":0.6737,"n":14},{"m":3,"r":0.6465,"n":14},{"m":4,"r":0.6928,"n":13},{"m":5,"r":0.5602,"n":12},{"m":6,"r":0.6076,"n":13},{"m":7,"r":0.6812,"n":8},{"m":8,"r":0.7047,"n":12},{"m":9,"r":0.6561,"n":12},{"m":10,"r":0.538,"n":12},{"m":11,"r":0.6009,"n":12},{"m":12,"r":0.6794,"n":11}],"ph_med":0.6513,"ph_min":0.538,"ph_max":0.7047,"ph_n":12,"roll":[{"k":"2014-12","r":0.5686,"n":33},{"k":"2015-01","r":0.581,"n":33},{"k":"2015-02","r":0.6169,"n":33},{"k":"2015-03","r":0.6744,"n":33},{"k":"2015-04","r":0.734,"n":33},{"k":"2015-05","r":0.7578,"n":33},{"k":"2015-06","r":0.7615,"n":33},{"k":"2015-07","r":0.7615,"n":33},{"k":"2015-08","r":0.7766,"n":33},{"k":"2015-09","r":0.7882,"n":33},{"k":"2015-10","r":0.7804,"n":33},{"k":"2015-11","r":0.7008,"n":33},{"k":"2015-12","r":0.5649,"n":33},{"k":"2016-01","r":0.4458,"n":33},{"k":"2016-02","r":0.3528,"n":33},{"k":"2016-03","r":0.2886,"n":33},{"k":"2016-04","r":0.2623,"n":33},{"k":"2016-05","r":0.2492,"n":33},{"k":"2016-06","r":0.2441,"n":33},{"k":"2016-07","r":0.2441,"n":33},{"k":"2016-08","r":0.2851,"n":32},{"k":"2016-09","r":0.3399,"n":31},{"k":"2016-10","r":0.3966,"n":30},{"k":"2019-09","r":0.1823,"n":30},{"k":"2019-10","r":0.2334,"n":31},{"k":"2019-11","r":0.2868,"n":32},{"k":"2019-12","r":0.3952,"n":33},{"k":"2020-01","r":0.482,"n":34},{"k":"2020-02","r":0.5373,"n":34},{"k":"2020-03","r":0.5802,"n":34},{"k":"2020-04","r":0.6074,"n":34},{"k":"2020-05","r":0.6145,"n":35},{"k":"2020-06","r":0.5526,"n":35},{"k":"2020-07","r":0.4966,"n":35},{"k":"2020-08","r":0.4065,"n":35},{"k":"2020-09","r":0.3476,"n":35},{"k":"2020-10","r":0.2495,"n":35},{"k":"2020-11","r":0.2118,"n":35},{"k":"2020-12","r":0.2062,"n":36},{"k":"2021-01","r":0.2228,"n":36},{"k":"2021-02","r":0.2021,"n":36},{"k":"2021-03","r":0.1853,"n":36},{"k":"2021-04","r":0.1941,"n":36},{"k":"2021-05","r":0.169,"n":36},{"k":"2021-06","r":0.1572,"n":36},{"k":"2021-07","r":0.1493,"n":36},{"k":"2021-08","r":0.1388,"n":36},{"k":"2021-09","r":0.1342,"n":36},{"k":"2021-10","r":0.137,"n":36},{"k":"2021-11","r":0.1199,"n":36},{"k":"2021-12","r":0.0915,"n":36},{"k":"2022-01","r":0.09,"n":36},{"k":"2022-02","r":0.0821,"n":36},{"k":"2022-03","r":0.0986,"n":36},{"k":"2022-04","r":0.1412,"n":36},{"k":"2022-05","r":0.1973,"n":36},{"k":"2022-06","r":0.2868,"n":36},{"k":"2022-07","r":0.3554,"n":36},{"k":"2022-08","r":0.4783,"n":36},{"k":"2022-09","r":0.5579,"n":36},{"k":"2022-10","r":0.5948,"n":36},{"k":"2022-11","r":0.5726,"n":36},{"k":"2022-12","r":0.548,"n":36},{"k":"2023-01","r":0.5435,"n":36},{"k":"2023-02","r":0.5391,"n":36},{"k":"2023-03","r":0.5263,"n":36},{"k":"2023-04","r":0.4576,"n":36},{"k":"2023-05","r":0.3962,"n":36},{"k":"2023-06","r":0.3794,"n":36},{"k":"2023-07","r":0.4114,"n":36},{"k":"2023-08","r":0.4557,"n":36},{"k":"2023-09","r":0.4566,"n":36},{"k":"2023-10","r":0.5106,"n":36},{"k":"2023-11","r":0.5625,"n":36},{"k":"2023-12","r":0.537,"n":36},{"k":"2024-01","r":0.5074,"n":36},{"k":"2024-02","r":0.5014,"n":36},{"k":"2024-03","r":0.5248,"n":36},{"k":"2024-04","r":0.495,"n":36},{"k":"2024-05","r":0.5631,"n":36},{"k":"2024-06","r":0.6106,"n":36},{"k":"2024-07","r":0.6627,"n":36},{"k":"2024-08","r":0.691,"n":36},{"k":"2024-09","r":0.6562,"n":36},{"k":"2024-10","r":0.6143,"n":36},{"k":"2024-11","r":0.6085,"n":36},{"k":"2024-12","r":0.6123,"n":36},{"k":"2025-01","r":0.6249,"n":36},{"k":"2025-02","r":0.6555,"n":36},{"k":"2025-03","r":0.6832,"n":36}],"roll_min":{"k":"2022-02","r":0.0821,"n":36},"roll_max":{"k":"2015-09","r":0.7882,"n":33},"n_eff":12},"diff_r":0.0067,"groups":{"food_iw":{"n":201,"r":0.7113,"first":"2006-08","last":"2025-03","gap":1.5788,"within2":0.4776},"food_c":{"n":152,"r":0.6884,"first":"2012-01","last":"2025-12","gap":0.7113,"within2":0.5329},"food_cfood":{"n":152,"r":0.7601,"first":"2012-01","last":"2025-12","gap":0.4964,"within2":0.4934},"nonfood_iw":{"n":202,"r":0.3089,"first":"2006-08","last":"2025-03","gap":-0.6864,"within2":0.4851},"nonfood_c":{"n":153,"r":0.5141,"first":"2012-01","last":"2025-12","gap":0.5224,"within2":0.5229},"nonfood_cfood":{"n":153,"r":0.3262,"first":"2012-01","last":"2025-12","gap":0.3059,"within2":0.3333},"food_nonfood":{"n":218,"r":0.2725}},"episodes":{"blockade":{"iw":{"first":"2015-10","last":"2016-02","n":5,"nmean":10.74,"n_below":0,"n_above":5,"imean":6.1614,"gap":4.5786,"gap_max":6.1945,"gap_max_at":"2016-01","n_max":12.1,"n_max_at":"2016-01"},"c":{"first":"2015-10","last":"2016-02","n":5,"nmean":10.74,"n_below":0,"n_above":5,"imean":5.394,"gap":5.346,"gap_max":6.41,"gap_max_at":"2016-01","n_max":12.1,"n_max_at":"2016-01"},"c_food":5.982,"c_all":5.394,"food":12.275,"nonfood":8.975,"food_max":14.8,"nonfood_max":10.1},"covid":{"iw":{"first":"2020-04","last":"2021-03","n":12,"nmean":4.1633,"n_below":9,"n_above":3,"imean":5.0329,"gap":-0.8696,"gap_max":1.2913,"gap_max_at":"2020-04","n_max":6.74,"n_max_at":"2020-04"},"c":{"first":"2020-04","last":"2021-03","n":12,"nmean":4.1633,"n_below":12,"n_above":0,"imean":6.1792,"gap":-2.0158,"gap_max":-0.44,"gap_max_at":"2020-05","n_max":6.74,"n_max_at":"2020-04"},"c_food":7.3633,"c_all":6.1792},"y2022":{"iw":{"first":"2022-01","last":"2022-12","n":12,"nmean":7.6175,"n_below":1,"n_above":11,"imean":5.9006,"gap":1.7169,"gap_max":2.6703,"gap_max_at":"2022-11","n_max":8.64,"n_max_at":"2022-09"},"c":{"first":"2022-01","last":"2022-12","n":12,"nmean":7.6175,"n_below":3,"n_above":9,"imean":6.6967,"gap":0.9208,"gap_max":2.2,"gap_max_at":"2022-11","n_max":8.64,"n_max_at":"2022-09"},"c_food":6.8267,"c_all":6.6967}},"rows":[{"k":"2006-08","n":7.3,"p":2,"f":6.1,"fp":2,"nf":8.6,"nfp":2,"iw":5.94,"c":null,"cf":null},{"k":"2006-09","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":6.4,"c":null,"cf":null},{"k":"2006-10","n":7.5,"p":2,"f":7.8,"fp":2,"nf":7.2,"nfp":2,"iw":6.92,"c":null,"cf":null},{"k":"2006-11","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":5.95,"c":null,"cf":null},{"k":"2006-12","n":7.3,"p":2,"f":7.3,"fp":2,"nf":7.3,"nfp":2,"iw":6.53,"c":null,"cf":null},{"k":"2007-01","n":7.6,"p":2,"f":8.0,"fp":2,"nf":7.1,"nfp":2,"iw":6.72,"c":null,"cf":null},{"k":"2007-02","n":8.0,"p":2,"f":8.8,"fp":2,"nf":7.3,"nfp":2,"iw":7.56,"c":null,"cf":null},{"k":"2007-03","n":6.2,"p":2,"f":9.2,"fp":2,"nf":3.2,"nfp":2,"iw":6.72,"c":null,"cf":null},{"k":"2007-04","n":null,"p":null,"f":7.9,"fp":2,"nf":3.2,"nfp":2,"iw":6.67,"c":null,"cf":null},{"k":"2007-05","n":4.6,"p":2,"f":6.1,"fp":2,"nf":3.0,"nfp":2,"iw":6.61,"c":null,"cf":null},{"k":"2007-06","n":4.5,"p":2,"f":5.8,"fp":2,"nf":3.1,"nfp":2,"iw":5.69,"c":null,"cf":null},{"k":"2007-07","n":5.1,"p":2,"f":null,"fp":null,"nf":null,"nfp":null,"iw":6.45,"c":null,"cf":null},{"k":"2007-08","n":6.3,"p":1,"f":9.7,"fp":1,"nf":2.8,"nfp":1,"iw":7.26,"c":null,"cf":null},{"k":"2007-09","n":7.0,"p":2,"f":10.9,"fp":2,"nf":2.8,"nfp":2,"iw":6.4,"c":null,"cf":null},{"k":"2007-10","n":6.3,"p":1,"f":9.5,"fp":1,"nf":2.9,"nfp":1,"iw":5.51,"c":null,"cf":null},{"k":"2007-11","n":6.3,"p":2,"f":8.4,"fp":2,"nf":4.1,"nfp":2,"iw":5.51,"c":null,"cf":null},{"k":"2007-12","n":5.7,"p":1,"f":7.1,"fp":1,"nf":4.1,"nfp":1,"iw":5.51,"c":null,"cf":null},{"k":"2008-01","n":5.8,"p":1,"f":7.3,"fp":1,"nf":4.1,"nfp":1,"iw":5.51,"c":null,"cf":null},{"k":"2008-02","n":6.4,"p":1,"f":7.9,"fp":1,"nf":4.8,"nfp":1,"iw":5.47,"c":null,"cf":null},{"k":"2008-03","n":7.2,"p":1,"f":9.4,"fp":1,"nf":4.9,"nfp":1,"iw":7.87,"c":null,"cf":null},{"k":"2008-04","n":8.9,"p":1,"f":12.6,"fp":2,"nf":4.9,"nfp":1,"iw":7.81,"c":null,"cf":null},{"k":"2008-05","n":9.2,"p":1,"f":13.0,"fp":2,"nf":5.3,"nfp":1,"iw":7.75,"c":null,"cf":null},{"k":"2008-06","n":11.0,"p":1,"f":13.0,"fp":1,"nf":9.0,"nfp":1,"iw":7.69,"c":null,"cf":null},{"k":"2008-07","n":12.1,"p":1,"f":null,"fp":null,"nf":null,"nfp":null,"iw":8.33,"c":null,"cf":null},{"k":"2008-08","n":13.1,"p":1,"f":13.4,"fp":1,"nf":12.7,"nfp":1,"iw":9.02,"c":null,"cf":null},{"k":"2008-09","n":13.5,"p":1,"f":14.2,"fp":1,"nf":12.8,"nfp":1,"iw":9.77,"c":null,"cf":null},{"k":"2008-10","n":14.1,"p":1,"f":15.2,"fp":1,"nf":12.9,"nfp":1,"iw":10.45,"c":null,"cf":null},{"k":"2008-11","n":14.5,"p":1,"f":17.0,"fp":1,"nf":11.7,"nfp":1,"iw":10.45,"c":null,"cf":null},{"k":"2008-12","n":14.1,"p":1,"f":17.2,"fp":1,"nf":10.8,"nfp":1,"iw":9.7,"c":null,"cf":null},{"k":"2009-01","n":14.4,"p":1,"f":18.3,"fp":1,"nf":10.3,"nfp":1,"iw":10.45,"c":null,"cf":null},{"k":"2009-02","n":13.7,"p":1,"f":18.1,"fp":1,"nf":9.1,"nfp":1,"iw":9.63,"c":null,"cf":null},{"k":"2009-03","n":13.1,"p":1,"f":17.1,"fp":2,"nf":8.8,"nfp":1,"iw":8.03,"c":null,"cf":null},{"k":"2009-04","n":11.9,"p":1,"f":14.8,"fp":2,"nf":8.8,"nfp":1,"iw":8.7,"c":null,"cf":null},{"k":"2009-05","n":12.9,"p":1,"f":16.5,"fp":2,"nf":8.8,"nfp":1,"iw":8.63,"c":null,"cf":null},{"k":"2009-06","n":12.3,"p":1,"f":19.0,"fp":2,"nf":5.1,"nfp":1,"iw":9.29,"c":null,"cf":null},{"k":"2009-07","n":11.4,"p":1,"f":null,"fp":null,"nf":null,"nfp":null,"iw":11.89,"c":null,"cf":null},{"k":"2009-08","n":10.4,"p":1,"f":17.8,"fp":1,"nf":2.1,"nfp":1,"iw":11.72,"c":null,"cf":null},{"k":"2009-09","n":9.7,"p":1,"f":16.3,"fp":1,"nf":2.1,"nfp":1,"iw":11.64,"c":null,"cf":null},{"k":"2009-10","n":9.3,"p":1,"f":15.6,"fp":1,"nf":2.0,"nfp":1,"iw":11.49,"c":null,"cf":null},{"k":"2009-11","n":9.9,"p":1,"f":16.4,"fp":1,"nf":2.2,"nfp":1,"iw":13.51,"c":null,"cf":null},{"k":"2009-12","n":11.3,"p":1,"f":17.8,"fp":1,"nf":3.7,"nfp":1,"iw":14.97,"c":null,"cf":null},{"k":"2010-01","n":11.8,"p":1,"f":18.1,"fp":1,"nf":4.5,"nfp":1,"iw":16.22,"c":null,"cf":null},{"k":"2010-02","n":12.0,"p":1,"f":17.8,"fp":1,"nf":5.3,"nfp":1,"iw":14.86,"c":null,"cf":null},{"k":"2010-03","n":11.2,"p":1,"f":15.7,"fp":1,"nf":5.9,"nfp":1,"iw":14.86,"c":null,"cf":null},{"k":"2010-04","n":10.8,"p":1,"f":14.6,"fp":1,"nf":6.3,"nfp":1,"iw":13.33,"c":null,"cf":null},{"k":"2010-05","n":10.0,"p":1,"f":12.3,"fp":1,"nf":7.2,"nfp":1,"iw":13.91,"c":null,"cf":null},{"k":"2010-06","n":9.6,"p":1,"f":11.3,"fp":1,"nf":7.3,"nfp":1,"iw":13.73,"c":null,"cf":null},{"k":"2010-07","n":10.1,"p":1,"f":null,"fp":null,"nf":null,"nfp":null,"iw":11.25,"c":null,"cf":null},{"k":"2010-08","n":9.5,"p":1,"f":12.5,"fp":1,"nf":7.0,"nfp":1,"iw":9.88,"c":null,"cf":null},{"k":"2010-09","n":8.6,"p":1,"f":12.2,"fp":1,"nf":5.6,"nfp":1,"iw":9.82,"c":null,"cf":null},{"k":"2010-10","n":8.9,"p":1,"f":13.1,"fp":1,"nf":5.5,"nfp":1,"iw":9.7,"c":null,"cf":null},{"k":"2010-11","n":8.4,"p":1,"f":13.3,"fp":1,"nf":4.5,"nfp":1,"iw":8.33,"c":null,"cf":null},{"k":"2010-12","n":9.6,"p":1,"f":15.2,"fp":1,"nf":5.0,"nfp":1,"iw":9.47,"c":null,"cf":null},{"k":"2011-01","n":11.3,"p":1,"f":17.6,"fp":1,"nf":6.2,"nfp":1,"iw":9.3,"c":null,"cf":null},{"k":"2011-02","n":10.2,"p":1,"f":16.6,"fp":1,"nf":5.0,"nfp":1,"iw":8.82,"c":null,"cf":null},{"k":"2011-03","n":10.7,"p":1,"f":17.3,"fp":1,"nf":5.3,"nfp":1,"iw":8.82,"c":null,"cf":null},{"k":"2011-04","n":10.6,"p":1,"f":17.3,"fp":1,"nf":5.2,"nfp":1,"iw":9.41,"c":null,"cf":null},{"k":"2011-05","n":9.5,"p":1,"f":16.0,"fp":1,"nf":4.2,"nfp":1,"iw":8.72,"c":null,"cf":null},{"k":"2011-06","n":8.8,"p":1,"f":14.3,"fp":1,"nf":4.3,"nfp":1,"iw":8.62,"c":null,"cf":null},{"k":"2011-07","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":8.43,"c":null,"cf":null},{"k":"2011-08","n":7.7,"p":1,"f":9.9,"fp":1,"nf":5.8,"nfp":1,"iw":8.99,"c":null,"cf":null},{"k":"2011-09","n":8.5,"p":1,"f":10.1,"fp":1,"nf":7.2,"nfp":1,"iw":10.06,"c":null,"cf":null},{"k":"2011-10","n":8.9,"p":1,"f":9.6,"fp":1,"nf":8.2,"nfp":1,"iw":9.39,"c":null,"cf":null},{"k":"2011-11","n":8.5,"p":1,"f":8.4,"fp":1,"nf":8.5,"nfp":1,"iw":9.34,"c":null,"cf":null},{"k":"2011-12","n":7.5,"p":1,"f":7.1,"fp":1,"nf":7.8,"nfp":1,"iw":6.49,"c":null,"cf":null},{"k":"2012-01","n":6.8,"p":1,"f":4.0,"fp":1,"nf":9.0,"nfp":1,"iw":5.32,"c":6.26,"cf":1.52},{"k":"2012-02","n":7.0,"p":1,"f":4.1,"fp":1,"nf":9.6,"nfp":1,"iw":7.57,"c":8.03,"cf":5.49},{"k":"2012-03","n":7.0,"p":1,"f":4.2,"fp":1,"nf":9.4,"nfp":1,"iw":8.65,"c":9.05,"cf":7.67},{"k":"2012-04","n":7.5,"p":1,"f":4.6,"fp":1,"nf":10.1,"nfp":1,"iw":10.22,"c":9.76,"cf":9.56},{"k":"2012-05","n":8.7,"p":1,"f":7.1,"fp":1,"nf":10.1,"nfp":1,"iw":10.16,"c":9.8,"cf":9.94},{"k":"2012-06","n":9.9,"p":1,"f":null,"fp":null,"nf":9.9,"nfp":1,"iw":10.05,"c":10.15,"cf":10.61},{"k":"2012-07","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":9.84,"c":10.13,"cf":11.44},{"k":"2012-08","n":11.9,"p":1,"f":12.2,"fp":1,"nf":11.6,"nfp":1,"iw":10.31,"c":10.25,"cf":11.63},{"k":"2012-09","n":11.2,"p":1,"f":10.4,"fp":1,"nf":11.9,"nfp":1,"iw":9.14,"c":9.7,"cf":10.62},{"k":"2012-10","n":10.5,"p":1,"f":9.1,"fp":1,"nf":11.8,"nfp":1,"iw":9.6,"c":9.28,"cf":9.76},{"k":"2012-11","n":10.5,"p":1,"f":8.9,"fp":1,"nf":11.7,"nfp":1,"iw":9.55,"c":9.56,"cf":10.52},{"k":"2012-12","n":10.4,"p":1,"f":8.7,"fp":1,"nf":11.8,"nfp":1,"iw":11.17,"c":10.45,"cf":12.18},{"k":"2013-01","n":9.8,"p":1,"f":9.6,"fp":1,"nf":10.2,"nfp":1,"iw":11.62,"c":9.99,"cf":12.7},{"k":"2013-02","n":10.1,"p":1,"f":10.7,"fp":1,"nf":9.6,"nfp":1,"iw":12.06,"c":10.26,"cf":13.16},{"k":"2013-03","n":10.2,"p":1,"f":11.3,"fp":1,"nf":9.3,"nfp":1,"iw":11.44,"c":9.44,"cf":12.05},{"k":"2013-04","n":9.5,"p":1,"f":10.3,"fp":1,"nf":8.7,"nfp":1,"iw":10.24,"c":8.49,"cf":10.57},{"k":"2013-05","n":8.7,"p":1,"f":8.7,"fp":1,"nf":8.6,"nfp":1,"iw":10.68,"c":8.42,"cf":10.98},{"k":"2013-06","n":8.2,"p":1,"f":7.7,"fp":1,"nf":8.6,"nfp":1,"iw":11.06,"c":9.52,"cf":12.09},{"k":"2013-07","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":10.85,"c":9.79,"cf":12.12},{"k":"2013-08","n":7.9,"p":1,"f":8.9,"fp":1,"nf":7.0,"nfp":1,"iw":10.75,"c":9.98,"cf":12.44},{"k":"2013-09","n":8.0,"p":1,"f":9.4,"fp":1,"nf":6.8,"nfp":1,"iw":10.7,"c":10.5,"cf":13.53},{"k":"2013-10","n":8.4,"p":1,"f":10.0,"fp":1,"nf":6.9,"nfp":1,"iw":11.06,"c":10.81,"cf":14.91},{"k":"2013-11","n":10.0,"p":1,"f":13.5,"fp":1,"nf":6.9,"nfp":1,"iw":11.47,"c":11.51,"cf":16.65},{"k":"2013-12","n":10.3,"p":1,"f":14.5,"fp":1,"nf":6.7,"nfp":1,"iw":9.13,"c":9.46,"cf":12.76},{"k":"2014-01","n":9.7,"p":1,"f":12.9,"fp":1,"nf":6.9,"nfp":1,"iw":7.24,"c":8.6,"cf":9.66},{"k":"2014-02","n":8.8,"p":1,"f":10.8,"fp":1,"nf":6.9,"nfp":1,"iw":6.73,"c":7.88,"cf":8.16},{"k":"2014-03","n":8.9,"p":1,"f":10.8,"fp":1,"nf":7.1,"nfp":1,"iw":6.7,"c":8.25,"cf":8.61},{"k":"2014-04","n":9.4,"p":1,"f":12.3,"fp":1,"nf":7.0,"nfp":1,"iw":7.08,"c":8.48,"cf":9.19},{"k":"2014-05","n":9.7,"p":1,"f":12.9,"fp":1,"nf":7.0,"nfp":1,"iw":7.02,"c":8.33,"cf":8.88},{"k":"2014-06","n":9.5,"p":1,"f":12.2,"fp":1,"nf":7.0,"nfp":1,"iw":6.49,"c":6.77,"cf":7.31},{"k":"2014-07","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":7.23,"c":7.39,"cf":8.72},{"k":"2014-08","n":7.5,"p":1,"f":10.6,"fp":1,"nf":5.0,"nfp":1,"iw":6.75,"c":7.03,"cf":8.58},{"k":"2014-09","n":7.6,"p":1,"f":10.8,"fp":1,"nf":4.8,"nfp":1,"iw":6.3,"c":5.63,"cf":6.34},{"k":"2014-10","n":7.5,"p":1,"f":10.6,"fp":1,"nf":4.9,"nfp":1,"iw":4.98,"c":4.62,"cf":4.33},{"k":"2014-11","n":7.2,"p":1,"f":9.9,"fp":1,"nf":4.8,"nfp":1,"iw":4.12,"c":3.27,"cf":2.04},{"k":"2014-12","n":7.0,"p":1,"f":9.8,"fp":1,"nf":4.8,"nfp":1,"iw":5.86,"c":4.28,"cf":4.39},{"k":"2015-01","n":6.8,"p":1,"f":9.0,"fp":1,"nf":5.1,"nfp":1,"iw":7.17,"c":5.19,"cf":6.3},{"k":"2015-02","n":7.0,"p":1,"f":9.1,"fp":1,"nf":5.2,"nfp":1,"iw":6.3,"c":5.37,"cf":6.76},{"k":"2015-03","n":7.0,"p":1,"f":9.5,"fp":1,"nf":4.9,"nfp":1,"iw":6.28,"c":5.25,"cf":6.29},{"k":"2015-04","n":6.9,"p":1,"f":8.7,"fp":1,"nf":5.3,"nfp":1,"iw":5.79,"c":4.87,"cf":5.44},{"k":"2015-05","n":7.1,"p":1,"f":8.9,"fp":1,"nf":5.4,"nfp":1,"iw":5.74,"c":5.01,"cf":5.13},{"k":"2015-06","n":7.4,"p":1,"f":9.5,"fp":1,"nf":5.5,"nfp":1,"iw":6.1,"c":5.4,"cf":5.73},{"k":"2015-07","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":4.37,"c":3.69,"cf":2.81},{"k":"2015-08","n":6.9,"p":1,"f":7.3,"fp":1,"nf":6.6,"nfp":1,"iw":4.35,"c":3.74,"cf":2.92},{"k":"2015-09","n":7.2,"p":1,"f":7.9,"fp":1,"nf":6.5,"nfp":1,"iw":5.14,"c":4.41,"cf":4.29},{"k":"2015-10","n":8.3,"p":1,"f":9.4,"fp":1,"nf":7.5,"nfp":1,"iw":6.32,"c":5.0,"cf":5.34},{"k":"2015-11","n":10.4,"p":1,"f":12.1,"fp":1,"nf":9.2,"nfp":1,"iw":6.72,"c":5.41,"cf":6.08},{"k":"2015-12","n":11.6,"p":1,"f":14.8,"fp":1,"nf":9.1,"nfp":1,"iw":6.32,"c":5.61,"cf":6.31},{"k":"2016-01","n":12.1,"p":2,"f":null,"fp":null,"nf":null,"nfp":null,"iw":5.91,"c":5.69,"cf":6.66},{"k":"2016-02","n":11.3,"p":1,"f":12.8,"fp":1,"nf":10.1,"nfp":1,"iw":5.53,"c":5.26,"cf":5.52},{"k":"2016-03","n":10.2,"p":1,"f":10.3,"fp":1,"nf":10.2,"nfp":1,"iw":5.51,"c":4.83,"cf":5.19},{"k":"2016-04","n":9.7,"p":1,"f":9.3,"fp":1,"nf":10.0,"nfp":1,"iw":5.86,"c":5.47,"cf":6.29},{"k":"2016-05","n":10.0,"p":1,"f":9.6,"fp":1,"nf":10.4,"nfp":1,"iw":6.59,"c":5.76,"cf":7.2},{"k":"2016-06","n":11.1,"p":1,"f":11.9,"fp":1,"nf":10.5,"nfp":1,"iw":6.13,"c":5.77,"cf":7.46},{"k":"2016-07","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":6.46,"c":6.07,"cf":7.96},{"k":"2016-08","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":5.3,"c":5.05,"cf":5.83},{"k":"2016-09","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":4.14,"c":4.39,"cf":4.12},{"k":"2016-10","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":3.35,"c":4.2,"cf":3.71},{"k":"2016-11","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":2.59,"c":3.63,"cf":2.56},{"k":"2016-12","n":null,"p":null,"f":null,"fp":null,"nf":null,"nfp":null,"iw":2.23,"c":3.41,"cf":1.98},{"k":"2017-01","n":null,"p":null,"f":-0.7,"fp":2,"nf":6.2,"nfp":2,"iw":1.86,"c":3.17,"cf":1.37},{"k":"2017-02","n":3.3,"p":2,"f":-0.2,"fp":2,"nf":6.1,"nfp":2,"iw":2.62,"c":3.65,"cf":2.39},{"k":"2017-03","n":2.9,"p":1,"f":-0.4,"fp":1,"nf":5.6,"nfp":1,"iw":2.61,"c":3.89,"cf":2.54},{"k":"2017-04","n":3.8,"p":2,"f":0.7,"fp":2,"nf":6.3,"nfp":2,"iw":2.21,"c":2.99,"cf":1.29},{"k":"2017-05","n":null,"p":null,"f":0.2,"fp":2,"nf":6.0,"nfp":2,"iw":1.09,"c":2.18,"cf":-0.22},{"k":"2017-06","n":2.8,"p":2,"f":-1.0,"fp":2,"nf":5.8,"nfp":2,"iw":1.08,"c":1.46,"cf":-1.17},{"k":"2017-07","n":2.7,"p":2,"f":null,"fp":null,"nf":null,"nfp":null,"iw":1.79,"c":2.36,"cf":0.43},{"k":"2017-08","n":2.3,"p":2,"f":1.0,"fp":2,"nf":4.9,"nfp":2,"iw":2.52,"c":3.28,"cf":1.96},{"k":"2017-09","n":3.4,"p":2,"f":1.8,"fp":2,"nf":4.7,"nfp":2,"iw":2.89,"c":3.28,"cf":1.76},{"k":"2017-10","n":3.1,"p":2,"f":0.5,"fp":2,"nf":5.2,"nfp":2,"iw":3.24,"c":3.58,"cf":2.26},{"k":"2017-11","n":3.9,"p":2,"f":2.3,"fp":2,"nf":5.1,"nfp":2,"iw":3.97,"c":4.88,"cf":4.41},{"k":"2017-12","n":null,"p":null,"f":2.8,"fp":2,"nf":5.3,"nfp":2,"iw":4.0,"c":5.21,"cf":4.85},{"k":"2018-01","n":4.0,"p":1,"f":2.4,"fp":1,"nf":5.3,"nfp":1,"iw":5.11,"c":5.07,"cf":4.58},{"k":"2018-02","n":5.0,"p":1,"f":4.0,"fp":1,"nf":5.8,"nfp":1,"iw":4.74,"c":4.44,"cf":3.46},{"k":"2018-03","n":6.0,"p":1,"f":5.6,"fp":1,"nf":6.3,"nfp":1,"iw":4.36,"c":4.28,"cf":3.08},{"k":"2018-04","n":5.3,"p":1,"f":4.7,"fp":1,"nf":5.8,"nfp":1,"iw":3.97,"c":4.58,"cf":3.0},{"k":"2018-05","n":4.1,"p":1,"f":3.2,"fp":1,"nf":4.8,"nfp":1,"iw":3.96,"c":4.87,"cf":3.29},{"k":"2018-06","n":4.1,"p":1,"f":3.0,"fp":1,"nf":5.0,"nfp":1,"iw":3.93,"c":4.92,"cf":3.11},{"k":"2018-07","n":4.6,"p":1,"f":null,"fp":null,"nf":null,"nfp":null,"iw":5.61,"c":4.17,"cf":1.73},{"k":"2018-08","n":4.2,"p":1,"f":2.9,"fp":1,"nf":5.2,"nfp":1,"iw":5.61,"c":3.69,"cf":0.78},{"k":"2018-09","n":3.9,"p":1,"f":1.4,"fp":1,"nf":5.8,"nfp":1,"iw":5.61,"c":3.7,"cf":1.01},{"k":"2018-10","n":4.7,"p":1,"f":3.4,"fp":1,"nf":5.7,"nfp":1,"iw":5.23,"c":3.38,"cf":-0.14},{"k":"2018-11","n":4.2,"p":1,"f":1.3,"fp":1,"nf":6.4,"nfp":1,"iw":4.86,"c":2.33,"cf":-1.69},{"k":"2018-12","n":3.7,"p":1,"f":0.5,"fp":1,"nf":6.3,"nfp":1,"iw":5.24,"c":2.11,"cf":-1.64},{"k":"2019-01","n":4.6,"p":1,"f":2.7,"fp":1,"nf":6.1,"nfp":1,"iw":6.6,"c":1.97,"cf":-1.29},{"k":"2019-02","n":4.4,"p":1,"f":2.5,"fp":1,"nf":5.8,"nfp":1,"iw":6.97,"c":2.57,"cf":-0.07},{"k":"2019-03","n":4.2,"p":1,"f":2.2,"fp":1,"nf":5.8,"nfp":1,"iw":7.67,"c":2.86,"cf":0.66},{"k":"2019-04","n":4.4,"p":1,"f":2.8,"fp":1,"nf":5.7,"nfp":1,"iw":8.33,"c":2.99,"cf":1.38},{"k":"2019-05","n":5.3,"p":1,"f":4.7,"fp":1,"nf":5.8,"nfp":1,"iw":8.65,"c":3.05,"cf":2.03},{"k":"2019-06","n":6.2,"p":1,"f":6.7,"fp":1,"nf":5.7,"nfp":1,"iw":8.59,"c":3.18,"cf":2.37},{"k":"2019-07","n":6.02,"p":2,"f":null,"fp":null,"nf":null,"nfp":null,"iw":5.98,"c":3.15,"cf":2.33},{"k":"2019-08","n":6.95,"p":1,"f":8.02,"fp":1,"nf":6.12,"nfp":1,"iw":6.31,"c":3.28,"cf":2.96},{"k":"2019-09","n":6.16,"p":1,"f":6.51,"fp":1,"nf":5.89,"nfp":1,"iw":6.98,"c":3.99,"cf":4.7},{"k":"2019-10","n":6.21,"p":1,"f":7.04,"fp":1,"nf":5.55,"nfp":1,"iw":7.62,"c":4.62,"cf":6.93},{"k":"2019-11","n":5.76,"p":1,"f":7.96,"fp":1,"nf":4.07,"nfp":1,"iw":8.61,"c":5.54,"cf":8.73},{"k":"2019-12","n":6.55,"p":1,"f":9.76,"fp":1,"nf":4.1,"nfp":1,"iw":9.63,"c":7.35,"cf":12.16},{"k":"2020-01","n":6.82,"p":1,"f":10.21,"fp":1,"nf":4.25,"nfp":1,"iw":7.49,"c":7.59,"cf":11.72},{"k":"2020-02","n":6.87,"p":1,"f":9.79,"fp":1,"nf":4.65,"nfp":1,"iw":6.84,"c":6.58,"cf":9.45},{"k":"2020-03","n":6.7,"p":1,"f":9.33,"fp":1,"nf":4.69,"nfp":1,"iw":5.5,"c":5.84,"cf":7.82},{"k":"2020-04","n":6.74,"p":1,"f":9.68,"fp":1,"nf":4.48,"nfp":1,"iw":5.45,"c":7.22,"cf":10.47},{"k":"2020-05","n":5.83,"p":1,"f":8.66,"fp":1,"nf":3.67,"nfp":1,"iw":5.1,"c":6.27,"cf":8.37},{"k":"2020-06","n":4.54,"p":1,"f":5.41,"fp":1,"nf":3.87,"nfp":1,"iw":5.06,"c":6.23,"cf":7.92},{"k":"2020-07","n":4.78,"p":1,"f":null,"fp":null,"nf":null,"nfp":null,"iw":5.33,"c":6.73,"cf":8.5},{"k":"2020-08","n":3.49,"p":1,"f":5.38,"fp":1,"nf":2.04,"nfp":1,"iw":5.63,"c":6.69,"cf":8.29},{"k":"2020-09","n":4.52,"p":1,"f":6.91,"fp":1,"nf":2.68,"nfp":1,"iw":5.64,"c":7.27,"cf":9.8},{"k":"2020-10","n":3.79,"p":1,"f":5.5,"fp":1,"nf":2.46,"nfp":1,"iw":5.9,"c":7.61,"cf":10.09},{"k":"2020-11","n":4.05,"p":1,"f":5.73,"fp":1,"nf":2.75,"nfp":1,"iw":5.28,"c":6.93,"cf":8.89},{"k":"2020-12","n":2.93,"p":1,"f":5.23,"fp":1,"nf":1.16,"nfp":1,"iw":3.69,"c":4.59,"cf":3.87},{"k":"2021-01","n":3.56,"p":1,"f":4.27,"fp":1,"nf":2.99,"nfp":1,"iw":3.16,"c":4.06,"cf":2.67},{"k":"2021-02","n":2.7,"p":1,"f":3.02,"fp":1,"nf":2.44,"nfp":1,"iw":4.49,"c":5.03,"cf":4.25},{"k":"2021-03","n":3.03,"p":1,"f":3.8,"fp":1,"nf":2.42,"nfp":1,"iw":5.67,"c":5.52,"cf":5.24},{"k":"2021-04","n":3.1,"p":1,"f":3.49,"fp":1,"nf":2.79,"nfp":1,"iw":5.14,"c":4.23,"cf":2.6},{"k":"2021-05","n":3.65,"p":1,"f":4.72,"fp":1,"nf":2.81,"nfp":1,"iw":5.26,"c":6.3,"cf":5.24},{"k":"2021-06","n":4.19,"p":1,"f":6.22,"fp":1,"nf":2.63,"nfp":1,"iw":5.58,"c":6.26,"cf":5.58},{"k":"2021-07","n":4.19,"p":1,"f":5.81,"fp":2,"nf":2.94,"nfp":2,"iw":5.26,"c":5.59,"cf":4.46},{"k":"2021-08","n":4.35,"p":1,"f":3.86,"fp":1,"nf":4.74,"nfp":1,"iw":4.81,"c":5.3,"cf":3.73},{"k":"2021-09","n":3.49,"p":1,"f":2.57,"fp":1,"nf":4.22,"nfp":1,"iw":4.4,"c":4.35,"cf":1.61},{"k":"2021-10","n":4.24,"p":1,"f":3.63,"fp":1,"nf":4.72,"nfp":1,"iw":4.52,"c":4.48,"cf":1.82},{"k":"2021-11","n":5.32,"p":1,"f":4.79,"fp":1,"nf":5.73,"nfp":1,"iw":4.84,"c":4.91,"cf":2.6},{"k":"2021-12","n":7.11,"p":1,"f":5.67,"fp":1,"nf":8.25,"nfp":1,"iw":5.56,"c":5.66,"cf":4.47},{"k":"2022-01","n":5.65,"p":1,"f":4.92,"fp":1,"nf":6.23,"nfp":1,"iw":5.84,"c":6.01,"cf":5.58},{"k":"2022-02","n":5.97,"p":1,"f":6.0,"fp":1,"nf":5.96,"nfp":1,"iw":5.04,"c":6.07,"cf":5.93},{"k":"2022-03","n":7.14,"p":1,"f":7.51,"fp":1,"nf":6.84,"nfp":1,"iw":5.35,"c":6.95,"cf":7.47},{"k":"2022-04","n":7.28,"p":1,"f":7.4,"fp":1,"nf":7.18,"nfp":1,"iw":6.33,"c":7.79,"cf":8.1},{"k":"2022-05","n":7.87,"p":1,"f":7.13,"fp":1,"nf":8.45,"nfp":1,"iw":6.97,"c":7.04,"cf":7.84},{"k":"2022-06","n":8.56,"p":1,"f":7.43,"fp":1,"nf":9.44,"nfp":1,"iw":6.16,"c":7.01,"cf":7.56},{"k":"2022-07","n":8.08,"p":1,"f":6.89,"fp":1,"nf":9.03,"nfp":1,"iw":5.78,"c":6.71,"cf":6.71},{"k":"2022-08","n":8.26,"p":1,"f":7.11,"fp":1,"nf":9.18,"nfp":1,"iw":5.85,"c":7.0,"cf":7.57},{"k":"2022-09","n":8.64,"p":1,"f":8.17,"fp":1,"nf":9.02,"nfp":1,"iw":6.49,"c":7.41,"cf":8.41},{"k":"2022-10","n":8.5,"p":1,"f":8.05,"fp":1,"nf":8.85,"nfp":1,"iw":6.08,"c":6.77,"cf":7.1},{"k":"2022-11","n":8.08,"p":1,"f":7.38,"fp":1,"nf":8.63,"nfp":1,"iw":5.41,"c":5.88,"cf":5.07},{"k":"2022-12","n":7.38,"p":1,"f":5.85,"fp":1,"nf":8.59,"nfp":1,"iw":5.5,"c":5.72,"cf":4.58},{"k":"2023-01","n":7.26,"p":1,"f":5.62,"fp":1,"nf":8.57,"nfp":1,"iw":6.16,"c":6.52,"cf":6.19},{"k":"2023-02","n":7.88,"p":1,"f":6.19,"fp":1,"nf":9.22,"nfp":1,"iw":6.16,"c":6.44,"cf":6.26},{"k":"2023-03","n":7.44,"p":1,"f":5.64,"fp":1,"nf":8.87,"nfp":1,"iw":5.79,"c":5.66,"cf":5.11},{"k":"2023-04","n":7.76,"p":1,"f":6.93,"fp":1,"nf":8.42,"nfp":1,"iw":5.09,"c":4.7,"cf":4.16},{"k":"2023-05","n":7.41,"p":1,"f":5.54,"fp":1,"nf":8.89,"nfp":1,"iw":4.42,"c":4.31,"cf":3.35},{"k":"2023-06","n":6.83,"p":1,"f":5.66,"fp":1,"nf":7.76,"nfp":1,"iw":5.57,"c":4.87,"cf":4.69},{"k":"2023-07","n":7.44,"p":1,"f":7.38,"fp":1,"nf":7.48,"nfp":1,"iw":7.54,"c":7.44,"cf":10.57},{"k":"2023-08","n":7.52,"p":1,"f":8.95,"fp":1,"nf":6.42,"nfp":1,"iw":6.91,"c":6.83,"cf":9.19},{"k":"2023-09","n":8.19,"p":1,"f":9.74,"fp":1,"nf":6.99,"nfp":1,"iw":4.72,"c":5.02,"cf":6.3},{"k":"2023-10","n":7.5,"p":1,"f":8.38,"fp":1,"nf":6.81,"nfp":1,"iw":4.45,"c":4.87,"cf":6.29},{"k":"2023-11","n":5.38,"p":1,"f":6.01,"fp":1,"nf":4.89,"nfp":1,"iw":4.98,"c":5.55,"cf":8.02},{"k":"2023-12","n":4.95,"p":1,"f":5.1,"fp":1,"nf":4.84,"nfp":1,"iw":4.91,"c":5.69,"cf":8.7},{"k":"2024-01","n":5.26,"p":1,"f":5.77,"fp":1,"nf":4.85,"nfp":1,"iw":4.59,"c":5.1,"cf":7.58},{"k":"2024-02","n":5.01,"p":1,"f":6.51,"fp":1,"nf":3.85,"nfp":1,"iw":4.9,"c":5.09,"cf":7.76},{"k":"2024-03","n":4.82,"p":1,"f":5.94,"fp":1,"nf":3.95,"nfp":1,"iw":4.2,"c":4.85,"cf":7.74},{"k":"2024-04","n":4.61,"p":1,"f":5.21,"fp":1,"nf":4.14,"nfp":1,"iw":3.87,"c":4.83,"cf":7.87},{"k":"2024-05","n":4.4,"p":1,"f":6.27,"fp":1,"nf":2.96,"nfp":1,"iw":3.86,"c":4.8,"cf":7.87},{"k":"2024-06","n":4.17,"p":1,"f":5.76,"fp":1,"nf":2.94,"nfp":1,"iw":3.67,"c":5.08,"cf":8.36},{"k":"2024-07","n":3.57,"p":1,"f":4.1,"fp":1,"nf":3.15,"nfp":1,"iw":2.15,"c":3.6,"cf":5.06},{"k":"2024-08","n":4.1,"p":1,"f":6.17,"fp":1,"nf":2.94,"nfp":1,"iw":2.44,"c":3.65,"cf":5.3},{"k":"2024-09","n":3.85,"p":1,"f":5.03,"fp":1,"nf":3.19,"nfp":1,"iw":4.22,"c":5.49,"cf":8.36},{"k":"2024-10","n":4.82,"p":1,"f":7.18,"fp":1,"nf":3.49,"nfp":1,"iw":4.41,"c":6.21,"cf":9.69},{"k":"2024-11","n":5.6,"p":1,"f":9.1,"fp":1,"nf":3.65,"nfp":1,"iw":3.88,"c":5.48,"cf":8.2},{"k":"2024-12","n":6.05,"p":1,"f":9.99,"fp":1,"nf":3.92,"nfp":1,"iw":3.53,"c":5.22,"cf":7.69},{"k":"2025-01","n":5.41,"p":1,"f":7.67,"fp":1,"nf":4.19,"nfp":1,"iw":3.1,"c":4.26,"cf":5.68},{"k":"2025-02","n":4.16,"p":1,"f":4.95,"fp":1,"nf":3.74,"nfp":1,"iw":2.59,"c":3.61,"cf":3.84},{"k":"2025-03","n":3.75,"p":1,"f":3.34,"fp":1,"nf":3.97,"nfp":1,"iw":2.95,"c":3.34,"cf":2.88},{"k":"2025-04","n":3.39,"p":1,"f":2.45,"fp":1,"nf":3.9,"nfp":1,"iw":null,"c":3.16,"cf":2.14},{"k":"2025-05","n":2.77,"p":1,"f":1.52,"fp":1,"nf":3.45,"nfp":1,"iw":null,"c":2.82,"cf":1.5},{"k":"2025-06","n":2.72,"p":1,"f":0.54,"fp":1,"nf":3.94,"nfp":1,"iw":null,"c":2.1,"cf":-0.15},{"k":"2025-07","n":2.2,"p":1,"f":-1.19,"fp":1,"nf":4.12,"nfp":1,"iw":null,"c":1.61,"cf":-0.84},{"k":"2025-08","n":1.68,"p":1,"f":-2.28,"fp":1,"nf":3.95,"nfp":1,"iw":null,"c":2.07,"cf":0.05},{"k":"2025-09","n":1.87,"p":1,"f":-1.34,"fp":1,"nf":3.7,"nfp":1,"iw":null,"c":1.44,"cf":-1.37},{"k":"2025-10","n":1.47,"p":1,"f":-2.54,"fp":1,"nf":3.8,"nfp":1,"iw":null,"c":0.25,"cf":-3.72},{"k":"2025-11","n":1.11,"p":1,"f":-3.32,"fp":1,"nf":3.69,"nfp":1,"iw":null,"c":0.71,"cf":-2.78},{"k":"2025-12","n":1.63,"p":1,"f":-2.05,"fp":1,"nf":3.75,"nfp":1,"iw":null,"c":1.33,"cf":-1.85},{"k":"2026-01","n":2.42,"p":1,"f":-0.09,"fp":1,"nf":3.81,"nfp":1,"iw":null,"c":null,"cf":null},{"k":"2026-02","n":3.25,"p":1,"f":2.5,"fp":1,"nf":3.66,"nfp":1,"iw":null,"c":null,"cf":null},{"k":"2026-03","n":3.62,"p":1,"f":3.6,"fp":1,"nf":3.63,"nfp":1,"iw":null,"c":null,"cf":null},{"k":"2026-04","n":4.47,"p":1,"f":4.01,"fp":1,"nf":4.72,"nfp":1,"iw":null,"c":null,"cf":null},{"k":"2026-05","n":5.04,"p":1,"f":4.63,"fp":1,"nf":5.26,"nfp":1,"iw":null,"c":null,"cf":null},{"k":"2026-06","n":5.22,"p":1,"f":4.95,"fp":1,"nf":5.37,"nfp":1,"iw":null,"c":null,"cf":null},{"k":"2026-07","n":5.14,"p":1,"f":5.25,"fp":1,"nf":5.08,"nfp":1,"iw":null,"c":null,"cf":null},{"k":"2026-08","n":5.96,"p":1,"f":6.77,"fp":1,"nf":5.52,"nfp":1,"iw":null,"c":null,"cf":null}],"annual":{"rows":[{"fy":"2008/09","n":13.2,"p":2,"iw":9.67,"c":null},{"fy":"2009/10","n":10.5,"p":1,"iw":13.45,"c":null},{"fy":"2010/11","n":9.6,"p":1,"iw":9.1,"c":null},{"fy":"2011/12","n":8.3,"p":1,"iw":8.84,"c":null},{"fy":"2012/13","n":9.9,"p":1,"iw":10.65,"c":9.59},{"fy":"2013/14","n":9.1,"p":1,"iw":8.42,"c":8.97},{"fy":"2014/15","n":7.2,"p":1,"iw":5.8,"c":4.96},{"fy":"2016/17","n":4.5,"p":2,"iw":2.56,"c":3.35},{"fy":"2017/18","n":4.2,"p":1,"iw":4.03,"c":4.38},{"fy":"2018/19","n":4.6,"p":1,"iw":6.61,"c":2.91},{"fy":"2019/20","n":6.15,"p":1,"iw":6.64,"c":5.94},{"fy":"2020/21","n":3.6,"p":1,"iw":5.05,"c":5.83},{"fy":"2021/22","n":6.32,"p":1,"iw":5.47,"c":6.03},{"fy":"2022/23","n":7.74,"p":1,"iw":5.84,"c":6.05},{"fy":"2023/24","n":5.44,"p":1,"iw":4.42,"c":5.1},{"fy":"2024/25","n":4.06,"p":1,"iw":null,"c":3.9},{"fy":"2025/26","n":3.08,"p":1,"iw":null,"c":null}],"n":17,"checks":13,"agree":12,"first":"2008/09","last":"2025/26","iw":{"n":15,"r":0.8238,"gap":0.2533,"gap_abs":1.3453,"within1":7,"worst":"2008/09","worst_gap":3.53,"first":"2008/09","last":"2023/24"},"c":{"n":12,"r":0.8407,"gap":0.4833,"gap_abs":0.885,"within1":7,"worst":"2014/15","worst_gap":2.24,"first":"2012/13","last":"2024/25"}}};</script>
+
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">Nepal Rastra Bank bulletins &middot; consumer prices in Nepal and India &middot;
+      <span data-n="iw.first" data-fmt="yr"></span>&ndash;<span data-n="iw.last" data-fmt="yr"></span></p>
+    <h1>Two Points Either Way</h1>
+    <p class="sub">The Nepali rupee is fixed to the Indian rupee and the border
+      between the two countries is open, so Nepal is said to import
+      India&rsquo;s inflation. Over <span data-n="iw.n" data-fmt="int"></span>
+      months the two rates rose and fell together across the years, with a
+      correlation of <b data-n="iw.r" data-fmt="2"></b>. In any given month
+      they were within two points of each other only
+      <span data-n="iw.within2" data-fmt="pct"></span> of the time, and their
+      month-to-month moves barely line up. The link broke widest in the 2015 border blockade, when Nepal ran
+      <span data-n="episodes.blockade.iw.gap_max" data-fmt="1"></span> points
+      above India.</p>
+    <p class="serial" aria-hidden="true">PG <span data-n="meta.months" data-fmt="int"></span>
+      &middot; <span data-n="iw.n" data-fmt="int"></span> &middot; R <span data-n="iw.r" data-fmt="2"></span></p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Read this first</p>
+    <h2>Two baskets, two countries, half a month apart</h2>
+    <p class="lede">The comparison sets one index beside another, and they are
+      not built alike. Nepal&rsquo;s comes out of
+      <span data-n="meta.listed" data-fmt="int"></span> monthly bulletins from
+      Nepal Rastra Bank. India&rsquo;s comes from two official indices, and
+      they do not agree with each other either.</p>
+
+    <p><b>Nepal&rsquo;s basket changed three times.</b> The bulletins announce each
+      change. Food and drink weighed
+      <span data-n="meta.baskets.0.food" data-fmt="1"></span>% of the 1995/96
+      basket, <span data-n="meta.baskets.1.food" data-fmt="2"></span>% of the
+      2005/06 basket used from <span data-n="meta.baskets.1.since" data-fmt="nm"></span>,
+      <span data-n="meta.baskets.2.food" data-fmt="2"></span>% of the 2014/15
+      basket used from <span data-n="meta.baskets.2.since" data-fmt="nm"></span>,
+      and <span data-n="meta.baskets.3.food" data-fmt="2"></span>% of the
+      2023/24 basket used from <span data-n="meta.baskets.3.since" data-fmt="nm"></span>,
+      which also moved alcohol, tobacco and restaurants out of food. A rate
+      measured on one basket is not quite the same quantity as one measured on
+      the next.</p>
+
+    <blockquote data-src="based-on-one-month-data-of-2024-25">
+      <p>Previously, alcoholic drinks, tobacco products, and restaurants and hotels
+        were included in the food and beverages group. However, in the updated
+        index, these items have been reclassified under the non-food and
+        services group</p>
+      <cite>NRB, bulletin for mid-August 2024</cite>
+    </blockquote>
+
+    <p><b>India has two indices, and this page uses both.</b> The first,
+      FRED&rsquo;s <code>INDCPIALLMINMEI</code>, is the OECD&rsquo;s consumer
+      price index for India. FRED does not say which Indian
+      index that is. Its own movements do: until August 2020 it stood still in
+      <span data-n="meta.fp_old.still" data-fmt="int"></span> of
+      <span data-n="meta.fp_old.n" data-fmt="int"></span> months and never moved
+      by less than <span data-n="meta.fp_old.min_step" data-fmt="2"></span>%, the
+      mark of an index published in whole points. After it, the smallest move is
+      <span data-n="meta.fp_new.min_step" data-fmt="2"></span>%. That is the
+      history of the Labour Bureau&rsquo;s Consumer Price Index for Industrial
+      Workers (CPI-IW), which moved to a new base, printed to a tenth, in
+      September 2020. The other index is CPI-Combined, from the statistics
+      ministry (MOSPI): the one the Reserve Bank of India targets, and the one
+      Nepal Rastra Bank itself compares Nepal with. CPI-IW covers every month of
+      the archive; CPI-Combined starts in
+      <span data-n="meta.c_first" data-fmt="im"></span>. The figures below can
+      be switched between them.</p>
+
+    <p><b>The bulletins correct themselves.</b> Most months are stated twice: by
+      their own bulletin, and again a year later as &ldquo;a year ago&rdquo;.
+      <span data-n="checks.agree" data-fmt="int"></span> of
+      <span data-n="checks.n" data-fmt="int"></span> such second statements match
+      the first print to its rounding. When the 2005/06 basket arrived, the
+      bulletins of 2010/11 restated <span data-n="checks.rebase_n" data-fmt="int"></span>
+      months of 2009/10 on it, <span data-n="checks.rebase_down" data-fmt="int"></span>
+      of them lower, by a median of <span data-n="checks.rebase_med" data-fmt="neg1"></span>
+      points. The one that went up, mid-April 2010, went from
+      <span data-n="checks.rebase_up.0.own" data-fmt="1"></span>% to
+      <span data-n="checks.rebase_up.0.other" data-fmt="1"></span>% in a sentence
+      that calls the change an increase although the rate fell, so it is
+      probably a misprint.
+      Two months of 2021/22 were later raised, mid-November 2021 from
+      <span data-n="checks.other.0.own" data-fmt="2"></span>% to
+      <span data-n="checks.other.0.other" data-fmt="2"></span>%. And one month,
+      mid-December 2017, is given as <span data-n="meta.conflict_list.0.said.0.1" data-fmt="1"></span>%
+      by one bulletin and <span data-n="meta.conflict_list.0.said.1.1" data-fmt="1"></span>%
+      by another, so it is left out. Everything below uses each month&rsquo;s
+      first print.</p>
+
+    <p><b>A year-on-year rate overlaps its neighbours.</b> This month&rsquo;s
+      rate and last month&rsquo;s share eleven of their twelve months of prices,
+      so a run of rates moves slowly and any two such runs look more alike than
+      they are. <span data-n="iw.n" data-fmt="int"></span> months hold about
+      <span data-n="iw.n_eff" data-fmt="int"></span> independent years. The page
+      therefore reports three measures that do not overlap beside the usual
+      one: the correlation of one month a year, the correlation of the
+      month-to-month changes in the two rates, and the fiscal-year averages
+      NRB states.</p>
+
+    <p><b>The months are half a month apart.</b> A Nepali month runs from the
+      middle of one Gregorian month to the middle of the next, and NRB names it
+      for the month it ends in: &ldquo;mid-October&rdquo; is Ashoj, mid-September
+      to mid-October. NRB sets it beside India&rsquo;s October, and so does this
+      page, which puts Nepal&rsquo;s month half a month earlier than the Indian
+      month it is compared with. Every lag below is good to half a month.</p>
+
+    <div class="stats">
+      <div class="stat n"><b data-n="meta.months" data-fmt="int"></b><span>Months of Nepal&rsquo;s rate the bulletins yield</span></div>
+      <div class="stat"><b data-n="meta.own" data-fmt="int"></b><span>Stated by the month&rsquo;s own bulletin</span></div>
+      <div class="stat"><b data-n="checks.n" data-fmt="int"></b><span>Second statements checked against them</span></div>
+      <div class="stat i"><b data-n="iw.n" data-fmt="int"></b><span>Months with India&rsquo;s CPI-IW beside them</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The finding</p>
+    <h2>Together over the years, apart in any month</h2>
+    <p class="lede">From <span data-n="iw.first" data-fmt="nm"></span> to
+      <span data-n="iw.last" data-fmt="nm"></span>, Nepal&rsquo;s consumer prices
+      rose <span data-n="iw.nmean" data-fmt="1"></span>% a year on average and
+      India&rsquo;s <span data-n="iw.imean" data-fmt="1"></span>%. The two rates
+      climbed and fell in the same years. In the same months they rarely
+      matched.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Consumer price inflation, year on year</p>
+        <p class="fig-note">Nepal&rsquo;s rate as each month&rsquo;s own bulletin first
+          printed it (open circles: a later bulletin&rsquo;s figure, where the
+          month&rsquo;s own is missing), against India&rsquo;s. The shaded band is
+          the border blockade, 23 September 2015 to 5 February 2016.</p>
+      </div>
+      <div class="ctl" role="group" aria-label="India's index">
+        <span>India:</span>
+        <button type="button" class="chip" id="idxIw1" data-idx="iw">CPI-IW (OECD via FRED)</button>
+        <button type="button" class="chip" id="idxC1" data-idx="c">CPI-Combined (MOSPI)</button>
+      </div>
+      <div class="legend" style="padding-top:12px">
+        <span><i class="nep"></i>Nepal</span>
+        <span><i class="ind" id="legInd1"></i><span id="legIndName1">India, CPI-IW</span></span>
+        <span><i class="sw" style="background:var(--band)"></i>Blockade</span>
+      </div>
+      <div class="fig-body"><div id="fig-series"></div></div>
+      <figcaption id="seriesNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>Measured against CPI-IW, the correlation over
+      <span data-n="iw.n" data-fmt="int"></span> months is
+      <b data-n="iw.r" data-fmt="2"></b>. Taking one month a year, so that no
+      two rates cover the same months, the twelve possible choices give correlations from
+      <span data-n="iw.ph_min" data-fmt="2"></span> to
+      <span data-n="iw.ph_max" data-fmt="2"></span>, with a median of
+      <span data-n="iw.ph_med" data-fmt="2"></span> over about
+      <span data-n="iw.ph_n" data-fmt="int"></span> years each. So the
+      overlap is not what makes the two series look alike: across years they
+      really do move together.</p>
+
+    <p>NRB states one more measure that never overlaps: each fiscal year&rsquo;s
+      average inflation, the year&rsquo;s mean index against the mean of the
+      year before. The archive gives it for <span data-n="annual.n" data-fmt="int"></span>
+      fiscal years. Set beside India&rsquo;s CPI-IW over the same twelve months,
+      worked out the same way, it correlates at <b data-n="annual.iw.r" data-fmt="2"></b>
+      over <span data-n="annual.iw.n" data-fmt="int"></span> years, and the two
+      differ by <span data-n="annual.iw.gap_abs" data-fmt="1"></span> points on
+      average, most in <span data-n="annual.iw.worst"></span>, when Nepal&rsquo;s
+      was <span data-n="annual.iw.worst_gap" data-fmt="1"></span> points higher. Against
+      CPI-Combined it is <span data-n="annual.c.r" data-fmt="2"></span> over
+      <span data-n="annual.c.n" data-fmt="int"></span> years and
+      <span data-n="annual.c.gap_abs" data-fmt="1"></span> points. Averaged over a
+      year, the two rates come within about a point of each other. 2015/16, the
+      blockade year, is not among them: its annual issue is missing from the
+      archive, and so is the one that would have restated it.</p>
+
+    <details>
+      <summary>Every fiscal year&rsquo;s average</summary>
+      <div class="tablewrap">
+        <table id="annTbl">
+          <thead><tr><th>Fiscal year</th><th>Nepal</th><th>India CPI-IW</th><th>India CPI-C</th><th>Source</th></tr></thead>
+          <tbody id="annBody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <p>Month by month they do not. Nepal&rsquo;s rate was within one point of
+      India&rsquo;s in <span data-n="iw.within1" data-fmt="pct"></span> of
+      months and within two points in <span data-n="iw.within2" data-fmt="pct"></span>.
+      It was the higher of the two in <span data-n="iw.above" data-fmt="pct"></span>.
+      The gap averaged <span data-n="iw.gap_mean" data-fmt="sgn2"></span> points
+      with a standard deviation of <span data-n="iw.gap_sd" data-fmt="2"></span>.
+      Against CPI-Combined, from <span data-n="c.first" data-fmt="yr"></span>,
+      the picture is the same: a correlation of <span data-n="c.r" data-fmt="2"></span>,
+      within two points in <span data-n="c.within2" data-fmt="pct"></span> of
+      months, a gap of <span data-n="c.gap_mean" data-fmt="sgn2"></span> with a
+      standard deviation of <span data-n="c.gap_sd" data-fmt="2"></span>.</p>
+
+    <div class="stats">
+      <div class="stat"><b data-n="iw.r" data-fmt="2"></b><span>Correlation of the two rates, CPI-IW</span></div>
+      <div class="stat"><b data-n="iw.within2" data-fmt="pct"></b><span>Months within two points</span></div>
+      <div class="stat"><b data-n="iw.within1" data-fmt="pct"></b><span>Months within one point</span></div>
+      <div class="stat"><b data-n="iw.d_r0" data-fmt="2"></b><span>Correlation of month-to-month changes</span></div>
+    </div>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Nepal against India, month by month</p>
+        <p class="fig-note">Each dot is one month. On the dashed line the two rates
+          are equal; the solid line is the least-squares fit. Blockade months are
+          drawn in Nepal&rsquo;s ink.</p>
+      </div>
+      <div class="ctl" role="group" aria-label="India's index">
+        <span>India:</span>
+        <button type="button" class="chip" id="idxIw2" data-idx="iw">CPI-IW</button>
+        <button type="button" class="chip" id="idxC2" data-idx="c">CPI-Combined</button>
+      </div>
+      <div class="fig-body"><div id="fig-scatter"></div></div>
+      <figcaption id="scatterNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>The fitted line is flatter than the line of equal rates. Each point of
+      Indian inflation comes with about <span data-n="iw.slope" data-fmt="2"></span>
+      of a point in Nepal, which is what a correlation of
+      <span data-n="iw.r" data-fmt="2"></span> between two series that swing by
+      about the same amount (standard deviations of
+      <span data-n="iw.nsd" data-fmt="1"></span> and
+      <span data-n="iw.isd" data-fmt="1"></span> points) has to produce. A peg
+      that carried India&rsquo;s inflation across whole would put the dots on the
+      dashed line.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The lag</p>
+    <h2>If Nepal follows, it is by a month or two</h2>
+    <p class="lede">An imported inflation should arrive late: prices change in
+      India, then in the goods Nepal buys from it. The correlation barely
+      cares which month is set beside which.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Correlation with India&rsquo;s rate some months earlier or later</p>
+        <p class="fig-note">Bars: the year-on-year rates. Dots: their month-to-month
+          changes, which do not overlap the way the rates do. To the right of
+          zero, Nepal is compared with India some months earlier, which is where
+          an imported inflation would show.</p>
+      </div>
+      <div class="ctl" role="group" aria-label="India's index">
+        <span>India:</span>
+        <button type="button" class="chip" id="idxIw3" data-idx="iw">CPI-IW</button>
+        <button type="button" class="chip" id="idxC3" data-idx="c">CPI-Combined</button>
+      </div>
+      <div class="legend" style="padding-top:12px">
+        <span><i class="sw" style="background:var(--rule-2)"></i>Rates</span>
+        <span><i class="sw" style="background:var(--ink-2);border-radius:50%;width:10px;height:10px"></i>Month-to-month changes</span>
+      </div>
+      <div class="fig-body"><div id="fig-lags"></div></div>
+      <figcaption id="lagNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>For the rates, the highest correlation,
+      <span data-n="iw.best_r" data-fmt="2"></span>, comes with India
+      <span data-n="iw.best_lag" data-fmt="int"></span> month earlier, against
+      <span data-n="iw.lags.12.r" data-fmt="2"></span> for the same month. That
+      is a flat top: anything from the same month to two months back does about
+      as well. The month-to-month changes are sharper and weaker. In the same
+      month they correlate at <span data-n="iw.d_r0" data-fmt="2"></span>; with
+      India <span data-n="iw.d_best_lag" data-fmt="int"></span> month ahead, at
+      <span data-n="iw.d_best_r" data-fmt="2"></span>.
+      CPI-IW moved in whole index points until 2020, which blurs its
+      month-to-month changes, but CPI-Combined, printed to a tenth throughout,
+      gives <span data-n="c.d_r0" data-fmt="2"></span> in the same month and
+      lines up best with India <span data-n="c.d_best_lag" data-fmt="int"></span>
+      months ahead, at <span data-n="c.d_best_r" data-fmt="2"></span>. So a move in India does
+      tend to show in Nepal a month or two later, and it explains little of what
+      Nepal&rsquo;s rate does from one month to the next.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The breaks</p>
+    <h2>Three times the gap opened</h2>
+    <p class="lede">The gap between the two rates wanders, and three episodes
+      stand out: the border blockade, the first year of the pandemic, and
+      2022.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Nepal&rsquo;s rate minus India&rsquo;s, and how well they move together</p>
+        <p class="fig-note">Top: the gap in points, carmine where Nepal is higher
+          and blue-green where India is, with bands at one and two points. Bottom:
+          the correlation of the two rates over the <span data-n="meta.roll" data-fmt="int"></span>
+          months ending in each month.</p>
+      </div>
+      <div class="ctl" role="group" aria-label="India's index">
+        <span>India:</span>
+        <button type="button" class="chip" id="idxIw4" data-idx="iw">CPI-IW</button>
+        <button type="button" class="chip" id="idxC4" data-idx="c">CPI-Combined</button>
+      </div>
+      <div class="fig-body"><div id="fig-gap"></div></div>
+      <figcaption id="gapNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p><b>The blockade.</b> From late September 2015 into February 2016 the main
+      crossings on the southern border were shut, and the bulletins record what
+      followed. Over the <span data-n="episodes.blockade.iw.n" data-fmt="int"></span>
+      Nepali months it touched, Nepal&rsquo;s rate averaged
+      <span data-n="episodes.blockade.iw.nmean" data-fmt="1"></span>% against
+      India&rsquo;s <span data-n="episodes.blockade.iw.imean" data-fmt="1"></span>%
+      (CPI-IW). It peaked at <span data-n="episodes.blockade.iw.n_max" data-fmt="1"></span>%
+      in <span data-n="episodes.blockade.iw.n_max_at" data-fmt="nm"></span>,
+      <span data-n="episodes.blockade.iw.gap_max" data-fmt="1"></span> points
+      above India; that month&rsquo;s own bulletin is missing from the archive,
+      and the figure is the one the next bulletin gives. India&rsquo;s own rate
+      barely moved. The goods did not arrive.</p>
+
+    <blockquote data-src="based-on-the-five-months-data-of-2072-73">
+      <p>strikes in the Terai region and disruption on trade routes in the
+        southern parts of the country are the underlying factors driving prices
+        up during the review period. The recent relaxation of obstruction on most
+        of the trade routes is likely to break the spiral like rise in prices
+        witnessed since mid-September 2015.</p>
+      <cite>NRB, bulletin for mid-December 2015</cite>
+    </blockquote>
+
+    <p><b>The pandemic.</b> From mid-April 2020 to mid-March 2021 Nepal&rsquo;s
+      rate averaged <span data-n="episodes.covid.iw.nmean" data-fmt="1"></span>%
+      and sat below India&rsquo;s in <span data-n="episodes.covid.iw.n_below" data-fmt="int"></span>
+      of <span data-n="episodes.covid.iw.n" data-fmt="int"></span> months against
+      CPI-IW and in <span data-n="episodes.covid.c.n_below" data-fmt="int"></span>
+      of <span data-n="episodes.covid.c.n" data-fmt="int"></span> against
+      CPI-Combined, by <span data-n="episodes.covid.c.gap" data-fmt="neg1"></span>
+      points a month on average. India&rsquo;s rise that year was led by food:
+      its food and beverages group averaged
+      <span data-n="episodes.covid.c_food" data-fmt="1"></span>% against
+      <span data-n="episodes.covid.c_all" data-fmt="1"></span>% for the whole
+      index. Nepal did not import it.</p>
+
+    <p><b>2022.</b> Nepal&rsquo;s rate ran above India&rsquo;s in
+      <span data-n="episodes.y2022.iw.n_above" data-fmt="int"></span> of
+      <span data-n="episodes.y2022.iw.n" data-fmt="int"></span> months, by
+      <span data-n="episodes.y2022.iw.gap" data-fmt="1"></span> points a month on
+      average against CPI-IW, peaking at
+      <span data-n="episodes.y2022.iw.n_max" data-fmt="2"></span>% in
+      <span data-n="episodes.y2022.iw.n_max_at" data-fmt="nm"></span>.
+      Against CPI-Combined the excess was
+      <span data-n="episodes.y2022.c.gap" data-fmt="1"></span> points.</p>
+
+    <p>The rolling correlation in the lower panel shows how the link comes and
+      goes. Over the <span data-n="meta.roll" data-fmt="int"></span> months to
+      <span data-n="iw.roll_max.k" data-fmt="nm"></span> it was
+      <span data-n="iw.roll_max.r" data-fmt="2"></span>; over the
+      <span data-n="meta.roll" data-fmt="int"></span> months to
+      <span data-n="iw.roll_min.k" data-fmt="nm"></span> it was
+      <span data-n="iw.roll_min.r" data-fmt="2"></span>, no link at all.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Food and the rest</p>
+    <h2>The link runs through food</h2>
+    <p class="lede">The bulletins split Nepal&rsquo;s index into food and
+      beverages and everything else, and the two halves behave differently.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Nepal&rsquo;s food rate against India&rsquo;s food rate, and Nepal&rsquo;s non-food rate against India&rsquo;s overall rate</p>
+        <p class="fig-note">India&rsquo;s food is the food and beverages group of
+          CPI-Combined; CPI-IW is not split here, and neither index has a non-food
+          group to set against Nepal&rsquo;s.</p>
+      </div>
+      <div class="legend" style="padding-top:12px">
+        <span><i class="nep"></i>Nepal</span>
+        <span><i class="ind"></i>India</span>
+      </div>
+      <div class="fig-body"><div id="fig-groups"></div></div>
+      <figcaption id="groupNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>Nepal&rsquo;s food rate follows India&rsquo;s food rate with a correlation
+      of <b data-n="groups.food_cfood.r" data-fmt="2"></b> over
+      <span data-n="groups.food_cfood.n" data-fmt="int"></span> months, higher than
+      the overall rates manage. Nepal&rsquo;s non-food rate follows India&rsquo;s
+      overall rate at <span data-n="groups.nonfood_iw.r" data-fmt="2"></span>
+      against CPI-IW and <span data-n="groups.nonfood_c.r" data-fmt="2"></span>
+      against CPI-Combined. Nepal&rsquo;s own two halves correlate at only
+      <span data-n="groups.food_nonfood.r" data-fmt="2"></span>. In the blockade
+      both rose: food to a peak of <span data-n="episodes.blockade.food_max" data-fmt="1"></span>%
+      and non-food to <span data-n="episodes.blockade.nonfood_max" data-fmt="1"></span>%.</p>
+
+    <p>That fits the plain explanation, that food is the part of the basket that
+      crosses the border in bulk, priced in rupees that convert at a fixed rate,
+      while rent, schooling and services are priced at home. The archive cannot
+      test it. It can say that the home-priced part is growing: in the 2023/24
+      basket, non-food weighs <span data-n="meta.baskets.3.nonfood" data-fmt="2"></span>%.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">How NRB compares</p>
+    <h2>The bank&rsquo;s own comparison uses the other index</h2>
+    <p>From <span data-n="quotes.first" data-fmt="nm"></span> the bulletins carry
+      a paragraph setting Nepal&rsquo;s rate beside India&rsquo;s. This page read
+      <span data-n="quotes.n" data-fmt="int"></span> of those Indian figures. Of
+      the <span data-n="quotes.n_c" data-fmt="int"></span> that fall in months
+      MOSPI&rsquo;s series covers, <span data-n="quotes.c_ok" data-fmt="int"></span>
+      match CPI-Combined to the last printed digit and
+      <span data-n="quotes.c_close" data-fmt="int"></span> come within a quarter of
+      a point; MOSPI revises its first estimate a month later, and NRB quotes the
+      first. Against CPI-IW, <span data-n="quotes.iw_ok" data-fmt="int"></span>
+      of <span data-n="quotes.n_iw" data-fmt="int"></span> match, with a median
+      miss of <span data-n="quotes.iw_med" data-fmt="2"></span> points. From
+      <span data-n="quotes.earlier_first" data-fmt="nm"></span> NRB has sometimes
+      set Nepal&rsquo;s month beside India&rsquo;s month before it, presumably
+      because India&rsquo;s figure was not yet out;
+      <span data-n="quotes.earlier" data-fmt="int"></span> of its comparisons do
+      that.</p>
+
+    <blockquote data-src="2072-12-text-based-on-the-seven-months-data-of-2072-73">
+      <p>The y-o-y CPI inflation of Nepal saw a surge of 11.3 percent compared to
+        5.2 percent in India showing an inflation wedge of 6.1 percent during the
+        review period.</p>
+      <cite>NRB, bulletin for mid-February 2016</cite>
+    </blockquote>
+
+    <p>The choice does not change the finding. Over the months both cover, the
+      two Indian indices give correlations with Nepal of
+      <span data-n="iw_common.r" data-fmt="2"></span> and
+      <span data-n="c_common.r" data-fmt="2"></span>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">What is not here</p>
+    <h2>Four things the archive will not support</h2>
+
+    <p><b>A price calculator.</b> The bulletins state rates, never the index
+      itself, so there is no level to carry a rupee from one month to another,
+      and this page does not offer one.</p>
+
+    <p><b>Why.</b> A correlation is not a mechanism. The page shows when the two
+      rates move together and when they part; it does not estimate how much of
+      Nepal&rsquo;s inflation the exchange rate, the border or the harvest
+      causes.</p>
+
+    <p><b>India&rsquo;s non-food prices.</b> Neither Indian series here is split
+      into food and the rest the way NRB splits Nepal&rsquo;s, so Nepal&rsquo;s
+      non-food rate is set against India&rsquo;s overall rate.</p>
+
+    <p><b>2026.</b> The bulletins run to <span data-n="meta.last" data-fmt="nm"></span>,
+      but CPI-IW in this series ends in <span data-n="meta.iw_last" data-fmt="im"></span>
+      and MOSPI&rsquo;s 2012-based CPI-Combined in
+      <span data-n="meta.c_last" data-fmt="im"></span>; the ministry&rsquo;s API
+      returns nothing on that base after it. <span data-n="quotes.beyond" data-fmt="int"></span>
+      of the bulletins&rsquo; Indian figures fall beyond both series and are not
+      used, so the last months are drawn for Nepal alone.</p>
+
+    <p>Related pages read the same archive:
+      <a href="https://aabeshkarmacharya.github.io/remittances/">remittances against exports</a>,
+      <a href="https://aabeshkarmacharya.github.io/spread/">the interest-rate spread</a> and
+      <a href="https://aabeshkarmacharya.github.io/asar/">capital spending in Asar</a>.</p>
+
+    <details>
+      <summary>Every month in the record</summary>
+      <div class="tablewrap">
+        <table id="tbl">
+          <thead><tr><th>Month</th><th>Nepal</th><th>Food</th><th>Non-food</th><th>India CPI-IW</th><th>India CPI-C</th><th>Gap (IW)</th><th>Source</th></tr></thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs" id="srcs"></p>
+  </div>
+</footer>
+
+<div id="tip"></div>
+
+<script>
+(function(){
+"use strict";
+
+var D = window.PEG_DATA;
+var M = D.meta, R = D.rows;
+
+function el(id){ return document.getElementById(id); }
+
+/* ---------------------------------------------------------------- numbers */
+
+var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+              "August", "September", "October", "November", "December"];
+/* The Nepali month that ends in each Gregorian month: Shrawan ends in
+   mid-August, Asar in mid-July. */
+var NEPALI = {8: "Shrawan", 9: "Bhadra", 10: "Ashoj", 11: "Kartik", 12: "Mangsir", 1: "Poush",
+              2: "Magh", 3: "Falgun", 4: "Chaitra", 5: "Baisakh", 6: "Jestha", 7: "Asar"};
+
+/* Negative numbers take a real minus sign, not a hyphen. */
+function fFix(v, dp){ return Number(v).toFixed(dp).replace(/^-/, "\u2212"); }
+function mn(v){ return String(v).replace(/^-/, "\u2212"); }
+function fInt(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function fPct(v){ return (100 * v).toFixed(0) + "%"; }
+function fSgn(v, dp){ return (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(dp); }
+function esc(s){
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function ym(k){ return [+k.slice(0, 4), +k.slice(5, 7)]; }
+function midName(k){ var a = ym(k); return "mid-" + MONTHS[a[1] - 1] + " " + a[0]; }
+function calName(k){ var a = ym(k); return MONTHS[a[1] - 1] + " " + a[0]; }
+function nepName(k){ var a = ym(k); return NEPALI[a[1]]; }
+function pct(v, dp){ return v === null || v === undefined ? "&ndash;" : fFix(v, dp === undefined ? 1 : dp) + "%"; }
+/* Nepal's rates as NRB printed them: to one decimal until 2019, two after. */
+function dpOf(v){ return Math.abs(v * 10 - Math.round(v * 10)) > 1e-6 ? 2 : 1; }
+function npct(v){ return v === null || v === undefined ? "&ndash;" : pct(v, dpOf(v)); }
+function ncell(v){ return v === null || v === undefined ? "&ndash;" : fFix(v, dpOf(v)); }
+function lagWords(L){
+  return L === 0 ? "the same month" : Math.abs(L) + (Math.abs(L) === 1 ? " month" : " months") + (L > 0 ? " earlier" : " later");
+}
+
+/* Every number in the prose is a path into the payload; assemble.py refuses
+   to write the page if one does not resolve, and this is the runtime half. */
+function dig(path){
+  var node = D, parts = path.split("."), i;
+  for (i = 0; i < parts.length; i++){
+    if (node === null || node === undefined) return undefined;
+    node = node[parts[i]];
+  }
+  return node;
+}
+
+function fillNumbers(){
+  var nodes = document.querySelectorAll("[data-n]"), missing = [], i;
+  for (i = 0; i < nodes.length; i++){
+    var n = nodes[i], v = dig(n.getAttribute("data-n")), f = n.getAttribute("data-fmt");
+    if (v === undefined || v === null){ missing.push(n.getAttribute("data-n")); continue; }
+    n.textContent = f === "int" ? fInt(v)
+                  : f === "pct" ? fPct(v)
+                  : f === "pct1" ? (100 * v).toFixed(1) + "%"
+                  : f === "sgn1" ? fSgn(v, 1)
+                  : f === "sgn2" ? fSgn(v, 2)
+                  : f === "neg1" ? Math.abs(v).toFixed(1)
+                  : f === "yr" ? String(v).slice(0, 4)
+                  : f === "nm" ? midName(v)
+                  : f === "im" ? calName(v)
+                  : (f && /^\d$/.test(f)) ? fFix(v, +f)
+                  : String(v);
+  }
+  if (missing.length) console.warn("unresolved data-n paths:", missing);
+}
+
+/* ---------------------------------------------------------------- tooltip */
+
+var tip = el("tip");
+function showTip(ev, html){
+  tip.innerHTML = html;
+  tip.classList.add("on");
+  var pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  var x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - pad;
+  tip.style.left = Math.max(8, x) + "px";
+  tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip(){ tip.classList.remove("on"); }
+function row(k, v){ return '<div class="r"><span>' + k + "</span><span>" + v + "</span></div>"; }
+
+/* ============================================================== chart frame
+   Every figure sizes its viewBox to the column it lands in and redraws on
+   resize, so eleven-pixel type stays eleven pixels on a phone.  Below 640
+   units each drops to shorter labels; the units are CSS pixels, because the
+   SVG is never scaled. */
+
+var REDRAW = [];
+var NARROW = 640;
+
+function fig(hostId, build, wire){
+  var host = el(hostId);
+  function go(){
+    if (!host) return;
+    var w = Math.max(260, Math.round(host.clientWidth || 640));
+    host.innerHTML = build(w);
+    if (wire) wire(host, w);
+  }
+  REDRAW.push(go);
+  return { draw: go };
+}
+
+function ticks(lo, hi, want){
+  var span = hi - lo, raw = span / Math.max(1, want);
+  var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+  var step = [1, 2, 2.5, 5, 10].map(function(m){ return m * mag; })
+    .filter(function(s){ return s >= raw; })[0] || mag * 10;
+  var out = [], v;
+  for (v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+
+function svgOpen(id, w, h, label){
+  return '<svg id="' + id + '" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' +
+         esc(label) + '">';
+}
+
+/* ------------------------------------------------------- the India toggle */
+
+var IDX = "iw";
+var IDX_NAME = {iw: "CPI-IW", c: "CPI-Combined"};
+var CHIPS = ["idxIw1", "idxC1", "idxIw2", "idxC2", "idxIw3", "idxC3", "idxIw4", "idxC4"];
+
+function setIdx(v){
+  IDX = v;
+  CHIPS.forEach(function(id){
+    var b = el(id);
+    if (b) b.setAttribute("aria-pressed", b.getAttribute("data-idx") === v ? "true" : "false");
+  });
+  var leg = el("legInd1");
+  if (leg) leg.className = v === "c" ? "dash" : "ind";
+  var nm = el("legIndName1");
+  if (nm) nm.textContent = "India, " + IDX_NAME[v];
+  series.draw(); scatter.draw(); lags.draw(); gap.draw();
+}
+CHIPS.forEach(function(id){
+  var b = el(id);
+  if (b) b.addEventListener("click", function(){ setIdx(b.getAttribute("data-idx")); });
+});
+
+function A(){ return D[IDX]; }
+function ind(r){ return r[IDX]; }
+
+/* ---------------------------------------------------------------- time axis */
+
+function tOf(k){ var a = ym(k); return a[0] + (a[1] - 0.5) / 12; }
+var T0 = tOf(R[0].k), T1 = tOf(R[R.length - 1].k);
+function dateT(s){ // "2015-09-23"
+  var y = +s.slice(0, 4), m = +s.slice(5, 7), d = +s.slice(8, 10);
+  return y + (m - 1 + (d - 1) / 30.4) / 12;
+}
+var BLK0 = dateT(M.blockade.start), BLK1 = dateT(M.blockade.end);
+
+function yearTicks(w){
+  var every = w < NARROW ? 4 : 2, out = [], y;
+  for (y = Math.ceil(T0); y <= T1; y++) if (y % every === 0) out.push(y);
+  return out;
+}
+
+/* A polyline with breaks where a month is missing. */
+function path(pts){
+  var d = "", prev = null;
+  pts.forEach(function(p){
+    if (p === null){ prev = null; return; }
+    d += (prev === null ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1);
+    prev = p;
+  });
+  return d;
+}
+
+/* ================================================================== figures */
+
+/* ---- 1. the two rates over time ------------------------------------------ */
+
+var series = (function(){
+  var geo = null;
+  function build(w){
+    var narrow = w < NARROW;
+    var h = narrow ? 300 : 380;
+    var L = narrow ? 34 : 40, Rr = 10, T = 14, B = 26;
+    var iw = w - L - Rr, ih = h - T - B;
+    var lo = 0, hi = 0;
+    R.forEach(function(r){
+      [r.n, ind(r)].forEach(function(v){ if (v !== null){ lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+    });
+    lo = Math.floor(lo / 2) * 2; hi = Math.ceil(hi / 2) * 2;
+    var X = function(t){ return L + (t - T0) / (T1 - T0) * iw; };
+    var Y = function(v){ return T + ih - (v - lo) / (hi - lo) * ih; };
+    geo = {X: X, Y: Y, L: L, T: T, iw: iw, ih: ih, w: w, h: h};
+    var s = [svgOpen("svg-series", w, h, "Nepal's and India's consumer price inflation by month")];
+    s.push('<rect class="band" x="' + X(BLK0).toFixed(1) + '" y="' + T + '" width="' +
+           (X(BLK1) - X(BLK0)).toFixed(1) + '" height="' + ih + '"/>');
+    var ytk = ticks(lo, hi, narrow ? 5 : 7);
+    ytk.forEach(function(v, i){
+      var y = Y(v).toFixed(1);
+      s.push('<line class="' + (v === 0 ? "zero" : "gl") + '" x1="' + L + '" x2="' + (L + iw) + '" y1="' + y + '" y2="' + y + '"/>');
+      s.push('<text class="tk" x="' + (L - 6) + '" y="' + (+y + 4) + '" text-anchor="end">' + v + (i === ytk.length - 1 ? "%" : "") + "</text>");
+    });
+    yearTicks(w).forEach(function(yr){
+      var x = X(yr).toFixed(1);
+      s.push('<line class="ax" x1="' + x + '" x2="' + x + '" y1="' + (T + ih) + '" y2="' + (T + ih + 4) + '"/>');
+      s.push('<text class="tk" x="' + x + '" y="' + (h - 6) + '" text-anchor="middle">' + yr + "</text>");
+    });
+    s.push('<text class="axlab" x="' + (X(BLK1) + 4).toFixed(1) + '" y="' + (T + 10) + '">' + (narrow ? "Blockade" : "Border blockade") + "</text>");
+    var pi = R.map(function(r){ return ind(r) === null ? null : [X(tOf(r.k)), Y(ind(r))]; });
+    var pn = R.map(function(r){ return r.n === null ? null : [X(tOf(r.k)), Y(r.n)]; });
+    s.push('<path class="ln ind' + (IDX === "c" ? " alt" : "") + '" d="' + path(pi) + '"/>');
+    s.push('<path class="ln nep" d="' + path(pn) + '"/>');
+    // months whose figure comes from a later bulletin
+    R.forEach(function(r){
+      if (r.n !== null && r.p === 2){
+        s.push('<circle class="dot later" cx="' + X(tOf(r.k)).toFixed(1) + '" cy="' + Y(r.n).toFixed(1) + '" r="3"/>');
+      }
+    });
+    // direct labels at the right end of each line
+    var lastN = null, lastI = null;
+    R.forEach(function(r){ if (r.n !== null) lastN = r; if (ind(r) !== null) lastI = r; });
+    if (!narrow){
+      s.push('<text class="dlab strong halo" x="' + (X(tOf(lastN.k)) - 4).toFixed(1) + '" y="' + (Y(lastN.n) - 10).toFixed(1) + '" text-anchor="end">Nepal</text>');
+      s.push('<text class="dlab halo" x="' + (X(tOf(lastI.k)) - 4).toFixed(1) + '" y="' + (Y(ind(lastI)) + 18).toFixed(1) + '" text-anchor="end">India</text>');
+    }
+    s.push('<line class="cross" id="seriesCross" x1="0" x2="0" y1="' + T + '" y2="' + (T + ih) + '" style="display:none"/>');
+    s.push('<rect class="hit" id="seriesHit" x="' + L + '" y="' + T + '" width="' + iw + '" height="' + ih + '"/>');
+    s.push("</svg>");
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg"), hit = host.querySelector("#seriesHit"), cr = host.querySelector("#seriesCross");
+    if (!svg || !hit) return;
+    hit.addEventListener("mousemove", function(ev){
+      var box = svg.getBoundingClientRect();
+      var x = (ev.clientX - box.left) / box.width * geo.w;
+      var t = T0 + (x - geo.L) / geo.iw * (T1 - T0);
+      var i = Math.max(0, Math.min(R.length - 1, Math.round((t - T0) * 12)));
+      var r = R[i];
+      var cx = geo.X(tOf(r.k)).toFixed(1);
+      cr.setAttribute("x1", cx); cr.setAttribute("x2", cx); cr.style.display = "";
+      showTip(ev, "<b>" + midName(r.k) + " &middot; " + nepName(r.k) + "</b>" +
+        row("Nepal", npct(r.n)) +
+        row("India, CPI-IW", pct(r.iw, 2)) +
+        row("India, CPI-Combined", pct(r.c, 2)) +
+        '<div class="n">India&rsquo;s figures for ' + calName(r.k) + "." +
+        (r.n !== null && r.p === 2 ? " Nepal&rsquo;s from a later bulletin." : "") + "</div>");
+    });
+    hit.addEventListener("mouseleave", function(){ hideTip(); cr.style.display = "none"; });
+  }
+  var f = fig("fig-series", build, wire);
+  return { draw: function(){
+    f.draw();
+    var a = A(), note = el("seriesNote");
+    if (note) note.textContent = "Against " + IDX_NAME[IDX] + ", " + fInt(a.n) + " months from " +
+      midName(a.first) + " to " + midName(a.last) + ": correlation " + fFix(a.r, 2) +
+      ", Nepal within two points of India in " + fPct(a.within2) + " of months. Nepal months with no rate in any bulletin are gaps in the line.";
+  } };
+})();
+
+/* ---- 2. Nepal against India ------------------------------------------------ */
+
+var scatter = (function(){
+  var pts = [];
+  function build(w){
+    var narrow = w < NARROW;
+    // a square plot: the two axes carry the same quantity on the same scale,
+    // so the line of equal rates runs at forty-five degrees
+    var T = 12, B = 42;
+    var S = narrow ? Math.min(w - 50, 320) : Math.min(470, w - 120);
+    var L = narrow ? 40 : Math.round((w - S) / 2);
+    var iw = S, ih = S, h = T + S + B;
+    var lo = 0, hi = 0;
+    pts = R.filter(function(r){ return r.n !== null && ind(r) !== null; });
+    pts.forEach(function(r){ lo = Math.min(lo, r.n, ind(r)); hi = Math.max(hi, r.n, ind(r)); });
+    lo = Math.floor(lo / 2) * 2; hi = Math.ceil(hi / 2) * 2;
+    var X = function(v){ return L + (v - lo) / (hi - lo) * iw; };
+    var Y = function(v){ return T + ih - (v - lo) / (hi - lo) * ih; };
+    var a = A();
+    var s = [svgOpen("svg-scatter", w, h, "Nepal's inflation against India's, one dot per month")];
+    var tk = ticks(lo, hi, narrow ? 5 : 8);
+    tk.forEach(function(v){
+      s.push('<line class="' + (v === 0 ? "zero" : "gl") + '" x1="' + L + '" x2="' + (L + iw) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/>');
+      s.push('<line class="' + (v === 0 ? "zero" : "gl") + '" y1="' + T + '" y2="' + (T + ih) + '" x1="' + X(v).toFixed(1) + '" x2="' + X(v).toFixed(1) + '"/>');
+      s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + v + "</text>");
+      s.push('<text class="tk" x="' + X(v).toFixed(1) + '" y="' + (T + ih + 15) + '" text-anchor="middle">' + v + "</text>");
+    });
+    s.push('<text class="axlab" x="' + (L + iw / 2).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle">India, ' + IDX_NAME[IDX] + ", % a year</text>");
+    s.push('<text class="axlab halo" x="' + (L + 6) + '" y="' + (T + 12) + '">Nepal, % a year</text>');
+    // equal rates, and the fit
+    s.push('<line class="ln eq" x1="' + X(lo).toFixed(1) + '" y1="' + Y(lo).toFixed(1) + '" x2="' + X(hi).toFixed(1) + '" y2="' + Y(hi).toFixed(1) + '"/>');
+    var f0 = a.icpt + a.slope * lo, f1 = a.icpt + a.slope * hi;
+    s.push('<line class="ln fit" x1="' + X(lo).toFixed(1) + '" y1="' + Y(f0).toFixed(1) + '" x2="' + X(hi).toFixed(1) + '" y2="' + Y(f1).toFixed(1) + '"/>');
+    pts.forEach(function(r, i){
+      var blk = r.k >= D.episodes.blockade.iw.first && r.k <= D.episodes.blockade.iw.last;
+      if (blk) return;
+      s.push('<circle class="dot plain" data-i="' + i + '" cx="' + X(ind(r)).toFixed(1) + '" cy="' + Y(r.n).toFixed(1) + '" r="3.2"/>');
+    });
+    pts.forEach(function(r, i){
+      var blk = r.k >= D.episodes.blockade.iw.first && r.k <= D.episodes.blockade.iw.last;
+      if (!blk) return;
+      s.push('<circle class="dot hot" data-i="' + i + '" cx="' + X(ind(r)).toFixed(1) + '" cy="' + Y(r.n).toFixed(1) + '" r="5"/>');
+    });
+    var ex = X(hi) - 4, ey = Y(hi) + 14;
+    s.push('<text class="dlab halo" x="' + ex.toFixed(1) + '" y="' + ey.toFixed(1) + '" text-anchor="end">Equal rates</text>');
+    var fy = Y(f1) - 8;
+    s.push('<text class="dlab strong halo" x="' + (X(hi) - 4).toFixed(1) + '" y="' + (Math.abs(fy - ey) < 14 ? fy - 14 : fy).toFixed(1) + '" text-anchor="end">Fit, slope ' + fFix(a.slope, 2) + "</text>");
+    s.push("</svg>");
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg");
+    if (!svg) return;
+    svg.addEventListener("mousemove", function(ev){
+      var t = ev.target;
+      if (!t || !t.getAttribute || t.getAttribute("data-i") === null){ hideTip(); return; }
+      var r = pts[+t.getAttribute("data-i")];
+      showTip(ev, "<b>" + midName(r.k) + "</b>" + row("Nepal", npct(r.n)) +
+        row("India, " + IDX_NAME[IDX], pct(ind(r), 2)) + row("Gap", fSgn(r.n - ind(r), 2) + " points"));
+    });
+    svg.addEventListener("mouseleave", hideTip);
+  }
+  var f = fig("fig-scatter", build, wire);
+  return { draw: function(){
+    f.draw();
+    var a = A(), note = el("scatterNote");
+    if (note) note.textContent = fInt(a.n) + " months. Fit: Nepal = " + fFix(a.icpt, 2) + " + " +
+      fFix(a.slope, 2) + " \u00d7 India. Correlation " + fFix(a.r, 2) + ", so India's rate accounts for " +
+      fPct(a.r2) + " of the variation in Nepal's, in the statistical sense and no other.";
+  } };
+})();
+
+/* ---- 3. the lag profile ---------------------------------------------------- */
+
+var lags = (function(){
+  function build(w){
+    var narrow = w < NARROW;
+    var h = narrow ? 250 : 290;
+    var L = narrow ? 34 : 40, Rr = 10, T = 16, B = 40;
+    var iw = w - L - Rr, ih = h - T - B;
+    var a = A();
+    var lo = -0.4, hi = 1;
+    var n = a.lags.length, slot = iw / n;
+    var X = function(lag){ return L + (lag + 12 + 0.5) * slot; };
+    var Y = function(v){ return T + ih - (v - lo) / (hi - lo) * ih; };
+    var s = [svgOpen("svg-lags", w, h, "Correlation of Nepal's rate with India's at different lags")];
+    [-0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8, 1].forEach(function(v){
+      if (narrow && Math.round(v * 10) % 4 !== 0 && v !== 1) return;
+      s.push('<line class="' + (v === 0 ? "zero" : "gl") + '" x1="' + L + '" x2="' + (L + iw) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/>');
+      s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + fFix(v, 1) + "</text>");
+    });
+    var bw = Math.max(3, slot - (narrow ? 3 : 6));
+    a.lags.forEach(function(x){
+      var y0 = Y(Math.max(0, x.r)), y1 = Y(Math.min(0, x.r));
+      s.push('<rect class="bar ' + (x.lag === a.best_lag ? "ink" : "ink-2") + '" data-l="' + x.lag + '" x="' + (X(x.lag) - bw / 2).toFixed(1) +
+             '" y="' + y0.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, y1 - y0).toFixed(1) + '"/>');
+      if (narrow ? x.lag % 6 === 0 : x.lag % 2 === 0){
+        s.push('<text class="tk" x="' + X(x.lag).toFixed(1) + '" y="' + (T + ih + 15) + '" text-anchor="middle">' + (x.lag > 0 ? "+" : "") + mn(x.lag) + "</text>");
+      }
+    });
+    a.d_lags.forEach(function(x){
+      s.push('<circle class="dot" data-d="' + x.lag + '" cx="' + X(x.lag).toFixed(1) + '" cy="' + Y(x.r).toFixed(1) + '" r="5" style="fill:var(--ink-2)"/>');
+    });
+    s.push('<text class="axlab" x="' + (L + iw / 2).toFixed(1) + '" y="' + (h - 4) + '" text-anchor="middle">' +
+           (narrow ? "India leads by (months)" : "Months by which India's rate leads Nepal's") + "</text>");
+    var best = a.lags.filter(function(x){ return x.lag === a.best_lag; })[0];
+    s.push('<text class="dlab strong halo" x="' + X(best.lag).toFixed(1) + '" y="' + (Y(best.r) - 7).toFixed(1) + '" text-anchor="middle">' + fFix(best.r, 2) + "</text>");
+    s.push("</svg>");
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg"), a = A();
+    if (!svg) return;
+    svg.addEventListener("mousemove", function(ev){
+      var t = ev.target, x;
+      if (t && t.getAttribute && t.getAttribute("data-l") !== null){
+        x = a.lags.filter(function(z){ return z.lag === +t.getAttribute("data-l"); })[0];
+        showTip(ev, "<b>India " + lagWords(x.lag) + "</b>" +
+          row("Rates", fFix(x.r, 3)) + row("Months", fInt(x.n)));
+      } else if (t && t.getAttribute && t.getAttribute("data-d") !== null){
+        x = a.d_lags.filter(function(z){ return z.lag === +t.getAttribute("data-d"); })[0];
+        showTip(ev, "<b>India " + lagWords(x.lag) + "</b>" +
+          row("Month-to-month changes", fFix(x.r, 3)) + row("Months", fInt(x.n)));
+      } else hideTip();
+    });
+    svg.addEventListener("mouseleave", hideTip);
+  }
+  var f = fig("fig-lags", build, wire);
+  return { draw: function(){
+    f.draw();
+    var a = A(), note = el("lagNote");
+    if (note) note.textContent = "Against " + IDX_NAME[IDX] + ": rates peak at " + fFix(a.best_r, 2) +
+      " with India " + a.best_lag + " month" + (Math.abs(a.best_lag) === 1 ? "" : "s") + " ahead; changes peak at " +
+      fFix(a.d_best_r, 2) + " with India " + a.d_best_lag + " month" + (Math.abs(a.d_best_lag) === 1 ? "" : "s") + " ahead.";
+  } };
+})();
+
+/* ---- 4. the gap, and the rolling correlation -------------------------------- */
+
+var gap = (function(){
+  var geo = null;
+  function build(w){
+    var narrow = w < NARROW;
+    var L = narrow ? 34 : 40, Rr = 10, T = 12;
+    var h1 = narrow ? 190 : 230, gapH = 34, h2 = narrow ? 110 : 130, B = 24;
+    var h = T + h1 + gapH + h2 + B;
+    var iw = w - L - Rr;
+    var a = A();
+    var X = function(t){ return L + (t - T0) / (T1 - T0) * iw; };
+    var g = R.map(function(r){ return r.n !== null && ind(r) !== null ? r.n - ind(r) : null; });
+    var gmax = 0;
+    g.forEach(function(v){ if (v !== null) gmax = Math.max(gmax, Math.abs(v)); });
+    gmax = Math.ceil(gmax / 2) * 2;
+    var Y1 = function(v){ return T + h1 / 2 - v / gmax * (h1 / 2); };
+    var top2 = T + h1 + gapH;
+    var Y2 = function(v){ return top2 + h2 - (v + 0.5) / 1.5 * h2; };
+    geo = {X: X, L: L, iw: iw, w: w};
+    var s = [svgOpen("svg-gap", w, h, "Nepal's rate minus India's, and their rolling correlation")];
+    s.push('<rect class="band" x="' + X(BLK0).toFixed(1) + '" y="' + T + '" width="' + (X(BLK1) - X(BLK0)).toFixed(1) + '" height="' + (h1 + gapH + h2) + '"/>');
+    [[-2, 2], [-1, 1]].forEach(function(b){
+      s.push('<rect x="' + L + '" y="' + Y1(b[1]).toFixed(1) + '" width="' + iw + '" height="' + (Y1(b[0]) - Y1(b[1])).toFixed(1) + '" style="fill:var(--grid)"/>');
+    });
+    ticks(-gmax, gmax, narrow ? 4 : 6).forEach(function(v){
+      s.push('<line class="' + (v === 0 ? "zero" : "gl") + '" x1="' + L + '" x2="' + (L + iw) + '" y1="' + Y1(v).toFixed(1) + '" y2="' + Y1(v).toFixed(1) + '"/>');
+      s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Y1(v) + 4).toFixed(1) + '" text-anchor="end">' + (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v) + "</text>");
+    });
+    var bw = Math.max(1, iw / R.length - 0.6);
+    R.forEach(function(r, i){
+      var v = g[i];
+      if (v === null) return;
+      var x = X(tOf(r.k)) - bw / 2, y0 = Y1(Math.max(0, v)), y1 = Y1(Math.min(0, v));
+      s.push('<rect class="bar ' + (v >= 0 ? "pos" : "neg") + '" x="' + x.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + bw.toFixed(2) + '" height="' + Math.max(0.6, y1 - y0).toFixed(1) + '"/>');
+    });
+    s.push('<text class="axlab halo" x="' + (L + 6) + '" y="' + (T + 12) + '">' + (narrow ? "Nepal higher" : "Nepal higher, points") + "</text>");
+    s.push('<text class="axlab halo" x="' + (L + 6) + '" y="' + (T + h1 - 4) + '">India higher</text>');
+    // the other two episodes the text takes up, bracketed along the top
+    if (!narrow){
+      [["covid", "Pandemic"], ["y2022", "2022"]].forEach(function(e){
+        var ep = D.episodes[e[0]].iw;
+        var x0 = X(tOf(ep.first) - 0.5 / 12), x1 = X(tOf(ep.last) + 0.5 / 12), yb = T + 16;
+        s.push('<path class="brk" d="M' + x0.toFixed(1) + "," + (yb + 5) + "V" + yb + "H" + x1.toFixed(1) + "V" + (yb + 5) + '"/>');
+        s.push('<text class="axlab halo" x="' + ((x0 + x1) / 2).toFixed(1) + '" y="' + (yb - 4) + '" text-anchor="middle">' + e[1] + "</text>");
+      });
+    }
+    // rolling correlation
+    [-0.5, 0, 0.5, 1].forEach(function(v){
+      s.push('<line class="' + (v === 0 ? "zero" : "gl") + '" x1="' + L + '" x2="' + (L + iw) + '" y1="' + Y2(v).toFixed(1) + '" y2="' + Y2(v).toFixed(1) + '"/>');
+      s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Y2(v) + 4).toFixed(1) + '" text-anchor="end">' + fFix(v, 1) + "</text>");
+    });
+    var byk = {};
+    a.roll.forEach(function(x){ byk[x.k] = x.r; });
+    var pr = R.map(function(r){ return byk[r.k] === undefined ? null : [X(tOf(r.k)), Y2(byk[r.k])]; });
+    s.push('<path class="ln ink" d="' + path(pr) + '"/>');
+    s.push('<text class="axlab halo" x="' + (L + 6) + '" y="' + (top2 - 9) + '">' + (narrow ? "Rolling correlation" : "Correlation over the " + M.roll + " months to each month") + "</text>");
+    yearTicks(w).forEach(function(yr){
+      var x = X(yr).toFixed(1);
+      s.push('<text class="tk" x="' + x + '" y="' + (h - 6) + '" text-anchor="middle">' + yr + "</text>");
+    });
+    s.push('<rect class="hit" id="gapHit" x="' + L + '" y="' + T + '" width="' + iw + '" height="' + (h1 + gapH + h2) + '"/>');
+    s.push("</svg>");
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg"), hit = host.querySelector("#gapHit");
+    if (!svg || !hit) return;
+    var a = A(), byk = {};
+    a.roll.forEach(function(x){ byk[x.k] = x.r; });
+    hit.addEventListener("mousemove", function(ev){
+      var box = svg.getBoundingClientRect();
+      var x = (ev.clientX - box.left) / box.width * geo.w;
+      var t = T0 + (x - geo.L) / geo.iw * (T1 - T0);
+      var i = Math.max(0, Math.min(R.length - 1, Math.round((t - T0) * 12)));
+      var r = R[i];
+      var gv = r.n !== null && ind(r) !== null ? fSgn(r.n - ind(r), 2) + " points" : "&ndash;";
+      showTip(ev, "<b>" + midName(r.k) + "</b>" + row("Nepal minus India", gv) +
+        row(M.roll + "-month correlation", byk[r.k] === undefined ? "&ndash;" : fFix(byk[r.k], 2)));
+    });
+    hit.addEventListener("mouseleave", hideTip);
+  }
+  var f = fig("fig-gap", build, wire);
+  return { draw: function(){
+    f.draw();
+    var a = A(), note = el("gapNote");
+    if (note) note.textContent = "Against " + IDX_NAME[IDX] + ": mean gap " + fSgn(a.gap_mean, 2) +
+      " points, standard deviation " + fFix(a.gap_sd, 2) + ". The rolling correlation runs from " +
+      fFix(a.roll_min.r, 2) + " (" + M.roll + " months to " + midName(a.roll_min.k) + ") to " +
+      fFix(a.roll_max.r, 2) + " (to " + midName(a.roll_max.k) + ").";
+  } };
+})();
+
+/* ---- 5. food, and the rest ------------------------------------------------- */
+
+var groups = (function(){
+  var rows = R.filter(function(r){ return r.c !== null; });
+  var geo = [];
+  function panel(s, x0, y0, pw, ph, title, nKey, iKey, narrow){
+    var L = 30, T = 22, B = 22;
+    var iw = pw - L - 6, ih = ph - T - B;
+    var lo = 0, hi = 0;
+    rows.forEach(function(r){
+      [r[nKey], r[iKey]].forEach(function(v){ if (v !== null){ lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+    });
+    lo = Math.floor(lo / 4) * 4; hi = Math.ceil(hi / 4) * 4;
+    var t0 = tOf(rows[0].k), t1 = tOf(rows[rows.length - 1].k);
+    var X = function(t){ return x0 + L + (t - t0) / (t1 - t0) * iw; };
+    var Y = function(v){ return y0 + T + ih - (v - lo) / (hi - lo) * ih; };
+    s.push('<text class="dlab strong" x="' + (x0 + L) + '" y="' + (y0 + 15) + '">' + title + "</text>");
+    ticks(lo, hi, 4).forEach(function(v){
+      s.push('<line class="' + (v === 0 ? "zero" : "gl") + '" x1="' + (x0 + L) + '" x2="' + (x0 + L + iw) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/>');
+      s.push('<text class="tk" x="' + (x0 + L - 5) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + mn(v) + "</text>");
+    });
+    var y, yrs = [];
+    for (y = Math.ceil(t0); y <= t1; y++) if (y % (narrow ? 4 : 3) === 0) yrs.push(y);
+    yrs.forEach(function(yr){
+      s.push('<text class="tk" x="' + X(yr).toFixed(1) + '" y="' + (y0 + ph - 5) + '" text-anchor="middle">' + yr + "</text>");
+    });
+    if (t0 < BLK1 && t1 > BLK0){
+      s.push('<rect class="band" x="' + X(BLK0).toFixed(1) + '" y="' + (y0 + T) + '" width="' + (X(BLK1) - X(BLK0)).toFixed(1) + '" height="' + ih + '"/>');
+    }
+    s.push('<path class="ln ind" d="' + path(rows.map(function(r){ return r[iKey] === null ? null : [X(tOf(r.k)), Y(r[iKey])]; })) + '"/>');
+    s.push('<path class="ln nep" d="' + path(rows.map(function(r){ return r[nKey] === null ? null : [X(tOf(r.k)), Y(r[nKey])]; })) + '"/>');
+    geo.push({x0: x0 + L, iw: iw, t0: t0, t1: t1, nKey: nKey, iKey: iKey, title: title});
+  }
+  function build(w){
+    var narrow = w < NARROW;
+    var ph = narrow ? 210 : 260, gapX = 28;
+    geo = [];
+    var h = narrow ? ph * 2 + 16 : ph;
+    var s = [svgOpen("svg-groups", w, h, "Nepal's food and non-food inflation against India's")];
+    if (narrow){
+      panel(s, 0, 0, w, ph, "Food: Nepal and India", "f", "cf", narrow);
+      panel(s, 0, ph + 16, w, ph, "Nepal non-food, India overall", "nf", "c", narrow);
+    } else {
+      var pw = (w - gapX) / 2;
+      panel(s, 0, 0, pw, ph, "Food: Nepal and India", "f", "cf", narrow);
+      panel(s, pw + gapX, 0, pw, ph, "Nepal non-food, India overall (CPI-Combined)", "nf", "c", narrow);
+    }
+    s.push("</svg>");
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg");
+    if (!svg) return;
+    svg.addEventListener("mousemove", function(ev){
+      var box = svg.getBoundingClientRect();
+      var x = (ev.clientX - box.left) / box.width * box.width;
+      var y = ev.clientY - box.top;
+      var g = null;
+      geo.forEach(function(p, i){
+        var inX = x >= p.x0 && x <= p.x0 + p.iw;
+        var narrowStack = geo.length === 2 && geo[1].x0 === geo[0].x0;
+        var inY = !narrowStack || (i === 0 ? y < box.height / 2 : y >= box.height / 2);
+        if (inX && inY) g = p;
+      });
+      if (!g){ hideTip(); return; }
+      var t = g.t0 + (x - g.x0) / g.iw * (g.t1 - g.t0);
+      var i = Math.max(0, Math.min(rows.length - 1, Math.round((t - g.t0) * 12)));
+      var r = rows[i];
+      showTip(ev, "<b>" + midName(r.k) + "</b>" + row(g.nKey === "f" ? "Nepal food" : "Nepal non-food", npct(r[g.nKey])) +
+        row(g.iKey === "cf" ? "India food" : "India overall", pct(r[g.iKey], 2)));
+    });
+    svg.addEventListener("mouseleave", hideTip);
+  }
+  var f = fig("fig-groups", build, wire);
+  return { draw: function(){
+    f.draw();
+    var G = D.groups, note = el("groupNote");
+    if (note) note.textContent = "Correlations: Nepal food with India food " + fFix(G.food_cfood.r, 2) +
+      " (" + fInt(G.food_cfood.n) + " months); Nepal non-food with India overall " + fFix(G.nonfood_c.r, 2) +
+      " (CPI-Combined) and " + fFix(G.nonfood_iw.r, 2) + " (CPI-IW, " + fInt(G.nonfood_iw.n) + " months).";
+  } };
+})();
+
+/* ------------------------------------------------------------------ table */
+
+function buildAnnual(){
+  var body = el("annBody");
+  if (!body) return;
+  var out = [];
+  D.annual.rows.forEach(function(y){
+    var cell = function(v){ return v === null || v === undefined ? "&ndash;" : fFix(v, 2); };
+    out.push("<tr><td>" + y.fy + "</td><td>" + ncell(y.n) + "</td><td>" + cell(y.iw) + "</td><td>" + cell(y.c) +
+      '</td><td class="p">' + (y.p === 1 ? "its annual issue" : "the next annual issue") + "</td></tr>");
+  });
+  body.innerHTML = out.join("");
+}
+
+function buildTable(){
+  var body = el("tblBody");
+  if (!body) return;
+  var out = [], i;
+  for (i = R.length - 1; i >= 0; i--){
+    var r = R[i];
+    var src = r.n === null ? "none" : r.p === 1 ? "own bulletin" : "later bulletin";
+    var cell = function(v){ return v === null || v === undefined ? "&ndash;" : fFix(v, 2); };
+    out.push("<tr><td>" + midName(r.k) + "</td><td>" + ncell(r.n) + "</td><td>" + ncell(r.f) + "</td><td>" +
+      ncell(r.nf) + "</td><td>" + cell(r.iw) + "</td><td>" + cell(r.c) + "</td><td>" +
+      (r.n !== null && r.iw !== null ? fSgn(r.n - r.iw, 2) : "&ndash;") + '</td><td class="p">' + src + "</td></tr>");
+  }
+  body.innerHTML = out.join("");
+}
+
+/* ------------------------------------------------------------------- wire */
+
+fillNumbers();
+buildTable();
+buildAnnual();
+
+el("srcs").innerHTML = "Nepal's rates read out of " + esc(M.source) + ": " + fInt(M.listed) +
+  " bulletin PDFs, downloaded for <a href=\"https://aabeshkarmacharya.github.io/remittances/\">the remittance essay</a> " +
+  "and also read by <a href=\"https://aabeshkarmacharya.github.io/spread/\">the interest-rate page</a> and " +
+  "<a href=\"https://aabeshkarmacharya.github.io/asar/\">the Asar page</a>; " + fInt(M.months) + " months from " +
+  midName(M.first) + " to " + midName(M.last) + ", " + fInt(M.own) + " of them from their own bulletin. " +
+  "India's CPI-IW: OECD Main Economic Indicators, series INDCPIALLMINMEI on FRED (Federal Reserve Bank of St. Louis), " +
+  calName(M.iw_last) + " the last month. India's CPI-Combined: Ministry of Statistics and Programme Implementation, " +
+  "CPI API, base 2012, all-India combined, retrieved " + esc(M.mospi_retrieved) + ". The blockade dates, 23 September " +
+  "2015 to 5 February 2016, are the closure's commonly cited start and end; the bulletins date the rise in prices from " +
+  "mid-September 2015. Parser, checks and figures are in <code>peg/</code>; the look's rosette is drawn by " +
+  "<code>peg/guilloche.py</code>.";
+
+var t = null;
+window.addEventListener("resize", function(){
+  clearTimeout(t);
+  t = setTimeout(function(){ REDRAW.forEach(function(f){ f(); }); }, 120);
+});
+
+setIdx("iw");
+groups.draw();
+})();
+</script>
+</body>
+</html>

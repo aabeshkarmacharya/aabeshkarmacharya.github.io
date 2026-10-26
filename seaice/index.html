@@ -1,0 +1,1537 @@
+<!doctype html>
+<html lang="en" data-look="icechart" data-page="seaice">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFCFD">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C1B2A">
+<meta name="description" content="Ten Years Below Normal at Both Poles">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%231E7B3C%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23FFFFFF%27%3EIC%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>Ten Years Below Normal at Both Poles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,500;0,700;0,800;1,500&amp;family=Fira+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+/* An essay column with wide figures, in the house layout: a sunk header band,
+   ruled sections and figures at 1120px. */
+:root{
+  color-scheme: light;
+  --ground:#EEF2F5; --surface:#FBFCFD; --surface-2:#F1F5F8; --sunk:#E3EAF0;
+  --ink:#16202A; --ink-2:#44515E; --ink-3:#5E6B78; --rule:#D3DCE4; --rule-2:#93A3B3;
+
+  /* One hue per pole, the whole page through: the Arctic in the orange the
+     ice charts give close pack, the Antarctic in a sea blue.  The two were run
+     through the colour-blind validator on this surface: protan 22.6, normal
+     32.2.  The recovery figure is the Antarctic alone, so it keeps the blue
+     and steps it by year, light for 2024 to dark for 2026 (an ordinal ramp,
+     validated as one), with 2023, the record, in the charts' red. */
+  --arc:#D4520F; --ant:#1D5FA8;
+  --arc-wash:rgba(212,82,15,.12); --ant-wash:rgba(29,95,168,.12);
+  --y23:#C8102E; --y24:#7FA6DA; --y25:#3F74BE; --y26:#1A4A8A; --yold:#B4BEC8;
+  --fit:#16202A; --band:rgba(22,32,42,.10); --pre:rgba(22,32,42,.09);
+  --accent:#1D5FA8;
+  --shadow:none;
+  --grid:rgba(22,32,42,.08);
+  --measure:65ch; --wide:1120px;
+  --gutter:24px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#08131E; --surface:#0C1B2A; --surface-2:#112335; --sunk:#061019;
+    --ink:#E4ECF3; --ink-2:#B3C1CE; --ink-3:#8E9EAE; --rule:#1F3346; --rule-2:#4E6680;
+    /* Re-stepped for the dark sea: protan 23.6, normal 29.4; the year ramp
+       flips so the latest year is the brightest. */
+    --arc:#E2672E; --ant:#4A8AD8;
+    --arc-wash:rgba(226,103,46,.16); --ant-wash:rgba(74,138,216,.16);
+    --y23:#EF4A5A; --y24:#3F6A9E; --y25:#6E9BD6; --y26:#A9C7F0; --yold:#3A4C5E;
+    --fit:#E4ECF3; --band:rgba(228,236,243,.12); --pre:rgba(228,236,243,.10);
+    --accent:#4A8AD8;
+    --grid:rgba(228,236,243,.08);
+  }
+}
+:root[data-theme="dark"][data-look-off]{
+  color-scheme: dark;
+  --ground:#08131E; --surface:#0C1B2A; --surface-2:#112335; --sunk:#061019;
+  --ink:#E4ECF3; --ink-2:#B3C1CE; --ink-3:#8E9EAE; --rule:#1F3346; --rule-2:#4E6680;
+  --arc:#E2672E; --ant:#4A8AD8;
+  --arc-wash:rgba(226,103,46,.16); --ant-wash:rgba(74,138,216,.16);
+  --y23:#EF4A5A; --y24:#3F6A9E; --y25:#6E9BD6; --y26:#A9C7F0; --yold:#3A4C5E;
+  --fit:#E4ECF3; --band:rgba(228,236,243,.12); --pre:rgba(228,236,243,.10);
+  --accent:#4A8AD8;
+  --grid:rgba(228,236,243,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--t-f-body);
+  font-weight:400; font-size:18.5px; line-height:1.66;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0; font-family:var(--t-f-display);
+  font-variation-settings:"SOFT" 0,"WONK" 1,"opsz" 96; text-wrap:balance;
+  letter-spacing:-.012em}
+.mono,code{font-family:var(--t-f-label)}
+code{font-size:.88em; background:var(--surface-2); border:1px solid var(--rule);
+  border-radius:2px; padding:.08em .34em; white-space:nowrap}
+.tnum{font-variant-numeric:tabular-nums}
+
+.wrap,.wide{margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+.wrap{max-width:calc(var(--measure) + 2 * var(--gutter))}
+.wide{max-width:calc(var(--wide) + 2 * var(--gutter))}
+section{padding-block:clamp(40px,6vw,74px)}
+section+section{border-top:1px solid var(--rule)}
+p{margin:0 0 1.1em}
+a{color:inherit; text-decoration:underline; text-decoration-color:var(--rule-2); text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+.eyebrow{font-family:var(--t-f-label); font-size:11px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--ink-3);
+  display:flex; align-items:center; gap:12px; margin-bottom:16px}
+.eyebrow::after{content:""; flex:1; height:1px; background:var(--rule)}
+h2{font-size:clamp(28px,4vw,40px); line-height:1.06; font-weight:700; margin-bottom:.48em}
+h3{font-size:21px; line-height:1.24; font-weight:600; margin:2em 0 .5em}
+.lede{font-size:20.5px; line-height:1.56; color:var(--ink-2)}
+.small{font-size:16px; color:var(--ink-2)}
+
+header.top{background:var(--sunk); border-bottom:1px solid var(--rule);
+  padding-block:clamp(52px,9vw,104px) clamp(36px,6vw,64px)}
+h1{font-size:clamp(40px,7.2vw,88px); line-height:.97; font-weight:800;
+   font-variation-settings:"SOFT" 0,"WONK" 1,"opsz" 144; max-width:14ch; margin-bottom:.3em}
+.sub{max-width:62ch; font-size:clamp(16px,1.7vw,19.5px); color:var(--ink-2); line-height:1.55}
+.kicker{font-family:var(--t-f-label); font-size:11px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:22px}
+
+/* The record everyone has seen, under the headline, before its derivative. */
+.hero-rec{margin-top:clamp(28px,4vw,44px)}
+.hero-cap{font-family:var(--t-f-label); font-size:11px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 8px}
+
+figure{margin:0; background:var(--surface); border:1px solid var(--rule);
+  border-radius:3px; box-shadow:var(--shadow); overflow:hidden}
+.fig-head{padding:20px 22px 0}
+.fig-title{font-family:var(--t-f-display); font-weight:600; font-size:17px;
+  font-variation-settings:"SOFT" 0,"WONK" 0,"opsz" 24; margin-bottom:4px}
+.fig-note{font-size:14px; color:var(--ink-2); line-height:1.45; max-width:90ch; margin:0}
+.fig-body{padding:14px 22px 20px}
+figcaption{padding:14px 22px 18px; border-top:1px solid var(--rule);
+  font-size:13.5px; color:var(--ink-3); line-height:1.5; background:var(--surface-2)}
+.figspace{margin-block:clamp(28px,3.6vw,46px)}
+svg{display:block; width:100%; height:auto; overflow:visible}
+
+svg{display:block; width:100%; height:auto; overflow:visible}
+.gl{stroke:var(--grid); stroke-width:1; fill:none; shape-rendering:crispEdges}
+.ax{stroke:var(--rule-2); stroke-width:1; fill:none}
+.zero{stroke:var(--ink-3); stroke-width:1.2; fill:none}
+.tk{font-family:var(--t-f-label); font-size:10.5px; fill:var(--ink-3);
+    font-variant-numeric:tabular-nums}
+.axlab{font-family:var(--t-f-label); font-size:10px; fill:var(--ink-3);
+    letter-spacing:.12em; text-transform:uppercase}
+.dlab{font-family:var(--t-f-label); font-size:11px; fill:var(--ink-2);
+    font-variant-numeric:tabular-nums}
+.dlab.strong{fill:var(--ink); font-weight:500}
+.halo{paint-order:stroke; stroke:var(--surface); stroke-width:4px; stroke-linejoin:round}
+.sunk-halo{paint-order:stroke; stroke:var(--sunk); stroke-width:4px; stroke-linejoin:round}
+
+.ln{fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round}
+.ln.arc{stroke:var(--arc)} .ln.ant{stroke:var(--ant)}
+.ln.fit{stroke:var(--fit); stroke-width:2.2}
+.ln.fit2{stroke:var(--fit); stroke-width:1.6; stroke-dasharray:6 5}
+.ln.y23{stroke:var(--y23); stroke-width:2.4} .ln.y24{stroke:var(--y24)} .ln.y25{stroke:var(--y25)}
+.ln.y26{stroke:var(--y26); stroke-width:2.4} .ln.yold{stroke:var(--yold); stroke-width:1.1}
+.ln.thin{stroke-width:1.2}
+.dot{stroke:var(--surface); stroke-width:1.6}
+.dot.arc{fill:var(--arc)} .dot.ant{fill:var(--ant)}
+.ring{fill:var(--surface); stroke-width:1.8}
+.ring.arc{stroke:var(--arc)} .ring.ant{stroke:var(--ant)}
+.ci{stroke-width:1.6; stroke-linecap:round}
+.ci.arc{stroke:var(--arc)} .ci.ant{stroke:var(--ant)}
+.band{fill:var(--band); stroke:none}
+.pre{fill:var(--pre); stroke:none}
+.shade{fill:var(--grid)}
+.sg{stroke:var(--surface); stroke-width:1.5}
+.sg.even{fill:var(--rule)} .sg.odd{fill:var(--surface-2); stroke:var(--rule-2); stroke-width:1}
+.sg.amsr{fill:var(--ant-wash); stroke:var(--ant); stroke-width:1.5}
+.seglab{fill:var(--ink)}
+.pbar{fill:var(--rule-2)} .pbar.best{fill:var(--ant)}
+.hit{fill:transparent; stroke:none}
+.cross{stroke:var(--ink-3); stroke-width:1; stroke-dasharray:2 3}
+text.note{font-family:var(--t-f-label); font-size:11px; fill:var(--ink-2)}
+
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center;
+  font-family:var(--t-f-label); font-size:11.5px; color:var(--ink-2);
+  padding:12px 22px 0}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.legend i{width:18px; height:3px; border-radius:2px; flex:none; font-style:normal}
+.legend i.disc{width:11px; height:11px; border-radius:50%}
+.legend i.ring{width:11px; height:11px; border-radius:50%; background:var(--surface); border:2px solid var(--ant)}
+.legend i.sw{height:11px; width:16px; border-radius:1px}
+.legend i.dash{height:0; border-top:2px dashed var(--fit); border-radius:0; background:none}
+
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1px;
+  background:var(--rule); border:1px solid var(--rule); border-radius:3px; overflow:hidden;
+  margin-block:30px}
+.stat{background:var(--surface); padding:16px 18px; min-width:0}
+.stat b{display:block; font-family:var(--t-f-body); font-weight:600;
+  font-size:clamp(25px,3.1vw,33px); line-height:1.05; margin-bottom:5px; letter-spacing:-.02em}
+.stat span{font-family:var(--t-f-label); font-size:10px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); line-height:1.4; display:block}
+.stat.arc b{color:var(--arc)} .stat.ant b{color:var(--ant)}
+
+#tip{position:fixed; z-index:40; pointer-events:none; opacity:0; transition:opacity .11s;
+  background:var(--surface); border:1px solid var(--rule-2); border-radius:3px;
+  box-shadow:var(--shadow); padding:9px 12px; font-size:13px; line-height:1.45;
+  max-width:300px; color:var(--ink)}
+#tip.on{opacity:1}
+#tip b{font-family:var(--t-f-label); font-size:11px; letter-spacing:.1em;
+  color:var(--ink-3); font-weight:400; display:block; margin-bottom:3px}
+#tip .v{font-variant-numeric:tabular-nums}
+#tip .r{display:flex; justify-content:space-between; gap:18px}
+#tip .n{color:var(--ink-3); font-size:12px; margin-top:4px}
+
+details{border:1px solid var(--rule); border-radius:3px; background:var(--surface);
+  padding:0 18px; margin-block:26px}
+summary{cursor:pointer; padding:14px 0; font-family:var(--t-f-label);
+  font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2)}
+summary:hover{color:var(--ink)}
+.tablewrap{overflow-x:auto; padding-bottom:18px}
+table{border-collapse:collapse; font-size:14px; width:100%; min-width:760px}
+th,td{text-align:right; padding:6px 10px; border-bottom:1px solid var(--rule);
+  font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--t-f-label); font-size:10.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-3); font-weight:400; white-space:nowrap}
+td.p{font-family:var(--t-f-label); font-size:11px; color:var(--ink-3); text-align:left}
+tr.pin td{color:var(--ink-3)}
+
+.srcs{font-size:14px; color:var(--ink-3); line-height:1.6}
+.srcs a{text-decoration-color:var(--rule-2)}
+footer{background:var(--sunk); border-top:1px solid var(--rule); padding-block:44px}
+.note{border-left:2px solid var(--rule-2); padding-left:16px; margin-block:1.5em;
+  color:var(--ink-2); font-size:16.5px}
+.warn{border-left-color:var(--arc)}
+ul.plain{padding-left:1.1em; margin:0 0 1.1em}
+ul.plain li{margin-bottom:.5em}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  :root{--gutter:16px}
+  .fig-head,.fig-body,.legend,figcaption{padding-left:16px; padding-right:16px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important; transition-duration:.01ms !important}
+}
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#EEF2F5; --t-paper:#FBFCFD; --t-paper-2:#F1F5F8;
+  --t-ink:#16202A; --t-ink-2:#3F4C59; --t-ink-3:#56636F;
+  --t-line:#D3DCE4; --t-line-2:#7D8E9F; --t-grid:rgba(22,32,42,.08);
+  --t-accent:#1D5FA8; --t-accent-2:#D4520F; --t-accent-ink:#FFFFFF;
+  --ic-neat:#16202A; --ic-neat-2:#FBFCFD;
+  --ic-water:#96C8FF; --ic-13:#8CFFA0; --ic-46:#FFFF00; --ic-78:#FF7D07; --ic-910:#FF0000; --ic-fast:#969696;
+  --ic-stipple:rgba(22,32,42,.28);
+  --t-head-bg:#FBFCFD; --t-head-ink:#16202A; --t-head-ink-2:#3F4C59; --t-head-kick:#1D5FA8;
+  --t-head-rule:0 solid transparent; --t-hero-bg:#FBFCFD;
+  --t-foot-bg:#16202A; --t-foot-ink:#E8EEF3; --t-foot-ink-2:#B8C4CF;
+  --t-f-display:"Fira Sans Condensed","Arial Narrow",sans-serif;
+  --t-f-body:"Fira Sans",Arial,sans-serif;
+  --t-f-label:"Fira Sans Condensed","Arial Narrow",sans-serif;
+  --t-f-num:"Fira Sans Condensed","Arial Narrow",sans-serif;
+  --t-f-chart:"Fira Sans Condensed","Arial Narrow",sans-serif;
+  --t-body-size:18px; --t-body-lh:1.64;
+  --t-h1-size:clamp(42px,7vw,92px); --t-h1-weight:800; --t-h1-case:uppercase; --t-h1-track:-.005em; --t-h1-lh:.95;
+  --t-h2-size:clamp(28px,3.8vw,42px); --t-h2-weight:700; --t-h2-track:0; --t-h2-lh:1.05;
+  --t-label-size:13px; --t-label-track:.12em; --t-label-weight:700; --t-label-ink:#1D5FA8;
+  --t-fig-border:3px double #16202A; --t-cap-rule:1px solid #16202A; --t-tip-border:1.5px solid #16202A;
+  --t-chip-on-bg:#16202A; --t-chip-on-ink:#FBFCFD;
+
+  
+  --arc:#D4520F; --ant:#1D5FA8; --arc-wash:rgba(212,82,15,.12); --ant-wash:rgba(29,95,168,.12);
+  --y23:#C8102E; --y24:#7FA6DA; --y25:#3F74BE; --y26:#1A4A8A; --yold:#B4BEC8;
+  --fit:#16202A; --band:rgba(22,32,42,.10); --pre:rgba(22,32,42,.09);
+}
+
+header.top{position:relative}
+header.top::before{content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,var(--ic-neat) 0 48px,var(--ic-neat-2) 48px 96px) left top/100% 7px no-repeat,
+    repeating-linear-gradient(90deg,var(--ic-neat) 0 48px,var(--ic-neat-2) 48px 96px) left bottom/100% 7px no-repeat,
+    repeating-linear-gradient(180deg,var(--ic-neat) 0 48px,var(--ic-neat-2) 48px 96px) left top/7px 100% no-repeat,
+    repeating-linear-gradient(180deg,var(--ic-neat) 0 48px,var(--ic-neat-2) 48px 96px) right top/7px 100% no-repeat;
+  border:1px solid var(--ic-neat)}
+header.top::after{content:""; position:absolute; inset:10px; border:1px solid var(--ic-neat); pointer-events:none}
+
+header.top{border-bottom:0; box-shadow:none}
+header.top + section{border-top:0; position:relative}
+header.top + section::before{content:""; position:absolute; left:0; right:0; top:0; height:10px;
+  background:
+    radial-gradient(circle,var(--ic-stipple) 0 .7px,transparent 1px) 0 0/4px 4px,
+    linear-gradient(90deg,var(--ic-water) 0 16.66%,var(--ic-13) 16.66% 33.33%,var(--ic-46) 33.33% 50%,
+      var(--ic-78) 50% 66.66%,var(--ic-910) 66.66% 83.33%,var(--ic-fast) 83.33% 100%)}
+
+header.top .look-art{display:block; position:absolute; right:clamp(26px,5vw,64px); top:clamp(30px,4vw,44px);
+  width:86px; height:112px; border:2px solid var(--ic-neat); border-radius:50%; background:var(--t-paper);
+  pointer-events:none}
+header.top .look-art::after{content:"9+\A 7  2\A 4  1\A 5  4"; white-space:pre; position:absolute; inset:0;
+  display:grid; place-items:center; text-align:center; font-family:var(--t-f-label); font-weight:700;
+  font-size:16px; line-height:1.32; color:var(--t-ink); padding-top:2px}
+header.top .look-art::before{content:""; position:absolute; left:8px; right:8px; top:50%; height:1px;
+  background:var(--ic-neat); box-shadow:0 -21px 0 var(--ic-neat), 0 21px 0 var(--ic-neat)}
+@media(max-width:1000px){header.top .look-art{display:none}}
+header.top .wrap{position:relative}
+header.top h1{color:var(--t-ink)}
+header.top .kicker{color:var(--t-head-kick)}
+.hero-cap{font-family:var(--t-f-label); letter-spacing:.1em; color:var(--t-ink-2)}
+
+body{counter-reset:egg}
+section .eyebrow{counter-increment:egg}
+section .eyebrow::before{content:counter(egg); display:inline-grid; place-items:center; width:26px; height:34px;
+  border:1.5px solid var(--t-ink); border-radius:50%; color:var(--t-ink); font-weight:700; letter-spacing:0;
+  font-size:14px; flex:none}
+.eyebrow::after{background:var(--t-ink); height:1px}
+h2{color:var(--t-ink)}
+section+section{border-top:1px solid var(--t-line)}
+
+figure{border:3px double var(--t-ink); background:var(--t-paper)}
+.fig-title{font-family:var(--t-f-label); font-weight:700; font-size:16px; letter-spacing:.07em; text-transform:uppercase}
+.fig-note{font-size:14.5px}
+figcaption{border-top:1px solid var(--t-ink); font-size:14px; color:var(--t-ink-2)}
+.legend{font-size:13px; color:var(--t-ink-2)}
+.stats{gap:0}
+.stat{box-shadow:none; border:1px solid var(--t-ink); margin:0 -1px -1px 0}
+.stat b{font-weight:800}
+.note{border-left:4px solid var(--ant); background:var(--t-paper); padding:12px 16px}
+.note.warn{border-left-color:var(--arc)}
+thead th{color:var(--t-ink); border-bottom:2px solid var(--t-ink); font-weight:700}
+summary{color:var(--t-ink); font-weight:700}
+code{background:var(--t-paper-2); border-color:var(--t-line)}
+#tip b{color:var(--t-ink-2)}
+footer a{color:var(--t-foot-ink)}
+@media(max-width:760px){
+  header.top::before{background-size:100% 5px,100% 5px,5px 100%,5px 100%}
+  header.top::after{inset:7px}
+  figure{border-left:0; border-right:0}
+}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#08131E; --t-paper:#0C1B2A; --t-paper-2:#112335;
+  --t-ink:#E4ECF3; --t-ink-2:#B3C1CE; --t-ink-3:#93A3B3;
+  --t-line:#1F3346; --t-line-2:#5A7590; --t-grid:rgba(228,236,243,.08);
+  --t-accent:#4A8AD8; --t-accent-2:#E2672E; --t-accent-ink:#08131E;
+  --ic-neat:#C9D6E2; --ic-neat-2:#0C1B2A;
+  --ic-water:#3F6E9E; --ic-13:#3E8E5A; --ic-46:#B9B23A; --ic-78:#C0661F; --ic-910:#B8333B; --ic-fast:#6A747E;
+  --ic-stipple:rgba(8,19,30,.45);
+  --t-head-bg:#0C1B2A; --t-head-ink:#E4ECF3; --t-head-ink-2:#B3C1CE; --t-head-kick:#8DB8EE;
+  --t-head-rule:0 solid transparent; --t-hero-bg:#0C1B2A;
+  --t-foot-bg:#040B12; --t-foot-ink:#E4ECF3; --t-foot-ink-2:#A7B5C2;
+  --t-label-ink:#8DB8EE;
+  --t-fig-border:3px double #C9D6E2; --t-cap-rule:1px solid #C9D6E2; --t-tip-border:1.5px solid #C9D6E2;
+  --t-chip-on-bg:#E4ECF3; --t-chip-on-ink:#08131E;
+  --arc:#E2672E; --ant:#4A8AD8; --arc-wash:rgba(226,103,46,.16); --ant-wash:rgba(74,138,216,.16);
+  --y23:#EF4A5A; --y24:#3F6A9E; --y25:#6E9BD6; --y26:#A9C7F0; --yold:#3A4C5E;
+  --fit:#E4ECF3; --band:rgba(228,236,243,.12); --pre:rgba(228,236,243,.10);
+}
+figure{border-color:#C9D6E2}
+}
+
+</style>
+</head>
+<body>
+<script>window.SEAICE_DATA={"meta":{"first":"26 October 1978","last":"16 October 2026","fetched":"23 October 2026","smmr_end":"20 August 1987","smmr_rows":1610,"gap_from":"3 December 1987","gap_to":"12 January 1988","dropped_s":[["1984-09-14",18.298,0.0],["2024-05-22",10.01,0.006],["2026-10-17",16.204,0.382]],"dropped_n":[["1984-09-14",6.461,0.0]],"base":"1981 to 2010","amsr2_from":"2025-01-01","runs":[{"s":"SMMR","from":"1978-10-26","to":"1987-08-20"},{"s":"SSM/I F8","from":"1987-08-21","to":"1991-12-18"},{"s":"SSM/I F11","from":"1991-12-19","to":"1995-09-29"},{"s":"SSM/I F13","from":"1995-09-30","to":"2007-12-31"},{"s":"SSMIS F17","from":"2008-01-01","to":"2021-12-31"},{"s":"SSMIS (unnamed)","from":"2022-01-01","to":"2024-12-31"},{"s":"AMSR2","from":"2025-01-01","to":"2026-10-17"}],"runs_s":[{"s":"SMMR","from":"1978-10-26","to":"1987-08-20"},{"s":"SSM/I F8","from":"1987-08-21","to":"1991-12-18"},{"s":"SSM/I F11","from":"1991-12-19","to":"1995-09-29"},{"s":"SSM/I F13","from":"1995-09-30","to":"2007-12-31"},{"s":"SSMIS F17","from":"2008-01-01","to":"2021-12-31"},{"s":"SSMIS (unnamed)","from":"2022-01-01","to":"2024-12-31"},{"s":"AMSR2","from":"2025-01-01","to":"2026-10-16"}],"short_n":0.05,"short_s":0.04,"doi":"https://doi.org/10.7265/a98x-0f50","last_year":2026,"last_full":2025,"smmr_end_iso":"1987-08-20","last_iso":"2026-10-16","ytd_to":"16 October"},"trends":{"N":[{"m":1,"n":46,"b":-0.4093,"ci":0.0763,"pct":-2.84,"pct_ci":0.53,"clim":14.421,"b15":-0.4534,"ci15":0.0977,"pct15":-3.14,"pct15_ci":0.68},{"m":2,"n":47,"b":-0.4176,"ci":0.0796,"pct":-2.73,"pct_ci":0.52,"clim":15.301,"b15":-0.4421,"ci15":0.1135,"pct15":-2.89,"pct15_ci":0.74},{"m":3,"n":47,"b":-0.3804,"ci":0.067,"pct":-2.47,"pct_ci":0.43,"clim":15.428,"b15":-0.3938,"ci15":0.0907,"pct15":-2.55,"pct15_ci":0.59},{"m":4,"n":47,"b":-0.3567,"ci":0.0879,"pct":-2.43,"pct_ci":0.6,"clim":14.689,"b15":-0.3495,"ci15":0.1162,"pct15":-2.38,"pct15_ci":0.79},{"m":5,"n":47,"b":-0.3096,"ci":0.0795,"pct":-2.33,"pct_ci":0.6,"clim":13.286,"b15":-0.3178,"ci15":0.0862,"pct15":-2.39,"pct15_ci":0.65},{"m":6,"n":47,"b":-0.4345,"ci":0.0513,"pct":-3.69,"pct_ci":0.44,"clim":11.764,"b15":-0.4627,"ci15":0.0672,"pct15":-3.93,"pct15_ci":0.57},{"m":7,"n":47,"b":-0.6506,"ci":0.0972,"pct":-6.87,"pct_ci":1.03,"clim":9.469,"b15":-0.7009,"ci15":0.1259,"pct15":-7.4,"pct15_ci":1.33},{"m":8,"n":47,"b":-0.7027,"ci":0.1143,"pct":-9.77,"pct_ci":1.59,"clim":7.191,"b15":-0.7434,"ci15":0.1616,"pct15":-10.34,"pct15_ci":2.25},{"m":9,"n":47,"b":-0.7612,"ci":0.1308,"pct":-11.87,"pct_ci":2.04,"clim":6.414,"b15":-0.8399,"ci15":0.189,"pct15":-13.1,"pct15_ci":2.95},{"m":10,"n":47,"b":-0.7835,"ci":0.1321,"pct":-9.39,"pct_ci":1.58,"clim":8.348,"b15":-0.7519,"ci15":0.1894,"pct15":-9.01,"pct15_ci":2.27},{"m":11,"n":47,"b":-0.5171,"ci":0.0806,"pct":-4.83,"pct_ci":0.75,"clim":10.701,"b15":-0.508,"ci15":0.1104,"pct15":-4.75,"pct15_ci":1.03},{"m":12,"n":46,"b":-0.4481,"ci":0.0761,"pct":-3.49,"pct_ci":0.59,"clim":12.84,"b15":-0.4515,"ci15":0.1093,"pct15":-3.52,"pct15_ci":0.85}],"S":[{"m":1,"n":46,"b":-0.0818,"ci":0.2529,"pct":-1.64,"pct_ci":5.06,"clim":5.001,"b15":0.2396,"ci15":0.2301,"pct15":4.79,"pct15_ci":4.6},{"m":2,"n":47,"b":-0.0761,"ci":0.1729,"pct":-2.48,"pct_ci":5.64,"clim":3.067,"b15":0.1508,"ci15":0.1267,"pct15":4.92,"pct15_ci":4.13},{"m":3,"n":47,"b":-0.0422,"ci":0.201,"pct":-1.05,"pct_ci":4.99,"clim":4.029,"b15":0.2289,"ci15":0.1628,"pct15":5.68,"pct15_ci":4.04},{"m":4,"n":47,"b":-0.0123,"ci":0.2328,"pct":-0.18,"pct_ci":3.4,"clim":6.848,"b15":0.2919,"ci15":0.2027,"pct15":4.26,"pct15_ci":2.96},{"m":5,"n":47,"b":-0.0286,"ci":0.2465,"pct":-0.28,"pct_ci":2.43,"clim":10.163,"b15":0.3213,"ci15":0.1643,"pct15":3.16,"pct15_ci":1.62},{"m":6,"n":47,"b":-0.0743,"ci":0.2786,"pct":-0.56,"pct_ci":2.09,"clim":13.351,"b15":0.2929,"ci15":0.1403,"pct15":2.19,"pct15_ci":1.05},{"m":7,"n":47,"b":-0.0931,"ci":0.2807,"pct":-0.58,"pct_ci":1.76,"clim":15.961,"b15":0.2198,"ci15":0.1109,"pct15":1.38,"pct15_ci":0.69},{"m":8,"n":47,"b":-0.0652,"ci":0.2406,"pct":-0.37,"pct_ci":1.36,"clim":17.725,"b15":0.1835,"ci15":0.1186,"pct15":1.04,"pct15_ci":0.67},{"m":9,"n":47,"b":-0.0428,"ci":0.2332,"pct":-0.23,"pct_ci":1.26,"clim":18.487,"b15":0.2067,"ci15":0.1297,"pct15":1.12,"pct15_ci":0.7},{"m":10,"n":47,"b":-0.0634,"ci":0.2582,"pct":-0.35,"pct_ci":1.43,"clim":18.097,"b15":0.2166,"ci15":0.1181,"pct15":1.2,"pct15_ci":0.65},{"m":11,"n":47,"b":-0.1449,"ci":0.1962,"pct":-0.91,"pct_ci":1.23,"clim":15.896,"b15":0.1599,"ci15":0.1029,"pct15":1.01,"pct15_ci":0.65},{"m":12,"n":46,"b":-0.1007,"ci":0.2791,"pct":-0.97,"pct_ci":2.68,"clim":10.412,"b15":0.3292,"ci15":0.1884,"pct15":3.16,"pct15_ci":1.81}]},"ann":{"N":[{"y":1979,"a":0.695},{"y":1980,"a":0.695},{"y":1981,"a":0.493},{"y":1982,"a":0.813},{"y":1983,"a":0.699},{"y":1984,"a":0.268},{"y":1985,"a":0.362},{"y":1986,"a":0.57},{"y":1989,"a":0.333},{"y":1990,"a":0.062},{"y":1991,"a":0.116},{"y":1992,"a":0.467},{"y":1993,"a":0.291},{"y":1994,"a":0.378},{"y":1995,"a":-0.216},{"y":1996,"a":0.196},{"y":1997,"a":0.036},{"y":1998,"a":0.126},{"y":1999,"a":0.058},{"y":2000,"a":-0.135},{"y":2001,"a":-0.032},{"y":2002,"a":-0.268},{"y":2003,"a":-0.235},{"y":2004,"a":-0.403},{"y":2005,"a":-0.726},{"y":2006,"a":-0.86},{"y":2007,"a":-1.155},{"y":2008,"a":-0.664},{"y":2009,"a":-0.699},{"y":2010,"a":-0.92},{"y":2011,"a":-1.147},{"y":2012,"a":-1.235},{"y":2013,"a":-0.734},{"y":2014,"a":-0.842},{"y":2015,"a":-1.066},{"y":2016,"a":-1.478},{"y":2017,"a":-1.239},{"y":2018,"a":-1.276},{"y":2019,"a":-1.428},{"y":2020,"a":-1.489},{"y":2021,"a":-1.079},{"y":2022,"a":-0.969},{"y":2023,"a":-1.163},{"y":2024,"a":-1.249},{"y":2025,"a":-1.503}],"S":[{"y":1979,"a":0.067},{"y":1980,"a":-0.38},{"y":1981,"a":-0.199},{"y":1982,"a":0.008},{"y":1983,"a":-0.243},{"y":1984,"a":-0.159},{"y":1985,"a":-0.017},{"y":1986,"a":-0.543},{"y":1989,"a":-0.207},{"y":1990,"a":-0.222},{"y":1991,"a":-0.088},{"y":1992,"a":-0.212},{"y":1993,"a":-0.215},{"y":1994,"a":0.14},{"y":1995,"a":0.162},{"y":1996,"a":0.158},{"y":1997,"a":-0.246},{"y":1998,"a":0.104},{"y":1999,"a":0.125},{"y":2000,"a":0.137},{"y":2001,"a":0.042},{"y":2002,"a":-0.412},{"y":2003,"a":0.338},{"y":2004,"a":0.352},{"y":2005,"a":0.061},{"y":2006,"a":-0.173},{"y":2007,"a":0.051},{"y":2008,"a":0.629},{"y":2009,"a":0.412},{"y":2010,"a":0.47},{"y":2011,"a":-0.137},{"y":2012,"a":0.395},{"y":2013,"a":0.889},{"y":2014,"a":1.139},{"y":2015,"a":0.779},{"y":2016,"a":-0.408},{"y":2017,"a":-0.884},{"y":2018,"a":-0.635},{"y":2019,"a":-0.756},{"y":2020,"a":-0.008},{"y":2021,"a":-0.056},{"y":2022,"a":-0.906},{"y":2023,"a":-1.698},{"y":2024,"a":-1.151},{"y":2025,"a":-1.0}]},"annby":{"N":{"1979":0.7,"1980":0.7,"1981":0.49,"1982":0.81,"1983":0.7,"1984":0.27,"1985":0.36,"1986":0.57,"1989":0.33,"1990":0.06,"1991":0.12,"1992":0.47,"1993":0.29,"1994":0.38,"1995":-0.22,"1996":0.2,"1997":0.04,"1998":0.13,"1999":0.06,"2000":-0.14,"2001":-0.03,"2002":-0.27,"2003":-0.24,"2004":-0.4,"2005":-0.73,"2006":-0.86,"2007":-1.16,"2008":-0.66,"2009":-0.7,"2010":-0.92,"2011":-1.15,"2012":-1.23,"2013":-0.73,"2014":-0.84,"2015":-1.07,"2016":-1.48,"2017":-1.24,"2018":-1.28,"2019":-1.43,"2020":-1.49,"2021":-1.08,"2022":-0.97,"2023":-1.16,"2024":-1.25,"2025":-1.5},"S":{"1979":0.07,"1980":-0.38,"1981":-0.2,"1982":0.01,"1983":-0.24,"1984":-0.16,"1985":-0.02,"1986":-0.54,"1989":-0.21,"1990":-0.22,"1991":-0.09,"1992":-0.21,"1993":-0.22,"1994":0.14,"1995":0.16,"1996":0.16,"1997":-0.25,"1998":0.1,"1999":0.13,"2000":0.14,"2001":0.04,"2002":-0.41,"2003":0.34,"2004":0.35,"2005":0.06,"2006":-0.17,"2007":0.05,"2008":0.63,"2009":0.41,"2010":0.47,"2011":-0.14,"2012":0.39,"2013":0.89,"2014":1.14,"2015":0.78,"2016":-0.41,"2017":-0.88,"2018":-0.63,"2019":-0.76,"2020":-0.01,"2021":-0.06,"2022":-0.91,"2023":-1.7,"2024":-1.15,"2025":-1.0}},"ytdby":{"N":{"1979":0.78,"1980":0.69,"1981":0.53,"1982":0.79,"1983":0.71,"1984":0.31,"1985":0.4,"1986":0.55,"1987":0.64,"1988":0.49,"1989":0.29,"1990":-0.02,"1991":0.1,"1992":0.42,"1993":0.23,"1994":0.36,"1995":-0.29,"1996":0.25,"1997":0.02,"1998":0.2,"1999":0.07,"2000":-0.11,"2001":0.01,"2002":-0.27,"2003":-0.19,"2004":-0.42,"2005":-0.77,"2006":-0.85,"2007":-1.18,"2008":-0.72,"2009":-0.65,"2010":-0.88,"2011":-1.19,"2012":-1.24,"2013":-0.74,"2014":-0.91,"2015":-1.12,"2016":-1.39,"2017":-1.25,"2018":-1.31,"2019":-1.43,"2020":-1.42,"2021":-1.13,"2022":-0.95,"2023":-1.19,"2024":-1.15,"2025":-1.42,"2026":-1.39},"S":{"1979":0.28,"1980":-0.5,"1981":-0.33,"1982":0.19,"1983":-0.31,"1984":-0.2,"1985":-0.15,"1986":-0.46,"1987":-0.17,"1988":-0.26,"1989":-0.18,"1990":-0.18,"1991":-0.04,"1992":-0.24,"1993":-0.23,"1994":0.21,"1995":0.22,"1996":0.31,"1997":-0.27,"1998":0.05,"1999":0.11,"2000":0.25,"2001":0.11,"2002":-0.5,"2003":0.37,"2004":0.43,"2005":0.1,"2006":-0.22,"2007":-0.12,"2008":0.64,"2009":0.49,"2010":0.39,"2011":-0.24,"2012":0.46,"2013":0.83,"2014":1.19,"2015":0.92,"2016":-0.07,"2017":-0.92,"2018":-0.56,"2019":-0.74,"2020":-0.08,"2021":0.17,"2022":-0.86,"2023":-1.72,"2024":-1.12,"2025":-0.94,"2026":-0.84}},"ann_low":{"N":{"y":2025,"a":-1.5},"S":{"y":2023,"a":-1.7}},"ann_low2":{"N":{"y":2020,"a":-1.49},"S":{"y":2024,"a":-1.15}},"n_below_since":{"N":2000,"S":2016},"ytd":{"N":[{"y":1979,"a":0.776},{"y":1980,"a":0.695},{"y":1981,"a":0.531},{"y":1982,"a":0.79},{"y":1983,"a":0.706},{"y":1984,"a":0.308},{"y":1985,"a":0.398},{"y":1986,"a":0.548},{"y":1987,"a":0.638},{"y":1988,"a":0.489},{"y":1989,"a":0.29},{"y":1990,"a":-0.015},{"y":1991,"a":0.101},{"y":1992,"a":0.423},{"y":1993,"a":0.231},{"y":1994,"a":0.359},{"y":1995,"a":-0.292},{"y":1996,"a":0.252},{"y":1997,"a":0.021},{"y":1998,"a":0.195},{"y":1999,"a":0.069},{"y":2000,"a":-0.109},{"y":2001,"a":0.014},{"y":2002,"a":-0.268},{"y":2003,"a":-0.194},{"y":2004,"a":-0.415},{"y":2005,"a":-0.767},{"y":2006,"a":-0.852},{"y":2007,"a":-1.176},{"y":2008,"a":-0.724},{"y":2009,"a":-0.651},{"y":2010,"a":-0.876},{"y":2011,"a":-1.194},{"y":2012,"a":-1.236},{"y":2013,"a":-0.741},{"y":2014,"a":-0.908},{"y":2015,"a":-1.118},{"y":2016,"a":-1.388},{"y":2017,"a":-1.249},{"y":2018,"a":-1.311},{"y":2019,"a":-1.435},{"y":2020,"a":-1.424},{"y":2021,"a":-1.134},{"y":2022,"a":-0.946},{"y":2023,"a":-1.192},{"y":2024,"a":-1.154},{"y":2025,"a":-1.417},{"y":2026,"a":-1.392}],"S":[{"y":1979,"a":0.284},{"y":1980,"a":-0.5},{"y":1981,"a":-0.331},{"y":1982,"a":0.187},{"y":1983,"a":-0.314},{"y":1984,"a":-0.204},{"y":1985,"a":-0.149},{"y":1986,"a":-0.465},{"y":1987,"a":-0.166},{"y":1988,"a":-0.255},{"y":1989,"a":-0.176},{"y":1990,"a":-0.18},{"y":1991,"a":-0.037},{"y":1992,"a":-0.239},{"y":1993,"a":-0.23},{"y":1994,"a":0.21},{"y":1995,"a":0.22},{"y":1996,"a":0.309},{"y":1997,"a":-0.266},{"y":1998,"a":0.051},{"y":1999,"a":0.108},{"y":2000,"a":0.248},{"y":2001,"a":0.107},{"y":2002,"a":-0.504},{"y":2003,"a":0.373},{"y":2004,"a":0.425},{"y":2005,"a":0.102},{"y":2006,"a":-0.223},{"y":2007,"a":-0.124},{"y":2008,"a":0.637},{"y":2009,"a":0.488},{"y":2010,"a":0.386},{"y":2011,"a":-0.237},{"y":2012,"a":0.458},{"y":2013,"a":0.825},{"y":2014,"a":1.19},{"y":2015,"a":0.917},{"y":2016,"a":-0.07},{"y":2017,"a":-0.921},{"y":2018,"a":-0.561},{"y":2019,"a":-0.74},{"y":2020,"a":-0.083},{"y":2021,"a":0.168},{"y":2022,"a":-0.861},{"y":2023,"a":-1.721},{"y":2024,"a":-1.124},{"y":2025,"a":-0.937},{"y":2026,"a":-0.838}]},"agree":{"pre_from":1979,"pre_to":2015,"post_from":2016,"post_to":2025,"n_pre":35,"n_post":10,"both_low":[2002,2006,2011,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"n_both_low_post":10,"both_low_pre":[2002,2006,2011],"n_both_low_pre":3,"s_above_pre":20,"n_below_pre":17,"corr_pre":-0.59,"corr_post":-0.24,"both_low_ytd":[2016,2017,2018,2019,2020,2022,2023,2024,2025,2026]},"brk":{"best":{"step":{"T":2016,"bic":-82.06,"rss":5.18,"fit":[-0.316,-0.294,-0.272,-0.251,-0.229,-0.207,-0.186,-0.164,-0.099,-0.077,-0.056,-0.034,-0.012,0.009,0.031,0.053,0.074,0.096,0.117,0.139,0.161,0.182,0.204,0.226,0.247,0.269,0.291,0.312,0.334,0.356,0.377,0.399,0.421,0.442,0.464,-0.848,-0.826,-0.804,-0.783,-0.761,-0.739,-0.718,-0.696,-0.674,-0.653],"c":[-0.0774,0.0216,-1.3331]},"bend":{"T":2014,"bic":-81.3,"rss":5.268,"fit":[-0.319,-0.298,-0.277,-0.257,-0.236,-0.215,-0.194,-0.174,-0.111,-0.09,-0.07,-0.049,-0.028,-0.007,0.014,0.034,0.055,0.076,0.097,0.118,0.138,0.159,0.18,0.201,0.222,0.242,0.263,0.284,0.305,0.326,0.346,0.367,0.388,0.324,0.174,0.025,-0.125,-0.274,-0.424,-0.573,-0.723,-0.872,-1.022,-1.171,-1.321],"c":[-0.0904,0.0208,-0.1703]},"both":{"T":2016,"bic":-86.33,"rss":4.329,"fit":[-0.354,-0.33,-0.306,-0.283,-0.259,-0.235,-0.211,-0.188,-0.117,-0.093,-0.069,-0.046,-0.022,0.002,0.026,0.049,0.073,0.097,0.12,0.144,0.168,0.192,0.215,0.239,0.263,0.286,0.31,0.334,0.358,0.381,0.405,0.429,0.452,0.476,0.5,-0.395,-0.474,-0.553,-0.632,-0.711,-0.79,-0.868,-0.947,-1.026,-1.105],"c":[-0.0929,0.0237,-0.8675,-0.1026]},"line":{"T":null,"bic":-51.5,"rss":12.099,"fit":[0.074,0.067,0.059,0.052,0.044,0.037,0.03,0.022,0.0,-0.007,-0.014,-0.022,-0.029,-0.036,-0.044,-0.051,-0.058,-0.066,-0.073,-0.08,-0.088,-0.095,-0.103,-0.11,-0.117,-0.125,-0.132,-0.139,-0.147,-0.154,-0.161,-0.169,-0.176,-0.183,-0.191,-0.198,-0.205,-0.213,-0.22,-0.227,-0.235,-0.242,-0.25,-0.257,-0.264],"c":[-0.007,-0.0073]}},"winner":"both","dbic":{"step":4.3,"bend":5.0,"both":0.0,"line":34.8},"T":2016,"post_b":-0.789,"post_ci":1.606,"post_lo":-2.394,"post_hi":0.817,"post_mean":-0.75,"pre_b":0.237,"pre_ci":0.112,"pre_mean":0.086,"pre_sd":0.276,"drop":-0.836,"years":[1979,1980,1981,1982,1983,1984,1985,1986,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"month":"September","month_y":2016,"month_step":-1.37,"prof":[{"y":2013,"m":1,"rel":0.0},{"y":2013,"m":2,"rel":0.0},{"y":2013,"m":3,"rel":0.0},{"y":2013,"m":4,"rel":0.0},{"y":2013,"m":5,"rel":0.0},{"y":2013,"m":6,"rel":0.0},{"y":2013,"m":7,"rel":0.0},{"y":2013,"m":8,"rel":0.0},{"y":2013,"m":9,"rel":0.0},{"y":2013,"m":10,"rel":0.0},{"y":2013,"m":11,"rel":0.0},{"y":2013,"m":12,"rel":0.0},{"y":2014,"m":1,"rel":0.0},{"y":2014,"m":2,"rel":0.0},{"y":2014,"m":3,"rel":0.0},{"y":2014,"m":4,"rel":0.0},{"y":2014,"m":5,"rel":0.0},{"y":2014,"m":6,"rel":0.0},{"y":2014,"m":7,"rel":0.0},{"y":2014,"m":8,"rel":0.0},{"y":2014,"m":9,"rel":0.0},{"y":2014,"m":10,"rel":0.0},{"y":2014,"m":11,"rel":0.0},{"y":2014,"m":12,"rel":0.0},{"y":2015,"m":1,"rel":0.0},{"y":2015,"m":2,"rel":0.0},{"y":2015,"m":3,"rel":0.0},{"y":2015,"m":4,"rel":0.0},{"y":2015,"m":5,"rel":0.0},{"y":2015,"m":6,"rel":0.0},{"y":2015,"m":7,"rel":0.0},{"y":2015,"m":8,"rel":0.0},{"y":2015,"m":9,"rel":0.0},{"y":2015,"m":10,"rel":0.0},{"y":2015,"m":11,"rel":0.0},{"y":2015,"m":12,"rel":0.0},{"y":2016,"m":1,"rel":0.0002},{"y":2016,"m":2,"rel":0.0001},{"y":2016,"m":3,"rel":0.0001},{"y":2016,"m":4,"rel":0.0003},{"y":2016,"m":5,"rel":0.006},{"y":2016,"m":6,"rel":0.0137},{"y":2016,"m":7,"rel":0.0244},{"y":2016,"m":8,"rel":0.1147},{"y":2016,"m":9,"rel":1.0},{"y":2016,"m":10,"rel":0.5259},{"y":2016,"m":11,"rel":0.0531},{"y":2016,"m":12,"rel":0.0},{"y":2017,"m":1,"rel":0.0},{"y":2017,"m":2,"rel":0.0},{"y":2017,"m":3,"rel":0.0},{"y":2017,"m":4,"rel":0.0},{"y":2017,"m":5,"rel":0.0},{"y":2017,"m":6,"rel":0.0},{"y":2017,"m":7,"rel":0.0},{"y":2017,"m":8,"rel":0.0},{"y":2017,"m":9,"rel":0.0},{"y":2017,"m":10,"rel":0.0},{"y":2017,"m":11,"rel":0.0},{"y":2017,"m":12,"rel":0.0},{"y":2018,"m":1,"rel":0.0},{"y":2018,"m":2,"rel":0.0},{"y":2018,"m":3,"rel":0.0},{"y":2018,"m":4,"rel":0.0},{"y":2018,"m":5,"rel":0.0},{"y":2018,"m":6,"rel":0.0},{"y":2018,"m":7,"rel":0.0},{"y":2018,"m":8,"rel":0.0},{"y":2018,"m":9,"rel":0.0},{"y":2018,"m":10,"rel":0.0},{"y":2018,"m":11,"rel":0.0},{"y":2018,"m":12,"rel":0.0}]},"rec":{"lo":[-1.032,-0.988,-0.947,-0.912,-1.009,-0.964,-0.954,-1.001,-0.988,-0.981,-0.983,-1.005,-0.946,-0.884,-0.844,-0.817,-0.801,-0.832,-0.853,-0.879,-0.808,-0.845,-0.858,-0.768,-0.763,-0.734,-0.713,-0.719,-0.71,-0.7,-0.666,-0.636,-0.669,-0.654,-0.615,-0.623,-0.617,-0.639,-0.653,-0.65,-0.634,-0.628,-0.604,-0.611,-0.605,-0.626,-0.585,-0.587,-0.602,-0.6,-0.557,-0.582,-0.571,-0.59,-0.59,-0.617,-0.636,-0.696,-0.666,-0.65,-0.687,-0.757,-0.804,-0.876,-0.831,-0.768,-0.755,-0.718,-0.707,-0.727,-0.771,-0.86,-0.921,-0.944,-0.977,-0.962,-0.979,-0.989,-0.958,-0.987,-0.999,-1.026,-1.058,-1.095,-1.104,-1.115,-1.095,-1.1,-1.093,-1.07,-1.123,-1.168,-1.223,-1.285,-1.278,-1.267,-1.302,-1.334,-1.412,-1.485,-1.506,-1.528,-1.593,-1.652,-1.673,-1.693,-1.674,-1.651,-1.622,-1.604,-1.563,-1.524,-1.53,-1.544,-1.584,-1.626,-1.596,-1.568,-1.55,-1.525,-1.493,-1.459,-1.464,-1.479,-1.442,-1.391,-1.377,-1.374,-1.317,-1.246,-1.248,-1.265,-1.327,-1.401,-1.33,-1.258,-1.285,-1.301,-1.309,-1.312,-1.286,-1.245,-1.221,-1.208,-1.2,-1.261,-1.399,-1.467,-1.53,-1.538,-1.55,-1.202,-1.292,-1.357,-1.266,-1.181,-1.192,-1.196,-1.114,-1.118,-1.11,-1.114,-1.129,-1.122,-1.135,-1.096,-1.046,-1.0,-0.957,-0.963,-0.983,-0.95,-0.848,-0.732,-0.833,-0.842,-0.829,-0.838,-0.872,-0.795,-0.755,-0.77,-0.806,-0.814,-0.841,-0.935,-1.041,-1.006,-0.95,-0.913,-0.89,-0.912,-0.965,-0.837,-0.697,-0.607,-0.543,-0.551,-0.58,-0.572,-0.572,-0.562,-0.552,-0.634,-0.709,-0.659,-0.615,-0.631,-0.703,-0.821,-0.802,-0.756,-0.74,-0.745,-0.78,-0.859,-0.934,-0.933,-0.948,-1.005,-1.064,-0.977,-0.892,-0.831,-0.785,-0.803,-0.8,-0.838,-0.943,-0.898,-0.819,-0.706,-0.707,-0.611,-0.548,-0.607,-0.675,-0.663,-0.651,-0.654,-0.676,-0.725,-0.717,-0.679,-0.712,-0.71,-0.711,-0.754,-0.795,-0.84,-0.88,-0.877,-0.877,-0.863,-0.843,-0.821,-0.787,-0.699,-0.693,-0.654,-0.706,-0.754,-0.749,-0.806,-0.854,-0.884,-0.994,-0.973,-0.948,-0.957,-0.968,-1.005,-1.053,-1.0,-0.951,-0.88,-0.793,-0.789,-0.776,-0.779,-0.765,-0.813,-0.867,-0.892,-0.909,-0.929,-0.943,-0.916,-0.888,-0.938,-0.979,-0.974,-0.982,-0.991,-0.993,-0.981,-0.975,-0.945,-0.902,-0.957,-1.01,-0.998,-1.02,-1.014,-0.981,-0.933,-0.867,-0.867,-0.876,-0.856,-0.842,-0.84,-0.852,-0.839,-0.82,-0.82,-0.82,-0.89,-0.953,-0.938,-0.89,-0.859,-0.834,-0.93,-1.025,-1.044,-1.056,-1.104,-1.162,-1.125,-1.074,-1.115,-1.155,-1.146,-1.144,-1.124,-1.192,-1.28,-1.315,-1.368,-1.374,-1.382,-1.408,-1.281,-1.286,-1.288,-1.37,-1.432,-1.432,-1.42,-1.465,-1.616,-1.571,-1.536,-1.542,-1.588,-1.66,-1.737,-1.643,-1.561,-1.452,-1.362,-1.301,-1.235,-1.134],"hi":[2.394,2.465,2.533,2.532,2.525,2.582,2.545,2.585,2.536,2.486,2.426,2.308,2.332,2.34,2.267,2.235,2.132,2.033,1.861,1.437,1.365,1.272,1.266,1.167,1.131,1.096,1.04,0.966,0.943,0.985,0.968,0.986,0.969,0.973,0.932,0.935,0.954,0.938,0.817,0.777,0.805,0.775,0.787,0.769,0.784,0.818,0.828,0.971,0.926,0.882,0.817,0.855,0.901,0.915,0.956,0.97,1.04,0.969,1.017,1.077,1.086,1.124,1.147,1.148,1.212,1.178,1.146,1.183,1.209,1.198,1.187,1.178,1.208,1.208,1.234,1.265,1.258,1.249,1.371,1.493,1.537,1.506,1.46,1.418,1.342,1.265,1.251,1.258,1.273,1.242,1.333,1.364,1.408,1.423,1.451,1.484,1.483,1.46,1.478,1.51,1.584,1.571,1.572,1.525,1.588,1.676,1.685,1.668,1.687,1.68,1.758,1.702,1.687,1.717,1.76,1.822,1.786,1.772,1.792,1.758,1.758,1.748,1.73,1.72,1.666,1.68,1.684,1.724,1.745,1.722,1.667,1.562,1.557,1.587,1.606,1.635,1.647,1.56,1.471,1.4,1.459,1.454,1.462,1.475,1.462,1.445,1.417,1.38,1.36,1.234,1.221,1.232,1.239,1.264,1.233,1.241,1.217,1.235,1.261,1.176,1.153,1.172,1.217,1.2,1.216,1.272,1.294,1.319,1.393,1.368,1.367,1.492,1.524,1.476,1.436,1.499,1.521,1.519,1.536,1.514,1.574,1.57,1.539,1.528,1.536,1.498,1.423,1.346,1.295,1.196,1.172,1.185,1.137,1.169,1.148,1.087,1.017,0.963,0.944,1.004,1.002,1.05,1.071,1.113,1.16,1.172,1.208,1.118,1.141,1.118,1.136,1.165,1.233,1.164,1.261,1.433,1.376,1.275,1.268,1.314,1.289,1.283,1.262,1.257,1.26,1.349,1.343,1.214,1.158,1.163,1.184,1.237,1.221,1.206,1.18,1.047,1.001,0.977,0.945,1.031,1.021,1.001,0.961,0.908,0.928,0.939,0.962,0.986,1.008,0.919,0.912,1.046,1.067,1.111,1.185,1.26,1.277,1.357,1.438,1.543,1.618,1.604,1.628,1.561,1.512,1.456,1.425,1.412,1.49,1.513,1.441,1.355,1.279,1.156,1.094,1.137,1.042,1.098,1.191,1.123,1.052,1.069,1.068,1.024,0.973,1.0,1.04,1.071,1.059,0.996,1.024,1.019,0.926,0.807,0.793,0.786,0.831,0.858,0.832,0.862,0.829,0.853,0.844,0.889,0.92,0.97,0.936,0.906,0.921,0.937,0.939,0.984,0.965,0.956,0.956,0.899,0.869,0.843,0.849,0.95,0.86,0.899,1.009,1.025,1.171,1.156,1.213,1.258,1.249,1.242,1.225,1.216,1.339,1.338,1.23,1.277,1.207,1.213,1.294,1.42,1.286,1.332,1.334,1.263,1.328,1.426,1.465,1.611,1.653,1.792,1.92,2.033,2.154,2.174,2.228,2.204,2.183,2.158,2.199,2.197,2.15,2.074,2.14,2.246,2.328],"years":{"2016":[-0.088,-0.087,-0.067,-0.038,-0.046,-0.128,-0.158,-0.119,-0.031,-0.182,-0.243,-0.193,-0.153,-0.359,-0.365,-0.378,-0.458,-0.446,-0.501,-0.513,-0.469,-0.5,-0.519,-0.47,-0.416,-0.409,-0.44,-0.436,-0.347,-0.409,-0.404,-0.358,-0.393,-0.372,-0.39,-0.388,-0.37,-0.337,-0.344,-0.336,-0.318,-0.3,-0.29,-0.283,-0.3,-0.314,-0.293,-0.298,-0.258,-0.23,-0.164,-0.139,-0.159,-0.15,-0.154,-0.159,-0.203,-0.236,-0.268,-0.214,-0.23,-0.199,-0.218,-0.217,-0.215,-0.229,-0.239,-0.195,-0.227,-0.248,-0.173,-0.166,-0.165,-0.097,-0.025,0.006,0.074,0.086,0.109,0.121,0.211,0.277,0.333,0.376,0.365,0.43,0.434,0.469,0.503,0.478,0.432,0.447,0.455,0.425,0.419,0.471,0.417,0.367,0.339,0.302,0.26,0.322,0.364,0.422,0.417,0.437,0.475,0.42,0.361,0.328,0.331,0.327,0.316,0.379,0.411,0.401,0.338,0.297,0.263,0.229,0.214,0.258,0.264,0.247,0.184,0.189,0.131,0.102,0.119,0.041,-0.009,-0.075,-0.051,-0.082,-0.092,-0.061,-0.028,-0.078,-0.009,-0.066,-0.034,-0.107,-0.164,-0.173,-0.183,-0.315,-0.291,-0.353,-0.436,-0.524,-0.49,-0.457,-0.467,-0.42,-0.418,-0.32,-0.24,-0.257,-0.221,-0.167,-0.219,-0.153,-0.086,-0.003,0.096,0.023,0.032,0.006,0.008,0.107,0.057,0.037,0.067,0.001,-0.038,-0.054,-0.076,-0.036,-0.028,0.017,0.027,0.02,-0.091,-0.13,-0.069,0.019,0.209,0.273,0.257,0.27,0.301,0.336,0.313,0.274,0.213,0.154,0.115,0.065,0.091,0.017,-0.09,-0.13,-0.09,-0.055,-0.021,-0.024,-0.021,0.009,-0.067,-0.047,-0.026,-0.102,-0.077,-0.116,-0.095,-0.081,-0.088,-0.086,-0.096,-0.001,0.083,0.098,0.096,0.169,0.184,0.13,0.176,0.196,0.205,0.205,0.359,0.354,0.385,0.37,0.276,0.234,0.328,0.392,0.364,0.413,0.384,0.249,0.243,0.101,-0.022,-0.041,-0.001,0.019,0.033,0.057,0.007,-0.124,-0.166,-0.318,-0.441,-0.576,-0.63,-0.607,-0.613,-0.513,-0.502,-0.566,-0.538,-0.464,-0.464,-0.52,-0.519,-0.484,-0.411,-0.475,-0.45,-0.457,-0.436,-0.418,-0.432,-0.356,-0.269,-0.327,-0.427,-0.518,-0.521,-0.464,-0.432,-0.52,-0.494,-0.522,-0.549,-0.545,-0.614,-0.751,-0.762,-0.749,-0.765,-0.747,-0.748,-0.762,-0.826,-0.87,-0.891,-0.865,-0.91,-0.848,-0.923,-0.899,-0.859,-0.865,-0.861,-0.948,-0.953,-1.038,-1.098,-1.167,-1.315,-1.464,-1.559,-1.709,-1.797,-1.872,-1.957,-1.995,-2.019,-2.054,-2.071,-2.127,-2.182,-2.096,-2.043,-1.979,-1.926,-1.951,-1.973,-2.033,-2.11,-2.077,-2.065,-2.039,-2.092,-2.172,-2.173,-2.152,-2.161,-2.238,-2.19,-2.235,-2.42,-2.524,-2.575,-2.628,-2.51,-2.48,-2.325,-2.237,-2.241,-2.195,-2.065,-2.014,-2.053,-2.07,-1.99,-1.942,-1.798,-1.72,-1.688,-1.572,-1.527],"2017":[-1.483,-1.421,-1.389,-1.302,-1.231,-1.202,-1.145,-1.057,-1.016,-1.049,-1.148,-1.235,-1.148,-1.15,-1.218,-1.256,-1.22,-1.228,-1.252,-1.234,-1.172,-1.171,-1.194,-1.198,-1.236,-1.237,-1.184,-1.213,-1.21,-1.144,-1.091,-1.036,-1.033,-1.01,-0.954,-0.932,-0.882,-0.8,-0.757,-0.766,-0.785,-0.758,-0.782,-0.743,-0.727,-0.634,-0.612,-0.62,-0.673,-0.662,-0.667,-0.645,-0.674,-0.719,-0.72,-0.765,-0.772,-0.848,-0.871,-0.947,-0.953,-1.022,-1.043,-1.073,-1.088,-1.148,-1.126,-1.124,-1.198,-1.216,-1.213,-1.259,-1.309,-1.331,-1.353,-1.361,-1.359,-1.307,-1.364,-1.402,-1.521,-1.564,-1.573,-1.609,-1.619,-1.607,-1.595,-1.631,-1.676,-1.663,-1.687,-1.683,-1.586,-1.483,-1.496,-1.505,-1.483,-1.473,-1.469,-1.43,-1.397,-1.458,-1.483,-1.458,-1.441,-1.465,-1.419,-1.423,-1.382,-1.367,-1.301,-1.316,-1.29,-1.286,-1.319,-1.241,-1.214,-1.266,-1.273,-1.304,-1.337,-1.29,-1.237,-1.239,-1.271,-1.246,-1.224,-1.208,-1.208,-1.16,-1.117,-1.128,-1.098,-1.037,-1.003,-1.006,-0.961,-0.957,-1.027,-1.046,-1.162,-1.182,-1.152,-1.124,-1.154,-1.172,-1.177,-1.169,-1.187,-1.204,-1.135,-1.13,-1.172,-1.073,-1.009,-0.962,-0.963,-0.915,-0.849,-0.804,-0.778,-0.827,-0.927,-0.932,-0.904,-0.799,-0.844,-0.853,-0.874,-0.993,-0.951,-0.931,-0.973,-0.919,-0.97,-0.983,-0.988,-1.009,-0.993,-0.925,-0.927,-0.948,-0.883,-0.812,-0.801,-0.76,-0.726,-0.712,-0.694,-0.781,-0.772,-0.767,-0.79,-0.804,-0.862,-0.917,-0.926,-0.85,-0.731,-0.601,-0.572,-0.521,-0.48,-0.53,-0.558,-0.576,-0.431,-0.41,-0.351,-0.314,-0.3,-0.389,-0.5,-0.579,-0.64,-0.652,-0.58,-0.462,-0.491,-0.536,-0.527,-0.513,-0.538,-0.606,-0.64,-0.585,-0.591,-0.559,-0.558,-0.604,-0.599,-0.527,-0.449,-0.307,-0.252,-0.254,-0.294,-0.356,-0.478,-0.482,-0.506,-0.475,-0.474,-0.524,-0.597,-0.634,-0.544,-0.44,-0.48,-0.477,-0.413,-0.426,-0.459,-0.475,-0.408,-0.45,-0.524,-0.539,-0.494,-0.568,-0.568,-0.658,-0.705,-0.7,-0.706,-0.697,-0.762,-0.812,-0.715,-0.747,-0.638,-0.625,-0.661,-0.639,-0.633,-0.593,-0.448,-0.388,-0.336,-0.354,-0.276,-0.204,-0.227,-0.207,-0.218,-0.246,-0.334,-0.399,-0.407,-0.393,-0.354,-0.369,-0.39,-0.349,-0.33,-0.249,-0.225,-0.179,-0.142,-0.19,-0.182,-0.23,-0.257,-0.177,-0.198,-0.248,-0.275,-0.23,-0.223,-0.314,-0.433,-0.496,-0.562,-0.621,-0.693,-0.78,-0.829,-0.91,-0.852,-0.951,-1.023,-1.103,-1.058,-1.016,-1.109,-1.146,-1.179,-1.149,-1.114,-1.059,-1.023,-0.978,-0.906,-0.909,-1.018,-0.969,-0.961,-0.93,-0.801,-0.783,-0.904,-0.938,-0.973,-1.032,-1.07,-1.061,-1.085,-1.066,-1.072,-1.023,-1.102,-1.063,-1.019,-0.876,-0.899,-0.967,-0.99,-0.936,-0.868,-0.838,-0.808,-0.76,-0.732,-0.675,-0.589],"2018":[-0.615,-0.564,-0.507,-0.53,-0.528,-0.461,-0.57,-0.67,-0.668,-0.809,-0.792,-0.798,-0.877,-0.888,-0.907,-0.831,-0.786,-0.845,-0.848,-0.855,-0.944,-0.862,-0.886,-0.939,-0.924,-0.928,-0.869,-0.88,-0.892,-0.874,-0.848,-0.849,-0.885,-0.904,-0.869,-0.845,-0.859,-0.86,-0.818,-0.83,-0.824,-0.717,-0.72,-0.752,-0.71,-0.659,-0.686,-0.708,-0.703,-0.681,-0.626,-0.661,-0.665,-0.661,-0.674,-0.671,-0.679,-0.636,-0.635,-0.676,-0.695,-0.668,-0.694,-0.687,-0.712,-0.635,-0.595,-0.646,-0.607,-0.612,-0.528,-0.443,-0.516,-0.563,-0.591,-0.532,-0.544,-0.49,-0.469,-0.435,-0.374,-0.222,-0.231,-0.239,-0.252,-0.277,-0.269,-0.297,-0.315,-0.371,-0.41,-0.42,-0.46,-0.56,-0.622,-0.618,-0.6,-0.63,-0.591,-0.595,-0.639,-0.702,-0.752,-0.741,-0.761,-0.739,-0.764,-0.883,-0.928,-0.954,-0.978,-1.047,-1.081,-1.092,-1.118,-1.159,-1.139,-1.168,-1.174,-1.156,-1.128,-1.132,-1.13,-1.13,-0.996,-0.908,-0.943,-0.952,-0.952,-0.89,-0.878,-0.869,-0.752,-0.795,-0.796,-0.838,-0.872,-0.803,-0.73,-0.697,-0.62,-0.6,-0.698,-0.767,-0.834,-0.801,-0.812,-0.688,-0.705,-0.712,-0.656,-0.601,-0.601,-0.624,-0.57,-0.62,-0.643,-0.681,-0.572,-0.555,-0.503,-0.497,-0.444,-0.418,-0.354,-0.336,-0.301,-0.373,-0.515,-0.519,-0.483,-0.427,-0.436,-0.372,-0.388,-0.378,-0.364,-0.378,-0.36,-0.297,-0.273,-0.243,-0.216,-0.24,-0.235,-0.244,-0.224,-0.248,-0.22,-0.129,-0.15,-0.166,-0.185,-0.172,-0.192,-0.231,-0.282,-0.22,-0.21,-0.264,-0.321,-0.382,-0.308,-0.315,-0.355,-0.363,-0.388,-0.337,-0.369,-0.352,-0.29,-0.205,-0.195,-0.124,-0.152,-0.273,-0.303,-0.302,-0.263,-0.189,-0.28,-0.404,-0.43,-0.49,-0.433,-0.421,-0.394,-0.435,-0.388,-0.311,-0.327,-0.324,-0.374,-0.354,-0.248,-0.218,-0.206,-0.18,-0.209,-0.287,-0.267,-0.315,-0.365,-0.457,-0.396,-0.342,-0.373,-0.424,-0.525,-0.591,-0.631,-0.665,-0.732,-0.744,-0.807,-0.851,-0.883,-0.808,-0.649,-0.586,-0.562,-0.439,-0.398,-0.405,-0.397,-0.406,-0.441,-0.49,-0.445,-0.432,-0.404,-0.292,-0.209,-0.216,-0.279,-0.328,-0.271,-0.291,-0.281,-0.274,-0.262,-0.252,-0.29,-0.256,-0.199,-0.274,-0.29,-0.292,-0.291,-0.228,-0.233,-0.28,-0.351,-0.462,-0.529,-0.529,-0.507,-0.545,-0.549,-0.503,-0.483,-0.531,-0.588,-0.622,-0.588,-0.628,-0.571,-0.592,-0.706,-0.844,-0.87,-0.842,-0.883,-0.821,-0.835,-0.846,-0.862,-0.898,-0.955,-0.932,-0.906,-0.878,-0.973,-0.903,-0.896,-0.857,-0.836,-0.758,-0.752,-0.71,-0.648,-0.674,-0.613,-0.646,-0.611,-0.521,-0.528,-0.512,-0.528,-0.581,-0.568,-0.528,-0.664,-0.82,-0.91,-0.989,-1.04,-1.033,-1.11,-1.163,-1.157,-1.38,-1.492,-1.466,-1.607,-1.786,-1.809,-1.947,-1.996,-1.974,-1.965,-1.925,-1.857,-1.76,-1.693],"2019":[-1.685,-1.672,-1.653,-1.575,-1.546,-1.465,-1.421,-1.377,-1.362,-1.34,-1.329,-1.249,-1.2,-1.19,-1.147,-1.076,-0.994,-0.998,-0.978,-0.947,-0.92,-0.867,-0.858,-0.832,-0.814,-0.788,-0.744,-0.713,-0.729,-0.693,-0.655,-0.608,-0.545,-0.511,-0.488,-0.471,-0.446,-0.396,-0.349,-0.353,-0.344,-0.305,-0.375,-0.373,-0.372,-0.346,-0.362,-0.345,-0.316,-0.332,-0.334,-0.375,-0.416,-0.431,-0.403,-0.436,-0.449,-0.515,-0.572,-0.553,-0.549,-0.586,-0.6,-0.623,-0.654,-0.705,-0.729,-0.696,-0.74,-0.813,-0.848,-0.84,-0.828,-0.935,-0.953,-0.956,-0.967,-0.914,-0.959,-0.953,-0.963,-0.879,-0.991,-1.032,-1.029,-1.052,-1.06,-1.101,-1.117,-1.073,-1.118,-1.048,-1.057,-1.084,-1.026,-0.948,-1.015,-1.056,-1.043,-1.043,-1.056,-1.058,-1.053,-1.069,-1.032,-0.96,-1.002,-1.052,-1.101,-1.125,-1.164,-1.287,-1.254,-1.253,-1.287,-1.311,-1.315,-1.354,-1.378,-1.382,-1.375,-1.421,-1.368,-1.28,-1.313,-1.4,-1.392,-1.384,-1.397,-1.358,-1.323,-1.353,-1.341,-1.359,-1.386,-1.338,-1.297,-1.31,-1.262,-1.264,-1.174,-1.174,-1.196,-1.194,-1.24,-1.234,-1.241,-1.35,-1.298,-1.29,-1.308,-1.35,-1.329,-1.367,-1.292,-1.191,-1.172,-1.164,-1.134,-1.157,-1.165,-1.17,-1.131,-1.117,-1.193,-1.217,-1.252,-1.268,-1.221,-1.116,-1.055,-0.996,-0.985,-0.952,-0.964,-0.856,-0.786,-0.802,-0.843,-0.823,-0.839,-0.889,-0.924,-0.927,-0.9,-0.812,-0.806,-0.84,-0.77,-0.766,-0.722,-0.665,-0.673,-0.733,-0.712,-0.627,-0.578,-0.428,-0.401,-0.52,-0.698,-0.709,-0.646,-0.591,-0.591,-0.478,-0.502,-0.556,-0.495,-0.433,-0.503,-0.504,-0.489,-0.438,-0.42,-0.495,-0.455,-0.314,-0.26,-0.235,-0.271,-0.182,-0.22,-0.197,-0.251,-0.239,-0.259,-0.23,-0.266,-0.221,-0.197,-0.184,-0.229,-0.234,-0.154,-0.124,-0.118,-0.126,-0.137,-0.16,-0.179,-0.175,-0.131,-0.089,-0.034,0.043,0.043,0.009,-0.109,-0.133,-0.234,-0.238,-0.244,-0.19,-0.242,-0.213,-0.251,-0.115,-0.096,-0.117,-0.259,-0.365,-0.341,-0.327,-0.23,-0.157,-0.145,-0.122,-0.074,-0.11,-0.122,-0.07,-0.047,-0.096,-0.14,-0.153,-0.057,-0.027,-0.043,-0.01,-0.06,-0.116,-0.082,-0.076,0.021,0.03,-0.002,-0.019,-0.052,-0.086,-0.133,-0.104,-0.176,-0.2,-0.231,-0.197,-0.26,-0.33,-0.309,-0.384,-0.385,-0.387,-0.432,-0.45,-0.462,-0.527,-0.62,-0.668,-0.788,-0.816,-0.823,-0.816,-0.81,-0.891,-0.981,-1.019,-1.117,-1.096,-1.089,-1.097,-0.997,-0.996,-1.036,-1.042,-0.991,-0.985,-0.972,-0.932,-0.951,-0.944,-0.951,-0.831,-0.832,-0.855,-0.822,-0.794,-0.793,-0.794,-0.805,-0.889,-0.921,-0.948,-0.947,-1.142,-1.144,-1.207,-1.259,-1.281,-1.261,-1.194,-1.11,-1.046,-1.006,-1.025,-1.022,-1.092,-1.103,-1.119,-1.135,-1.058,-0.943,-0.88,-0.826,-0.735,-0.781],"2020":[-0.714,-0.679,-0.654,-0.575,-0.522,-0.408,-0.388,-0.406,-0.445,-0.482,-0.461,-0.442,-0.434,-0.445,-0.484,-0.426,-0.353,-0.365,-0.367,-0.411,-0.326,-0.291,-0.234,-0.249,-0.243,-0.25,-0.255,-0.225,-0.253,-0.234,-0.169,-0.159,-0.154,-0.197,-0.138,-0.136,-0.142,-0.136,-0.122,-0.118,-0.093,-0.09,-0.069,-0.097,-0.117,-0.111,-0.124,-0.156,-0.189,-0.17,-0.107,-0.121,-0.138,-0.136,-0.135,-0.15,-0.174,-0.225,-0.246,-0.28,-0.328,-0.35,-0.326,-0.253,-0.155,-0.128,-0.079,-0.058,-0.029,0.015,0.053,0.064,0.096,0.118,0.081,0.053,0.065,0.062,0.116,0.108,0.049,0.018,0.052,0.006,0.045,0.016,-0.003,0.048,0.018,0.065,0.051,0.025,0.022,-0.056,-0.053,-0.088,-0.093,-0.111,-0.093,-0.13,-0.129,-0.145,-0.126,-0.254,-0.267,-0.307,-0.293,-0.366,-0.4,-0.31,-0.349,-0.384,-0.334,-0.281,-0.217,-0.17,-0.152,-0.138,-0.242,-0.215,-0.182,-0.222,-0.246,-0.304,-0.367,-0.35,-0.333,-0.342,-0.318,-0.306,-0.35,-0.375,-0.349,-0.439,-0.472,-0.499,-0.444,-0.367,-0.334,-0.32,-0.333,-0.235,-0.223,-0.258,-0.205,-0.257,-0.195,-0.064,-0.096,-0.133,-0.124,-0.105,-0.137,-0.099,-0.111,-0.089,-0.079,-0.063,-0.137,-0.132,-0.036,-0.005,-0.007,0.015,0.08,0.11,0.062,-0.031,-0.085,-0.14,-0.109,-0.075,-0.026,-0.023,-0.086,-0.151,-0.15,-0.128,-0.13,-0.149,-0.191,-0.217,-0.223,-0.18,-0.109,-0.063,-0.078,-0.127,-0.098,-0.088,-0.077,-0.18,-0.265,-0.318,-0.284,-0.293,-0.36,-0.322,-0.287,-0.315,-0.297,-0.384,-0.335,-0.304,-0.325,-0.267,-0.282,-0.24,-0.229,-0.326,-0.331,-0.198,-0.236,-0.251,-0.256,-0.325,-0.299,-0.296,-0.286,-0.166,-0.128,-0.123,-0.045,0.011,0.007,0.06,-0.029,-0.047,0.004,0.078,0.145,0.131,0.149,0.145,0.201,0.227,0.238,0.271,0.341,0.358,0.499,0.375,0.356,0.22,0.167,0.278,0.191,0.223,0.251,0.295,0.274,0.214,0.295,0.34,0.393,0.383,0.497,0.473,0.426,0.371,0.44,0.4,0.297,0.257,0.344,0.359,0.445,0.496,0.472,0.476,0.464,0.422,0.365,0.382,0.431,0.468,0.421,0.447,0.448,0.426,0.39,0.37,0.343,0.327,0.284,0.259,0.265,0.27,0.299,0.278,0.315,0.35,0.362,0.388,0.47,0.483,0.458,0.456,0.465,0.454,0.485,0.541,0.504,0.472,0.415,0.375,0.352,0.249,0.227,0.283,0.294,0.293,0.207,0.222,0.298,0.336,0.298,0.34,0.406,0.356,0.392,0.507,0.473,0.467,0.445,0.397,0.408,0.343,0.373,0.29,0.254,0.245,0.299,0.304,0.334,0.433,0.488,0.43,0.476,0.539,0.472,0.399,0.452,0.425,0.381,0.364,0.381,0.383,0.371,0.329,0.295,0.224,0.22,0.203,0.099,0.109,-0.017,-0.021,-0.093,-0.28,-0.513,-0.55,-0.44,-0.375,-0.455],"2021":[-0.4,-0.328,-0.263,-0.247,-0.269,-0.274,-0.298,-0.256,-0.177,-0.104,-0.074,-0.164,-0.116,-0.099,-0.109,-0.078,-0.127,-0.191,-0.235,-0.14,-0.201,-0.273,-0.201,-0.264,-0.27,-0.26,-0.309,-0.24,-0.218,-0.208,-0.247,-0.183,-0.233,-0.277,-0.263,-0.256,-0.235,-0.233,-0.11,-0.143,-0.193,-0.212,-0.192,-0.187,-0.242,-0.226,-0.228,-0.165,-0.186,-0.142,-0.173,-0.19,-0.205,-0.174,-0.171,-0.138,-0.056,0.022,0.065,0.188,0.258,0.367,0.468,0.484,0.544,0.535,0.575,0.568,0.518,0.503,0.487,0.486,0.504,0.455,0.485,0.447,0.407,0.394,0.385,0.447,0.486,0.507,0.506,0.519,0.459,0.415,0.445,0.408,0.379,0.435,0.444,0.447,0.425,0.397,0.35,0.327,0.286,0.268,0.248,0.249,0.235,0.228,0.28,0.289,0.287,0.234,0.285,0.285,0.326,0.245,0.265,0.222,0.22,0.2,0.186,0.19,0.241,0.274,0.277,0.286,0.308,0.249,0.276,0.278,0.31,0.295,0.37,0.376,0.365,0.4,0.397,0.335,0.316,0.277,0.313,0.287,0.24,0.236,0.178,0.1,0.112,0.103,0.07,0.06,0.107,0.247,0.241,0.194,0.139,0.099,0.099,0.064,0.029,0.036,0.029,0.041,0.022,0.044,0.062,0.113,0.153,0.184,0.206,0.26,0.345,0.332,0.316,0.36,0.225,0.17,0.147,0.205,0.174,0.173,0.165,0.271,0.312,0.418,0.392,0.309,0.253,0.24,0.308,0.361,0.327,0.377,0.444,0.454,0.494,0.417,0.419,0.31,0.243,0.299,0.369,0.46,0.553,0.585,0.639,0.744,0.535,0.533,0.615,0.66,0.657,0.638,0.628,0.663,0.616,0.604,0.572,0.48,0.425,0.404,0.381,0.39,0.391,0.449,0.44,0.382,0.376,0.383,0.307,0.338,0.399,0.415,0.337,0.268,0.386,0.487,0.552,0.567,0.542,0.507,0.511,0.557,0.61,0.635,0.627,0.615,0.659,0.66,0.618,0.539,0.353,0.299,0.32,0.185,0.224,0.269,0.345,0.282,0.239,0.227,0.186,0.17,0.001,-0.054,-0.073,-0.134,-0.137,-0.193,-0.144,-0.146,-0.11,-0.131,-0.155,-0.14,-0.273,-0.322,-0.308,-0.306,-0.359,-0.368,-0.315,-0.299,-0.356,-0.377,-0.526,-0.492,-0.475,-0.44,-0.427,-0.471,-0.386,-0.372,-0.367,-0.298,-0.219,-0.264,-0.282,-0.359,-0.343,-0.329,-0.31,-0.335,-0.353,-0.448,-0.535,-0.547,-0.558,-0.543,-0.616,-0.611,-0.66,-0.668,-0.695,-0.642,-0.677,-0.688,-0.774,-0.778,-0.752,-0.746,-0.691,-0.676,-0.674,-0.76,-0.816,-0.875,-0.959,-0.987,-0.976,-0.996,-1.013,-1.036,-1.075,-1.006,-1.014,-1.015,-0.976,-0.983,-0.967,-0.956,-0.924,-0.873,-1.003,-1.084,-0.958,-1.025,-1.088,-1.034,-0.934,-1.025,-0.978,-1.014,-1.007,-1.036,-1.052,-0.972,-0.927,-1.093,-1.126,-1.213,-1.282,-1.492,-1.566,-1.643,-1.593,-1.493,-1.323,-1.354,-1.283,-1.389,-1.377],"2022":[-1.348,-1.396,-1.353,-1.359,-1.397,-1.367,-1.269,-1.178,-1.243,-1.197,-1.164,-1.126,-1.04,-0.944,-0.948,-0.974,-0.94,-0.955,-1.01,-0.931,-0.945,-0.877,-0.881,-0.905,-0.891,-0.888,-0.899,-0.87,-0.849,-0.798,-0.801,-0.746,-0.746,-0.785,-0.792,-0.777,-0.809,-0.791,-0.87,-0.862,-0.822,-0.839,-0.811,-0.816,-0.79,-0.854,-0.874,-0.834,-0.882,-0.853,-0.904,-0.907,-0.913,-0.892,-0.913,-0.95,-0.94,-0.98,-0.995,-0.987,-1.035,-1.042,-1.021,-1.003,-1.037,-1.045,-1.058,-1.054,-1.071,-1.139,-1.157,-1.213,-1.21,-1.229,-1.234,-1.263,-1.286,-1.251,-1.258,-1.272,-1.371,-1.418,-1.359,-1.321,-1.274,-1.241,-1.166,-1.077,-1.137,-1.069,-1.021,-0.939,-0.999,-1.051,-1.066,-1.063,-1.061,-1.096,-1.085,-1.035,-1.022,-1.005,-0.995,-0.962,-0.918,-0.886,-0.855,-0.849,-0.772,-0.842,-0.856,-0.803,-0.792,-0.728,-0.757,-0.718,-0.701,-0.748,-0.723,-0.684,-0.688,-0.747,-0.744,-0.729,-0.706,-0.671,-0.661,-0.616,-0.555,-0.636,-0.713,-0.665,-0.578,-0.623,-0.604,-0.591,-0.615,-0.662,-0.649,-0.648,-0.703,-0.713,-0.824,-0.898,-0.866,-0.909,-0.87,-0.925,-1.01,-1.108,-1.158,-1.209,-1.163,-1.064,-1.018,-1.004,-1.013,-1.093,-1.067,-1.115,-1.11,-1.067,-1.105,-1.117,-1.077,-1.08,-1.095,-1.065,-1.103,-1.151,-1.19,-1.273,-1.315,-1.308,-1.34,-1.282,-1.187,-1.082,-1.075,-1.074,-1.055,-1.052,-0.982,-0.976,-1.018,-0.995,-1.043,-1.043,-0.975,-0.949,-0.907,-0.886,-0.946,-1.021,-1.018,-1.029,-1.028,-0.87,-0.839,-0.789,-0.824,-0.876,-0.877,-0.921,-1.048,-1.082,-1.13,-1.115,-1.069,-1.006,-1.003,-0.879,-0.797,-0.726,-0.714,-0.644,-0.544,-0.545,-0.632,-0.701,-0.735,-0.732,-0.763,-0.748,-0.795,-0.797,-0.752,-0.779,-0.677,-0.643,-0.698,-0.707,-0.689,-0.711,-0.61,-0.634,-0.573,-0.504,-0.501,-0.559,-0.586,-0.639,-0.708,-0.66,-0.641,-0.534,-0.525,-0.552,-0.453,-0.455,-0.443,-0.391,-0.398,-0.377,-0.279,-0.248,-0.272,-0.259,-0.336,-0.379,-0.376,-0.329,-0.396,-0.357,-0.424,-0.438,-0.422,-0.42,-0.409,-0.425,-0.427,-0.528,-0.606,-0.615,-0.55,-0.487,-0.47,-0.504,-0.544,-0.517,-0.447,-0.389,-0.418,-0.374,-0.528,-0.548,-0.504,-0.57,-0.621,-0.685,-0.728,-0.706,-0.73,-0.718,-0.678,-0.699,-0.733,-0.756,-0.746,-0.776,-0.809,-0.829,-0.801,-0.823,-0.951,-0.937,-0.959,-0.891,-0.85,-0.859,-0.823,-0.764,-0.831,-0.787,-0.761,-0.729,-0.708,-0.654,-0.615,-0.555,-0.613,-0.546,-0.594,-0.641,-0.588,-0.644,-0.681,-0.713,-0.724,-0.711,-0.674,-0.675,-0.72,-0.798,-0.765,-0.797,-0.818,-0.87,-0.907,-0.9,-0.917,-0.875,-0.934,-1.092,-1.241,-1.392,-1.493,-1.625,-1.649,-1.648,-1.587,-1.612,-1.681,-1.885,-1.87,-1.885,-1.909,-2.134,-2.209,-2.322,-2.277,-2.249,-2.417,-2.412,-2.373],"2023":[-2.307,-2.232,-2.14,-2.164,-2.16,-2.135,-2.05,-2.018,-1.977,-1.912,-1.859,-1.829,-1.705,-1.65,-1.571,-1.599,-1.57,-1.534,-1.495,-1.468,-1.421,-1.353,-1.349,-1.429,-1.353,-1.367,-1.45,-1.431,-1.358,-1.352,-1.307,-1.282,-1.27,-1.237,-1.25,-1.219,-1.165,-1.135,-1.128,-1.08,-1.114,-1.088,-1.075,-1.042,-1.036,-1.022,-0.935,-1.061,-1.037,-1.032,-1.024,-1.033,-1.002,-1.004,-1.034,-1.041,-1.037,-1.05,-1.102,-1.077,-1.143,-1.194,-1.244,-1.236,-1.18,-1.181,-1.12,-1.064,-1.136,-1.186,-1.228,-1.23,-1.263,-1.21,-1.278,-1.338,-1.323,-1.35,-1.354,-1.353,-1.299,-1.223,-1.142,-1.067,-1.038,-1.113,-1.123,-1.104,-1.09,-1.053,-1.006,-0.978,-1.021,-1.063,-1.109,-1.069,-1.077,-1.09,-1.204,-1.226,-1.191,-1.196,-1.203,-1.248,-1.279,-1.358,-1.395,-1.418,-1.452,-1.522,-1.529,-1.482,-1.485,-1.507,-1.466,-1.536,-1.582,-1.534,-1.542,-1.575,-1.59,-1.581,-1.585,-1.595,-1.602,-1.619,-1.612,-1.597,-1.606,-1.584,-1.598,-1.556,-1.549,-1.632,-1.653,-1.685,-1.758,-1.849,-1.816,-1.791,-1.77,-1.757,-1.743,-1.742,-1.779,-1.903,-1.946,-1.923,-1.915,-1.919,-1.923,-1.953,-1.931,-1.876,-1.883,-1.942,-2.013,-2.004,-1.946,-2.083,-2.14,-2.164,-2.181,-2.253,-2.243,-2.303,-2.305,-2.273,-2.275,-2.339,-2.38,-2.327,-2.353,-2.401,-2.431,-2.455,-2.433,-2.472,-2.546,-2.57,-2.517,-2.4,-2.489,-2.61,-2.683,-2.708,-2.766,-2.682,-2.57,-2.456,-2.51,-2.519,-2.524,-2.488,-2.516,-2.463,-2.301,-2.21,-2.198,-2.278,-2.234,-2.205,-2.286,-2.309,-2.331,-2.27,-2.263,-2.255,-2.238,-2.145,-2.159,-2.151,-2.164,-2.225,-2.255,-2.24,-2.279,-2.294,-2.33,-2.335,-2.393,-2.433,-2.524,-2.497,-2.499,-2.47,-2.393,-2.156,-2.119,-2.14,-2.149,-2.116,-2.071,-2.004,-1.964,-1.898,-1.959,-1.801,-1.812,-1.813,-1.789,-1.741,-1.722,-1.644,-1.55,-1.461,-1.39,-1.345,-1.296,-1.298,-1.361,-1.402,-1.467,-1.485,-1.488,-1.46,-1.487,-1.546,-1.608,-1.691,-1.674,-1.65,-1.732,-1.747,-1.772,-1.802,-1.881,-1.914,-1.867,-1.791,-1.751,-1.688,-1.657,-1.69,-1.658,-1.65,-1.664,-1.696,-1.765,-1.751,-1.778,-1.752,-1.808,-1.924,-1.966,-1.994,-2.041,-1.999,-1.984,-1.979,-1.913,-1.841,-1.941,-1.996,-1.922,-1.854,-1.798,-1.795,-1.746,-1.67,-1.688,-1.695,-1.684,-1.716,-1.797,-1.766,-1.742,-1.733,-1.704,-1.565,-1.463,-1.363,-1.399,-1.367,-1.264,-1.227,-1.35,-1.4,-1.389,-1.461,-1.502,-1.523,-1.503,-1.508,-1.534,-1.43,-1.451,-1.478,-1.548,-1.515,-1.511,-1.523,-1.671,-1.738,-1.931,-2.061,-2.05,-2.173,-2.199,-2.26,-2.215,-2.252,-2.211,-2.233,-2.202,-2.165,-2.132,-1.96,-1.899,-1.84,-1.671,-1.558,-1.517,-1.443,-1.307,-1.155,-1.149,-1.036,-1.069,-0.93,-0.792,-0.903,-0.873,-0.914,-0.939],"2024":[-0.889,-0.848,-0.706,-0.68,-0.811,-0.844,-0.846,-0.815,-0.712,-0.858,-0.88,-0.837,-0.831,-0.979,-0.98,-0.974,-1.059,-1.057,-1.061,-1.032,-1.047,-1.045,-1.042,-0.99,-0.998,-0.995,-1.065,-1.055,-1.082,-1.126,-1.147,-1.153,-1.088,-1.08,-0.987,-0.992,-0.991,-0.98,-0.949,-0.958,-0.929,-0.921,-0.905,-0.893,-0.876,-0.889,-0.882,-0.894,-0.883,-0.841,-0.846,-0.842,-0.849,-0.821,-0.753,-0.71,-0.669,-0.644,-0.649,-0.556,-0.609,-0.626,-0.58,-0.489,-0.475,-0.48,-0.478,-0.479,-0.502,-0.567,-0.618,-0.683,-0.74,-0.81,-0.881,-0.851,-0.952,-1.015,-1.054,-1.075,-1.09,-1.122,-1.084,-1.104,-1.056,-1.06,-1.069,-1.036,-1.011,-0.933,-0.883,-0.822,-0.736,-0.694,-0.695,-0.706,-0.69,-0.619,-0.618,-0.607,-0.605,-0.582,-0.625,-0.566,-0.516,-0.571,-0.597,-0.606,-0.529,-0.526,-0.482,-0.563,-0.538,-0.55,-0.548,-0.489,-0.499,-0.457,-0.496,-0.485,-0.593,-0.666,-0.66,-0.692,-0.719,-0.656,-0.566,-0.585,-0.606,-0.608,-0.717,-0.76,-0.806,-0.764,-0.794,-0.831,-0.821,-0.755,-0.865,-0.925,-0.819,-0.819,-0.814,-0.873,-0.924,-0.867,-0.944,-0.993,-1.055,-1.154,-1.148,-1.097,-1.185,-1.305,-1.341,-1.374,-1.449,-1.432,-1.451,-1.476,-1.518,-1.523,-1.515,-1.404,-1.384,-1.45,-1.503,-1.517,-1.508,-1.463,-1.43,-1.488,-1.48,-1.567,-1.71,-1.776,-1.755,-1.748,-1.698,-1.713,-1.728,-1.678,-1.641,-1.574,-1.579,-1.553,-1.513,-1.5,-1.478,-1.432,-1.428,-1.487,-1.566,-1.671,-1.762,-1.83,-1.85,-1.776,-1.774,-1.755,-1.82,-1.9,-1.963,-2.046,-2.066,-2.026,-1.961,-2.018,-1.994,-2.015,-2.018,-1.859,-1.71,-1.611,-1.495,-1.385,-1.25,-1.288,-1.457,-1.451,-1.435,-1.32,-1.205,-1.115,-1.11,-1.145,-1.186,-1.243,-1.228,-1.138,-1.237,-1.211,-1.287,-1.347,-1.317,-1.383,-1.357,-1.272,-1.233,-1.304,-1.274,-1.269,-1.3,-1.256,-1.291,-1.279,-1.38,-1.405,-1.363,-1.316,-1.316,-1.302,-1.274,-1.28,-1.255,-1.282,-1.256,-1.25,-1.295,-1.338,-1.354,-1.38,-1.376,-1.368,-1.395,-1.426,-1.458,-1.431,-1.37,-1.371,-1.386,-1.302,-1.249,-1.289,-1.362,-1.398,-1.451,-1.556,-1.555,-1.537,-1.549,-1.491,-1.455,-1.492,-1.403,-1.349,-1.407,-1.427,-1.467,-1.455,-1.516,-1.491,-1.431,-1.358,-1.269,-1.278,-1.339,-1.416,-1.477,-1.493,-1.495,-1.538,-1.542,-1.544,-1.531,-1.522,-1.56,-1.609,-1.612,-1.603,-1.659,-1.645,-1.669,-1.66,-1.638,-1.621,-1.587,-1.669,-1.694,-1.7,-1.648,-1.68,-1.732,-1.64,-1.572,-1.592,-1.485,-1.433,-1.481,-1.536,-1.514,-1.482,-1.348,-1.296,-1.22,-1.227,-1.186,-1.188,-1.193,-1.104,-1.127,-1.182,-1.166,-1.155,-1.188,-1.11,-1.079,-1.035,-1.018,-0.934,-0.858,-0.829,-0.721,-0.725,-0.722,-0.618,-0.609,-0.479,-0.456,-0.407,-0.328,-0.278,-0.16,-0.039,-0.025],"2025":[-0.098,-0.039,0.03,-0.046,-0.113,-0.065,-0.05,-0.086,-0.108,-0.11,-0.276,-0.251,-0.176,-0.263,-0.431,-0.458,-0.468,-0.459,-0.493,-0.418,-0.356,-0.417,-0.354,-0.366,-0.398,-0.431,-0.44,-0.463,-0.469,-0.586,-0.61,-0.613,-0.677,-0.706,-0.731,-0.798,-0.849,-0.883,-0.966,-0.945,-0.933,-0.935,-0.922,-0.911,-0.865,-0.882,-0.828,-0.788,-0.811,-0.775,-0.863,-0.877,-0.89,-0.813,-0.792,-0.898,-0.927,-0.971,-0.97,-1.068,-1.031,-1.093,-1.054,-1.128,-1.089,-1.074,-1.115,-1.131,-1.105,-1.076,-1.043,-0.999,-0.928,-0.921,-0.89,-0.884,-0.886,-0.951,-1.01,-0.977,-1.031,-1.065,-1.116,-1.103,-1.043,-1.065,-1.073,-0.973,-0.976,-0.963,-0.919,-0.869,-0.808,-0.794,-0.692,-0.619,-0.647,-0.737,-0.724,-0.729,-0.771,-0.782,-0.779,-0.738,-0.672,-0.615,-0.606,-0.591,-0.531,-0.53,-0.528,-0.535,-0.569,-0.549,-0.549,-0.63,-0.667,-0.702,-0.69,-0.706,-0.725,-0.708,-0.679,-0.736,-0.762,-0.835,-0.831,-0.778,-0.755,-0.726,-0.757,-0.763,-0.74,-0.692,-0.748,-0.828,-0.914,-0.909,-0.982,-0.965,-1.063,-1.055,-1.038,-1.061,-1.043,-1.068,-1.08,-1.016,-1.071,-1.091,-1.16,-1.275,-1.349,-1.365,-1.348,-1.292,-1.263,-1.271,-1.318,-1.383,-1.436,-1.402,-1.416,-1.394,-1.423,-1.288,-1.218,-1.181,-1.172,-1.091,-1.059,-1.051,-1.027,-1.008,-1.018,-1.097,-1.178,-1.172,-1.175,-1.189,-1.164,-1.194,-1.163,-1.137,-1.099,-1.024,-1.029,-1.1,-1.166,-1.158,-1.167,-1.239,-1.291,-1.333,-1.396,-1.423,-1.483,-1.458,-1.456,-1.441,-1.511,-1.494,-1.475,-1.371,-1.291,-1.294,-1.317,-1.27,-1.286,-1.34,-1.411,-1.337,-1.25,-1.228,-1.185,-1.25,-1.317,-1.289,-1.289,-1.331,-1.407,-1.406,-1.397,-1.423,-1.333,-1.215,-1.25,-1.308,-1.331,-1.228,-1.222,-1.269,-1.272,-1.206,-1.099,-1.107,-1.152,-1.145,-1.106,-0.987,-0.957,-0.972,-0.905,-0.891,-0.776,-0.783,-0.778,-0.849,-0.853,-0.816,-0.801,-0.801,-0.885,-0.877,-0.762,-0.733,-0.706,-0.679,-0.73,-0.781,-0.833,-0.916,-0.902,-0.877,-0.889,-1.013,-0.929,-0.918,-0.899,-0.881,-0.906,-0.99,-1.08,-1.018,-1.013,-1.108,-1.122,-1.064,-1.069,-1.089,-1.114,-1.078,-1.015,-1.027,-1.081,-1.15,-1.154,-1.123,-1.171,-1.231,-1.215,-1.161,-1.124,-1.104,-1.111,-1.114,-1.134,-1.134,-1.217,-1.232,-1.238,-1.24,-1.203,-1.224,-1.258,-1.23,-1.269,-1.277,-1.277,-1.288,-1.335,-1.321,-1.273,-1.241,-1.225,-1.265,-1.231,-1.284,-1.308,-1.296,-1.276,-1.333,-1.379,-1.374,-1.407,-1.418,-1.384,-1.353,-1.407,-1.41,-1.359,-1.362,-1.331,-1.323,-1.355,-1.334,-1.324,-1.383,-1.359,-1.308,-1.296,-1.302,-1.232,-1.157,-1.132,-1.165,-1.198,-1.253,-1.245,-1.236,-1.17,-1.205,-1.191,-1.171,-1.193,-1.256,-1.279,-1.205,-1.134,-1.078,-0.988,-0.938,-0.965,-1.003,-0.93],"2026":[-0.906,-0.897,-0.841,-0.769,-0.753,-0.727,-0.746,-0.735,-0.754,-0.685,-0.64,-0.707,-0.619,-0.565,-0.515,-0.484,-0.434,-0.375,-0.377,-0.376,-0.366,-0.313,-0.296,-0.29,-0.308,-0.275,-0.24,-0.16,-0.171,-0.095,-0.054,-0.106,-0.13,-0.077,-0.06,-0.052,-0.07,-0.103,-0.112,-0.04,-0.122,-0.104,-0.106,-0.117,-0.126,-0.03,-0.074,-0.066,-0.127,-0.149,-0.19,-0.216,-0.258,-0.295,-0.326,-0.336,-0.368,-0.302,-0.318,-0.353,-0.344,-0.355,-0.343,-0.304,-0.283,-0.333,-0.333,-0.374,-0.391,-0.37,-0.388,-0.436,-0.472,-0.542,-0.489,-0.47,-0.489,-0.507,-0.521,-0.514,-0.495,-0.466,-0.477,-0.511,-0.618,-0.66,-0.634,-0.646,-0.664,-0.549,-0.418,-0.571,-0.615,-0.675,-0.664,-0.576,-0.55,-0.579,-0.626,-0.626,-0.637,-0.659,-0.62,-0.642,-0.598,-0.637,-0.69,-0.719,-0.675,-0.704,-0.712,-0.683,-0.768,-0.809,-0.844,-0.813,-0.738,-0.76,-0.744,-0.775,-0.747,-0.726,-0.723,-0.717,-0.774,-0.747,-0.758,-0.756,-0.71,-0.705,-0.674,-0.699,-0.69,-0.729,-0.79,-0.861,-0.865,-0.854,-0.9,-0.936,-0.954,-0.915,-0.892,-0.925,-0.902,-0.924,-0.915,-0.865,-0.908,-0.898,-0.901,-0.959,-1.004,-1.037,-1.082,-1.1,-1.178,-1.228,-1.184,-1.11,-1.118,-1.131,-1.158,-1.2,-1.16,-1.116,-1.119,-1.18,-1.21,-1.1,-0.89,-0.832,-0.833,-0.856,-0.799,-0.785,-0.802,-0.784,-0.833,-0.875,-0.816,-0.795,-0.811,-0.868,-0.866,-0.941,-0.886,-0.903,-0.895,-0.94,-0.974,-0.975,-0.974,-0.929,-0.832,-0.908,-0.928,-0.929,-0.962,-1.01,-0.97,-0.941,-0.946,-0.943,-1.042,-1.046,-1.048,-1.07,-1.01,-1.014,-1.015,-0.986,-0.817,-0.887,-0.872,-0.835,-1.002,-0.981,-1.031,-1.133,-1.395,-1.543,-1.602,-1.632,-1.619,-1.59,-1.584,-1.512,-1.517,-1.455,-1.437,-1.397,-1.486,-1.551,-1.394,-1.208,-1.178,-1.141,-1.202,-1.12,-1.058,-0.965,-0.917,-0.86,-0.93,-0.956,-0.975,-0.956,-0.944,-0.964,-0.969,-0.882,-0.909,-0.87,-0.929,-0.965,-0.924,-1.053,-1.146,-1.207,-1.257,-1.222,-1.207,-1.255,-1.346,-1.294,-1.398,-1.415,-1.505,-1.507,-1.664,-1.701,-1.743,-1.663,-1.858,-1.759,-1.673,-1.681,-1.728,-1.71,-1.805,-1.786,-1.8,-1.775,-1.828,-1.897,-1.889,-1.882,-1.962,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]},"below":{"2016":{"n":58,"tot":366},"2017":{"n":128,"tot":365},"2018":{"n":68,"tot":365},"2019":{"n":92,"tot":365},"2020":{"n":0,"tot":366},"2021":{"n":7,"tot":365},"2022":{"n":162,"tot":365},"2023":{"n":317,"tot":365},"2024":{"n":233,"tot":366},"2025":{"n":220,"tot":365},"2026":{"n":119,"tot":289}},"below_adj":{"2025":{"n":208,"tot":365},"2026":{"n":104,"tot":289}},"ytd_adj":{"2025":-0.897,"2026":-0.798},"ytd_pre_lo":-0.504,"ytd_pre_hi":1.19,"ytd_pre_mean":0.079},"cross":{"N":{"thr":10.889,"stats":{"melt":{"b":-6.84,"ci":0.92,"n":47,"first":1979,"mean":177.0,"b15":-7.27,"ci15":1.22,"pre":180.4,"post":164.8,"shift":-15.6},"freeze":{"b":6.78,"ci":1.05,"n":46,"first":1979,"mean":327.7,"b15":6.93,"ci15":1.61,"pre":324.3,"post":339.7,"shift":15.4},"low":{"b":13.44,"ci":2.03,"n":44,"first10":127.5,"last10":174.3,"pre":145.1,"post":174.3}},"rows":[{"y":1979,"melt":189,"freeze":320,"low":131},{"y":1980,"melt":189,"freeze":316,"low":127},{"y":1981,"melt":191,"freeze":318,"low":125},{"y":1982,"melt":192,"freeze":308,"low":116},{"y":1983,"melt":196,"freeze":312,"low":116},{"y":1984,"melt":188,"freeze":null,"low":null},{"y":1985,"melt":185,"freeze":318,"low":133},{"y":1986,"melt":189,"freeze":312,"low":123},{"y":1987,"melt":192,"freeze":315,"low":null},{"y":1988,"melt":185,"freeze":316,"low":null},{"y":1989,"melt":189,"freeze":320,"low":131},{"y":1990,"melt":181,"freeze":317,"low":136},{"y":1991,"melt":184,"freeze":321,"low":137},{"y":1992,"melt":192,"freeze":317,"low":125},{"y":1993,"melt":183,"freeze":312,"low":130},{"y":1994,"melt":186,"freeze":316,"low":130},{"y":1995,"melt":178,"freeze":323,"low":144},{"y":1996,"melt":190,"freeze":330,"low":140},{"y":1997,"melt":180,"freeze":325,"low":145},{"y":1998,"melt":178,"freeze":328,"low":150},{"y":1999,"melt":175,"freeze":319,"low":143},{"y":2000,"melt":182,"freeze":330,"low":146},{"y":2001,"melt":174,"freeze":320,"low":147},{"y":2002,"melt":180,"freeze":328,"low":148},{"y":2003,"melt":178,"freeze":331,"low":153},{"y":2004,"melt":179,"freeze":330,"low":151},{"y":2005,"melt":173,"freeze":330,"low":157},{"y":2006,"melt":169,"freeze":339,"low":171},{"y":2007,"melt":172,"freeze":335,"low":164},{"y":2008,"melt":173,"freeze":330,"low":155},{"y":2009,"melt":175,"freeze":333,"low":160},{"y":2010,"melt":164,"freeze":337,"low":172},{"y":2011,"melt":165,"freeze":335,"low":169},{"y":2012,"melt":164,"freeze":337,"low":172},{"y":2013,"melt":175,"freeze":332,"low":157},{"y":2014,"melt":171,"freeze":332,"low":162},{"y":2015,"melt":167,"freeze":334,"low":168},{"y":2016,"melt":161,"freeze":344,"low":183},{"y":2017,"melt":166,"freeze":337,"low":172},{"y":2018,"melt":165,"freeze":333,"low":168},{"y":2019,"melt":161,"freeze":339,"low":175},{"y":2020,"melt":164,"freeze":342,"low":176},{"y":2021,"melt":165,"freeze":333,"low":168},{"y":2022,"melt":167,"freeze":339,"low":172},{"y":2023,"melt":170,"freeze":339,"low":168},{"y":2024,"melt":167,"freeze":343,"low":175},{"y":2025,"melt":162,"freeze":348,"low":186},{"y":2026,"melt":160,"freeze":null,"low":null}]},"S":{"thr":10.728,"stats":{"melt":{"b":-0.42,"ci":1.3,"n":46,"first":1979,"mean":348.8,"b15":1.61,"ci15":0.99,"pre":350.0,"post":344.4,"shift":-5.6},"freeze":{"b":0.56,"ci":2.64,"n":47,"first":1979,"mean":143.0,"b15":-3.25,"ci15":1.62,"pre":141.0,"post":150.6,"shift":9.6},"low":{"b":1.23,"ci":4.38,"n":44,"first10":161.7,"last10":171.6,"pre":155.9,"post":171.6}},"rows":[{"y":1979,"melt":345,"freeze":135,"low":155},{"y":1980,"melt":349,"freeze":155,"low":172},{"y":1981,"melt":352,"freeze":148,"low":161},{"y":1982,"melt":343,"freeze":137,"low":159},{"y":1983,"melt":349,"freeze":150,"low":166},{"y":1984,"melt":350,"freeze":147,"low":null},{"y":1985,"melt":353,"freeze":141,"low":153},{"y":1986,"melt":344,"freeze":152,"low":174},{"y":1987,"melt":null,"freeze":147,"low":null},{"y":1988,"melt":354,"freeze":147,"low":null},{"y":1989,"melt":347,"freeze":139,"low":157},{"y":1990,"melt":347,"freeze":146,"low":165},{"y":1991,"melt":348,"freeze":139,"low":155},{"y":1992,"melt":350,"freeze":146,"low":162},{"y":1993,"melt":347,"freeze":142,"low":160},{"y":1994,"melt":347,"freeze":138,"low":157},{"y":1995,"melt":350,"freeze":139,"low":154},{"y":1996,"melt":347,"freeze":137,"low":156},{"y":1997,"melt":350,"freeze":141,"low":155},{"y":1998,"melt":350,"freeze":139,"low":153},{"y":1999,"melt":351,"freeze":141,"low":155},{"y":2000,"melt":348,"freeze":135,"low":153},{"y":2001,"melt":349,"freeze":140,"low":156},{"y":2002,"melt":352,"freeze":151,"low":164},{"y":2003,"melt":350,"freeze":137,"low":152},{"y":2004,"melt":350,"freeze":141,"low":157},{"y":2005,"melt":346,"freeze":140,"low":160},{"y":2006,"melt":346,"freeze":146,"low":165},{"y":2007,"melt":359,"freeze":146,"low":152},{"y":2008,"melt":356,"freeze":134,"low":145},{"y":2009,"melt":351,"freeze":134,"low":148},{"y":2010,"melt":353,"freeze":138,"low":150},{"y":2011,"melt":354,"freeze":141,"low":152},{"y":2012,"melt":350,"freeze":140,"low":156},{"y":2013,"melt":356,"freeze":134,"low":142},{"y":2014,"melt":357,"freeze":128,"low":137},{"y":2015,"melt":349,"freeze":126,"low":142},{"y":2016,"melt":340,"freeze":144,"low":170},{"y":2017,"melt":345,"freeze":152,"low":172},{"y":2018,"melt":345,"freeze":149,"low":168},{"y":2019,"melt":345,"freeze":154,"low":175},{"y":2020,"melt":352,"freeze":145,"low":159},{"y":2021,"melt":345,"freeze":140,"low":161},{"y":2022,"melt":344,"freeze":152,"low":174},{"y":2023,"melt":339,"freeze":162,"low":188},{"y":2024,"melt":345,"freeze":154,"low":174},{"y":2025,"melt":344,"freeze":154,"low":175},{"y":2026,"melt":null,"freeze":150,"low":null}]}},"mon":{"N":{"start":[1979,1],"a":[0.993,0.874,0.914,0.758,0.571,0.766,0.842,0.85,0.638,0.4,0.242,0.497,0.441,0.654,0.614,0.741,0.507,0.441,0.631,0.793,1.253,0.835,0.682,0.753,0.489,0.303,0.204,0.321,0.516,0.666,0.802,0.653,0.725,0.508,0.228,0.502,0.756,0.672,0.616,0.777,0.687,0.712,0.898,0.948,0.888,1.073,0.927,0.802,0.522,0.705,0.658,0.484,0.205,0.532,1.101,0.995,0.981,0.986,0.76,0.459,0.052,-0.002,0.157,0.326,0.291,0.388,0.508,0.58,0.416,0.212,0.141,0.15,0.304,0.165,0.458,0.668,0.787,0.455,0.275,0.211,0.284,0.198,0.324,0.21,0.469,0.484,0.482,0.37,0.094,0.212,0.677,0.788,0.997,1.136,0.752,0.383,0.549,0.749,0.388,0.522,0.457,0.722,0.863,0.309,0.865,0.701,0.523,null,null,0.282,0.53,0.435,0.275,0.179,0.34,0.7,0.955,0.787,0.63,0.786,0.534,0.194,-0.004,-0.36,-0.242,0.48,0.661,0.691,0.595,0.481,0.414,0.547,0.362,0.277,0.439,-0.038,-0.06,-0.124,-0.222,-0.394,-0.271,0.137,0.374,0.266,-0.057,-0.052,-0.012,0.171,0.187,0.344,0.045,0.224,0.059,0.193,0.184,0.106,0.222,0.161,0.053,-0.012,-0.07,0.383,0.854,0.734,1.06,0.971,0.678,0.568,0.475,0.385,0.385,0.389,0.082,0.107,0.007,0.144,-0.017,0.438,0.618,0.479,0.309,0.261,0.126,0.199,0.338,0.252,0.456,0.448,0.724,0.567,0.422,0.432,0.166,-0.075,-0.168,-0.24,-0.314,-0.324,-0.482,-0.447,-0.333,-0.519,0.06,0.081,-0.24,-0.146,-0.305,-0.473,-0.191,0.32,0.695,0.989,1.169,0.813,-0.299,0.022,-0.003,0.136,0.04,-0.126,-0.109,-0.026,-0.058,0.094,0.273,-0.012,-0.017,0.237,0.3,0.445,0.17,0.203,0.304,-0.058,-0.054,0.318,0.122,0.104,-0.26,-0.081,-0.061,0.008,-0.03,0.395,0.465,0.015,0.019,0.034,-0.297,0.255,0.096,-0.198,-0.2,-0.16,-0.203,-0.13,-0.133,-0.099,0.044,-0.023,-0.168,0.031,-0.38,-0.202,-0.218,-0.09,0.089,0.168,0.224,-0.308,-0.399,0.27,0.319,-0.05,-0.043,-0.349,-0.148,0.041,-0.079,-0.389,-0.315,-0.181,-0.195,-0.592,-0.586,-0.186,-0.359,-0.231,-0.03,-0.108,0.057,-0.176,-0.27,-0.16,-0.254,-0.255,-0.298,-0.5,-0.575,-0.251,-0.394,-0.387,-0.435,-0.701,-0.728,-0.317,-0.038,-0.336,-0.429,-0.423,-0.358,-0.286,-0.759,-0.928,-0.741,-0.599,-0.375,-0.602,-0.82,-0.89,-0.91,-0.996,-0.484,-0.612,-0.955,-0.976,-1.007,-0.783,-0.769,-0.845,-1.009,-0.696,-0.551,-0.807,-1.042,-0.885,-0.718,-0.788,-0.886,-0.843,-0.506,-0.544,-1.526,-1.849,-2.146,-2.308,-0.941,-0.806,-0.534,-0.348,-0.249,-0.337,-0.312,-0.556,-0.791,-1.278,-1.726,-0.998,-0.358,-0.481,-0.507,-0.49,-0.444,-0.193,-0.099,-0.444,-1.004,-1.055,-1.152,-1.428,-0.929,-0.64,-0.682,-0.72,-0.291,-0.03,-0.42,-1.179,-1.394,-1.316,-1.549,-1.364,-1.087,-1.009,-0.957,-0.938,-0.881,-0.581,-0.605,-1.015,-1.745,-1.689,-1.852,-1.884,-0.929,-0.686,-0.691,-0.748,-0.231,-0.063,-0.274,-1.09,-1.797,-2.468,-2.848,-2.462,-1.313,-0.833,-0.718,-0.578,-0.396,-0.39,-0.289,-0.404,-1.337,-1.178,-1.205,-0.893,-0.762,-0.655,-0.773,-0.883,-0.67,-0.601,-0.585,-0.731,-1.361,-1.113,-1.194,-1.116,-0.586,-0.487,-0.818,-0.9,-1.057,-0.795,-0.818,-0.885,-1.091,-1.592,-1.798,-1.382,-0.855,-0.795,-0.964,-1.098,-1.028,-1.007,-1.362,-1.351,-1.532,-1.821,-1.885,-2.266,-2.043,-1.38,-1.231,-1.182,-1.138,-0.935,-0.655,-1.008,-1.53,-1.71,-1.592,-1.581,-1.208,-1.097,-1.343,-1.334,-1.13,-0.992,-1.054,-0.987,-1.201,-1.576,-1.628,-2.214,-0.878,-0.978,-0.854,-0.907,-0.854,-1.254,-1.1,-1.17,-1.88,-2.165,-2.05,-2.613,-1.348,-0.936,-0.785,-0.659,-0.698,-1.067,-0.943,-1.171,-2.175,-2.121,-2.413,-3.014,-1.716,-1.11,-0.92,-0.911,-0.769,-0.897,-0.604,-0.999,-1.822,-1.476,-1.461,-1.532,-0.871,-0.688,-0.549,-0.689,-0.842,-0.703,-0.407,-0.889,-1.182,-1.242,-1.517,-1.691,-0.976,-0.948,-1.057,-1.112,-0.997,-0.765,-0.464,-0.777,-1.262,-1.677,-2.033,-1.936,-1.019,-0.861,-0.504,-0.694,-0.56,-0.648,-0.551,-0.91,-1.599,-2.061,-2.062,-2.414,-1.555,-1.432,-1.311,-1.556,-1.309,-0.86,-0.792,-1.359,-1.809,-1.796,-1.666,-2.031,-1.926,-1.617,-1.314,-1.203,-1.297,-1.12,-1.146,-1.342,-1.755,-1.63,-1.603]},"S":{"start":[1979,1],"a":[0.401,0.074,-0.03,0.638,0.664,0.836,0.556,-0.027,-0.291,-0.276,-0.559,-1.176,-0.439,-0.249,-0.735,-1.443,-1.306,-0.861,-0.396,0.081,0.331,0.471,0.237,-0.256,-0.589,-0.193,-0.638,-1.009,-0.808,-0.242,0.078,0.011,0.11,0.197,0.215,0.483,0.259,0.062,0.258,0.875,0.595,0.066,-0.088,0.064,-0.133,-0.308,-0.36,-1.196,-0.23,0.003,-0.014,-0.378,-0.637,-0.708,-0.494,-0.474,0.099,-0.181,0.118,-0.018,-0.222,-0.39,-0.417,-0.426,-0.414,-0.12,0.434,0.203,-0.324,-0.524,0.238,0.061,-0.546,-0.23,-0.312,-0.355,-0.01,0.078,-0.24,-0.093,0.217,0.108,0.244,0.941,0.421,0.126,-0.331,-0.462,-0.867,-0.664,-0.644,-0.726,-0.803,-0.913,-0.89,-0.758,0.125,0.187,0.083,-0.051,-0.469,-0.667,-0.209,-0.064,-0.241,-0.423,-0.312,null,null,-0.181,-0.063,-0.561,-0.561,-0.258,-0.212,-0.164,-0.179,0.264,0.252,0.649,-0.264,-0.089,-0.102,-0.542,0.134,0.229,-0.25,-0.259,-0.366,-0.241,-0.163,-0.574,-0.134,-0.031,-0.064,0.152,-0.447,-0.268,-0.39,-0.158,-0.294,-0.151,-0.428,-0.458,0.337,0.094,-0.223,0.206,0.117,-0.285,-0.41,-0.006,-0.174,-0.179,-0.313,-0.219,-0.252,-0.23,-0.456,-0.054,-0.238,-0.542,-0.066,0.002,-0.339,-0.163,-0.001,-0.206,-0.592,-0.585,-0.361,-0.196,-0.059,-0.204,-0.106,-0.233,0.057,0.031,0.146,-0.478,-0.035,0.131,0.52,0.374,0.245,0.209,0.335,0.114,0.126,-0.007,-0.016,-0.311,0.635,0.494,0.597,0.42,0.253,-0.061,-0.217,0.055,-0.114,-0.067,-0.262,0.21,0.87,-0.082,0.154,0.432,0.754,0.519,0.159,0.016,0.145,-0.132,-0.178,-0.759,-0.804,-0.577,-0.572,-0.356,-0.039,-0.235,-0.04,-0.041,0.11,-0.103,-0.163,-0.126,-0.536,-0.077,0.078,0.006,0.166,-0.038,0.002,0.156,0.417,0.564,0.404,0.108,-0.185,-0.101,-0.052,0.044,0.102,0.298,0.321,0.233,0.21,0.256,0.068,0.31,-0.252,-0.16,0.056,0.284,0.758,0.542,0.137,0.481,0.401,0.034,-0.139,-0.502,0.232,0.583,0.702,0.196,0.167,0.067,-0.109,-0.302,-0.312,-0.371,-0.286,-0.066,-0.261,-0.106,-0.281,-0.52,-0.651,-0.975,-0.546,-0.658,-0.599,-0.231,-0.49,0.374,0.772,0.722,0.415,0.36,0.573,0.634,0.441,-0.143,-0.188,0.101,0.213,0.152,0.59,0.517,0.497,0.432,0.307,0.429,0.372,0.285,0.433,0.36,0.189,-0.183,-0.249,-0.097,0.052,0.184,0.126,-0.059,0.197,0.197,0.318,0.38,0.42,-0.731,-0.837,-0.415,-0.815,-0.838,-0.707,-0.006,0.153,0.373,0.607,0.636,0.334,-0.558,-0.328,-0.162,-0.195,-0.43,-0.515,-0.064,-0.005,-0.043,0.374,0.411,-0.004,1.569,1.413,0.828,1.255,1.394,0.886,0.711,0.134,-0.081,-0.342,-0.103,0.352,1.1,0.706,-0.076,0.412,0.951,0.763,0.557,0.301,0.373,0.474,0.202,-0.048,0.327,-0.043,0.039,-0.183,-0.133,0.476,1.059,0.961,0.882,0.312,0.552,0.859,0.859,-0.489,-0.548,-0.662,-0.751,-0.07,-0.018,-0.208,0.08,0.253,0.122,-0.139,0.787,0.653,0.486,0.521,0.461,0.294,0.196,0.337,0.372,0.721,0.497,0.214,-0.017,0.542,0.77,0.988,0.775,0.757,0.804,0.848,0.939,0.902,0.921,0.976,1.442,1.326,0.776,0.872,1.495,1.356,1.336,1.145,1.183,1.27,0.906,0.492,1.517,1.851,0.732,0.935,1.525,1.553,1.124,0.815,0.024,-0.043,0.313,0.279,0.244,-0.312,-0.277,0.04,0.374,-0.06,-0.109,0.063,0.167,-0.337,-0.637,-1.673,-2.132,-1.217,-0.779,-1.33,-1.412,-1.149,-0.942,-0.664,-0.506,-0.581,-0.321,-0.783,-0.93,-0.79,-0.741,-0.489,-0.815,-0.842,-0.466,-0.26,-0.308,-0.525,-0.364,-0.794,-1.224,-1.133,-0.412,-0.861,-1.13,-1.31,-1.1,-0.659,-0.247,-0.152,-0.16,-0.901,-1.003,-0.403,-0.147,-0.027,-0.186,-0.292,-0.077,-0.239,0.033,0.352,0.397,0.335,0.163,-0.224,-0.175,0.454,0.284,0.238,0.191,0.491,0.469,0.023,-0.407,-0.855,-1.167,-1.066,-0.854,-1.171,-0.9,-0.745,-1.133,-0.975,-0.675,-0.424,-0.623,-0.737,-1.573,-1.705,-1.089,-1.191,-1.31,-1.716,-2.236,-2.395,-2.15,-1.596,-1.818,-1.518,-1.647,-0.954,-0.88,-0.809,-0.595,-0.822,-1.503,-1.76,-1.311,-1.333,-1.446,-1.584,-0.819,-0.308,-0.849,-1.027,-0.675,-0.89,-1.237,-1.296,-1.223,-0.85,-1.132,-1.32,-1.193,-0.509,-0.155,-0.462,-0.67,-0.818,-1.019,-0.947,-1.263,-1.164]}}};</script>
+
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">NSIDC Sea Ice Index &middot; daily extent at both poles &middot;
+      <span data-n="meta.first"></span> to <span data-n="meta.last"></span></p>
+    <h1>Ten Years Below Normal at Both Poles</h1>
+    <p class="sub">For the first thirty-seven years of the satellite record the
+      poles went opposite ways. The Arctic lost ice in every month; the
+      Antarctic gained a little in every month, and its good years tended to
+      be the Arctic&rsquo;s bad ones. In <span data-n="brk.month"></span>
+      <span data-n="brk.month_y"></span> the Antarctic stepped down, and every
+      year since, <span data-n="agree.post_from"></span> to
+      <span data-n="agree.post_to"></span>, both poles have averaged less ice
+      than their 1981 to 2010 normal: the Antarctic only just in 2020 and
+      2021, and by a record <span data-n="ann_low.S.a" data-fmt="a2"></span>
+      million km&sup2; in <span data-n="ann_low.S.y"></span>. The years since
+      have climbed back from that record, but not into the range of any year
+      before 2016.</p>
+    <div class="hero-rec">
+      <p class="hero-cap" id="heroCap"></p>
+      <div id="fig-hero"></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Read this first</p>
+    <h2>One record, many instruments</h2>
+    <p class="lede">Sea ice extent is the area of ocean where satellites see at
+      least 15% ice cover. The record begins on
+      <span data-n="meta.first"></span>, when the first instrument that could
+      see the ice through cloud and polar night started work. There is no
+      daily series like it from before that, so &ldquo;normal&rdquo; on this
+      page means the 1981 to 2010 average, NSIDC&rsquo;s own baseline, and
+      nothing older.</p>
+
+    <p><b>Every other day, then a gap.</b> The first instrument, SMMR, took a
+      reading every other day until <span data-n="meta.smmr_end"></span>.
+      Like NSIDC&rsquo;s own climatology, this page fills each missing day
+      with the mean of the days either side. From
+      <span data-n="meta.gap_from"></span> to <span data-n="meta.gap_to"></span>
+      there is no data at all, so December 1987 and January 1988 are left out,
+      and so are the two calendar years they cut. NSIDC flags one day,
+      14 September 1984, as bad, and it is dropped.</p>
+
+    <p><b>A new sensor since <span id="amsrFrom"></span>.</b> The index has
+      been read from one instrument after another, and the latest change is
+      recent. Since <span id="amsrFrom2"></span> it comes
+      from AMSR2, a Japanese radiometer, because the American military
+      satellites that carried the SSMIS sensors are near their end. AMSR2 sees
+      finer detail, so NSIDC blurs its readings to look like SSMIS&rsquo;s
+      before computing extent, and chose 1 January to avoid switching in the
+      middle of an Arctic melt season. Its own comparison over the first half
+      of 2025 found the two differing by
+      <span data-n="meta.short_n" data-fmt="2"></span> million km&sup2; on
+      average in the Arctic, where AMSR2 read lower on about four days in
+      five, and by <span data-n="meta.short_s" data-fmt="2"></span> in the
+      Antarctic, where it read higher on about four days in five; from January
+      2024 on it read lower on most Antarctic days. NSIDC&rsquo;s summary is
+      that AMSR2 extents run slightly low, that the match &ldquo;is not
+      perfect&rdquo;, and that it will affect trends. This page reads 2025 and
+      2026 through AMSR2, and where it matters it says what shifting them up
+      by that average difference, the direction that favours a recovery,
+      would change. It changes no conclusion.</p>
+
+    <p><b>Revisions.</b> NSIDC fills holes in a day&rsquo;s AMSR2 map from
+      the days either side, so the last day or two can move after they are
+      published. This page read the files on
+      <span data-n="meta.fetched"></span>. The last southern day in them was
+      still missing part of the ice and is dropped, so both poles run to
+      <span data-n="meta.last"></span>.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Which instrument stood behind each day</p>
+        <p class="fig-note">Read from the file&rsquo;s own source column, which
+          names the input file for every day. From 2022 to 2024 the files do not
+          name the satellite.</p>
+      </div>
+      <div class="fig-body">
+        <div id="fig-sensors"></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Month by month</p>
+    <h2>The Arctic lost ice in every month; the Antarctic gained, until it did not</h2>
+    <p>For each month of the year, a straight line through that month&rsquo;s
+      mean extent from <span data-n="agree.pre_from"></span> to
+      <span data-n="meta.last_full"></span>, as a share of the 1981 to 2010
+      mean, per decade. The 95% ranges are widened for the way one year
+      follows the last.</p>
+    <p>The Arctic&rsquo;s September, its yearly low, has lost
+      <b><span data-n="trends.N.8.pct" data-fmt="a1"></span>% a decade</b>
+      (&plusmn;<span data-n="trends.N.8.pct_ci" data-fmt="1"></span>); its
+      March, the yearly high, <span data-n="trends.N.2.pct" data-fmt="a1"></span>%
+      (&plusmn;<span data-n="trends.N.2.pct_ci" data-fmt="1"></span>). Every
+      month is down, and every range excludes zero.</p>
+    <p>The Antarctic, fitted only to 2015, gained in all twelve months, from
+      <span id="ant15lo"></span>% a decade to <span id="ant15hi"></span>%, and
+      every one of those ranges excludes zero too. Fitted to
+      <span data-n="meta.last_full"></span>, all twelve trends have turned
+      negative, from <span id="ant25lo"></span>% to <span id="ant25hi"></span>%,
+      and none can be told from zero. Ten years undid thirty-seven.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Trend in extent, by month, per decade</p>
+        <p class="fig-note">Percent of the month&rsquo;s 1981 to 2010 mean, with
+          95% ranges. The Antarctic is shown twice: fitted to 2015 (open) and
+          to <span data-n="meta.last_full"></span> (filled).</p>
+      </div>
+      <div class="legend">
+        <span><i class="disc" style="background:var(--arc)"></i>Arctic, 1979 to <span data-n="meta.last_full"></span></span>
+        <span><i class="ring"></i>Antarctic, 1979 to 2015</span>
+        <span><i class="disc" style="background:var(--ant)"></i>Antarctic, 1979 to <span data-n="meta.last_full"></span></span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-trends"></div>
+      </div>
+      <figcaption id="trendsNote"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Melt-out and freeze-up</p>
+    <h2>The Arctic&rsquo;s low season is <span data-n="cross.N.stats.low.b" data-fmt="0"></span> days longer every decade</h2>
+    <p>A season&rsquo;s turning points can be read as threshold crossings.
+      Take, for each pole, the level half-way between its 1981 to 2010
+      average low and average high:
+      <span data-n="cross.N.thr" data-fmt="2"></span> million km&sup2; for the
+      Arctic, <span data-n="cross.S.thr" data-fmt="2"></span> for the
+      Antarctic. Melt-out is the day after the yearly high that the extent
+      (smoothed over five days) drops below it; freeze-up is the day after the
+      low that it climbs back above.</p>
+    <p>In the Arctic, melt-out has come
+      <b><span data-n="cross.N.stats.melt.b" data-fmt="a1"></span> days earlier
+      a decade</b> (&plusmn;<span data-n="cross.N.stats.melt.ci" data-fmt="1"></span>)
+      and freeze-up <b><span data-n="cross.N.stats.freeze.b" data-fmt="a1"></span>
+      days later</b> (&plusmn;<span data-n="cross.N.stats.freeze.ci" data-fmt="1"></span>).
+      The days spent below the line went from
+      <span data-n="cross.N.stats.low.first10" data-fmt="0"></span> a year in
+      the first ten years to <span data-n="cross.N.stats.low.last10" data-fmt="0"></span>
+      in the last ten.</p>
+    <p>The Antarctic has no trend in either date over the whole record. Its
+      dates moved the other way until 2015, the ice season lengthening, and
+      then jumped: since 2016, freeze-up has come
+      <span data-n="cross.S.stats.freeze.shift" data-fmt="a1"></span> days
+      later than the 1979 to 2015 average and melt-out
+      <span data-n="cross.S.stats.melt.shift" data-fmt="a1"></span> days
+      earlier.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">When each pole crossed its half-way line</p>
+        <p class="fig-note">Days later (above zero) or earlier than each
+          event&rsquo;s 1979 to 2015 average. Filled: melt-out, the drop below
+          the line after the yearly high. Open: freeze-up, the climb back above
+          it after the low. Lines are straight-line fits over the whole record,
+          dashed for freeze-up.</p>
+      </div>
+      <div class="legend">
+        <span><i class="disc" style="background:var(--arc)"></i>Arctic</span>
+        <span><i class="disc" style="background:var(--ant)"></i>Antarctic</span>
+        <span><i class="disc" style="background:var(--ink-2)"></i>Melt-out</span>
+        <span><i class="ring" style="border-color:var(--ink-2)"></i>Freeze-up</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-dates-n"></div>
+        <div id="fig-dates-s" style="margin-top:12px"></div>
+      </div>
+      <figcaption id="datesNote"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The Antarctic break</p>
+    <h2>A step in <span data-n="brk.month"></span> <span data-n="brk.month_y"></span></h2>
+    <p>The Antarctic&rsquo;s yearly mean anomaly can be fitted four ways: one
+      straight line through all of it; a line with a step down at some year; a
+      line that bends at some year; and a step with a new slope after it. The
+      break year is searched from 2005 to 2020, and the four are compared by
+      BIC, which charges each model for every number it is allowed to fit,
+      the break year included.</p>
+    <p>One straight line is the worst by far, <span data-n="brk.dbic.line" data-fmt="0"></span>
+      BIC units behind. The best is a step with a new slope after it, at
+      <b><span data-n="brk.T"></span></b>; a plain step at the same year is
+      <span data-n="brk.dbic.step" data-fmt="1"></span> units behind, and a
+      bend, best at <span data-n="brk.best.bend.T"></span>,
+      <span data-n="brk.dbic.bend" data-fmt="1"></span>. Fitted month by
+      month, the step lands in <b><span data-n="brk.month"></span>
+      <span data-n="brk.month_y"></span></b>, the southern spring, when the
+      ice should have been near its yearly high.</p>
+    <p>The step is large. Before it, the yearly anomaly averaged
+      <span data-n="brk.pre_mean" data-fmt="s2"></span> million km&sup2; and
+      scattered by <span data-n="brk.pre_sd" data-fmt="2"></span> around its
+      slight rise; since, it has averaged
+      <span data-n="brk.post_mean" data-fmt="s2"></span>, a drop of
+      <span data-n="brk.drop" data-fmt="a2"></span>, three times that
+      scatter. Whether it is still falling is not settled. The ten years since
+      lean down, by <span data-n="brk.post_b" data-fmt="a2"></span> million
+      km&sup2; a decade, but the 95% range runs from
+      <span data-n="brk.post_lo" data-fmt="s2"></span> to
+      <span data-n="brk.post_hi" data-fmt="s2"></span>: a new trend and no
+      trend at all both fit.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">The Antarctic&rsquo;s yearly anomaly, and two ways to fit it</p>
+        <p class="fig-note">Annual mean extent minus the 1981 to 2010 mean,
+          million km&sup2;. Dashed: one straight line. Solid: the best model, a
+          step with a new slope. Below, how likely each month is as the start
+          of the step, relative to the best.</p>
+      </div>
+      <div class="legend">
+        <span><i class="disc" style="background:var(--ant)"></i>Antarctic, yearly anomaly</span>
+        <span><i style="background:var(--fit)"></i>Step and new slope</span>
+        <span><i class="dash"></i>One straight line</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-break"></div>
+        <div id="fig-profile" style="margin-top:12px"></div>
+      </div>
+      <figcaption id="breakNote"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">2024 to 2026</p>
+    <h2>Back from the record, not back to normal</h2>
+    <p>Compare years on the same days: 1 January to
+      <span data-n="meta.ytd_to"></span>, the last day of this download.
+      Over those days the Antarctic averaged
+      <b><span data-n="ytdby.S.2023" data-fmt="s2"></span></b> million
+      km&sup2; against normal in 2023,
+      <span data-n="ytdby.S.2024" data-fmt="s2"></span> in 2024,
+      <span data-n="ytdby.S.2025" data-fmt="s2"></span> in 2025 and
+      <span data-n="ytdby.S.2026" data-fmt="s2"></span> in 2026. Every year
+      from 1979 to 2015 fell between <span data-n="rec.ytd_pre_lo" data-fmt="s2"></span>
+      and <span data-n="rec.ytd_pre_hi" data-fmt="s2"></span>. So each year
+      since 2023 has recovered some of the loss, and none has come back inside
+      the old range.</p>
+    <p>Counted in days, 2023 spent <span data-n="rec.below.2023.n"></span>
+      days below the lowest value any year from 1979 to 2015 had on the same
+      date, 2024 <span data-n="rec.below.2024.n"></span>, 2025
+      <span data-n="rec.below.2025.n"></span>, and 2026
+      <span data-n="rec.below.2026.n"></span> of its first
+      <span data-n="rec.below.2026.tot"></span>.</p>
+    <p class="note warn">Shifted up by NSIDC&rsquo;s average AMSR2 difference,
+      2025 averages <span data-n="rec.ytd_adj.2025" data-fmt="s2"></span> and
+      2026 <span data-n="rec.ytd_adj.2026" data-fmt="s2"></span>, with
+      <span data-n="rec.below_adj.2025.n"></span> and
+      <span data-n="rec.below_adj.2026.n"></span> days below the old range.
+      The sensor change is too small to account for the gap.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Antarctic extent against normal, day by day, 2016 on</p>
+        <p class="fig-note">Million km&sup2; above or below the 1981 to 2010 mean
+          for the date. The shaded band is everything from 1979 to 2015.</p>
+      </div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--pre)"></i>1979 to 2015, every year</span>
+        <span><i style="background:var(--yold)"></i>2016 to 2022</span>
+        <span><i style="background:var(--y23)"></i>2023</span>
+        <span><i style="background:var(--y24)"></i>2024</span>
+        <span><i style="background:var(--y25)"></i>2025</span>
+        <span><i style="background:var(--y26)"></i>2026</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-recovery"></div>
+      </div>
+      <figcaption id="recNote"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The poles, side by side</p>
+    <h2>Opposites for thirty-seven years, then together</h2>
+    <p>From <span data-n="agree.pre_from"></span> to
+      <span data-n="agree.pre_to"></span>, in the
+      <span data-n="agree.n_pre"></span> complete years, the Antarctic was
+      above its normal in <span data-n="agree.s_above_pre"></span> and both
+      poles were below theirs in only <span data-n="agree.n_both_low_pre"></span>
+      (<span id="bothPre"></span>). Their yearly anomalies moved against each
+      other, a correlation of <span data-n="agree.corr_pre" data-fmt="s2"></span>.
+      Since <span data-n="agree.post_from"></span> both have been below normal
+      in all <span data-n="agree.n_post"></span> years, and
+      <span data-n="meta.last_year"></span> so far makes
+      it eleven. The Arctic has been below normal every year since
+      <span data-n="n_below_since.N"></span>. Its two lowest yearly means
+      are <span data-n="ann_low.N.y"></span> and
+      <span data-n="ann_low2.N.y"></span>, at
+      <span data-n="ann_low.N.a" data-fmt="s2"></span> and
+      <span data-n="ann_low2.N.a" data-fmt="s2"></span>: closer together than
+      the AMSR2 difference, so the order between them means nothing.</p>
+    <p>Agreement in sign is not the same as moving together: the correlation
+      since 2016 is <span data-n="agree.corr_post" data-fmt="s2"></span>, ten
+      years too few to say much. What the two now share is a level, not a
+      rhythm.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">What is not here</p>
+    <h2>Four things the index will not say</h2>
+    <p><b>Thickness.</b> Extent is area. An Arctic covered in thin first-year
+      ice and one covered in thick old ice can have the same extent, and the
+      index cannot tell them apart.</p>
+    <p><b>Where.</b> The index is one number per pole per day. Which seas lost
+      the ice, the Weddell or the Ross, the Barents or the Beaufort, needs the
+      maps, not this file.</p>
+    <p><b>Why.</b> Nothing in the files measures the ocean warming under the
+      Antarctic ice, the winds that spread or pack it, or the air above the
+      Arctic, so the page says when and how much, never why.</p>
+    <p><b>The rest of the climate.</b> The site&rsquo;s other pages read the
+      air and the sea:
+      <a href="https://aabeshkarmacharya.github.io/carbon/">how fast carbon dioxide is building up</a>,
+      <a href="https://aabeshkarmacharya.github.io/warmed/">how much one weather station has warmed</a>,
+      and <a href="https://aabeshkarmacharya.github.io/sealevel/">what the tide gauges show</a>.</p>
+
+    <details>
+      <summary>Every year in the record</summary>
+      <div class="tablewrap">
+        <table id="tbl">
+          <thead><tr><th>Year</th><th>Arctic anomaly</th><th>Antarctic anomaly</th><th>Arctic melt-out</th><th>Arctic freeze-up</th><th>Days below, Arctic</th><th>Antarctic freeze-up</th><th>Antarctic melt-out</th><th>Days below, Antarctic</th></tr></thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs" id="srcs"></p>
+  </div>
+</footer>
+
+<div id="tip"></div>
+
+<script>
+(function(){
+"use strict";
+
+var D = window.SEAICE_DATA;
+var M = D.meta, AG = D.agree, BR = D.brk, RC = D.rec, CR = D.cross, TR = D.trends;
+
+function el(id){ return document.getElementById(id); }
+
+/* ---------------------------------------------------------------- numbers */
+
+var MINUS = "\u2212";
+function fFix(v, dp){ var s = Number(v).toFixed(dp); return s.charAt(0) === "-" ? MINUS + s.slice(1) : s; }
+function fInt(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function fPct(v){ return (100 * v).toFixed(0) + "%"; }
+function fSigned(v, dp){ return (v >= 0 ? "+" : MINUS) + Math.abs(v).toFixed(dp); }
+function esc(s){
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+var MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+var MLONG = ["January", "February", "March", "April", "May", "June", "July", "August",
+             "September", "October", "November", "December"];
+var CUM = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
+function doyLabel(d){
+  var m = 0;
+  while (m < 11 && d > CUM[m + 1]) m++;
+  return (d - CUM[m]) + " " + MN[m];
+}
+function isoLong(s){
+  var p = s.split("-");
+  return (+p[2]) + " " + MLONG[+p[1] - 1] + " " + p[0];
+}
+
+/* Every number in the prose is a path into the payload rather than a
+   literal; assemble.py refuses to write the page if any path fails to
+   resolve, and this is the runtime half of the same check. */
+
+function dig(path){
+  var node = D, parts = path.split("."), i;
+  for (i = 0; i < parts.length; i++){
+    if (node === null || node === undefined) return undefined;
+    node = node[parts[i]];
+  }
+  return node;
+}
+
+function fillNumbers(){
+  var nodes = document.querySelectorAll("[data-n]"), missing = [], i;
+  for (i = 0; i < nodes.length; i++){
+    var n = nodes[i], v = dig(n.getAttribute("data-n")), f = n.getAttribute("data-fmt");
+    if (v === undefined || v === null){ missing.push(n.getAttribute("data-n")); continue; }
+    n.textContent = f === "int" ? fInt(v)
+                  : f === "pct" ? fPct(v)
+                  : f === "s1" ? fSigned(v, 1)
+                  : f === "s2" ? fSigned(v, 2)
+                  : f === "a1" ? Math.abs(v).toFixed(1)
+                  : f === "a2" ? Math.abs(v).toFixed(2)
+                  : (f && /^\d$/.test(f)) ? fFix(v, +f)
+                  : String(v);
+  }
+  if (missing.length) console.warn("unresolved data-n paths:", missing);
+}
+
+/* ---------------------------------------------------------------- tooltip */
+
+var tip = el("tip");
+function showTip(ev, html){
+  tip.innerHTML = html;
+  tip.classList.add("on");
+  var pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  var x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - pad;
+  tip.style.left = Math.max(8, x) + "px";
+  tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip(){ tip.classList.remove("on"); }
+function row(k, v){
+  return '<div class="r"><span>' + k + '</span><span class="v">' + v + "</span></div>";
+}
+
+/* ============================================================== chart frame
+   Every figure sizes its viewBox to the column it lands in and redraws on
+   resize; below 640 units each drops to shorter labels. */
+
+var REDRAW = [];
+var NARROW = 640;
+
+function fig(hostId, build, wire){
+  var host = el(hostId);
+  function go(){
+    if (!host) return;
+    var w = Math.max(260, Math.round(host.clientWidth || 640));
+    host.innerHTML = build(w);
+    if (wire){ wire(host, w); }
+  }
+  REDRAW.push(go);
+  return { draw: go };
+}
+
+function ticks(lo, hi, want){
+  var span = hi - lo, raw = span / Math.max(1, want);
+  var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+  var step = [1, 2, 2.5, 5, 10].map(function(m){ return m * mag; })
+    .filter(function(s){ return s >= raw; })[0] || mag * 10;
+  var out = [], v;
+  for (v = Math.ceil(lo / step - 1e-9) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+function lin(d0, d1, r0, r1){
+  var k = (r1 - r0) / (d1 - d0);
+  var f = function(v){ return r0 + (v - d0) * k; };
+  f.inv = function(p){ return d0 + (p - r0) / k; };
+  return f;
+}
+function svgOpen(w, h, label){
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '">';
+}
+function trace(xs, ys, X, Y){
+  var d = "", down = false, i;
+  for (i = 0; i < xs.length; i++){
+    var v = ys[i];
+    if (v === null || v === undefined || isNaN(v)){ down = false; continue; }
+    d += (down ? "L" : "M") + X(xs[i]).toFixed(1) + "," + Y(v).toFixed(1);
+    down = true;
+  }
+  return d;
+}
+function frame(w, h, m, x0, x1, y0, y1){
+  var P = { w: w, h: h, L: m[3], R: m[1], T: m[0], B: m[2], x0: x0, x1: x1, y0: y0, y1: y1 };
+  P.iw = w - P.L - P.R; P.ih = h - P.T - P.B;
+  P.X = lin(x0, x1, P.L, P.L + P.iw);
+  P.Y = lin(y0, y1, P.T + P.ih, P.T);
+  return P;
+}
+function grid(P, xt, yt){
+  var s = [];
+  xt.forEach(function(v){
+    s.push('<line class="gl" x1="' + P.X(v).toFixed(1) + '" x2="' + P.X(v).toFixed(1) + '" y1="' + P.T +
+           '" y2="' + (P.T + P.ih) + '"/>');
+  });
+  yt.forEach(function(v){
+    s.push('<line class="gl" x1="' + P.L + '" x2="' + (P.L + P.iw) + '" y1="' + P.Y(v).toFixed(1) +
+           '" y2="' + P.Y(v).toFixed(1) + '"/>');
+  });
+  return s.join("");
+}
+function yAxis(P, yt, fmt){
+  return yt.map(function(v){
+    return '<text class="tk" x="' + (P.L - 7) + '" y="' + (P.Y(v) + 3.5).toFixed(1) +
+           '" text-anchor="end">' + fmt(v) + '</text>';
+  }).join("");
+}
+function xAxis(P, xt, fmt){
+  return xt.map(function(v){
+    return '<text class="tk" x="' + P.X(v).toFixed(1) + '" y="' + (P.T + P.ih + 16) +
+           '" text-anchor="middle">' + fmt(v) + '</text>';
+  }).join("");
+}
+function zero(P){
+  return '<line class="zero" x1="' + P.L + '" x2="' + (P.L + P.iw) + '" y1="' + P.Y(0).toFixed(1) +
+         '" y2="' + P.Y(0).toFixed(1) + '"/>';
+}
+function decades(x0, x1, narrow){
+  var out = [], step = narrow ? 20 : 10, v;
+  for (v = Math.ceil(x0 / step) * step; v <= x1; v += step) out.push(v);
+  return out;
+}
+function label(x, y, text, anchor, cls){
+  return '<text class="' + (cls || "dlab") + ' halo" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) +
+         '" text-anchor="' + (anchor || "start") + '">' + text + '</text>';
+}
+function hover(host, P, xs, html){
+  var svg = host.querySelector("svg");
+  if (!svg) return;
+  var xh = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  xh.setAttribute("class", "cross");
+  xh.setAttribute("y1", P.T); xh.setAttribute("y2", P.T + P.ih);
+  xh.style.display = "none";
+  svg.appendChild(xh);
+  function at(ev){
+    var bb = svg.getBoundingClientRect();
+    var px = (ev.clientX - bb.left) * (P.w / bb.width);
+    if (px < P.L - 6 || px > P.L + P.iw + 6) return -1;
+    var x = P.X.inv(px), best = -1, bd = Infinity, i;
+    for (i = 0; i < xs.length; i++){
+      var d = Math.abs(xs[i] - x);
+      if (d < bd){ bd = d; best = i; }
+    }
+    return best;
+  }
+  svg.addEventListener("mousemove", function(ev){
+    var i = at(ev), h = i < 0 ? null : html(i);
+    if (!h){ hideTip(); xh.style.display = "none"; return; }
+    var x = P.X(xs[i]).toFixed(1);
+    xh.setAttribute("x1", x); xh.setAttribute("x2", x);
+    xh.style.display = "";
+    showTip(ev, h);
+  });
+  svg.addEventListener("mouseleave", function(){ hideTip(); xh.style.display = "none"; });
+}
+
+var ANN = { N: {}, S: {} };
+D.ann.N.forEach(function(r){ ANN.N[r.y] = r.a; });
+D.ann.S.forEach(function(r){ ANN.S[r.y] = r.a; });
+var YEARS = [];
+for (var yy = AG.pre_from; yy <= M.last_full; yy++) YEARS.push(yy);
+
+/* ================================================================== figures */
+
+/* ---- 0. both poles, year by year ----------------------------------------- */
+
+var HERO_GEOM = function(w){
+  var narrow = w < NARROW;
+  return frame(w, narrow ? 220 : 270, [14, 44, 26, narrow ? 36 : 42], AG.pre_from - 0.5, M.last_year + 0.9, -2, 1.5);
+};
+
+var hero = (function(){
+  function build(w){
+    var narrow = w < NARROW, P = HERO_GEOM(w);
+    var xt = decades(P.x0, P.x1, narrow), yt = [-2, -1, 0, 1];
+    var s = [svgOpen(w, P.h, "Yearly sea ice extent anomaly at both poles")];
+    s.push('<rect class="shade" x="' + P.X(AG.post_from - 0.5).toFixed(1) + '" y="' + P.T + '" width="' +
+           (P.X(P.x1) - P.X(AG.post_from - 0.5)).toFixed(1) + '" height="' + P.ih + '"/>');
+    s.push(grid(P, xt, yt));
+    s.push(zero(P));
+    s.push(yAxis(P, yt, function(v){ return v > 0 ? "+" + v : v < 0 ? MINUS + Math.abs(v) : "0"; }));
+    s.push(xAxis(P, xt, String));
+    ["N", "S"].forEach(function(p){
+      var cls = p === "N" ? "arc" : "ant";
+      s.push('<path class="ln ' + cls + '" d="' + trace(YEARS, YEARS.map(function(y){
+        return ANN[p][y] === undefined ? null : ANN[p][y]; }), P.X, P.Y) + '"/>');
+      YEARS.forEach(function(y){
+        if (ANN[p][y] === undefined) return;
+        s.push('<circle class="dot ' + cls + '" cx="' + P.X(y).toFixed(1) + '" cy="' + P.Y(ANN[p][y]).toFixed(1) + '" r="3"/>');
+      });
+      var yt26 = D.ytdby[p][String(M.last_year)];
+      s.push('<circle class="ring ' + cls + '" cx="' + P.X(M.last_year).toFixed(1) + '" cy="' + P.Y(yt26).toFixed(1) + '" r="4"/>');
+    });
+    var xe = P.X(M.last_year) + 8;
+    s.push(label(xe, P.Y(D.ytdby.N[String(M.last_year)]) + 4, "Arctic", "start"));
+    s.push(label(xe, P.Y(D.ytdby.S[String(M.last_year)]) + 4, narrow ? "Antarc." : "Antarctic", "start"));
+    s.push(label(P.X(AG.post_from - 0.5) + 6, P.T + 14, narrow ? "both low" : "both below normal", "start", "dlab strong"));
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var P = HERO_GEOM(w), xs = YEARS.concat([M.last_year]);
+    hover(host, P, xs, function(i){
+      var y = xs[i], last = y === M.last_year;
+      var a = last ? D.ytdby.N[String(y)] : ANN.N[y], b = last ? D.ytdby.S[String(y)] : ANN.S[y];
+      return "<b>" + y + (last ? ", 1 January to " + M.ytd_to : "") + "</b>" +
+        row("Arctic", a === undefined ? "&ndash;" : fSigned(a, 2) + " M km&sup2;") +
+        row("Antarctic", b === undefined ? "&ndash;" : fSigned(b, 2) + " M km&sup2;");
+    });
+  }
+  var f = fig("fig-hero", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("heroCap").textContent = "Yearly mean extent against the 1981 to 2010 normal, million km\u00b2; " +
+      M.last_year + " is 1 January to " + M.ytd_to + " (open circles)";
+  } };
+})();
+
+/* ---- 1. the instruments --------------------------------------------------- */
+
+var sensors = (function(){
+  var R = M.runs;
+  function t(s){ var p = s.split("-"); return +p[0] + (CUM[+p[1] - 1] + (+p[2]) - 0.5) / 365; }
+  function build(w){
+    var narrow = w < NARROW;
+    var h = narrow ? 112 : 92;
+    var P = frame(w, h, [10, 10, 26, 10], t(R[0].from), t(R[R.length - 1].to) + 0.01, 0, 1);
+    var s = [svgOpen(w, h, "The instruments behind the Sea Ice Index")];
+    var bh = narrow ? 30 : 34, y0 = P.T + 4;
+    R.forEach(function(r, k){
+      var x0 = P.X(t(r.from)), x1 = P.X(t(r.to) + 1 / 365);
+      var amsr = r.s === "AMSR2";
+      s.push('<rect class="sg ' + (amsr ? "amsr" : (k % 2 ? "odd" : "even")) + '" data-k="' + k + '" x="' + x0.toFixed(1) +
+             '" y="' + y0 + '" width="' + Math.max(1, x1 - x0).toFixed(1) + '" height="' + bh + '"/>');
+      var name = narrow ? r.s.replace("SSM/I ", "").replace("SSMIS ", "").replace(" (unnamed)", "?") : r.s.replace(" (unnamed)", "");
+      var fits = (x1 - x0) > name.length * 6.2 + 8;
+      if (fits){
+        s.push('<text class="dlab seglab" x="' + ((x0 + x1) / 2).toFixed(1) + '" y="' + (y0 + bh / 2 + 4) +
+               '" text-anchor="middle">' + name + '</text>');
+      } else {
+        s.push('<text class="tk" x="' + ((x0 + x1) / 2).toFixed(1) + '" y="' + (y0 + bh + 14 + (k % 2) * 12) +
+               '" text-anchor="middle">' + name + '</text>');
+      }
+    });
+    var xt = decades(P.x0, P.x1, narrow);
+    s.push(xt.map(function(v){
+      return '<text class="tk" x="' + P.X(v).toFixed(1) + '" y="' + (h - 4) + '" text-anchor="middle">' + v + '</text>';
+    }).join(""));
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg");
+    if (!svg) return;
+    svg.addEventListener("mousemove", function(ev){
+      var tt = ev.target, k = tt && tt.getAttribute ? tt.getAttribute("data-k") : null;
+      if (k === null){ hideTip(); return; }
+      var r = R[+k];
+      showTip(ev, "<b>" + esc(r.s.replace(" (unnamed)", ", satellite not named")) + "</b>" +
+        row("From", isoLong(r.from)) + row("To", isoLong(r.to)));
+    });
+    svg.addEventListener("mouseleave", hideTip);
+  }
+  return fig("fig-sensors", build, wire);
+})();
+
+/* ---- 2. trends by month ---------------------------------------------------- */
+
+var TRENDS_GEOM = function(w){
+  var narrow = w < NARROW;
+  var lo = Math.min.apply(null, TR.N.map(function(r){ return r.pct - r.pct_ci; }));
+  var hi = Math.max.apply(null, TR.S.map(function(r){ return r.pct15 + r.pct15_ci; }));
+  return frame(w, narrow ? 300 : 360, [14, 10, 26, narrow ? 36 : 42], 0.5, 12.5,
+               Math.floor(lo / 2) * 2, Math.ceil(hi / 2) * 2);
+};
+
+var trends = (function(){
+  function marks(narrow){
+    var off = narrow ? 0.22 : 0.2, out = [];
+    for (var m = 1; m <= 12; m++){
+      var n = TR.N[m - 1], a = TR.S[m - 1];
+      out.push({ m: m, x: m - off, v: n.pct, ci: n.pct_ci, cls: "arc", fill: true, who: "Arctic, 1979 to " + M.last_full });
+      out.push({ m: m, x: m, v: a.pct15, ci: a.pct15_ci, cls: "ant", fill: false, who: "Antarctic, 1979 to 2015" });
+      out.push({ m: m, x: m + off, v: a.pct, ci: a.pct_ci, cls: "ant", fill: true, who: "Antarctic, 1979 to " + M.last_full });
+    }
+    return out;
+  }
+  function build(w){
+    var narrow = w < NARROW, P = TRENDS_GEOM(w);
+    var yt = ticks(P.y0, P.y1, 6);
+    var s = [svgOpen(w, P.h, "Trend in sea ice extent by month, percent per decade")];
+    s.push(grid(P, [], yt));
+    s.push(zero(P));
+    s.push(yAxis(P, yt, function(v){ return (v > 0 ? "+" : v < 0 ? MINUS : "") + Math.abs(v) + (v === yt[yt.length - 1] && !narrow ? "%" : ""); }));
+    for (var m = 1; m <= 12; m++){
+      s.push('<text class="tk" x="' + P.X(m).toFixed(1) + '" y="' + (P.T + P.ih + 16) + '" text-anchor="middle">' +
+             (narrow ? MN[m - 1].charAt(0) : MN[m - 1]) + '</text>');
+    }
+    marks(narrow).forEach(function(k, i){
+      var x = P.X(k.x);
+      s.push('<line class="ci ' + k.cls + '" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' +
+             P.Y(k.v - k.ci).toFixed(1) + '" y2="' + P.Y(k.v + k.ci).toFixed(1) + '"/>');
+      s.push('<circle class="' + (k.fill ? "dot " : "ring ") + k.cls + '" cx="' + x.toFixed(1) + '" cy="' +
+             P.Y(k.v).toFixed(1) + '" r="' + (narrow ? 3.4 : 4.2) + '"/>');
+      s.push('<rect class="hit" data-i="' + i + '" x="' + (x - 7).toFixed(1) + '" y="' + P.T + '" width="14" height="' + P.ih + '"/>');
+    });
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var svg = host.querySelector("svg");
+    if (!svg) return;
+    var K = marks(w < NARROW);
+    svg.addEventListener("mousemove", function(ev){
+      var tt = ev.target, i = tt && tt.getAttribute ? tt.getAttribute("data-i") : null;
+      if (i === null){ hideTip(); return; }
+      var k = K[+i];
+      showTip(ev, "<b>" + MLONG[k.m - 1] + "</b>" + '<div class="n" style="margin:0 0 4px">' + k.who + "</div>" +
+        row("Trend", fSigned(k.v, 1) + "% a decade") + row("95% range", fFix(k.v - k.ci, 1) + " to " + fFix(k.v + k.ci, 1)));
+    });
+    svg.addEventListener("mouseleave", hideTip);
+  }
+  var f = fig("fig-trends", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("trendsNote").textContent = "Each month's mean is the simple average of its daily values, as in NSIDC's own monthly " +
+      "files; a month needs values covering 80% of its days. Ranges are widened for the year-to-year correlation of the " +
+      "residuals, which an ordinary least-squares range ignores.";
+  } };
+})();
+
+/* ---- 3. melt-out and freeze-up -------------------------------------------- */
+
+function datesFig(hostId, pole){
+  /* Each date as days from that event's own 1979 to 2015 average, so both
+     events share one compact axis; the tooltip gives the calendar date. */
+  var C = CR[pole], cls = pole === "N" ? "arc" : "ant";
+  var base = { melt: C.stats.melt.pre, freeze: C.stats.freeze.pre };
+  var rows = C.rows.filter(function(r){ return r.melt !== null || r.freeze !== null; });
+  function off(r, k){ return r[k] === null ? null : r[k] - base[k]; }
+  function geom(w){
+    var narrow = w < NARROW, v = [];
+    rows.forEach(function(r){ ["melt", "freeze"].forEach(function(k){ if (r[k] !== null) v.push(off(r, k)); }); });
+    var m = Math.ceil((Math.max(Math.abs(Math.min.apply(null, v)), Math.max.apply(null, v)) + 2) / 10) * 10;
+    return frame(w, narrow ? 200 : 230, [24, 10, 26, narrow ? 40 : 46], AG.pre_from - 0.5, M.last_year + 0.5, -m, m);
+  }
+  function fitLine(P, k){
+    var st = C.stats[k], pts = rows.filter(function(r){ return r[k] !== null && r.y <= M.last_full; });
+    var xm = 0; pts.forEach(function(r){ xm += r.y; }); xm /= pts.length;
+    var b = st.b / 10, a = st.mean - base[k];
+    var x0 = pts[0].y, x1 = pts[pts.length - 1].y;
+    return '<path class="ln ' + cls + ' thin" d="M' + P.X(x0).toFixed(1) + "," + P.Y(a + b * (x0 - xm)).toFixed(1) +
+           "L" + P.X(x1).toFixed(1) + "," + P.Y(a + b * (x1 - xm)).toFixed(1) + '"' +
+           (k === "freeze" ? ' style="stroke-dasharray:5 4"' : "") + '/>';
+  }
+  function build(w){
+    var narrow = w < NARROW, P = geom(w);
+    var xt = decades(P.x0, P.x1, narrow), yt = ticks(P.y0, P.y1, 4);
+    var s = [svgOpen(w, P.h, (pole === "N" ? "Arctic" : "Antarctic") + " melt-out and freeze-up, days from their 1979 to 2015 average")];
+    s.push(grid(P, xt, yt));
+    s.push(zero(P));
+    s.push(yAxis(P, yt, function(v){ return v > 0 ? "+" + v : v < 0 ? MINUS + Math.abs(v) : "0"; }));
+    s.push(xAxis(P, xt, String));
+    s.push(fitLine(P, "melt"), fitLine(P, "freeze"));
+    rows.forEach(function(r){
+      if (r.melt !== null) s.push('<circle class="dot ' + cls + '" cx="' + P.X(r.y).toFixed(1) + '" cy="' + P.Y(off(r, "melt")).toFixed(1) + '" r="3.3"/>');
+      if (r.freeze !== null) s.push('<circle class="ring ' + cls + '" cx="' + P.X(r.y).toFixed(1) + '" cy="' + P.Y(off(r, "freeze")).toFixed(1) + '" r="3.3"/>');
+    });
+    var name = pole === "N" ? "Arctic" : "Antarctic";
+    s.push(label(P.L + 4, P.T - 9, narrow ? name + ", line at " + C.thr.toFixed(1) :
+      name + ": melt-out averaged " + doyLabel(Math.round(base.melt)) + ", freeze-up " + doyLabel(Math.round(base.freeze)) +
+      " (1979 to 2015); line at " + C.thr.toFixed(2) + " million km\u00b2", "start", "dlab strong"));
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var P = geom(w);
+    hover(host, P, rows.map(function(r){ return r.y; }), function(i){
+      var r = rows[i];
+      function d(k){ return r[k] === null ? "&ndash;" : doyLabel(r[k]) + " (" + fSigned(off(r, k), 0) + ")"; }
+      return "<b>" + (pole === "N" ? "Arctic " : "Antarctic ") + r.y + "</b>" +
+        row("Melt-out", d("melt")) + row("Freeze-up", d("freeze")) +
+        row("Days below the line", r.low === null || r.low === undefined ? "&ndash;" : r.low);
+    });
+  }
+  return fig(hostId, build, wire);
+}
+var datesN = datesFig("fig-dates-n", "N");
+var datesS = datesFig("fig-dates-s", "S");
+var dates = { draw: function(){
+  datesN.draw(); datesS.draw();
+  el("datesNote").textContent = "Days later (+) or earlier than the event's 1979 to 2015 average; dashed fits are freeze-up. " +
+    "The Arctic's high comes in March and its low in September, so both crossings fall in one " +
+    "calendar year; the Antarctic's low is in February and its high in September, so its freeze-up comes first. " +
+    "Years the December 1987 gap touches have no date. " + M.last_year + " has only the crossings that have happened.";
+} };
+
+/* ---- 4. the Antarctic break ----------------------------------------------- */
+
+var BREAK_GEOM = function(w){
+  var narrow = w < NARROW;
+  return frame(w, narrow ? 250 : 300, [14, 10, 26, narrow ? 36 : 42], BR.years[0] - 0.5, BR.years[BR.years.length - 1] + 0.5, -2, 1.5);
+};
+
+var brk = (function(){
+  function build(w){
+    var narrow = w < NARROW, P = BREAK_GEOM(w);
+    var xt = decades(P.x0, P.x1, narrow), yt = [-2, -1, 0, 1];
+    var s = [svgOpen(w, P.h, "Antarctic yearly anomaly with a straight line and a step")];
+    s.push(grid(P, xt, yt));
+    s.push(zero(P));
+    s.push(yAxis(P, yt, function(v){ return v > 0 ? "+" + v : v < 0 ? MINUS + Math.abs(v) : "0"; }));
+    s.push(xAxis(P, xt, String));
+    var yrs = BR.years, line = BR.best.line.fit, best = BR.best[BR.winner].fit, T = BR.best[BR.winner].T;
+    s.push('<path class="ln fit2" d="' + trace(yrs, line, P.X, P.Y) + '"/>');
+    var pre = [], post = [];
+    yrs.forEach(function(y, i){ (y < T ? pre : post).push(i); });
+    s.push('<path class="ln fit" d="' + trace(pre.map(function(i){ return yrs[i]; }), pre.map(function(i){ return best[i]; }), P.X, P.Y) + '"/>');
+    s.push('<path class="ln fit" d="' + trace(post.map(function(i){ return yrs[i]; }), post.map(function(i){ return best[i]; }), P.X, P.Y) + '"/>');
+    yrs.forEach(function(y){
+      s.push('<circle class="dot ant" cx="' + P.X(y).toFixed(1) + '" cy="' + P.Y(ANN.S[y]).toFixed(1) + '" r="3.6"/>');
+    });
+    s.push('<line class="cross" x1="' + P.X(T - 0.5).toFixed(1) + '" x2="' + P.X(T - 0.5).toFixed(1) + '" y1="' + P.T + '" y2="' + (P.T + P.ih) + '"/>');
+    s.push(label(P.X(T - 0.5) - 6, P.T + 14, narrow ? String(T) : "break, " + T, "end", "dlab strong"));
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var P = BREAK_GEOM(w);
+    hover(host, P, BR.years, function(i){
+      var y = BR.years[i];
+      return "<b>Antarctic " + y + "</b>" + row("Yearly anomaly", fSigned(ANN.S[y], 2)) +
+        row("Step and new slope", fSigned(BR.best[BR.winner].fit[i], 2)) + row("One straight line", fSigned(BR.best.line.fit[i], 2));
+    });
+  }
+  return fig("fig-break", build, wire);
+})();
+
+var PROF_GEOM = function(w){
+  var narrow = w < NARROW, n = BR.prof.length;
+  return frame(w, narrow ? 120 : 130, [16, 10, 26, narrow ? 36 : 42], -0.5, n - 0.5, 0, 1);
+};
+
+var prof = (function(){
+  function build(w){
+    var narrow = w < NARROW, P = PROF_GEOM(w);
+    var s = [svgOpen(w, P.h, "Relative likelihood of each month as the start of the Antarctic step")];
+    s.push(grid(P, [], [0, 1]));
+    var bw = Math.max(1.5, P.iw / BR.prof.length - 1.5);
+    BR.prof.forEach(function(r, i){
+      var x = P.X(i) - bw / 2, top = P.Y(r.rel);
+      var best = r.y === BR.month_y && MLONG[r.m - 1] === BR.month;
+      s.push('<rect class="pbar' + (best ? " best" : "") + '" data-i="' + i + '" x="' + x.toFixed(1) + '" y="' + top.toFixed(1) +
+             '" width="' + bw.toFixed(1) + '" height="' + Math.max(0.5, P.T + P.ih - top).toFixed(1) + '"/>');
+      s.push('<rect class="hit" data-i="' + i + '" x="' + (P.X(i) - P.iw / BR.prof.length / 2).toFixed(1) + '" y="' + P.T +
+             '" width="' + (P.iw / BR.prof.length).toFixed(1) + '" height="' + P.ih + '"/>');
+      if (r.m === 1) s.push('<text class="tk" x="' + P.X(i).toFixed(1) + '" y="' + (P.T + P.ih + 16) + '" text-anchor="start">' + r.y + '</text>');
+    });
+    s.push(yAxis(P, [0, 1], function(v){ return v ? "best" : "0"; }));
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg");
+    if (!svg) return;
+    svg.addEventListener("mousemove", function(ev){
+      var tt = ev.target, i = tt && tt.getAttribute ? tt.getAttribute("data-i") : null;
+      if (i === null){ hideTip(); return; }
+      var r = BR.prof[+i];
+      showTip(ev, "<b>" + MLONG[r.m - 1] + " " + r.y + "</b>" + row("Likelihood against the best", fPct(r.rel)));
+    });
+    svg.addEventListener("mouseleave", hideTip);
+  }
+  var f = fig("fig-profile", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("breakNote").textContent = "BIC, lower is better, against the best model: one straight line +" + BR.dbic.line.toFixed(1) +
+      ", a step +" + BR.dbic.step.toFixed(1) + ", a bend +" + BR.dbic.bend.toFixed(1) +
+      ". The monthly search fits a step with one slope to every month's anomaly and reads the likelihood of each start month " +
+      "from how much it leaves unexplained; neighbouring months are not independent, so the bars show where the step is, " +
+      "not how certain.";
+  } };
+})();
+
+/* ---- 5. the recovery ------------------------------------------------------- */
+
+var REC_YEARS = Object.keys(RC.years).map(Number).sort();
+var HL = { 2023: "y23", 2024: "y24", 2025: "y25", 2026: "y26" };
+
+var REC_GEOM = function(w){
+  var narrow = w < NARROW;
+  return frame(w, narrow ? 300 : 360, [14, narrow ? 44 : 50, 26, narrow ? 36 : 42], 0.5, 365.5, -3, 2);
+};
+
+var recovery = (function(){
+  var xs = []; for (var d = 1; d <= 365; d++) xs.push(d);
+  function build(w){
+    var narrow = w < NARROW, P = REC_GEOM(w);
+    var yt = [-3, -2, -1, 0, 1, 2], xt = CUM.slice(0, 12).map(function(c){ return c + 1; });
+    var s = [svgOpen(w, P.h, "Antarctic daily extent anomaly by year since 2016")];
+    var up = xs.map(function(x, i){ return P.X(x).toFixed(1) + "," + P.Y(RC.hi[i]).toFixed(1); });
+    var dn = xs.map(function(x, i){ return P.X(x).toFixed(1) + "," + P.Y(RC.lo[i]).toFixed(1); }).reverse();
+    s.push('<path class="pre" d="M' + up.join("L") + "L" + dn.join("L") + 'Z"/>');
+    s.push(grid(P, xt, yt));
+    s.push(zero(P));
+    s.push(yAxis(P, yt, function(v){ return v > 0 ? "+" + v : v < 0 ? MINUS + Math.abs(v) : "0"; }));
+    s.push(xt.map(function(v, m){
+      return (narrow && m % 2) ? "" : '<text class="tk" x="' + P.X(v + 14).toFixed(1) + '" y="' + (P.T + P.ih + 16) +
+        '" text-anchor="middle">' + MN[m] + '</text>';
+    }).join(""));
+    REC_YEARS.forEach(function(y){
+      if (!HL[y]) s.push('<path class="ln yold" d="' + trace(xs, RC.years[y], P.X, P.Y) + '"/>');
+    });
+    REC_YEARS.forEach(function(y){
+      if (HL[y]) s.push('<path class="ln ' + HL[y] + '" d="' + trace(xs, RC.years[y], P.X, P.Y) + '"/>');
+    });
+    // direct labels at each highlighted year's last point, nudged apart
+    var ends = [];
+    REC_YEARS.forEach(function(y){
+      if (!HL[y]) return;
+      var v = RC.years[y], i = v.length - 1;
+      while (i > 0 && v[i] === null) i--;
+      ends.push({ y: y, x: P.X(xs[i]), py: P.Y(v[i]), last: i === v.length - 1 });
+    });
+    ends.sort(function(a, b){ return a.py - b.py; });
+    for (var k = 1; k < ends.length; k++) if (ends[k].py - ends[k - 1].py < 13) ends[k].py = ends[k - 1].py + 13;
+    ends.forEach(function(e){
+      var lx = e.last ? P.L + P.iw + 6 : e.x + 6;
+      s.push(label(lx, e.py + 4, String(e.y), "start", "dlab strong"));
+    });
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var P = REC_GEOM(w);
+    hover(host, P, xs, function(i){
+      var out = "<b>" + doyLabel(xs[i]) + "</b>";
+      REC_YEARS.slice().reverse().forEach(function(y){
+        if (!HL[y]) return;
+        var v = RC.years[y][i];
+        out += row(String(y), v === null ? "&ndash;" : fSigned(v, 2));
+      });
+      return out + row("1979 to 2015", fFix(RC.lo[i], 2) + " to " + fFix(RC.hi[i], 2));
+    });
+  }
+  var f = fig("fig-recovery", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("recNote").textContent = "29 February is folded into 28 February. " + M.last_year + " runs to " + M.ytd_to +
+      ". The band is the lowest and highest of 1979 to 2015 on each date, so a year below it was lower than any year before 2016 on that date.";
+  } };
+})();
+
+/* ------------------------------------------------------------- lists, table */
+
+function lists(){
+  var f15 = TR.S.map(function(r){ return r.pct15; }), f25 = TR.S.map(function(r){ return r.pct; });
+  el("ant15lo").textContent = fSigned(Math.min.apply(null, f15), 1);
+  el("ant15hi").textContent = fSigned(Math.max.apply(null, f15), 1);
+  el("ant25lo").textContent = fSigned(Math.max.apply(null, f25), 1);
+  el("ant25hi").textContent = fSigned(Math.min.apply(null, f25), 1);
+  el("bothPre").textContent = AG.both_low_pre.join(", ");
+  el("amsrFrom").textContent = isoLong(M.amsr2_from);
+  el("amsrFrom2").textContent = isoLong(M.amsr2_from);
+}
+
+function buildTable(){
+  var body = el("tblBody");
+  if (!body) return;
+  var out = [];
+  var cn = {}, cs = {};
+  CR.N.rows.forEach(function(r){ cn[r.y] = r; });
+  CR.S.rows.forEach(function(r){ cs[r.y] = r; });
+  function a(p, y){
+    if (ANN[p][y] !== undefined) return fSigned(ANN[p][y], 2);
+    var t = D.ytdby[p][String(y)];
+    return y === M.last_year && t !== undefined ? fSigned(t, 2) + " *" : "&ndash;";
+  }
+  function d(v){ return v === null || v === undefined ? "&ndash;" : doyLabel(v); }
+  function n(v){ return v === null || v === undefined ? "&ndash;" : String(v); }
+  for (var y = M.last_year; y >= AG.pre_from; y--){
+    var rn = cn[y] || {}, rs = cs[y] || {};
+    out.push("<tr><td>" + y + "</td><td>" + a("N", y) + "</td><td>" + a("S", y) + "</td><td>" + d(rn.melt) +
+      "</td><td>" + d(rn.freeze) + "</td><td>" + n(rn.low) + "</td><td>" + d(rs.freeze) + "</td><td>" + d(rs.melt) +
+      "</td><td>" + n(rs.low) + "</td></tr>");
+  }
+  body.innerHTML = out.join("");
+}
+
+/* ------------------------------------------------------------------- wire */
+
+fillNumbers();
+lists();
+buildTable();
+
+el("srcs").innerHTML = "Data: National Snow and Ice Data Center, Sea Ice Index, version 4 (G02135), daily extent for " +
+  "each hemisphere, <a href=\"" + M.doi + "\">doi:10.7265/a98x-0f50</a>, accessed " + esc(M.fetched) +
+  "; NSIDC asks that every use cite the data set, which this does. The sensor dates are read from the files&rsquo; own " +
+  "source column. The AMSR2 comparison is NSIDC Special Report 28, <i>Sea Ice Index Version 4 Analysis</i> (July 2025); " +
+  "the every-other-day years, the December 1987 gap and the bad day of 14 September 1984 are from the version 4 user guide. " +
+  "Every anomaly, trend, crossing date and fit on this page is computed from the two daily files; the script, the checks " +
+  "and the figures are in <code>ice/</code>. Values marked * in the table are for " + M.last_year + " so far.";
+
+var tmr = null;
+window.addEventListener("resize", function(){
+  clearTimeout(tmr);
+  tmr = setTimeout(function(){ REDRAW.forEach(function(f){ f(); }); }, 120);
+});
+
+hero.draw();
+sensors.draw();
+trends.draw();
+dates.draw();
+brk.draw();
+prof.draw();
+recovery.draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1768 @@
+<!doctype html>
+<html lang="en" data-look="stripchart" data-page="carbon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFBF4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1813">
+<meta name="description" content="Thirty-Six Years From One to Two">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%231E7B3C%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23FFFFFF%27%3ECD%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>Thirty-Six Years From One to Two</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Gelasio:ital,wght@0,400;0,600;0,700;1,400&amp;family=Sofia+Sans+Condensed:ital,wght@0,400;0,600;0,800;1,400&amp;display=swap">
+<style>
+/* An essay column with wide figures, in the house layout: a sunk header band,
+   ruled sections and figures at 1120px. */
+:root{
+  color-scheme: light;
+  --ground:#F1F1EA; --surface:#FBFBF4; --surface-2:#F2F5EA; --sunk:#E7EBDD;
+  --ink:#1D211C; --ink-2:#4A5047; --ink-3:#6A7266; --rule:#D5DECC; --rule-2:#9AAE93;
+
+  /* Pens, as on a chart recorder.  The measured growth rate at Mauna Loa is
+     the red pen, because that is what the record is.  The second pen, blue,
+     carries whatever it is compared with: the Pacific's temperature index in
+     one figure, the global network in another; the two never meet a third
+     colour in the same chart.  Methane, drawn alone, takes a violet pen.  The
+     trend through the growth rate is not a measurement, so it is drawn in
+     graphite, the ink's own colour.  Red and blue were run through the
+     colour-blind validator on this paper: protan separation 20.0, normal
+     30.9. */
+  --pen-r:#C8302A; --pen-b:#2358A8; --pen-v:#7A3E9D;
+  --pen-r-wash:rgba(200,48,42,.12); --pen-b-wash:rgba(35,88,168,.12);
+  --trend:#2B2F2A; --band:rgba(43,47,42,.13);
+  --gmin:rgba(62,140,84,.16); --gmaj:rgba(62,140,84,.42);
+  --hand:#4E4B45;
+  --accent:#C8302A;
+
+  --shadow:none;
+  --grid:rgba(29,33,28,.075);
+  --measure:65ch; --wide:1120px;
+  --gutter:24px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#0A100D; --surface:#0E1813; --surface-2:#132019; --sunk:#08100C;
+    --ink:#E3ECE2; --ink-2:#B5C4B4; --ink-3:#8FA08E; --rule:#22362A; --rule-2:#4F6B57;
+    /* Re-stepped for the dark screen, not inverted: protan 22.2, normal 29.3. */
+    --pen-r:#E5554A; --pen-b:#4F8FE0; --pen-v:#A877D0;
+    --pen-r-wash:rgba(229,85,74,.16); --pen-b-wash:rgba(79,143,224,.16);
+    --trend:#E3ECE2; --band:rgba(227,236,226,.14);
+    --gmin:rgba(110,200,140,.10); --gmaj:rgba(110,200,140,.26);
+    --hand:#D9D2B4;
+    --accent:#E5554A;
+    --grid:rgba(227,236,226,.085);
+  }
+}
+:root[data-theme="dark"][data-look-off]{
+  color-scheme: dark;
+  --ground:#0A100D; --surface:#0E1813; --surface-2:#132019; --sunk:#08100C;
+  --ink:#E3ECE2; --ink-2:#B5C4B4; --ink-3:#8FA08E; --rule:#22362A; --rule-2:#4F6B57;
+  --pen-r:#E5554A; --pen-b:#4F8FE0; --pen-v:#A877D0;
+  --pen-r-wash:rgba(229,85,74,.16); --pen-b-wash:rgba(79,143,224,.16);
+  --trend:#E3ECE2; --band:rgba(227,236,226,.14);
+  --gmin:rgba(110,200,140,.10); --gmaj:rgba(110,200,140,.26);
+  --hand:#D9D2B4;
+  --accent:#E5554A;
+  --grid:rgba(227,236,226,.085);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--t-f-body);
+  font-weight:400; font-size:18.5px; line-height:1.66;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0; font-family:var(--t-f-display);
+  font-variation-settings:"SOFT" 0,"WONK" 1,"opsz" 96; text-wrap:balance;
+  letter-spacing:-.012em}
+.mono,code{font-family:var(--t-f-label)}
+code{font-size:.88em; background:var(--surface-2); border:1px solid var(--rule);
+  border-radius:2px; padding:.08em .34em; white-space:nowrap}
+.tnum{font-variant-numeric:tabular-nums}
+
+.wrap,.wide{margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+.wrap{max-width:calc(var(--measure) + 2 * var(--gutter))}
+.wide{max-width:calc(var(--wide) + 2 * var(--gutter))}
+section{padding-block:clamp(40px,6vw,74px)}
+section+section{border-top:1px solid var(--rule)}
+p{margin:0 0 1.1em}
+a{color:inherit; text-decoration:underline; text-decoration-color:var(--rule-2); text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+.eyebrow{font-family:var(--t-f-label); font-size:11px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--ink-3);
+  display:flex; align-items:center; gap:12px; margin-bottom:16px}
+.eyebrow::after{content:""; flex:1; height:1px; background:var(--rule)}
+h2{font-size:clamp(28px,4vw,40px); line-height:1.06; font-weight:700; margin-bottom:.48em}
+h3{font-size:21px; line-height:1.24; font-weight:600; margin:2em 0 .5em}
+.lede{font-size:20.5px; line-height:1.56; color:var(--ink-2)}
+.small{font-size:16px; color:var(--ink-2)}
+
+header.top{background:var(--sunk); border-bottom:1px solid var(--rule);
+  padding-block:clamp(52px,9vw,104px) clamp(36px,6vw,64px)}
+h1{font-size:clamp(40px,7.2vw,88px); line-height:.97; font-weight:800;
+   font-variation-settings:"SOFT" 0,"WONK" 1,"opsz" 144; max-width:14ch; margin-bottom:.3em}
+.sub{max-width:62ch; font-size:clamp(16px,1.7vw,19.5px); color:var(--ink-2); line-height:1.55}
+.kicker{font-family:var(--t-f-label); font-size:11px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:22px}
+
+/* The record everyone has seen, under the headline, before its derivative. */
+.hero-rec{margin-top:clamp(28px,4vw,44px)}
+.hero-cap{font-family:var(--t-f-label); font-size:11px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); margin:0 0 8px}
+
+figure{margin:0; background:var(--surface); border:1px solid var(--rule);
+  border-radius:3px; box-shadow:var(--shadow); overflow:hidden}
+.fig-head{padding:20px 22px 0}
+.fig-title{font-family:var(--t-f-display); font-weight:600; font-size:17px;
+  font-variation-settings:"SOFT" 0,"WONK" 0,"opsz" 24; margin-bottom:4px}
+.fig-note{font-size:14px; color:var(--ink-2); line-height:1.45; max-width:90ch; margin:0}
+.fig-body{padding:14px 22px 20px}
+figcaption{padding:14px 22px 18px; border-top:1px solid var(--rule);
+  font-size:13.5px; color:var(--ink-3); line-height:1.5; background:var(--surface-2)}
+.figspace{margin-block:clamp(28px,3.6vw,46px)}
+svg{display:block; width:100%; height:auto; overflow:visible}
+
+/* chart paper: a fine green grid, a heavier line every fifth */
+.gmin{stroke:var(--gmin); stroke-width:1; fill:none; shape-rendering:crispEdges}
+.gmaj{stroke:var(--gmaj); stroke-width:1; fill:none; shape-rendering:crispEdges}
+.ax{stroke:var(--rule-2); stroke-width:1; fill:none}
+.zero{stroke:var(--ink-3); stroke-width:1.2; fill:none}
+.tk{font-family:var(--t-f-label); font-size:10.5px; fill:var(--ink-3);
+    font-variant-numeric:tabular-nums}
+.axlab{font-family:var(--t-f-label); font-size:10px; fill:var(--ink-3);
+    letter-spacing:.12em; text-transform:uppercase}
+.dlab{font-family:var(--t-f-label); font-size:11px; fill:var(--ink-2);
+    font-variant-numeric:tabular-nums}
+.dlab.strong{fill:var(--ink); font-weight:500}
+/* handwriting: the notes an observer pencilled onto the chart */
+.hand{font-family:"Caveat","Segoe Print","Bradley Hand",cursive; font-size:17px; fill:var(--hand)}
+.hand-ln{stroke:var(--hand); stroke-width:1.2; fill:none}
+.halo{paint-order:stroke; stroke:var(--surface); stroke-width:4px; stroke-linejoin:round}
+.sunk-halo{paint-order:stroke; stroke:var(--sunk); stroke-width:4px; stroke-linejoin:round}
+
+.pen{fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round}
+.pen.r{stroke:var(--pen-r)} .pen.b{stroke:var(--pen-b)} .pen.v{stroke:var(--pen-v)}
+.pen.thin{stroke-width:1.4}
+.pen.trend{stroke:var(--trend); stroke-width:2.6}
+.pen.proj{stroke:var(--trend); stroke-width:2; stroke-dasharray:6 5}
+.band{fill:var(--band); stroke:none}
+.dot{stroke:var(--surface); stroke-width:2}
+.dot.r{fill:var(--pen-r)} .dot.b{fill:var(--pen-b)} .dot.v{fill:var(--pen-v)}
+.dot.hollow{fill:var(--surface); stroke:var(--pen-r); stroke-width:2}
+.stem{stroke-width:2; stroke-linecap:round}
+.stem.r{stroke:var(--pen-r)} .stem.v{stroke:var(--pen-v)}
+.shade{fill:var(--pen-b-wash)} .shade.r{fill:var(--pen-r-wash)} .shade.g{fill:var(--grid)}
+.lvl{stroke:var(--ink-3); stroke-width:1; stroke-dasharray:3 4; fill:none}
+.ebar{stroke:var(--trend); stroke-width:1.6; fill:none}
+.mark{fill:var(--trend)}
+.hit{fill:transparent; stroke:none}
+.cross{stroke:var(--ink-3); stroke-width:1; stroke-dasharray:2 3}
+
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center;
+  font-family:var(--t-f-label); font-size:11.5px; color:var(--ink-2);
+  padding:12px 22px 0}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.legend i{width:18px; height:3px; border-radius:2px; flex:none; font-style:normal}
+.legend i.disc{width:11px; height:11px; border-radius:50%}
+.legend i.ring{width:11px; height:11px; border-radius:50%; background:var(--surface); border:2px solid var(--pen-r)}
+.legend i.sw{height:11px; width:16px; border-radius:1px}
+.legend i.dash{height:0; border-top:2px dashed var(--trend); border-radius:0; background:none}
+
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1px;
+  background:var(--rule); border:1px solid var(--rule); border-radius:3px; overflow:hidden;
+  margin-block:30px}
+.stat{background:var(--surface); padding:16px 18px; min-width:0}
+.stat b{display:block; font-family:var(--t-f-body); font-weight:600;
+  font-size:clamp(25px,3.1vw,33px); line-height:1.05; margin-bottom:5px; letter-spacing:-.02em}
+.stat span{font-family:var(--t-f-label); font-size:10px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3); line-height:1.4; display:block}
+.stat.r b{color:var(--pen-r)}
+
+#tip{position:fixed; z-index:40; pointer-events:none; opacity:0; transition:opacity .11s;
+  background:var(--surface); border:1px solid var(--rule-2); border-radius:3px;
+  box-shadow:var(--shadow); padding:9px 12px; font-size:13px; line-height:1.45;
+  max-width:300px; color:var(--ink)}
+#tip.on{opacity:1}
+#tip b{font-family:var(--t-f-label); font-size:11px; letter-spacing:.1em;
+  color:var(--ink-3); font-weight:400; display:block; margin-bottom:3px}
+#tip .v{font-variant-numeric:tabular-nums}
+#tip .r{display:flex; justify-content:space-between; gap:18px}
+#tip .n{color:var(--ink-3); font-size:12px; margin-top:4px}
+
+details{border:1px solid var(--rule); border-radius:3px; background:var(--surface);
+  padding:0 18px; margin-block:26px}
+summary{cursor:pointer; padding:14px 0; font-family:var(--t-f-label);
+  font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2)}
+summary:hover{color:var(--ink)}
+.tablewrap{overflow-x:auto; padding-bottom:18px}
+table{border-collapse:collapse; font-size:14px; width:100%; min-width:760px}
+th,td{text-align:right; padding:6px 10px; border-bottom:1px solid var(--rule);
+  font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--t-f-label); font-size:10.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-3); font-weight:400; white-space:nowrap}
+td.p{font-family:var(--t-f-label); font-size:11px; color:var(--ink-3); text-align:left}
+tr.pin td{color:var(--ink-3)}
+
+.srcs{font-size:14px; color:var(--ink-3); line-height:1.6}
+.srcs a{text-decoration-color:var(--rule-2)}
+footer{background:var(--sunk); border-top:1px solid var(--rule); padding-block:44px}
+.note{border-left:2px solid var(--rule-2); padding-left:16px; margin-block:1.5em;
+  color:var(--ink-2); font-size:16.5px}
+.warn{border-left-color:var(--pen-r)}
+ul.plain{padding-left:1.1em; margin:0 0 1.1em}
+ul.plain li{margin-bottom:.5em}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  :root{--gutter:16px}
+  .fig-head,.fig-body,.legend,figcaption{padding-left:16px; padding-right:16px}
+  .hand{font-size:15px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important; transition-duration:.01ms !important}
+}
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#EEEFE6; --t-paper:#FBFBF4; --t-paper-2:#F1F5E9;
+  --t-ink:#1D211C; --t-ink-2:#454B42; --t-ink-3:#5F675B;
+  --t-line:#CCDCC3; --t-line-2:#6F8F68; --t-grid:rgba(62,140,84,.16);
+  --t-accent:#C8302A; --t-accent-2:#2358A8; --t-accent-ink:#FFFFFF;
+  --sc-green:#2F7A45; --sc-green-2:#256338; --sc-hole:#D9DBCF; --sc-hole-rim:#C3C8B8;
+  --sc-perf:rgba(47,122,69,.45); --sc-tick:rgba(47,122,69,.55);
+  --t-head-bg:#FBFBF4; --t-head-ink:#1D211C; --t-head-ink-2:#454B42; --t-head-kick:#256338;
+  --t-head-rule:1px solid #9DBF98; --t-hero-bg:#FBFBF4;
+  --t-foot-bg:#1C2A21; --t-foot-ink:#E4ECE2; --t-foot-ink-2:#B9C7B7;
+  --t-f-display:"Sofia Sans Condensed","Arial Narrow",sans-serif;
+  --t-f-body:"Gelasio",Georgia,serif;
+  --t-f-label:"Sofia Sans Condensed","Arial Narrow",sans-serif;
+  --t-f-num:"Sofia Sans Condensed","Arial Narrow",sans-serif;
+  --t-f-chart:"Sofia Sans Condensed","Arial Narrow",sans-serif;
+  --t-body-size:18px; --t-body-lh:1.66;
+  --t-h1-size:clamp(44px,7.6vw,100px); --t-h1-weight:800; --t-h1-track:-.012em; --t-h1-lh:.94;
+  --t-h2-size:clamp(30px,4vw,46px); --t-h2-weight:800; --t-h2-track:-.006em; --t-h2-lh:1.02;
+  --t-label-size:13px; --t-label-track:.14em; --t-label-weight:600; --t-label-ink:#256338;
+  --t-fig-border:1px solid #B9D0B2; --t-cap-rule:1px dashed #9DBF98; --t-tip-border:1px solid #256338;
+  --t-chip-on-bg:#1D211C; --t-chip-on-ink:#FBFBF4;
+
+  
+  --pen-r:#C8302A; --pen-b:#2358A8; --pen-v:#7A3E9D;
+  --pen-r-wash:rgba(200,48,42,.12); --pen-b-wash:rgba(35,88,168,.12);
+  --trend:#2B2F2A; --band:rgba(43,47,42,.13); --hand:#4E4B45;
+  --gmin:rgba(62,140,84,.15); --gmaj:rgba(62,140,84,.40);
+}
+
+header.top{position:relative}
+header.top .look-art{display:block; position:absolute; left:0; right:0; top:0; height:12px; pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,var(--sc-tick) 0 1px,transparent 1px 40px) left top/100% 12px no-repeat,
+    repeating-linear-gradient(90deg,var(--sc-tick) 0 1px,transparent 1px 8px) left top/100% 6px no-repeat;
+  border-bottom:1px solid var(--sc-perf)}
+header.top .kicker{color:var(--t-head-kick); letter-spacing:.16em}
+header.top h1{color:var(--t-ink)}
+header.top .sub b{color:var(--pen-r)}
+.hero-cap{color:var(--sc-green-2); font-family:var(--t-f-label); letter-spacing:.14em}
+
+@media(min-width:1240px){
+  header.top{background:
+    radial-gradient(circle at 15px 13px,var(--sc-hole) 0 5px,var(--sc-hole-rim) 5px 6px,transparent 6.5px) left top/30px 26px repeat-y,
+    radial-gradient(circle at 15px 13px,var(--sc-hole) 0 5px,var(--sc-hole-rim) 5px 6px,transparent 6.5px) right top/30px 26px repeat-y,
+    repeating-linear-gradient(180deg,var(--sc-perf) 0 4px,transparent 4px 9px) left 34px top/1px 100% no-repeat,
+    repeating-linear-gradient(180deg,var(--sc-perf) 0 4px,transparent 4px 9px) right 34px top/1px 100% no-repeat,
+    var(--t-head-bg)}
+}
+@media(min-width:761px){
+  figure{padding-inline:26px; background:
+    radial-gradient(circle at 13px 12px,var(--sc-hole) 0 4px,var(--sc-hole-rim) 4px 5px,transparent 5.5px) left top/26px 24px repeat-y,
+    radial-gradient(circle at 13px 12px,var(--sc-hole) 0 4px,var(--sc-hole-rim) 4px 5px,transparent 5.5px) right top/26px 24px repeat-y,
+    repeating-linear-gradient(180deg,var(--sc-perf) 0 4px,transparent 4px 9px) left 26px top/1px 100% no-repeat,
+    repeating-linear-gradient(180deg,var(--sc-perf) 0 4px,transparent 4px 9px) right 26px top/1px 100% no-repeat,
+    var(--t-paper)}
+}
+figure{border:1px solid #B9D0B2}
+.fig-title{font-family:var(--t-f-label); font-weight:800; font-size:17px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--sc-green-2)}
+.fig-note{font-size:14.5px}
+figcaption{font-size:14px; color:var(--t-ink-2)}
+.legend{font-size:13px; color:var(--t-ink-2)}
+
+body{counter-reset:trace}
+section .eyebrow{counter-increment:trace}
+section .eyebrow::before{content:"Trace " counter(trace, decimal-leading-zero) "\00a0\00b7\00a0"; color:var(--t-ink-3)}
+.eyebrow::after{height:7px; background:
+  linear-gradient(var(--sc-green),var(--sc-green)) left bottom/100% 1px no-repeat,
+  repeating-linear-gradient(90deg,var(--sc-tick) 0 1px,transparent 1px 10px) left bottom/100% 7px no-repeat}
+h2{color:var(--t-ink)}
+section+section{border-top:1px solid var(--t-line)}
+.lede{color:var(--t-ink-2)}
+
+.stats{gap:0}
+.stat{box-shadow:none; border:1px solid var(--t-line); margin:0 -1px -1px 0; background:var(--t-paper)}
+.stat b{color:var(--t-ink); font-weight:800; letter-spacing:-.01em}
+.stat.r b{color:var(--pen-r)}
+.stat span{color:var(--sc-green-2); font-size:12px; letter-spacing:.1em}
+.note{border-left:3px solid var(--sc-green); background:var(--t-paper); padding:12px 16px}
+.note.warn{border-left-color:var(--pen-r)}
+thead th{color:var(--sc-green-2); border-bottom:2px solid var(--sc-green)}
+tr.pin td{color:var(--t-ink-3)}
+summary{color:var(--sc-green-2); font-weight:600}
+code{background:var(--t-paper-2); border-color:var(--t-line)}
+#tip b{color:var(--sc-green-2)}
+footer a{color:var(--t-foot-ink)}
+@media(max-width:760px){figure{border-left:0; border-right:0}}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#09100C; --t-paper:#0E1813; --t-paper-2:#122019;
+  --t-ink:#E3ECE2; --t-ink-2:#B9C7B7; --t-ink-3:#97A896;
+  --t-line:#22362A; --t-line-2:#5E8467; --t-grid:rgba(110,200,140,.10);
+  --t-accent:#E5554A; --t-accent-2:#4F8FE0; --t-accent-ink:#09100C;
+  --sc-green:#6FBF80; --sc-green-2:#8FD39E; --sc-hole:#040705; --sc-hole-rim:#1E3226;
+  --sc-perf:rgba(111,191,128,.30); --sc-tick:rgba(111,191,128,.45);
+  --t-head-bg:#0E1813; --t-head-ink:#E3ECE2; --t-head-ink-2:#B9C7B7; --t-head-kick:#8FD39E;
+  --t-head-rule:1px solid #2C4A36; --t-hero-bg:#0E1813;
+  --t-foot-bg:#050906; --t-foot-ink:#E3ECE2; --t-foot-ink-2:#A9B9A8;
+  --t-label-ink:#8FD39E;
+  --t-fig-border:1px solid #2C4A36; --t-cap-rule:1px dashed #2C4A36; --t-tip-border:1px solid #6FBF80;
+  --t-chip-on-bg:#E3ECE2; --t-chip-on-ink:#09100C;
+  --pen-r:#E5554A; --pen-b:#4F8FE0; --pen-v:#A877D0;
+  --pen-r-wash:rgba(229,85,74,.16); --pen-b-wash:rgba(79,143,224,.16);
+  --trend:#E3ECE2; --band:rgba(227,236,226,.14); --hand:#D9D2B4;
+  --gmin:rgba(110,200,140,.09); --gmaj:rgba(110,200,140,.24);
+}
+figure{border-color:#2C4A36}
+}
+
+</style>
+</head>
+<body>
+<script>window.CARBON_DATA={"meta":{"mlo_first":"March 1958","mlo_last":"September 2026","n_months":823,"sio_months":194,"interp":1,"created":"9 October 2026","created_gl":"9 October 2026","created_ch4":"9 October 2026","fetched":"23 October 2026","oni_first":"January 1950","oni_last":"August 2026","knots":[1959.5,1975.0,1992.0,2008.0,2025.5],"draws":4000,"pin":[1991,1992,1993]},"stats":{"first":1959,"last":2025,"n_years":67,"n_fit":64,"lag":3,"beta":0.524,"beta_ci":0.142,"beta2":1.05,"r2":0.474,"r2_month":0.379,"sd_res":0.33,"sd_raw":0.46,"lag_scan":[{"L":0,"r2":0.261},{"L":1,"r2":0.369},{"L":2,"r2":0.446},{"L":3,"r2":0.474},{"L":4,"r2":0.47},{"L":5,"r2":0.451},{"L":6,"r2":0.428},{"L":7,"r2":0.404},{"L":8,"r2":0.378}],"slope":0.286,"slope_ci":0.041,"slope_lo":0.25,"slope_hi":0.33,"slope_raw":0.286,"s20":0.3,"s20_ci":0.25,"s20_lo":0.05,"s20_hi":0.55,"s20_from":2006,"s15":0.23,"s15_lo":-0.21,"s15_hi":0.68,"s15_from":2011,"s10":0.5,"s10_lo":-0.41,"s10_hi":1.41,"s10_from":2016,"sprior":0.3,"sprior_lo":0.23,"sprior_hi":0.38,"sprior_to":2005,"rho":-0.26,"need":19,"window":20,"cross":[{"level":1.0,"t":1967.8,"year":1967,"lo":1965,"hi":1970,"share":0.999},{"level":1.5,"t":1980.85,"year":1980,"lo":1975,"hi":1989,"share":1.0},{"level":2.0,"t":2003.3,"year":2003,"lo":1998,"hi":2008,"share":1.0},{"level":2.5,"t":2020.4,"year":2020,"lo":2015,"hi":2024,"share":0.82}],"rule":[{"level":1.0,"year":1970},{"level":1.5,"year":1995},{"level":2.0,"year":2009},{"level":2.5,"year":2022},{"level":3.0,"year":null}],"rule_last":2023,"y1":1967,"y2":2003,"y15":1980,"y25":2020,"span12":36,"span12_lo":30,"span12_hi":41,"sens":[{"df":2,"y1":1967,"y2":2002,"span":35,"beta":0.513},{"df":3,"y1":1968,"y2":2000,"span":32,"beta":0.521},{"df":4,"y1":1968,"y2":2003,"span":35,"beta":0.519},{"df":5,"y1":1967,"y2":2003,"span":36,"beta":0.524},{"df":6,"y1":1967,"y2":2003,"span":36,"beta":0.522},{"df":8,"y1":1969,"y2":2002,"span":33,"beta":0.527}],"sens_lo":32,"sens_hi":36,"sens_df_lo":2,"sens_df_hi":8,"lin_span":35,"span1_15":13,"span15_2":23,"span2_25":17,"since2":23,"rule1":1970,"rule2":2009,"rule3":null,"rule_span":39,"now":2.65,"now_lo":2.34,"now_hi":2.95,"proj":2037,"proj_lo":2029,"proj_hi":2047,"proj_span":34,"proj20":2036,"proj20_lo":2027,"proj20_hi":2087,"dec":[{"d":1960,"n":10,"g":0.86,"adj":0.78},{"d":1970,"n":10,"g":1.28,"adj":1.39},{"d":1980,"n":10,"g":1.61,"adj":1.59},{"d":1990,"n":10,"g":1.51,"adj":1.4},{"d":2000,"n":10,"g":1.97,"adj":2.06},{"d":2010,"n":10,"g":2.42,"adj":2.34},{"d":2020,"n":6,"g":2.56,"adj":2.6}],"top":[2024,2023,2016,1998,2015],"top_adj":[2023,2018,2024],"min_y":1964,"min_g":0.31,"dip_y":1992,"sd_years":16,"per_ppm":35,"win_dip":0.12,"win_dip_end":1993,"win_early":0.582,"win_early_end":1979,"win_since_lo":0.175,"win_since_hi":0.377,"latest12":1.7,"latest_from":"September 2025","latest_to":"September 2026","oni_last":2.16,"oni_season":"JAS","oni_year":2026,"oni_months":"July to September","oni_rank":1,"oni_n":77,"oni_prev":[{"y":2026,"v":2.16},{"y":1997,"v":1.79},{"y":2015,"v":1.73},{"y":1987,"v":1.46}],"gmon_first":"September 1958","gmon_last":"March 2026"},"checks":{"pub_n":67,"pub_worst":0.008,"dj_worst":0.38,"dj_med":0.11,"dj_n":67,"ab_n":67,"ab_med":0.12,"ab_worst":0.46,"ab_worst_y":2022,"ab_r":0.965},"world":{"first":1980,"last":2025,"n":46,"mean_d":0.04,"rms":0.25,"r":0.926,"gap":0.55,"gap_y":2023,"gap_ml":3.32,"gap_gl":2.76,"next_ml":3.33,"next_gl":3.72,"prev_ml":1.84,"prev_gl":2.19,"dec":[{"d":1980,"n":10,"mlo":1.61,"gl":1.57},{"d":1990,"n":10,"mlo":1.51,"gl":1.48},{"d":2000,"n":10,"mlo":1.97,"gl":1.91},{"d":2010,"n":10,"mlo":2.42,"gl":2.38},{"d":2020,"n":6,"mlo":2.56,"gl":2.57}],"lvl":[{"y":1979,"d":-0.02},{"y":1980,"d":-0.15},{"y":1981,"d":0.01},{"y":1982,"d":0.62},{"y":1983,"d":0.62},{"y":1984,"d":0.79},{"y":1985,"d":0.81},{"y":1986,"d":0.64},{"y":1987,"d":0.63},{"y":1988,"d":0.53},{"y":1989,"d":0.42},{"y":1990,"d":0.39},{"y":1991,"d":0.31},{"y":1992,"d":0.45},{"y":1993,"d":0.38},{"y":1994,"d":0.63},{"y":1995,"d":0.79},{"y":1996,"d":0.81},{"y":1997,"d":0.84},{"y":1998,"d":1.14},{"y":1999,"d":0.75},{"y":2000,"d":0.74},{"y":2001,"d":0.75},{"y":2002,"d":0.87},{"y":2003,"d":0.84},{"y":2004,"d":0.75},{"y":2005,"d":1.0},{"y":2006,"d":0.94},{"y":2007,"d":1.13},{"y":2008,"d":0.81},{"y":2009,"d":1.15},{"y":2010,"d":1.35},{"y":2011,"d":1.23},{"y":2012,"d":1.41},{"y":2013,"d":1.34},{"y":2014,"d":1.47},{"y":2015,"d":1.36},{"y":2016,"d":1.35},{"y":2017,"d":1.54},{"y":2018,"d":1.1},{"y":2019,"d":1.58},{"y":2020,"d":1.77},{"y":2021,"d":1.71},{"y":2022,"d":1.44},{"y":2023,"d":1.73},{"y":2024,"d":1.82},{"y":2025,"d":1.73}],"lvl_first":{"y":1979,"d":-0.02},"lvl_last":{"y":2025,"d":1.73},"mk_off":1.55,"mk_n":7,"pre_off":1.44,"post_off":1.85,"gl_first":"January 1979","gl_last":"July 2026"},"methane":{"first":1984,"last":2025,"early":8.8,"stall":0.7,"after":5.7,"late":9.2,"surge":15.1,"peak_y":2021,"peak":17.6,"last_g":4.8,"prelim_from":"February 2026","prelim_n":5,"ch4_first":"July 1983","ch4_last":"June 2026","neg":[2000,2001,2004],"slowest_since":2009},"named":{"1973":{"y":1973,"g":1.18,"trend":1.27,"anom":-0.09,"oni":0.32,"enso":0.17,"left":-0.26,"adj":1.01},"1983":{"y":1983,"g":2.36,"trend":1.56,"anom":0.81,"oni":1.18,"enso":0.62,"left":0.19,"adj":1.75},"1987":{"y":1987,"g":2.06,"trend":1.63,"anom":0.43,"oni":1.14,"enso":0.6,"left":-0.17,"adj":1.46},"1988":{"y":1988,"g":2.24,"trend":1.64,"anom":0.6,"oni":-0.16,"enso":-0.08,"left":0.68,"adj":2.32},"1992":{"y":1992,"g":0.48,"trend":1.72,"anom":-1.24,"oni":0.94,"enso":0.49,"left":-1.73,"adj":-0.01},"1998":{"y":1998,"g":2.97,"trend":1.87,"anom":1.1,"oni":0.95,"enso":0.5,"left":0.61,"adj":2.47},"2016":{"y":2016,"g":3.03,"trend":2.39,"anom":0.64,"oni":1.21,"enso":0.63,"left":0.0,"adj":2.39},"2022":{"y":2022,"g":1.84,"trend":2.56,"anom":-0.72,"oni":-0.79,"enso":-0.41,"left":-0.31,"adj":2.25},"2023":{"y":2023,"g":3.32,"trend":2.59,"anom":0.73,"oni":0.14,"enso":0.08,"left":0.65,"adj":3.24},"2024":{"y":2024,"g":3.33,"trend":2.62,"anom":0.71,"oni":0.95,"enso":0.5,"left":0.21,"adj":2.83},"2025":{"y":2025,"g":2.23,"trend":2.65,"anom":-0.42,"oni":-0.21,"enso":-0.11,"left":-0.31,"adj":2.34}},"years":[{"y":1959,"g":0.938,"b":0.935,"pub":0.94,"oni":0.261,"enso":0.137,"adj":0.801,"fit":0.518,"band":0.312,"pin":false},{"y":1960,"g":0.498,"b":0.642,"pub":0.5,"oni":0.096,"enso":0.05,"adj":0.447,"fit":0.579,"band":0.281,"pin":false},{"y":1961,"g":0.955,"b":0.909,"pub":0.96,"oni":0.002,"enso":0.001,"adj":0.954,"fit":0.639,"band":0.252,"pin":false},{"y":1962,"g":0.65,"b":0.725,"pub":0.65,"oni":-0.137,"enso":-0.072,"adj":0.722,"fit":0.699,"band":0.225,"pin":false},{"y":1963,"g":0.71,"b":0.469,"pub":0.71,"oni":0.194,"enso":0.102,"adj":0.608,"fit":0.759,"band":0.201,"pin":false},{"y":1964,"g":0.312,"b":0.382,"pub":0.31,"oni":0.107,"enso":0.056,"adj":0.257,"fit":0.817,"band":0.182,"pin":false},{"y":1965,"g":1.062,"b":1.132,"pub":1.06,"oni":0.183,"enso":0.096,"adj":0.966,"fit":0.875,"band":0.167,"pin":false},{"y":1966,"g":1.282,"b":1.0,"pub":1.28,"oni":0.768,"enso":0.402,"adj":0.881,"fit":0.931,"band":0.157,"pin":false},{"y":1967,"g":0.69,"b":0.727,"pub":0.69,"oni":-0.274,"enso":-0.144,"adj":0.834,"fit":0.986,"band":0.153,"pin":false},{"y":1968,"g":1.062,"b":1.29,"pub":1.06,"oni":-0.201,"enso":-0.105,"adj":1.168,"fit":1.039,"band":0.153,"pin":false},{"y":1969,"g":1.348,"b":1.391,"pub":1.35,"oni":0.667,"enso":0.349,"adj":0.998,"fit":1.091,"band":0.157,"pin":false},{"y":1970,"g":0.998,"b":0.76,"pub":1.0,"oni":0.11,"enso":0.058,"adj":0.94,"fit":1.14,"band":0.162,"pin":false},{"y":1971,"g":0.803,"b":0.826,"pub":0.8,"oni":-0.876,"enso":-0.459,"adj":1.261,"fit":1.188,"band":0.168,"pin":false},{"y":1972,"g":1.74,"b":1.781,"pub":1.74,"oni":0.163,"enso":0.086,"adj":1.654,"fit":1.232,"band":0.173,"pin":false},{"y":1973,"g":1.18,"b":1.532,"pub":1.18,"oni":0.32,"enso":0.168,"adj":1.012,"fit":1.275,"band":0.177,"pin":false},{"y":1974,"g":0.958,"b":0.502,"pub":0.96,"oni":-1.157,"enso":-0.606,"adj":1.563,"fit":1.314,"band":0.179,"pin":false},{"y":1975,"g":1.093,"b":1.057,"pub":1.09,"oni":-0.823,"enso":-0.431,"adj":1.523,"fit":1.35,"band":0.179,"pin":false},{"y":1976,"g":0.795,"b":1.105,"pub":0.79,"oni":-0.589,"enso":-0.309,"adj":1.104,"fit":1.384,"band":0.176,"pin":false},{"y":1977,"g":2.145,"b":1.949,"pub":2.15,"oni":0.526,"enso":0.275,"adj":1.87,"fit":1.415,"band":0.171,"pin":false},{"y":1978,"g":1.303,"b":1.347,"pub":1.3,"oni":0.165,"enso":0.086,"adj":1.216,"fit":1.443,"band":0.166,"pin":false},{"y":1979,"g":1.83,"b":1.736,"pub":1.83,"oni":0.155,"enso":0.081,"adj":1.749,"fit":1.469,"band":0.16,"pin":false},{"y":1980,"g":1.68,"b":1.758,"pub":1.68,"oni":0.349,"enso":0.183,"adj":1.497,"fit":1.493,"band":0.155,"pin":false,"gl":1.6},{"y":1981,"g":1.433,"b":1.26,"pub":1.43,"oni":-0.213,"enso":-0.111,"adj":1.544,"fit":1.515,"band":0.151,"pin":false,"gl":1.19},{"y":1982,"g":0.863,"b":1.234,"pub":0.86,"oni":0.374,"enso":0.196,"adj":0.667,"fit":1.536,"band":0.149,"pin":false,"gl":0.89},{"y":1983,"g":2.363,"b":2.103,"pub":2.36,"oni":1.175,"enso":0.615,"adj":1.747,"fit":1.555,"band":0.15,"pin":false,"gl":1.93},{"y":1984,"g":1.512,"b":1.48,"pub":1.51,"oni":-0.55,"enso":-0.288,"adj":1.801,"fit":1.574,"band":0.154,"pin":false,"gl":1.17,"ch4":12.8},{"y":1985,"g":1.215,"b":1.252,"pub":1.21,"oni":-0.718,"enso":-0.376,"adj":1.591,"fit":1.592,"band":0.16,"pin":false,"gl":1.62,"ch4":12.2},{"y":1986,"g":1.47,"b":1.526,"pub":1.47,"oni":-0.072,"enso":-0.038,"adj":1.508,"fit":1.61,"band":0.167,"pin":false,"gl":1.17,"ch4":12.9},{"y":1987,"g":2.058,"b":2.062,"pub":2.06,"oni":1.142,"enso":0.598,"adj":1.459,"fit":1.627,"band":0.175,"pin":false,"gl":2.54,"ch4":11.4},{"y":1988,"g":2.24,"b":2.133,"pub":2.24,"oni":-0.156,"enso":-0.082,"adj":2.322,"fit":1.645,"band":0.182,"pin":false,"gl":2.18,"ch4":10.7},{"y":1989,"g":1.235,"b":1.189,"pub":1.24,"oni":-1.019,"enso":-0.534,"adj":1.769,"fit":1.663,"band":0.189,"pin":false,"gl":1.46,"ch4":11.1},{"y":1990,"g":1.197,"b":1.438,"pub":1.2,"oni":0.16,"enso":0.084,"adj":1.114,"fit":1.681,"band":0.194,"pin":false,"gl":1.26,"ch4":8.7},{"y":1991,"g":1.048,"b":0.929,"pub":1.05,"oni":0.444,"enso":0.233,"adj":0.815,"fit":1.7,"band":0.197,"pin":true,"gl":0.71,"ch4":13.9},{"y":1992,"g":0.482,"b":0.588,"pub":0.49,"oni":0.938,"enso":0.491,"adj":-0.009,"fit":1.721,"band":0.197,"pin":true,"gl":0.72,"ch4":2.6},{"y":1993,"g":1.363,"b":1.22,"pub":1.36,"oni":0.265,"enso":0.139,"adj":1.224,"fit":1.743,"band":0.194,"pin":true,"gl":1.26,"ch4":3.8},{"y":1994,"g":1.955,"b":1.984,"pub":1.95,"oni":0.202,"enso":0.106,"adj":1.849,"fit":1.765,"band":0.189,"pin":false,"gl":1.68,"ch4":7.2},{"y":1995,"g":2.005,"b":1.942,"pub":2.01,"oni":0.25,"enso":0.131,"adj":1.874,"fit":1.789,"band":0.182,"pin":false,"gl":1.95,"ch4":3.9},{"y":1996,"g":1.242,"b":1.361,"pub":1.24,"oni":-0.564,"enso":-0.295,"adj":1.538,"fit":1.814,"band":0.175,"pin":false,"gl":1.06,"ch4":2.5},{"y":1997,"g":1.908,"b":1.882,"pub":1.91,"oni":0.468,"enso":0.245,"adj":1.662,"fit":1.84,"band":0.167,"pin":false,"gl":1.91,"ch4":6.4},{"y":1998,"g":2.967,"b":2.849,"pub":2.97,"oni":0.946,"enso":0.495,"adj":2.472,"fit":1.866,"band":0.16,"pin":false,"gl":2.92,"ch4":12.0},{"y":1999,"g":0.92,"b":0.987,"pub":0.92,"oni":-1.072,"enso":-0.561,"adj":1.481,"fit":1.893,"band":0.154,"pin":false,"gl":1.31,"ch4":2.3},{"y":2000,"g":1.618,"b":1.604,"pub":1.62,"oni":-0.927,"enso":-0.485,"adj":2.103,"fit":1.921,"band":0.15,"pin":false,"gl":1.3,"ch4":-1.3},{"y":2001,"g":1.623,"b":1.659,"pub":1.62,"oni":-0.392,"enso":-0.205,"adj":1.828,"fit":1.949,"band":0.149,"pin":false,"gl":1.78,"ch4":-0.7},{"y":2002,"g":2.507,"b":2.499,"pub":2.51,"oni":0.167,"enso":0.087,"adj":2.42,"fit":1.978,"band":0.151,"pin":false,"gl":2.39,"ch4":3.2},{"y":2003,"g":2.265,"b":2.305,"pub":2.26,"oni":0.439,"enso":0.23,"adj":2.035,"fit":2.007,"band":0.154,"pin":false,"gl":2.32,"ch4":4.7},{"y":2004,"g":1.593,"b":1.608,"pub":1.59,"oni":0.297,"enso":0.155,"adj":1.437,"fit":2.036,"band":0.159,"pin":false,"gl":1.54,"ch4":-4.6},{"y":2005,"g":2.562,"b":2.499,"pub":2.57,"oni":0.331,"enso":0.173,"adj":2.389,"fit":2.066,"band":0.164,"pin":false,"gl":2.48,"ch4":0.1},{"y":2006,"g":1.692,"b":1.831,"pub":1.69,"oni":-0.304,"enso":-0.159,"adj":1.852,"fit":2.095,"band":0.169,"pin":false,"gl":1.75,"ch4":1.9},{"y":2007,"g":2.312,"b":1.899,"pub":2.31,"oni":-0.018,"enso":-0.01,"adj":2.322,"fit":2.125,"band":0.173,"pin":false,"gl":2.11,"ch4":7.8},{"y":2008,"g":1.545,"b":1.904,"pub":1.54,"oni":-1.054,"enso":-0.552,"adj":2.097,"fit":2.155,"band":0.176,"pin":false,"gl":1.73,"ch4":6.6},{"y":2009,"g":1.998,"b":2.119,"pub":2.0,"oni":-0.195,"enso":-0.102,"adj":2.1,"fit":2.184,"band":0.176,"pin":false,"gl":1.69,"ch4":4.7},{"y":2010,"g":2.305,"b":1.958,"pub":2.3,"oni":0.267,"enso":0.14,"adj":2.165,"fit":2.214,"band":0.174,"pin":false,"gl":2.33,"ch4":5.0},{"y":2011,"g":1.918,"b":2.067,"pub":1.92,"oni":-0.912,"enso":-0.477,"adj":2.395,"fit":2.243,"band":0.17,"pin":false,"gl":1.75,"ch4":5.0},{"y":2012,"g":2.65,"b":2.519,"pub":2.65,"oni":-0.337,"enso":-0.177,"adj":2.827,"fit":2.272,"band":0.165,"pin":false,"gl":2.42,"ch4":5.0},{"y":2013,"g":1.988,"b":2.382,"pub":1.99,"oni":-0.197,"enso":-0.103,"adj":2.091,"fit":2.301,"band":0.159,"pin":false,"gl":2.38,"ch4":5.7},{"y":2014,"g":2.168,"b":1.962,"pub":2.17,"oni":0.03,"enso":0.016,"adj":2.152,"fit":2.33,"band":0.154,"pin":false,"gl":2.05,"ch4":12.7},{"y":2015,"g":2.955,"b":3.014,"pub":2.95,"oni":1.032,"enso":0.541,"adj":2.414,"fit":2.359,"band":0.15,"pin":false,"gl":2.9,"ch4":10.0},{"y":2016,"g":3.025,"b":2.786,"pub":3.03,"oni":1.212,"enso":0.635,"adj":2.39,"fit":2.388,"band":0.148,"pin":false,"gl":2.92,"ch4":7.1},{"y":2017,"g":1.9,"b":2.027,"pub":1.9,"oni":-0.023,"enso":-0.012,"adj":1.912,"fit":2.417,"band":0.15,"pin":false,"gl":2.14,"ch4":6.8},{"y":2018,"g":2.845,"b":2.639,"pub":2.85,"oni":-0.251,"enso":-0.131,"adj":2.976,"fit":2.446,"band":0.156,"pin":false,"gl":2.32,"ch4":8.7},{"y":2019,"g":2.488,"b":2.652,"pub":2.49,"oni":0.727,"enso":0.381,"adj":2.107,"fit":2.474,"band":0.167,"pin":false,"gl":2.58,"ch4":9.7},{"y":2020,"g":2.305,"b":2.46,"pub":2.3,"oni":0.218,"enso":0.114,"adj":2.191,"fit":2.503,"band":0.182,"pin":false,"gl":2.31,"ch4":14.8},{"y":2021,"g":2.355,"b":1.987,"pub":2.35,"oni":-0.706,"enso":-0.37,"adj":2.725,"fit":2.532,"band":0.201,"pin":false,"gl":2.34,"ch4":17.6},{"y":2022,"g":1.837,"b":2.298,"pub":1.84,"oni":-0.791,"enso":-0.414,"adj":2.252,"fit":2.56,"band":0.223,"pin":false,"gl":2.19,"ch4":13.0},{"y":2023,"g":3.317,"b":3.19,"pub":3.32,"oni":0.144,"enso":0.076,"adj":3.242,"fit":2.589,"band":0.248,"pin":false,"gl":2.76,"ch4":8.3},{"y":2024,"g":3.33,"b":3.304,"pub":3.33,"oni":0.955,"enso":0.5,"adj":2.83,"fit":2.618,"band":0.275,"pin":false,"gl":3.72,"ch4":8.0},{"y":2025,"g":2.227,"b":2.142,"pub":2.23,"oni":-0.209,"enso":-0.11,"adj":2.337,"fit":2.646,"band":0.303,"pin":false,"gl":2.11,"ch4":4.8}],"windows":[{"end":1978,"s":0.518,"ci":0.204,"n":20},{"end":1979,"s":0.582,"ci":0.198,"n":20},{"end":1980,"s":0.54,"ci":0.2,"n":20},{"end":1981,"s":0.568,"ci":0.192,"n":20},{"end":1982,"s":0.426,"ci":0.262,"n":20},{"end":1983,"s":0.421,"ci":0.262,"n":20},{"end":1984,"s":0.351,"ci":0.239,"n":20},{"end":1985,"s":0.34,"ci":0.239,"n":20},{"end":1986,"s":0.294,"ci":0.239,"n":20},{"end":1987,"s":0.225,"ci":0.236,"n":20},{"end":1988,"s":0.322,"ci":0.261,"n":20},{"end":1989,"s":0.296,"ci":0.259,"n":20},{"end":1990,"s":0.155,"ci":0.275,"n":20},{"end":1991,"s":0.139,"ci":0.305,"n":19},{"end":1992,"s":0.192,"ci":0.334,"n":18},{"end":1993,"s":0.12,"ci":0.365,"n":17},{"end":1994,"s":0.185,"ci":0.341,"n":17},{"end":1995,"s":0.23,"ci":0.323,"n":17},{"end":1996,"s":0.127,"ci":0.308,"n":17},{"end":1997,"s":0.176,"ci":0.286,"n":17},{"end":1998,"s":0.255,"ci":0.304,"n":17},{"end":1999,"s":0.234,"ci":0.303,"n":17},{"end":2000,"s":0.275,"ci":0.302,"n":17},{"end":2001,"s":0.273,"ci":0.3,"n":17},{"end":2002,"s":0.212,"ci":0.265,"n":17},{"end":2003,"s":0.24,"ci":0.264,"n":17},{"end":2004,"s":0.19,"ci":0.288,"n":17},{"end":2005,"s":0.246,"ci":0.302,"n":17},{"end":2006,"s":0.197,"ci":0.311,"n":17},{"end":2007,"s":0.198,"ci":0.322,"n":17},{"end":2008,"s":0.338,"ci":0.295,"n":17},{"end":2009,"s":0.377,"ci":0.306,"n":17},{"end":2010,"s":0.242,"ci":0.304,"n":17},{"end":2011,"s":0.277,"ci":0.273,"n":18},{"end":2012,"s":0.366,"ci":0.264,"n":19},{"end":2013,"s":0.32,"ci":0.243,"n":20},{"end":2014,"s":0.304,"ci":0.245,"n":20},{"end":2015,"s":0.325,"ci":0.244,"n":20},{"end":2016,"s":0.281,"ci":0.24,"n":20},{"end":2017,"s":0.175,"ci":0.249,"n":20},{"end":2018,"s":0.346,"ci":0.248,"n":20},{"end":2019,"s":0.228,"ci":0.245,"n":20},{"end":2020,"s":0.211,"ci":0.248,"n":20},{"end":2021,"s":0.226,"ci":0.251,"n":20},{"end":2022,"s":0.253,"ci":0.243,"n":20},{"end":2023,"s":0.364,"ci":0.27,"n":20},{"end":2024,"s":0.303,"ci":0.252,"n":20},{"end":2025,"s":0.3,"ci":0.253,"n":20}],"mon":{"start":[1958,3],"n":823,"avg":[315.71,317.45,317.51,317.27,315.87,314.93,313.21,312.42,313.33,314.67,315.58,316.49,316.65,317.72,318.29,318.15,316.54,314.8,313.84,313.33,314.81,315.58,316.43,316.98,317.58,319.03,320.03,319.58,318.18,315.9,314.17,313.83,315.0,316.19,316.89,317.7,318.54,319.48,320.58,319.77,318.56,316.79,314.99,315.31,316.1,317.01,317.94,318.55,319.68,320.57,321.02,320.62,319.61,317.4,316.24,315.42,316.69,317.7,318.74,319.07,319.86,321.38,322.24,321.49,319.74,317.77,316.21,315.99,317.07,318.35,319.57,320.04,320.75,321.84,322.25,321.89,320.44,318.69,316.71,316.87,317.68,318.71,319.44,320.44,320.89,322.14,322.17,321.87,321.21,318.87,317.82,317.3,318.87,319.42,320.62,321.6,322.39,323.7,324.08,323.75,322.37,320.36,318.64,318.1,319.78,321.02,322.33,322.5,323.03,324.41,325.0,324.09,322.54,320.92,319.25,319.39,320.73,321.96,322.57,323.15,323.89,325.02,325.57,325.36,324.14,322.11,320.33,320.25,321.32,322.89,324.0,324.41,325.63,326.66,327.38,326.71,325.88,323.66,322.38,321.78,322.85,324.11,325.06,325.99,326.93,328.13,328.08,327.67,326.34,324.68,323.1,323.06,324.01,325.13,326.17,326.69,327.18,327.78,328.93,328.57,327.36,325.43,323.36,323.56,324.8,326.01,326.77,327.63,327.75,329.72,330.07,329.09,328.04,326.32,324.84,325.2,326.5,327.55,328.55,329.57,330.3,331.5,332.48,332.07,330.87,329.31,327.52,327.19,328.17,328.65,329.36,330.71,331.49,332.65,333.19,332.2,331.07,329.15,327.33,327.28,328.31,329.58,330.73,331.46,331.94,333.11,333.95,333.42,331.97,329.95,328.49,328.36,329.38,330.77,331.56,332.74,333.36,334.74,334.72,333.97,333.08,330.68,328.96,328.72,330.16,331.62,332.68,333.17,334.96,336.14,336.93,336.17,334.89,332.56,331.29,331.28,332.46,333.6,334.94,335.26,336.66,337.69,338.02,338.01,336.5,334.42,332.36,332.45,333.76,334.91,336.14,336.69,338.27,338.82,339.24,339.26,337.54,335.72,333.97,334.24,335.32,336.81,337.9,338.34,340.07,340.93,341.45,341.36,339.45,337.67,336.25,336.14,337.3,338.29,339.29,340.55,341.63,342.6,343.04,342.54,340.82,338.48,336.95,337.05,338.58,339.91,340.93,341.76,342.78,343.96,344.77,343.88,342.42,340.24,338.37,338.41,339.44,340.78,341.57,342.78,343.37,345.4,346.14,345.76,344.32,342.51,340.46,340.53,341.79,343.2,344.21,344.92,345.68,347.37,347.77,347.16,345.79,343.74,341.59,341.86,343.31,345.0,345.48,346.41,347.91,348.66,349.28,348.65,346.9,345.26,343.47,343.35,344.73,346.12,346.78,347.48,348.25,349.86,350.52,349.98,348.25,346.17,345.48,344.82,346.22,347.48,348.73,348.92,349.81,351.4,352.15,351.58,350.21,348.2,346.66,346.72,348.08,349.28,350.51,351.7,352.5,353.67,354.35,353.88,352.8,350.49,348.97,349.37,350.42,351.62,353.07,353.43,354.08,355.72,355.95,355.44,354.05,351.84,350.09,350.33,351.55,352.91,353.86,355.1,355.75,356.38,357.38,356.39,354.89,353.06,351.38,351.69,353.14,354.41,354.93,355.82,357.33,358.77,359.23,358.23,356.3,353.97,352.34,352.43,353.89,355.21,356.34,357.21,357.97,359.22,359.71,359.44,357.15,354.99,353.01,353.4,354.42,355.68,357.1,357.42,358.59,359.39,360.3,359.64,357.45,355.76,354.14,354.23,355.53,357.03,358.36,359.04,360.11,361.36,361.78,360.94,359.51,357.59,355.86,356.21,357.65,359.1,360.04,361.0,361.98,363.44,363.83,363.33,361.78,359.33,358.32,358.14,359.61,360.82,362.2,363.36,364.28,364.69,365.25,365.06,363.69,361.55,359.69,359.72,361.04,362.39,363.24,364.21,364.65,366.49,366.77,365.73,364.46,362.4,360.44,360.97,362.65,364.51,365.39,366.1,367.36,368.79,369.56,369.13,367.98,366.1,364.16,364.54,365.67,367.3,368.35,369.28,369.84,371.15,371.12,370.46,369.61,367.06,364.95,365.52,366.88,368.26,369.45,369.71,370.75,371.98,371.75,371.87,370.02,368.27,367.15,367.18,368.53,369.83,370.76,371.69,372.63,373.55,374.03,373.4,371.68,369.78,368.34,368.61,369.94,371.42,372.7,373.37,374.3,375.19,375.93,375.69,374.16,372.03,370.92,370.73,372.43,373.98,375.07,375.82,376.64,377.92,378.78,378.46,376.88,374.57,373.34,373.31,374.84,376.17,377.17,378.05,379.06,380.54,380.8,379.87,377.65,376.17,374.43,374.63,376.33,377.68,378.63,379.91,380.95,382.48,382.64,382.4,380.93,378.93,376.89,377.19,378.54,380.31,381.58,382.4,382.86,384.8,385.22,384.24,382.65,380.6,379.04,379.33,380.35,382.02,383.1,384.12,384.81,386.73,386.78,386.33,384.73,382.24,381.2,381.37,382.7,384.19,385.78,386.06,386.28,387.33,388.78,387.99,386.62,384.32,383.41,383.22,384.41,385.79,387.17,387.7,389.04,389.76,390.36,389.7,388.24,386.29,384.95,384.64,386.23,387.63,388.91,390.41,391.37,392.67,393.21,392.38,390.41,388.54,387.03,387.43,388.87,389.99,391.5,392.05,392.8,393.44,394.41,393.95,392.72,390.33,389.28,389.19,390.48,392.06,393.31,394.04,394.59,396.38,396.93,395.91,394.56,392.59,391.32,391.27,393.2,394.57,395.78,397.03,397.66,398.64,400.02,398.81,397.51,395.39,393.72,393.9,395.36,397.03,398.04,398.27,399.91,401.51,401.96,401.43,399.27,397.18,395.54,396.16,397.4,399.08,400.18,400.55,401.74,403.35,404.15,402.97,401.46,399.11,397.82,398.49,400.27,402.06,402.73,404.25,405.06,407.6,407.9,406.99,404.59,402.45,401.23,401.79,403.72,404.64,406.36,406.66,407.54,409.22,409.89,409.08,407.33,405.32,403.57,403.82,405.31,407.0,408.15,408.52,409.59,410.45,411.44,410.99,408.9,407.16,405.71,406.19,408.21,409.27,411.03,411.96,412.18,413.54,414.86,414.15,411.96,410.17,408.76,408.74,410.47,411.97,413.59,414.32,414.72,416.42,417.28,416.58,414.58,412.75,411.5,411.49,413.1,414.23,415.49,416.72,417.61,419.01,419.09,418.93,416.9,414.42,413.26,413.9,414.97,416.67,418.13,419.24,418.76,420.19,420.97,420.94,418.85,417.15,415.91,415.74,417.47,418.99,419.48,420.31,420.99,423.35,424.0,423.68,421.83,419.68,418.5,418.82,420.46,421.86,422.8,424.55,425.38,426.51,426.9,426.91,425.55,422.99,422.03,422.38,423.85,425.4,426.65,427.09,428.15,429.64,430.51,429.61,427.87,425.48,424.37,424.87,426.46,427.49,428.62,429.35,430.15,431.12,432.34,431.43,429.13,427.55,426.07],"g":[null,null,null,null,null,null,0.93,0.26,0.77,0.85,0.67,-0.12,0.64,0.93,1.48,0.92,0.86,0.49,0.9,1.28,1.73,1.45,1.67,1.13,0.35,0.51,0.2,0.61,0.46,0.72,0.98,0.46,0.54,0.16,0.35,0.87,0.82,1.49,1.11,0.82,1.05,0.84,1.14,1.08,0.43,0.84,1.05,0.62,1.26,0.12,0.59,0.69,0.8,0.52,0.18,0.81,1.22,0.86,0.13,0.36,-0.02,0.57,0.39,0.66,0.83,0.96,0.84,0.41,-0.01,0.42,0.72,0.96,0.51,0.9,0.61,0.36,-0.14,0.42,0.18,0.33,-0.09,-0.05,0.74,0.15,1.11,0.44,1.2,0.71,1.19,1.15,1.49,1.55,1.9,1.87,1.16,1.5,0.83,0.81,0.92,1.61,1.71,0.89,0.64,0.71,0.91,0.34,0.17,0.56,0.63,1.3,0.95,0.93,0.23,0.65,0.83,0.58,0.57,1.28,1.62,1.22,1.09,0.86,0.6,0.94,1.44,1.27,1.76,1.65,1.8,1.32,1.71,1.53,2.05,1.55,1.54,1.23,1.06,1.56,1.3,1.47,0.69,0.95,0.46,1.03,0.73,1.29,1.16,1.02,1.11,0.7,0.24,-0.36,0.84,0.9,1.02,0.75,0.27,0.51,0.79,0.88,0.59,0.95,0.54,1.91,1.13,0.53,0.71,0.92,1.5,1.64,1.71,1.54,1.78,1.93,2.58,1.8,2.4,2.96,2.8,2.97,2.68,2.0,1.67,1.1,0.81,1.14,1.18,1.14,0.7,-0.04,0.03,-0.12,-0.12,0.2,0.37,1.1,1.54,0.82,0.22,0.29,0.76,1.22,0.91,0.79,1.16,1.08,1.07,1.18,0.83,1.29,1.42,1.63,0.77,0.55,1.11,0.74,0.47,0.37,0.78,0.86,1.1,0.44,1.61,1.38,2.25,2.23,1.78,1.84,2.29,2.53,2.33,1.99,2.24,2.02,1.6,1.53,1.08,1.81,1.64,1.96,1.15,1.21,1.31,1.29,1.21,1.4,1.56,1.04,1.16,1.23,1.04,1.33,1.68,1.85,1.6,1.96,1.91,1.85,1.95,2.2,2.16,2.02,1.87,1.87,2.19,1.83,1.87,1.43,1.29,2.13,1.57,1.67,1.57,1.21,1.36,0.8,0.79,0.99,1.29,1.59,1.67,1.18,1.1,1.34,1.7,1.37,1.69,1.77,1.39,1.38,0.84,0.86,0.66,1.09,0.67,1.44,1.3,1.87,1.95,2.25,2.03,2.09,2.33,2.41,2.57,2.14,2.41,1.99,1.62,1.43,1.46,1.23,1.17,1.33,1.49,1.76,1.27,1.53,2.3,1.33,1.53,1.5,1.06,1.45,1.83,1.41,1.41,1.16,1.23,1.06,0.37,1.21,1.3,1.38,1.35,0.94,2.02,1.44,1.46,1.32,1.84,1.26,1.46,1.55,1.67,1.68,2.08,2.14,1.24,1.92,1.87,1.78,1.83,2.75,2.6,2.19,2.13,2.26,2.65,2.36,2.33,2.66,2.38,2.38,2.5,1.7,1.61,2.04,1.56,1.51,1.22,1.42,1.19,0.95,1.15,1.32,0.79,1.68,1.67,0.69,1.45,0.96,0.86,1.25,1.32,1.37,1.5,1.42,1.13,0.74,1.52,2.37,1.87,1.86,1.45,0.91,0.97,0.75,0.69,0.76,1.38,1.36,0.59,0.38,0.42,1.19,0.89,1.08,0.7,1.03,0.61,0.48,0.77,0.07,0.5,0.2,0.62,0.17,0.29,0.77,1.15,0.88,1.17,1.42,1.19,1.67,1.53,1.88,1.45,1.33,2.04,1.85,1.8,2.03,2.15,2.04,1.66,1.97,1.96,2.17,2.14,2.41,2.2,1.64,2.39,1.89,1.95,1.71,2.07,2.29,2.27,1.23,1.5,1.84,1.87,2.2,1.44,1.6,1.43,1.56,1.05,0.93,0.38,1.83,1.64,0.74,0.76,0.85,0.69,1.16,1.53,2.05,2.16,1.89,2.71,2.35,2.81,3.39,3.55,3.71,3.68,3.54,2.99,2.77,2.94,3.17,2.51,2.45,1.63,1.34,1.64,0.94,0.77,0.98,1.16,0.88,1.11,0.53,1.0,0.82,0.56,1.37,0.43,1.24,2.18,1.62,1.62,1.53,1.36,1.96,1.82,1.55,2.24,1.52,1.72,1.52,1.15,1.43,1.44,1.63,1.88,1.54,1.55,1.55,1.87,2.28,2.5,2.31,2.67,2.21,2.6,2.63,2.34,2.46,2.38,2.7,2.75,2.76,2.79,2.57,2.37,2.59,2.47,2.21,2.14,2.24,2.41,2.56,1.93,1.35,0.75,1.63,1.15,1.34,1.5,1.55,1.41,1.91,2.05,2.04,1.83,2.5,3.26,2.71,2.4,2.51,2.2,2.61,2.96,2.48,1.87,2.27,2.57,1.86,1.72,1.66,2.15,2.16,1.83,1.75,1.55,1.64,1.85,1.84,1.5,2.13,2.15,1.68,2.21,2.06,2.38,2.23,2.66,1.98,1.55,0.76,2.13,1.62,1.8,2.03,2.13,1.78,1.68,1.57,1.32,1.61,2.82,2.44,1.55,1.78,1.72,2.01,1.53,1.38,1.78,1.79,1.76,2.66,2.31,2.97,2.85,2.64,2.16,2.22,2.1,2.84,2.63,2.37,2.57,1.65,1.42,0.71,1.15,1.54,2.31,1.83,2.28,1.81,1.65,2.06,1.88,2.08,1.72,2.82,2.49,1.99,1.88,2.33,2.15,2.11,2.61,2.41,2.55,3.03,3.08,2.14,2.91,2.85,3.01,2.9,2.49,2.61,2.1,2.51,2.12,1.22,2.3,2.84,1.92,2.62,1.72,1.8,1.87,2.33,2.14,2.03,2.18,2.32,1.85,1.83,2.14,1.55,2.26,1.97,2.32,2.31,2.75,2.91,2.53,3.63,3.32,4.31,3.71,3.94,3.13,3.37,3.42,3.34,3.5,2.61,3.59,2.4,2.51,1.6,1.96,2.09,2.77,2.9,2.32,2.0,1.62,2.38,1.79,1.81,2.01,1.28,1.61,1.92,1.59,1.86,2.13,2.33,2.88,2.28,2.86,3.36,2.65,3.27,3.49,3.14,3.04,2.93,2.96,2.53,2.26,2.72,2.53,2.44,2.64,3.0,2.51,2.42,2.55,2.5,2.65,2.7,2.62,2.2,2.01,2.39,2.82,2.66,1.9,2.32,2.29,1.67,1.72,2.35,1.81,2.46,2.63,2.52,1.14,1.09,1.82,1.99,1.93,2.76,2.67,1.83,2.58,2.42,1.33,1.02,2.23,3.16,3.01,2.78,3.04,2.58,2.68,3.1,2.9,2.8,3.32,4.25,4.39,3.16,2.9,3.23,3.72,3.31,3.53,3.56,3.39,3.55,3.85,2.53,2.76,3.13,3.61,2.7,2.32,2.49,2.34,2.49,2.6,2.08,1.96,2.27,2.0,1.48,1.83,1.82,1.25,2.07,1.7,null,null,null,null,null,null],"anom":[null,null,null,null,null,null,null,null,null,null,0.15,-0.64,0.12,0.41,0.96,0.4,0.34,-0.04,0.37,0.74,1.19,0.9,1.12,0.57,-0.21,-0.06,-0.37,0.03,-0.12,0.13,0.39,-0.14,-0.06,-0.45,-0.26,0.25,0.2,0.86,0.48,0.18,0.41,0.19,0.49,0.42,-0.23,0.17,0.38,-0.06,0.58,-0.57,-0.1,-0.01,0.1,-0.19,-0.53,0.09,0.5,0.13,-0.6,-0.38,-0.76,-0.18,-0.36,-0.1,0.07,0.19,0.07,-0.37,-0.79,-0.37,-0.07,0.16,-0.29,0.09,-0.2,-0.45,-0.96,-0.4,-0.65,-0.5,-0.93,-0.89,-0.11,-0.7,0.25,-0.42,0.33,-0.16,0.31,0.27,0.6,0.66,1.0,0.97,0.25,0.59,-0.08,-0.11,-0.0,0.68,0.78,-0.05,-0.3,-0.24,-0.04,-0.62,-0.79,-0.41,-0.34,0.33,-0.03,-0.05,-0.76,-0.34,-0.17,-0.42,-0.44,0.27,0.6,0.2,0.07,-0.17,-0.43,-0.1,0.4,0.22,0.71,0.6,0.74,0.26,0.64,0.46,0.97,0.47,0.46,0.14,-0.03,0.46,0.2,0.36,-0.42,-0.16,-0.66,-0.09,-0.4,0.16,0.03,-0.12,-0.03,-0.45,-0.91,-1.51,-0.32,-0.26,-0.15,-0.42,-0.9,-0.67,-0.39,-0.31,-0.6,-0.24,-0.66,0.71,-0.07,-0.68,-0.5,-0.3,0.28,0.42,0.48,0.31,0.55,0.69,1.34,0.55,1.15,1.71,1.54,1.71,1.42,0.73,0.4,-0.17,-0.47,-0.14,-0.1,-0.15,-0.59,-1.33,-1.27,-1.42,-1.42,-1.11,-0.94,-0.21,0.22,-0.5,-1.1,-1.04,-0.57,-0.11,-0.42,-0.55,-0.18,-0.26,-0.28,-0.17,-0.52,-0.06,0.06,0.27,-0.59,-0.82,-0.26,-0.63,-0.9,-1.01,-0.6,-0.52,-0.29,-0.95,0.22,-0.01,0.85,0.83,0.38,0.44,0.88,1.12,0.92,0.58,0.82,0.6,0.18,0.11,-0.35,0.38,0.21,0.53,-0.28,-0.23,-0.13,-0.15,-0.23,-0.05,0.11,-0.41,-0.29,-0.22,-0.42,-0.13,0.22,0.39,0.13,0.49,0.44,0.38,0.48,0.72,0.68,0.54,0.39,0.39,0.7,0.34,0.38,-0.06,-0.2,0.63,0.07,0.17,0.07,-0.29,-0.14,-0.71,-0.72,-0.52,-0.22,0.08,0.15,-0.34,-0.42,-0.18,0.18,-0.15,0.16,0.24,-0.14,-0.15,-0.69,-0.67,-0.88,-0.45,-0.87,-0.1,-0.24,0.33,0.4,0.7,0.48,0.54,0.78,0.86,1.01,0.58,0.85,0.43,0.06,-0.13,-0.11,-0.34,-0.4,-0.24,-0.08,0.19,-0.3,-0.05,0.72,-0.25,-0.05,-0.08,-0.52,-0.14,0.24,-0.18,-0.18,-0.43,-0.36,-0.53,-1.23,-0.39,-0.3,-0.22,-0.25,-0.66,0.42,-0.17,-0.15,-0.29,0.23,-0.35,-0.15,-0.06,0.05,0.06,0.46,0.52,-0.38,0.3,0.24,0.15,0.2,1.12,0.97,0.56,0.5,0.62,1.01,0.72,0.69,1.02,0.74,0.74,0.85,0.05,-0.04,0.39,-0.09,-0.14,-0.43,-0.24,-0.47,-0.71,-0.51,-0.34,-0.87,0.02,0.0,-0.98,-0.22,-0.71,-0.81,-0.42,-0.36,-0.31,-0.18,-0.26,-0.55,-0.94,-0.17,0.68,0.18,0.17,-0.24,-0.78,-0.72,-0.95,-1.01,-0.94,-0.32,-0.34,-1.11,-1.33,-1.29,-0.52,-0.82,-0.63,-1.01,-0.69,-1.11,-1.24,-0.95,-1.65,-1.23,-1.53,-1.11,-1.56,-1.44,-0.96,-0.59,-0.86,-0.57,-0.32,-0.55,-0.08,-0.22,0.13,-0.3,-0.42,0.29,0.09,0.04,0.27,0.39,0.28,-0.11,0.2,0.19,0.4,0.37,0.63,0.42,-0.14,0.61,0.11,0.16,-0.08,0.28,0.5,0.48,-0.57,-0.3,0.04,0.07,0.4,-0.37,-0.21,-0.38,-0.25,-0.76,-0.89,-1.44,0.01,-0.18,-1.09,-1.07,-0.98,-1.14,-0.67,-0.31,0.21,0.32,0.05,0.86,0.5,0.96,1.54,1.7,1.85,1.82,1.68,1.13,0.91,1.07,1.3,0.64,0.58,-0.25,-0.54,-0.24,-0.94,-1.12,-0.91,-0.73,-1.01,-0.78,-1.37,-0.9,-1.08,-1.34,-0.54,-1.48,-0.67,0.27,-0.3,-0.3,-0.39,-0.56,0.04,-0.11,-0.38,0.31,-0.41,-0.22,-0.42,-0.79,-0.51,-0.51,-0.32,-0.07,-0.41,-0.41,-0.41,-0.09,0.32,0.54,0.34,0.7,0.24,0.63,0.65,0.36,0.48,0.4,0.71,0.76,0.77,0.8,0.57,0.37,0.59,0.47,0.2,0.13,0.23,0.4,0.54,-0.09,-0.67,-1.27,-0.4,-0.88,-0.69,-0.53,-0.49,-0.63,-0.13,0.01,-0.0,-0.22,0.45,1.21,0.66,0.34,0.45,0.14,0.55,0.89,0.41,-0.2,0.2,0.49,-0.22,-0.36,-0.42,0.06,0.07,-0.26,-0.34,-0.55,-0.46,-0.25,-0.26,-0.61,0.02,0.04,-0.43,0.09,-0.06,0.26,0.11,0.53,-0.15,-0.58,-1.37,-0.01,-0.52,-0.34,-0.11,-0.02,-0.37,-0.47,-0.58,-0.84,-0.55,0.66,0.28,-0.62,-0.39,-0.45,-0.16,-0.65,-0.8,-0.4,-0.39,-0.43,0.47,0.12,0.78,0.65,0.44,-0.04,0.02,-0.1,0.63,0.42,0.16,0.36,-0.57,-0.8,-1.51,-1.07,-0.69,0.08,-0.4,0.05,-0.43,-0.59,-0.18,-0.36,-0.17,-0.53,0.57,0.24,-0.27,-0.38,0.07,-0.11,-0.16,0.34,0.14,0.28,0.75,0.8,-0.14,0.63,0.56,0.72,0.61,0.2,0.31,-0.2,0.21,-0.18,-1.08,-0.01,0.53,-0.39,0.31,-0.6,-0.52,-0.45,0.01,-0.19,-0.3,-0.15,-0.01,-0.49,-0.51,-0.2,-0.79,-0.09,-0.38,-0.03,-0.04,0.39,0.55,0.17,1.27,0.95,1.94,1.34,1.57,0.76,0.99,1.04,0.96,1.12,0.22,1.2,0.01,0.12,-0.8,-0.44,-0.31,0.37,0.49,-0.09,-0.41,-0.79,-0.04,-0.63,-0.61,-0.41,-1.15,-0.82,-0.51,-0.84,-0.57,-0.31,-0.11,0.44,-0.16,0.41,0.91,0.2,0.82,1.03,0.68,0.58,0.47,0.49,0.06,-0.21,0.25,0.05,-0.04,0.16,0.52,0.02,-0.07,0.06,0.01,0.16,0.2,0.12,-0.3,-0.49,-0.12,0.31,0.15,-0.61,-0.2,-0.23,-0.85,-0.8,-0.18,-0.72,-0.07,0.1,-0.02,-1.4,-1.45,-0.72,-0.55,-0.62,0.21,0.12,-0.72,0.02,-0.14,-1.23,-1.54,-0.34,0.59,0.44,0.21,0.46,0.0,0.1,0.52,0.31,0.21,0.73,1.66,1.79,0.56,0.3,0.63,1.12,0.7,0.92,0.95,0.78,0.93,1.23,-0.09,0.14,0.5,0.98,0.07,-0.31,-0.15,-0.3,-0.15,-0.04,-0.57,-0.69,-0.38,-0.65,-1.17,-0.82,-0.83,null,null,null,null,null,null,null,null,null],"enso":[0.59,0.57,0.54,0.5,0.47,0.42,0.38,0.33,0.29,0.26,0.24,0.22,0.2,0.17,0.15,0.14,0.13,0.12,0.1,0.08,0.05,0.03,0.02,0.02,0.01,0.02,0.04,0.05,0.05,0.04,0.03,0.03,0.03,0.02,0.02,0.03,0.04,0.04,0.02,0.0,-0.01,-0.01,-0.01,-0.02,-0.03,-0.04,-0.05,-0.06,-0.08,-0.08,-0.08,-0.07,-0.07,-0.08,-0.09,-0.1,-0.1,-0.09,-0.08,-0.06,-0.04,-0.0,0.05,0.1,0.16,0.22,0.29,0.34,0.37,0.38,0.36,0.32,0.28,0.21,0.13,0.06,-0.03,-0.11,-0.2,-0.26,-0.29,-0.3,-0.28,-0.23,-0.17,-0.09,-0.0,0.1,0.21,0.32,0.42,0.5,0.55,0.59,0.6,0.59,0.56,0.52,0.47,0.4,0.32,0.23,0.15,0.07,0.01,-0.04,-0.08,-0.1,-0.1,-0.11,-0.13,-0.14,-0.16,-0.16,-0.16,-0.17,-0.18,-0.19,-0.19,-0.19,-0.19,-0.17,-0.14,-0.11,-0.07,-0.02,0.04,0.11,0.18,0.24,0.29,0.33,0.34,0.34,0.34,0.35,0.36,0.36,0.36,0.33,0.3,0.28,0.26,0.24,0.2,0.16,0.11,0.06,-0.0,-0.07,-0.15,-0.23,-0.3,-0.36,-0.4,-0.44,-0.46,-0.46,-0.46,-0.46,-0.46,-0.46,-0.45,-0.42,-0.37,-0.32,-0.28,-0.22,-0.16,-0.09,-0.01,0.09,0.19,0.31,0.42,0.52,0.58,0.6,0.59,0.54,0.48,0.39,0.29,0.17,0.02,-0.14,-0.3,-0.45,-0.57,-0.65,-0.69,-0.7,-0.69,-0.67,-0.64,-0.61,-0.57,-0.52,-0.46,-0.41,-0.36,-0.33,-0.32,-0.32,-0.34,-0.36,-0.39,-0.43,-0.46,-0.48,-0.52,-0.56,-0.59,-0.59,-0.58,-0.55,-0.51,-0.46,-0.39,-0.31,-0.22,-0.12,-0.01,0.08,0.16,0.2,0.24,0.26,0.28,0.28,0.28,0.28,0.27,0.27,0.27,0.27,0.26,0.26,0.24,0.22,0.19,0.16,0.13,0.09,0.04,0.01,-0.03,-0.05,-0.06,-0.06,-0.04,-0.02,0.0,0.02,0.05,0.08,0.11,0.14,0.16,0.18,0.19,0.19,0.2,0.2,0.21,0.22,0.21,0.18,0.16,0.14,0.11,0.07,0.03,0.0,-0.03,-0.06,-0.09,-0.11,-0.12,-0.11,-0.12,-0.13,-0.13,-0.12,-0.1,-0.08,-0.05,-0.01,0.03,0.08,0.13,0.2,0.28,0.38,0.48,0.57,0.66,0.72,0.76,0.77,0.77,0.74,0.7,0.62,0.5,0.37,0.24,0.12,0.01,-0.07,-0.14,-0.21,-0.26,-0.29,-0.29,-0.29,-0.28,-0.28,-0.29,-0.31,-0.32,-0.34,-0.36,-0.37,-0.37,-0.37,-0.38,-0.38,-0.36,-0.33,-0.3,-0.28,-0.25,-0.23,-0.2,-0.17,-0.14,-0.11,-0.08,-0.04,0.01,0.07,0.14,0.21,0.27,0.33,0.38,0.42,0.47,0.52,0.56,0.6,0.62,0.63,0.62,0.6,0.56,0.52,0.46,0.37,0.27,0.15,0.04,-0.08,-0.21,-0.34,-0.47,-0.57,-0.64,-0.69,-0.71,-0.69,-0.65,-0.61,-0.57,-0.53,-0.48,-0.4,-0.32,-0.25,-0.18,-0.12,-0.07,-0.03,-0.0,0.03,0.06,0.08,0.11,0.13,0.14,0.15,0.15,0.15,0.15,0.16,0.18,0.2,0.21,0.23,0.26,0.3,0.34,0.39,0.45,0.5,0.54,0.57,0.57,0.56,0.53,0.49,0.45,0.38,0.32,0.26,0.21,0.17,0.14,0.13,0.12,0.12,0.12,0.14,0.16,0.18,0.19,0.18,0.17,0.15,0.13,0.1,0.09,0.09,0.09,0.11,0.13,0.16,0.19,0.23,0.26,0.27,0.27,0.26,0.25,0.22,0.19,0.13,0.06,-0.03,-0.11,-0.19,-0.25,-0.29,-0.32,-0.33,-0.33,-0.33,-0.32,-0.3,-0.27,-0.24,-0.21,-0.19,-0.17,-0.15,-0.12,-0.08,-0.02,0.05,0.14,0.25,0.36,0.48,0.6,0.71,0.81,0.87,0.9,0.89,0.84,0.74,0.63,0.5,0.35,0.19,0.02,-0.14,-0.28,-0.38,-0.46,-0.51,-0.55,-0.56,-0.56,-0.56,-0.56,-0.56,-0.57,-0.56,-0.56,-0.57,-0.57,-0.56,-0.55,-0.53,-0.51,-0.49,-0.46,-0.43,-0.4,-0.37,-0.34,-0.31,-0.29,-0.27,-0.25,-0.23,-0.22,-0.21,-0.19,-0.17,-0.15,-0.13,-0.1,-0.08,-0.06,-0.04,-0.01,0.01,0.05,0.09,0.14,0.21,0.27,0.32,0.34,0.35,0.34,0.32,0.3,0.28,0.25,0.23,0.2,0.16,0.12,0.1,0.08,0.08,0.08,0.09,0.11,0.12,0.14,0.16,0.17,0.19,0.21,0.22,0.23,0.24,0.25,0.26,0.25,0.23,0.2,0.17,0.13,0.08,0.02,-0.05,-0.11,-0.15,-0.19,-0.21,-0.22,-0.21,-0.19,-0.16,-0.12,-0.05,0.02,0.09,0.13,0.15,0.16,0.15,0.13,0.11,0.06,-0.01,-0.1,-0.21,-0.32,-0.43,-0.5,-0.56,-0.59,-0.61,-0.62,-0.61,-0.59,-0.55,-0.51,-0.46,-0.42,-0.39,-0.35,-0.32,-0.29,-0.25,-0.21,-0.18,-0.14,-0.1,-0.05,0.04,0.14,0.24,0.33,0.39,0.43,0.42,0.37,0.31,0.23,0.14,0.03,-0.09,-0.22,-0.34,-0.44,-0.52,-0.56,-0.58,-0.57,-0.54,-0.51,-0.48,-0.45,-0.43,-0.4,-0.38,-0.36,-0.34,-0.32,-0.31,-0.29,-0.26,-0.23,-0.18,-0.12,-0.07,-0.03,-0.01,-0.0,0.01,0.01,0.01,-0.01,-0.04,-0.07,-0.1,-0.12,-0.13,-0.14,-0.14,-0.13,-0.12,-0.1,-0.08,-0.05,-0.03,-0.01,0.02,0.04,0.08,0.12,0.16,0.2,0.23,0.26,0.29,0.33,0.39,0.46,0.54,0.62,0.69,0.77,0.85,0.92,0.96,0.97,0.95,0.9,0.83,0.74,0.63,0.51,0.38,0.26,0.14,0.05,-0.01,-0.05,-0.06,-0.05,-0.03,-0.02,-0.01,-0.01,-0.01,-0.03,-0.06,-0.09,-0.13,-0.16,-0.17,-0.18,-0.18,-0.16,-0.13,-0.08,-0.0,0.07,0.15,0.22,0.28,0.33,0.37,0.39,0.39,0.39,0.38,0.37,0.35,0.34,0.33,0.32,0.3,0.28,0.25,0.22,0.19,0.16,0.11,0.05,-0.03,-0.11,-0.18,-0.25,-0.31,-0.35,-0.37,-0.37,-0.37,-0.38,-0.37,-0.36,-0.35,-0.34,-0.33,-0.32,-0.32,-0.34,-0.36,-0.37,-0.39,-0.4,-0.41,-0.42,-0.42,-0.41,-0.4,-0.39,-0.36,-0.31,-0.25,-0.19,-0.12,-0.03,0.08,0.19,0.31,0.43,0.53,0.61,0.67,0.69,0.69,0.67,0.63,0.57,0.5,0.42,0.32,0.21,0.11,0.04,-0.02,-0.05,-0.07,-0.08,-0.09,-0.1,-0.11,-0.13,-0.14,-0.15,-0.14,-0.14,-0.14,-0.12,-0.07,-0.01,0.07,0.18,null,null,null,null]}};</script>
+
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">NOAA Global Monitoring Laboratory &middot; carbon dioxide at Mauna Loa &middot;
+      <span data-n="meta.mlo_first"></span> to <span data-n="meta.mlo_last"></span></p>
+    <h1>Thirty-Six Years From One to Two</h1>
+    <p class="sub">The rate at which carbon dioxide builds up in the air took
+      <b><span data-n="stats.span12"></span> years</b> to climb from 1 part per
+      million a year to 2, from <span data-n="stats.y1"></span> to
+      <span data-n="stats.y2"></span> on the trend left once El Ni&ntilde;o is
+      taken out. It has not stopped climbing. Over the whole record the growth
+      rate has risen by <span data-n="stats.slope" data-fmt="2"></span> ppm a
+      year every decade, and over the last twenty years by
+      <span data-n="stats.s20" data-fmt="2"></span>. At that pace it reaches 3
+      around <span data-n="stats.proj"></span>,
+      <span data-n="stats.proj_span"></span> years after it reached 2.</p>
+    <div class="hero-rec">
+      <p class="hero-cap" id="heroCap"></p>
+      <div id="fig-hero"></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Read this first</p>
+    <h2>One mountain, and a noisy rate</h2>
+    <p class="lede">Everyone has seen the curve above. This page is about how
+      steep it is, and whether the steepness is still growing. That is a
+      derivative of a record kept on one mountain, and a derivative is much
+      noisier than the record it comes from.</p>
+
+    <p><b>One mountain.</b> Before <span data-n="world.gl_first"></span> the
+      files read here hold only Mauna Loa Observatory, on the side of a volcano
+      in Hawaii. NOAA&rsquo;s global network of air samples, averaged over the
+      sea surface, begins then. The first <span data-n="meta.sio_months" data-fmt="int"></span>
+      months, to April 1974, are the Scripps Institution of Oceanography&rsquo;s.
+      NOAA&rsquo;s own run from May 1974, with
+      <span data-n="meta.interp" data-fmt="int"></span> month interpolated. When Mauna Loa erupted in November 2022 the measurements
+      moved to Maunakea, about 21 miles (34 km) north, until July 2023. This page
+      tests the mountain against the world from 1979 on, and it holds up for the
+      growth rate but not for the level.</p>
+
+    <p><b>Revisions.</b> NOAA warns that the last year of every file can change
+      when its reference gases are recalibrated, and earlier years
+      occasionally. This page read files NOAA wrote on
+      <span data-n="meta.created"></span>, fetched on
+      <span data-n="meta.fetched"></span>. The latest
+      <span data-n="methane.prelim_n" data-fmt="int"></span> months of the
+      methane file carry no uncertainty yet: NOAA has not calculated it.</p>
+
+    <p><b>Noise.</b> The growth rate swings around its trend by
+      <span data-n="stats.sd_raw" data-fmt="2"></span> ppm a year (one standard
+      deviation), and by <span data-n="stats.sd_res" data-fmt="2"></span>
+      even after El Ni&ntilde;o is removed. The trend itself rises by about
+      <span data-n="stats.slope" data-fmt="2"></span> ppm a year per decade. At
+      that ratio it takes <span data-n="stats.need" data-fmt="int"></span>
+      years of record before a rise of that size can be told from no rise at
+      all. A single record year says nothing about the trend, and neither does
+      a single decade.</p>
+
+    <div class="stats">
+      <div class="stat"><b data-n="meta.n_months" data-fmt="int"></b><span>Monthly means at Mauna Loa</span></div>
+      <div class="stat"><b data-n="stats.n_years" data-fmt="int"></b><span>Calendar years of growth</span></div>
+      <div class="stat r"><b data-n="checks.pub_worst" data-fmt="3"></b><span>Largest gap from NOAA&rsquo;s published rates, ppm</span></div>
+      <div class="stat"><b data-n="stats.need" data-fmt="int"></b><span>Years to see the trend in the rate</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The growth rate</p>
+    <h2>The growth rate, year by year</h2>
+    <p>NOAA states each year&rsquo;s growth as the level at the end of the
+      year minus the level at its start. The level at the turn of a year is
+      the mean of November to February in the deseasonalised series. Computed
+      here from the monthly file, that rule reproduces all
+      <span data-n="checks.pub_n" data-fmt="int"></span> of NOAA&rsquo;s
+      published annual rates to within
+      <span data-n="checks.pub_worst" data-fmt="3"></span> ppm, which is
+      rounding. The four months matter: December and January alone miss the
+      published rates by up to <span data-n="checks.dj_worst" data-fmt="2"></span>
+      ppm.</p>
+
+    <p>A second method needs no seasonal correction at all: the monthly mean
+      six months ahead minus the monthly mean six months back. The two months
+      are a year apart, so the seasonal swing cancels. Averaged over each
+      calendar year, it agrees with NOAA&rsquo;s rule to a median of
+      <span data-n="checks.ab_med" data-fmt="2"></span> ppm a year; the worst
+      year, <span data-n="checks.ab_worst_y"></span>, differs by
+      <span data-n="checks.ab_worst" data-fmt="2"></span>. The two differ
+      mainly in how they spread a year&rsquo;s growth into its neighbours.
+      The rest of the page uses NOAA&rsquo;s rule.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">How much carbon dioxide the air gained, each year</p>
+        <p class="fig-note">Growth at Mauna Loa by calendar year, ppm. The line
+          is the trend with El Ni&ntilde;o taken out, fitted together with the
+          ENSO term, and its 95% band. The three years after the Pinatubo
+          eruption are hollow and were left out of the fit.</p>
+      </div>
+      <div class="legend">
+        <span><i class="disc" style="background:var(--pen-r)"></i>Growth in the year</span>
+        <span><i class="ring"></i>After Pinatubo, not fitted</span>
+        <span><i style="background:var(--trend)"></i>Trend, ENSO removed</span>
+        <span><i class="sw" style="background:var(--band)"></i>95% band</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-rate"></div>
+      </div>
+      <figcaption id="rateNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>Decade by decade the rate has climbed, the 1990s apart:
+      <span id="decList"></span>. The
+      biggest single years are <span id="topList"></span>. Every one of them
+      falls in or just after an El Ni&ntilde;o, and the deepest dip below the
+      trend, <span data-n="stats.dip_y"></span>, follows the eruption of
+      Pinatubo. A typical year&rsquo;s swing,
+      <span data-n="stats.sd_raw" data-fmt="2"></span> ppm, is as much as the
+      trend gains in <span data-n="stats.sd_years" data-fmt="int"></span>
+      years, which is why the next section takes the swings out before asking
+      anything of the trend.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">El Ni&ntilde;o and Pinatubo</p>
+    <h2>Half the swing is the Pacific</h2>
+    <p>NOAA&rsquo;s Oceanic Ni&ntilde;o Index is the sea-surface temperature
+      anomaly in the central equatorial Pacific, in three-month seasons, the
+      first centred on <span data-n="meta.oni_first"></span>. Positive is
+      El Ni&ntilde;o. Each
+      year&rsquo;s growth was regressed on the index averaged over twelve
+      months, plus a smooth trend, with the index shifted back by 0 to 8
+      months. The fit is best when the index leads by
+      <b><span data-n="stats.lag"></span> months</b>. There, each degree of
+      the index adds <span data-n="stats.beta" data-fmt="2"></span> ppm to the
+      year&rsquo;s growth (95% range &plusmn;<span data-n="stats.beta_ci" data-fmt="2"></span>),
+      and the index explains <b data-n="stats.r2" data-fmt="pct"></b> of the
+      year-to-year variance around the trend. Month by month, with twelve-month
+      growth set against the same twelve months of the index, it explains
+      <span data-n="stats.r2_month" data-fmt="pct"></span>.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Two pens: the growth rate&rsquo;s swing, and the Pacific</p>
+        <p class="fig-note">Red: twelve-month growth at Mauna Loa minus the
+          trend, monthly. Blue: what the fitted ENSO term predicts for the same
+          months, from the index <span data-n="stats.lag"></span> months
+          earlier. Both in ppm a year. The shaded stretch is the Pinatubo years.</p>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--pen-r)"></i>Growth above or below trend</span>
+        <span><i style="background:var(--pen-b)"></i>ENSO term</span>
+        <span><i class="sw" style="background:var(--grid)"></i>Pinatubo, not fitted</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-enso"></div>
+      </div>
+      <figcaption id="ensoNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>So a single year can be read three ways: how far it sat from the trend,
+      how much of that the index accounts for, and what is left.</p>
+    <ul class="plain">
+      <li><b>1998</b> grew <span data-n="named.1998.anom" data-fmt="a2"></span>
+        ppm more than its trend. The index accounts for
+        <span data-n="named.1998.enso" data-fmt="a2"></span>, leaving
+        <span data-n="named.1998.left" data-fmt="a2"></span> it does not
+        explain.</li>
+      <li><b>2016</b> grew <span data-n="named.2016.anom" data-fmt="a2"></span>
+        more than its trend, and the index accounts for
+        <span data-n="named.2016.enso" data-fmt="a2"></span> of it: all of it,
+        to rounding.</li>
+      <li><b>2023</b> grew <span data-n="named.2023.anom" data-fmt="a2"></span>
+        more than its trend at Mauna Loa, with an index that had only just
+        turned positive and accounts for
+        <span data-n="named.2023.enso" data-fmt="a2"></span>.
+        <b>2024</b>, with the El Ni&ntilde;o at full strength, grew
+        <span data-n="named.2024.anom" data-fmt="a2"></span> more, of which the
+        index accounts for <span data-n="named.2024.enso" data-fmt="a2"></span>.
+        The global network splits these two years differently, below.</li>
+      <li><b>1992</b> grew <span data-n="named.1992.anom" data-fmt="a2"></span>
+        less than its trend, in an El Ni&ntilde;o year that should have added
+        <span data-n="named.1992.enso" data-fmt="a2"></span>. Pinatubo had
+        erupted the June before. That leaves a shortfall of
+        <span data-n="named.1992.left" data-fmt="a2"></span>, the largest
+        departure in the record, which is why the three years after the
+        eruption are kept out of every fit on this page.</li>
+    </ul>
+
+    <p class="note warn">The index for <span data-n="stats.oni_months"></span>
+      <span data-n="stats.oni_year"></span> is
+      <b>+<span data-n="stats.oni_last" data-fmt="2"></span></b>, the highest
+      for those months in all <span data-n="stats.oni_n" data-fmt="int"></span>
+      years of the index; the next highest are
+      <span data-n="stats.oni_prev.1.y"></span> and
+      <span data-n="stats.oni_prev.2.y"></span>. By the fitted relation, a
+      year averaging +2 grows about
+      <span data-n="stats.beta2" data-fmt="2"></span> ppm faster than its
+      trend. A record year in 2027, if it comes, would say no more about the
+      acceleration than 2016 did.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">From one to two</p>
+    <h2><span data-n="stats.span12"></span> years from 1 ppm a year to 2</h2>
+    <p>The trend through the growth rate is a smooth curve (a natural cubic
+      spline with five degrees of freedom) fitted at the same time as the ENSO
+      term, so the trend is what is left once the Pacific is accounted for.
+      It first reaches 1 ppm a year in <b data-n="stats.y1"></b> and stays
+      above it, 1.5 in <span data-n="stats.y15"></span>, 2 in
+      <b data-n="stats.y2"></b> and 2.5 in <span data-n="stats.y25"></span>.
+      From 1 to 2 took <b><span data-n="stats.span12"></span> years</b>. Drawing
+      the curve <span data-n="meta.draws" data-fmt="int"></span> times from the
+      uncertainty of its fit puts that span between
+      <span data-n="stats.span12_lo"></span> and
+      <span data-n="stats.span12_hi"></span> years in nine draws out of ten.
+      How smooth the curve is allowed to be matters less. From a straight
+      line to a curve with <span data-n="stats.sens_df_hi"></span> degrees of
+      freedom, the span runs from <span data-n="stats.sens_lo"></span> to
+      <span data-n="stats.sens_hi"></span> years; the straight line gives
+      <span data-n="stats.lin_span"></span>.</p>
+
+    <p>A rule with no model in it lands close by. Take the growth rate&rsquo;s
+      running five-year mean, centred, and find the first year from which it
+      never again falls below a level. That is
+      <span data-n="stats.rule1"></span> for 1 ppm a year and
+      <span data-n="stats.rule2"></span> for 2, a span of
+      <span data-n="stats.rule_span"></span> years. By that rule 3 ppm a year
+      has not been reached at all.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">When the trend reached each half part per million a year</p>
+        <p class="fig-note">The ENSO-removed trend from the first figure, with
+          the year it crossed each level for good and the range of that year in
+          nine draws out of ten. The dashed line carries the trend on at the
+          whole record&rsquo;s pace to 3 ppm a year.</p>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--trend)"></i>Trend, ENSO removed</span>
+        <span><i class="dash"></i>At the whole record&rsquo;s pace</span>
+        <span><i class="sw" style="background:var(--band)"></i>95% band</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-steps"></div>
+      </div>
+      <figcaption id="stepsNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>The trend stood at <span data-n="stats.now" data-fmt="2"></span> ppm a
+      year in <span data-n="stats.last"></span> (95% band
+      <span data-n="stats.now_lo" data-fmt="2"></span> to
+      <span data-n="stats.now_hi" data-fmt="2"></span>). At the whole
+      record&rsquo;s pace it reaches 3 in about <b data-n="stats.proj"></b>,
+      somewhere between <span data-n="stats.proj_lo"></span> and
+      <span data-n="stats.proj_hi"></span>: <span data-n="stats.proj_span"></span>
+      years after it reached 2, against <span data-n="stats.span12"></span>
+      from 1 to 2. On the last twenty years&rsquo; straight line alone it is
+      <span data-n="stats.proj20"></span>, with a range from
+      <span data-n="stats.proj20_lo"></span> to
+      <span id="proj20hi"></span>, because twenty years pin the slope much
+      less tightly than the whole record does.</p>
+    <p>The half-steps took <span data-n="stats.span1_15"></span>,
+      <span data-n="stats.span15_2"></span> and
+      <span data-n="stats.span2_25"></span> years. They are not getting
+      shorter. The growth rate has gained about one part per million a year
+      every <span data-n="stats.per_ppm"></span> years since the record began:
+      a steady acceleration, with no sign of the acceleration itself speeding
+      up.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Has it levelled off?</p>
+    <h2>The last twenty years rose at the long-run pace</h2>
+    <p>Fit a straight line to the ENSO-removed growth rate and its slope is
+      the acceleration. Over all <span data-n="stats.n_years" data-fmt="int"></span>
+      years it is <b><span data-n="stats.slope" data-fmt="2"></span> ppm a year
+      per decade</b> (95% range <span data-n="stats.slope_lo" data-fmt="2"></span>
+      to <span data-n="stats.slope_hi" data-fmt="2"></span>). Up to
+      <span data-n="stats.sprior_to"></span> it is
+      <span data-n="stats.sprior" data-fmt="2"></span>
+      (<span data-n="stats.sprior_lo" data-fmt="2"></span> to
+      <span data-n="stats.sprior_hi" data-fmt="2"></span>). From
+      <span data-n="stats.s20_from"></span> on it is
+      <span data-n="stats.s20" data-fmt="2"></span>
+      (<span data-n="stats.s20_lo" data-fmt="2"></span> to
+      <span data-n="stats.s20_hi" data-fmt="2"></span>). The last twenty years
+      match the record, and the bottom of their range is still above zero.</p>
+
+    <p>Shorter spans say less. From <span data-n="stats.s15_from"></span> the
+      slope is <span data-n="stats.s15" data-fmt="2"></span>, anywhere from
+      <span data-n="stats.s15_lo" data-fmt="s2"></span> to
+      <span data-n="stats.s15_hi" data-fmt="2"></span>. From
+      <span data-n="stats.s10_from"></span> it is
+      <span data-n="stats.s10" data-fmt="2"></span>, anywhere from
+      <span data-n="stats.s10_lo" data-fmt="s2"></span> to
+      <span data-n="stats.s10_hi" data-fmt="2"></span>. Ten years cannot tell a
+      flattening from a doubling.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">The acceleration, twenty years at a time</p>
+        <p class="fig-note">Slope of the ENSO-removed growth rate over each
+          twenty-year window, plotted at the window&rsquo;s last year, in ppm a
+          year per decade, with its 95% range. The level line is the slope over
+          the whole record.</p>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--pen-r)"></i>Slope of the window</span>
+        <span><i class="sw" style="background:var(--pen-r-wash)"></i>95% range</span>
+        <span><i class="dash"></i>Whole record</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-accel"></div>
+      </div>
+      <figcaption id="accelNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>The earliest windows ran fastest, up to
+      <span data-n="stats.win_early" data-fmt="2"></span> for the twenty
+      years to <span data-n="stats.win_early_end"></span>. The windows that
+      end in the 1990s dip, as low as
+      <span data-n="stats.win_dip" data-fmt="2"></span> for the twenty years
+      to <span data-n="stats.win_dip_end"></span>. That is the slow stretch
+      the steps above show, <span data-n="stats.span15_2"></span> years from
+      1.5 to 2: with Pinatubo&rsquo;s years left out and El Ni&ntilde;o
+      removed, the 1990s still averaged
+      <span data-n="stats.dec.3.adj" data-fmt="2"></span> ppm a year against
+      <span data-n="stats.dec.2.adj" data-fmt="2"></span> in the 1980s. Every
+      window ending since 2000 lies between
+      <span data-n="stats.win_since_lo" data-fmt="2"></span> and
+      <span data-n="stats.win_since_hi" data-fmt="2"></span>, and every one of
+      their ranges takes in the whole record&rsquo;s pace.</p>
+    <p class="note">The ranges here are, if anything, too wide. One
+      turn-of-year level enters two neighbouring years&rsquo; growth with
+      opposite signs, so the scatter from one year to the next is negatively
+      correlated (<span data-n="stats.rho" data-fmt="s2"></span> in the
+      residuals), and an ordinary least-squares range assumes it is not.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">One mountain and the world</p>
+    <h2>The mountain reads the world&rsquo;s rate, not its level</h2>
+    <p>NOAA&rsquo;s global marine-surface mean is built from air samples
+      collected at sites around the world, from <span data-n="world.gl_first"></span> to
+      <span data-n="world.gl_last"></span>. Read with the same rule, its growth
+      from <span data-n="world.first"></span> to
+      <span data-n="world.last"></span> differs from Mauna Loa&rsquo;s by
+      <span data-n="world.mean_d" data-fmt="2"></span> ppm a year on average,
+      with a typical gap of <span data-n="world.rms" data-fmt="2"></span> in a
+      single year and a correlation of <span data-n="world.r" data-fmt="2"></span>.
+      Decade by decade the two agree to <span id="worldDecGap"></span>.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Mauna Loa against the global mean: growth, and level</p>
+        <p class="fig-note">Above, each year&rsquo;s growth by the same rule,
+          ppm. Below, Mauna Loa&rsquo;s annual mean minus the global
+          mean&rsquo;s, ppm.</p>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--pen-r)"></i>Mauna Loa</span>
+        <span><i style="background:var(--pen-b)"></i>Global marine-surface mean</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-world"></div>
+        <div id="fig-level" style="margin-top:14px"></div>
+      </div>
+      <figcaption id="worldNote"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>The widest gap in a single year is <span data-n="world.gap_y"></span>:
+      <span data-n="world.gap_ml" data-fmt="2"></span> at Mauna Loa against
+      <span data-n="world.gap_gl" data-fmt="2"></span> for the world. The year
+      before went the other way (<span data-n="world.prev_ml" data-fmt="2"></span>
+      against <span data-n="world.prev_gl" data-fmt="2"></span>) and the year
+      after too (<span data-n="world.next_ml" data-fmt="2"></span> against
+      <span data-n="world.next_gl" data-fmt="2"></span>). Globally the
+      El Ni&ntilde;o jump lands in 2024, where the index says it should;
+      Mauna Loa reads it a year early, as much in 2023 as in 2024. The turn
+      of 2022 into 2023, which both years&rsquo; growth rests on, is when the
+      record came from Maunakea, but the gap between the two records during
+      those months, <span data-n="world.mk_off" data-fmt="2"></span> ppm, sits between
+      the year before (<span data-n="world.pre_off" data-fmt="2"></span>) and
+      the year after (<span data-n="world.post_off" data-fmt="2"></span>), so
+      the archive does not show the stand-in site reading differently. It
+      cannot say why the mountain ran early.</p>
+    <p>The level is another matter. In <span data-n="world.lvl_first.y"></span>
+      Mauna Loa&rsquo;s annual mean was within
+      <span id="lvlFirst"></span> ppm of the world&rsquo;s; in
+      <span data-n="world.lvl_last.y"></span> it was
+      <span data-n="world.lvl_last.d" data-fmt="2"></span> ppm above it. Most
+      emissions are in the northern hemisphere, and the mountain is in it.
+      For how fast the air is filling, one mountain will do. For how full it
+      is, it reads high.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Methane</p>
+    <h2>Methane stalled for eight years, then started again</h2>
+    <p>The same global network has measured methane since
+      <span data-n="methane.ch4_first"></span>. Read with the same rule, its
+      growth averaged <span data-n="methane.early" data-fmt="1"></span> parts
+      per billion a year from <span data-n="methane.first"></span> to 1998.
+      From 1999 to 2006 it averaged <b><span data-n="methane.stall" data-fmt="1"></span></b>,
+      and fell in <span id="ch4Neg"></span>. Then it resumed:
+      <span data-n="methane.after" data-fmt="1"></span> a year from 2007 to
+      2013, <span data-n="methane.late" data-fmt="1"></span> from 2014 to 2019,
+      and <span data-n="methane.surge" data-fmt="1"></span> from 2020 to 2022,
+      peaking at <span data-n="methane.peak" data-fmt="1"></span> in
+      <span data-n="methane.peak_y"></span>. In
+      <span data-n="methane.last"></span> it was
+      <span data-n="methane.last_g" data-fmt="1"></span>, the slowest since
+      <span data-n="methane.slowest_since"></span>, and resting partly on
+      months whose uncertainty NOAA has not yet calculated.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">How much methane the air gained, each year</p>
+        <p class="fig-note">Global marine-surface mean, growth by calendar
+          year, parts per billion. The shaded years are the stall.</p>
+      </div>
+      <div class="fig-body">
+        <div id="fig-ch4"></div>
+      </div>
+      <figcaption id="ch4Note"></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>Carbon dioxide has no stretch like it. In
+      <span data-n="stats.n_years" data-fmt="int"></span> years its growth has
+      never fallen below <span data-n="stats.min_g" data-fmt="2"></span> ppm a
+      year, and that was in <span data-n="stats.min_y"></span>.
+      Methane&rsquo;s growth all but stopped for eight years and then came
+      back faster than before. The archive records when that happened. It
+      says nothing about why: methane has wetlands, cattle, rice, gas fields
+      and a chemical sink in the air, and none of them is in these files.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">What is not here</p>
+    <h2>Four things the record will not say</h2>
+    <p><b>Why.</b> Growth in the air is emissions minus what the oceans and
+      the land take up. None of the files measures either, so this page
+      cannot say whether the steady acceleration is emissions rising or sinks
+      weakening, or how much of the air&rsquo;s gain each year came from
+      fossil fuel.</p>
+    <p><b>Next year.</b> The fitted ENSO term needs the index for the whole
+      year, which does not exist yet. The page forecasts nothing.</p>
+    <p><b>Temperature and the sea.</b> What the gas does is on the
+      site&rsquo;s other climate pages: how much one weather station has
+      warmed, on <a href="https://aabeshkarmacharya.github.io/warmed/">How Much Has It Warmed Here?</a>,
+      and what the tide gauges show, on
+      <a href="https://aabeshkarmacharya.github.io/sealevel/">Where the Sea Is Falling</a>.</p>
+    <p><b>The rest of the world, site by site.</b> The global mean is an
+      average of sea-surface sites. This page uses it only to test Mauna Loa,
+      not to map where the gas is.</p>
+
+    <details>
+      <summary>Every year in the record</summary>
+      <div class="tablewrap">
+        <table id="tbl">
+          <thead><tr><th>Year</th><th>Growth, ppm</th><th>Second method</th><th>NOAA published</th><th>ONI, lagged</th><th>ENSO part</th><th>ENSO removed</th><th>Trend</th><th>Global</th><th>Methane, ppb</th></tr></thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs" id="srcs"></p>
+  </div>
+</footer>
+
+<div id="tip"></div>
+
+<script>
+(function(){
+"use strict";
+
+var D = window.CARBON_DATA;
+var M = D.meta, ST = D.stats, CK = D.checks, W = D.world, CH = D.methane;
+var YR = D.years, WIN = D.windows, MON = D.mon;
+
+function el(id){ return document.getElementById(id); }
+
+/* ---------------------------------------------------------------- numbers */
+
+var MINUS = "\u2212";
+function fFix(v, dp){ var s = Number(v).toFixed(dp); return s.charAt(0) === "-" ? MINUS + s.slice(1) : s; }
+function fInt(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function fPct(v){ return (100 * v).toFixed(0) + "%"; }
+function fSigned(v, dp){ return (v >= 0 ? "+" : MINUS) + Math.abs(v).toFixed(dp); }
+function esc(s){
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+var MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/* Every number in the prose is a path into the payload rather than a
+   literal, so re-running build_data.py updates the sentences and a renamed
+   field breaks the build instead of blanking a number mid-clause.
+   assemble.py refuses to write the page if any path fails to resolve; this
+   is the runtime half of the same check. */
+
+function dig(path){
+  var node = D, parts = path.split("."), i;
+  for (i = 0; i < parts.length; i++){
+    if (node === null || node === undefined) return undefined;
+    node = node[parts[i]];
+  }
+  return node;
+}
+
+function fillNumbers(){
+  var nodes = document.querySelectorAll("[data-n]"), missing = [], i;
+  for (i = 0; i < nodes.length; i++){
+    var n = nodes[i], v = dig(n.getAttribute("data-n")), f = n.getAttribute("data-fmt");
+    if (v === undefined || v === null){ missing.push(n.getAttribute("data-n")); continue; }
+    n.textContent = f === "int" ? fInt(v)
+                  : f === "pct" ? fPct(v)
+                  : f === "s1" ? fSigned(v, 1)
+                  : f === "s2" ? fSigned(v, 2)
+                  : f === "a2" ? Math.abs(v).toFixed(2)
+                  : (f && /^\d$/.test(f)) ? fFix(v, +f)
+                  : String(v);
+  }
+  if (missing.length) console.warn("unresolved data-n paths:", missing);
+}
+
+/* ---------------------------------------------------------------- tooltip */
+
+var tip = el("tip");
+function showTip(ev, html){
+  tip.innerHTML = html;
+  tip.classList.add("on");
+  var pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  var x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - pad;
+  tip.style.left = Math.max(8, x) + "px";
+  tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip(){ tip.classList.remove("on"); }
+function row(k, v){
+  return '<div class="r"><span>' + k + '</span><span class="v">' + v + "</span></div>";
+}
+
+/* ============================================================== chart frame
+   Every figure sizes its viewBox to the column it lands in and redraws on
+   resize, rather than drawing into a fixed box and letting the browser shrink
+   eleven-pixel type to four on a phone.  Below 640 units each one drops to
+   shorter labels; the threshold is in viewBox units, which here are CSS
+   pixels, because the SVG is never scaled. */
+
+var REDRAW = [];
+var NARROW = 640;
+
+function fig(hostId, build, wire){
+  var host = el(hostId);
+  function go(){
+    if (!host) return;
+    var w = Math.max(260, Math.round(host.clientWidth || 640));
+    host.innerHTML = build(w);
+    if (wire){ wire(host, w); }
+  }
+  REDRAW.push(go);
+  return { draw: go };
+}
+
+function ticks(lo, hi, want){
+  var span = hi - lo, raw = span / Math.max(1, want);
+  var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+  var step = [1, 2, 2.5, 5, 10].map(function(m){ return m * mag; })
+    .filter(function(s){ return s >= raw; })[0] || mag * 10;
+  var out = [], v;
+  for (v = Math.ceil(lo / step - 1e-9) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+
+function lin(d0, d1, r0, r1){
+  var k = (r1 - r0) / (d1 - d0);
+  var f = function(v){ return r0 + (v - d0) * k; };
+  f.inv = function(p){ return d0 + (p - r0) / k; };
+  return f;
+}
+
+function svgOpen(w, h, label){
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' +
+         esc(label) + '">';
+}
+
+/* A path through (x, y) pairs that lifts the pen over missing values. */
+function trace(xs, ys, X, Y){
+  var d = "", down = false, i;
+  for (i = 0; i < xs.length; i++){
+    var v = ys[i];
+    if (v === null || v === undefined || isNaN(v)){ down = false; continue; }
+    d += (down ? "L" : "M") + X(xs[i]).toFixed(1) + "," + Y(v).toFixed(1);
+    down = true;
+  }
+  return d;
+}
+
+/* Chart paper: a heavy green line at every tick, a fine one at every fifth
+   of the way between, as on a recorder's roll. */
+function paper(P, X, Y, xt, yt){
+  var s = [], i, v, step, fine;
+  function vline(x, cls){
+    s.push('<line class="' + cls + '" x1="' + x.toFixed(1) + '" y1="' + P.T + '" x2="' + x.toFixed(1) +
+           '" y2="' + (P.T + P.ih) + '"/>');
+  }
+  function hline(y, cls){
+    s.push('<line class="' + cls + '" x1="' + P.L + '" y1="' + y.toFixed(1) + '" x2="' + (P.L + P.iw) +
+           '" y2="' + y.toFixed(1) + '"/>');
+  }
+  if (xt.length > 1){
+    step = xt[1] - xt[0]; fine = step / 5;
+    for (v = Math.ceil(P.x0 / fine - 1e-9) * fine; v <= P.x1 + 1e-9; v += fine){
+      if (Math.abs(v / step - Math.round(v / step)) > 1e-6) vline(X(v), "gmin");
+    }
+  }
+  if (yt.length > 1){
+    step = yt[1] - yt[0]; fine = step / 5;
+    for (v = Math.ceil(P.y0 / fine - 1e-9) * fine; v <= P.y1 + 1e-9; v += fine){
+      if (Math.abs(v / step - Math.round(v / step)) > 1e-6) hline(Y(v), "gmin");
+    }
+  }
+  for (i = 0; i < xt.length; i++) vline(X(xt[i]), "gmaj");
+  for (i = 0; i < yt.length; i++) hline(Y(yt[i]), "gmaj");
+  return s.join("");
+}
+
+function frame(w, h, m, x0, x1, y0, y1){
+  var P = { w: w, h: h, L: m[3], R: m[1], T: m[0], B: m[2], x0: x0, x1: x1, y0: y0, y1: y1 };
+  P.iw = w - P.L - P.R; P.ih = h - P.T - P.B;
+  P.X = lin(x0, x1, P.L, P.L + P.iw);
+  P.Y = lin(y0, y1, P.T + P.ih, P.T);
+  return P;
+}
+
+function yAxis(P, yt, fmt){
+  return yt.map(function(v){
+    return '<text class="tk" x="' + (P.L - 7) + '" y="' + (P.Y(v) + 3.5).toFixed(1) +
+           '" text-anchor="end">' + fmt(v) + '</text>';
+  }).join("");
+}
+function xAxis(P, xt, fmt){
+  return xt.map(function(v){
+    return '<text class="tk" x="' + P.X(v).toFixed(1) + '" y="' + (P.T + P.ih + 16) +
+           '" text-anchor="middle">' + fmt(v) + '</text>';
+  }).join("");
+}
+function decades(x0, x1, narrow){
+  var out = [], step = narrow ? 20 : 10, v;
+  for (v = Math.ceil(x0 / step) * step; v <= x1; v += step) out.push(v);
+  return out;
+}
+/* A pencilled note: handwriting, with an optional leader to what it names. */
+function note(x, y, text, anchor, lead){
+  var s = "";
+  if (lead){
+    s += '<path class="hand-ln" d="M' + lead[0].toFixed(1) + "," + lead[1].toFixed(1) +
+         "L" + lead[2].toFixed(1) + "," + lead[3].toFixed(1) + '"/>';
+  }
+  return s + '<text class="hand halo" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) +
+         '" text-anchor="' + (anchor || "start") + '">' + text + '</text>';
+}
+
+/* A crosshair and tooltip over a time axis: the pointer's x picks the
+   nearest point. */
+function hover(host, P, xs, html){
+  var svg = host.querySelector("svg");
+  if (!svg) return;
+  var xh = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  xh.setAttribute("class", "cross");
+  xh.setAttribute("y1", P.T); xh.setAttribute("y2", P.T + P.ih);
+  xh.style.display = "none";
+  svg.appendChild(xh);
+  function at(ev){
+    var bb = svg.getBoundingClientRect();
+    var px = (ev.clientX - bb.left) * (P.w / bb.width);
+    if (px < P.L - 6 || px > P.L + P.iw + 6) return -1;
+    var x = P.X.inv(px), best = -1, bd = Infinity, i;
+    for (i = 0; i < xs.length; i++){
+      var d = Math.abs(xs[i] - x);
+      if (d < bd){ bd = d; best = i; }
+    }
+    return best;
+  }
+  svg.addEventListener("mousemove", function(ev){
+    var i = at(ev), h = i < 0 ? null : html(i);
+    if (!h){ hideTip(); xh.style.display = "none"; return; }
+    var x = P.X(xs[i]).toFixed(1);
+    xh.setAttribute("x1", x); xh.setAttribute("x2", x);
+    xh.style.display = "";
+    showTip(ev, h);
+  });
+  svg.addEventListener("mouseleave", function(){ hideTip(); xh.style.display = "none"; });
+}
+
+function yearRow(y){
+  for (var i = 0; i < YR.length; i++) if (YR[i].y === y) return YR[i];
+  return null;
+}
+var monT = MON.avg.map(function(_, i){
+  var k = MON.start[0] * 12 + MON.start[1] - 1 + i;
+  return Math.floor(k / 12) + ((k % 12) + 0.5) / 12;
+});
+function monName(i){
+  var k = MON.start[0] * 12 + MON.start[1] - 1 + i;
+  return MN[k % 12] + " " + Math.floor(k / 12);
+}
+
+/* ================================================================== figures */
+
+/* ---- 0. the record itself ----------------------------------------------
+   The curve everyone has seen, as the recorder drew it: one red trace on
+   green-ruled paper, with the observer's pencil notes at its ends. */
+
+var hero = (function(){
+  function build(w){
+    var narrow = w < NARROW;
+    var h = narrow ? 200 : 250;
+    var lo = Math.floor(Math.min.apply(null, MON.avg) / 10) * 10;
+    var hi = Math.ceil(Math.max.apply(null, MON.avg) / 10) * 10 + 5;
+    var P = frame(w, h, [12, 8, 24, narrow ? 34 : 40], monT[0] - 0.4, monT[monT.length - 1] + 0.4, lo, hi);
+    var xt = decades(P.x0, P.x1, narrow), yt = ticks(lo, hi, narrow ? 4 : 6);
+    var s = [svgOpen(w, h, "Monthly mean carbon dioxide at Mauna Loa, " + M.mlo_first + " to " + M.mlo_last)];
+    s.push(paper(P, P.X, P.Y, xt, yt));
+    s.push(yAxis(P, yt, function(v){ return String(v); }));
+    s.push(xAxis(P, xt, function(v){ return String(v); }));
+    s.push('<path class="pen r thin" d="' + trace(monT, MON.avg, P.X, P.Y) + '"/>');
+    var n = MON.avg.length - 1, first = MON.avg[0], last = MON.avg[n];
+    var x0 = P.X(monT[0]), y0 = P.Y(first), x1 = P.X(monT[n]), y1 = P.Y(last);
+    var unit = narrow ? "" : " ppm";
+    s.push(note(x0 + 10, y0 - 40, first.toFixed(1) + unit + ", " + monName(0), "start",
+                [x0 + 2, y0 - 4, x0 + 9, y0 - 34]));
+    var drop = narrow ? 100 : 56;
+    s.push(note(x1 - 12, y1 + drop, last.toFixed(1) + unit + ", " + monName(n), "end",
+                [x1 - 2, y1 + 4, x1 - 10, y1 + drop - 16]));
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host){
+    var P0 = host.querySelector("svg");
+    if (!P0) return;
+    var w = +P0.getAttribute("viewBox").split(" ")[2], narrow = w < NARROW;
+    var lo = Math.floor(Math.min.apply(null, MON.avg) / 10) * 10;
+    var hi = Math.ceil(Math.max.apply(null, MON.avg) / 10) * 10 + 5;
+    var P = frame(w, narrow ? 200 : 250, [12, 8, 24, narrow ? 34 : 40], monT[0] - 0.4, monT[monT.length - 1] + 0.4, lo, hi);
+    hover(host, P, monT, function(i){
+      return "<b>" + monName(i) + "</b>" + row("Monthly mean", MON.avg[i].toFixed(2) + " ppm");
+    });
+  }
+  var f = fig("fig-hero", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("heroCap").textContent = "Mauna Loa, monthly mean carbon dioxide, ppm, " + M.mlo_first + " to " + M.mlo_last;
+  } };
+})();
+
+/* ---- 1. the growth rate, year by year ------------------------------------ */
+
+var RATE_GEOM = function(w){
+  var narrow = w < NARROW;
+  return frame(w, narrow ? 300 : 380, [16, 10, 26, narrow ? 34 : 40], 1957.5, 2026.5, 0, 4);
+};
+
+var rate = (function(){
+  function build(w){
+    var narrow = w < NARROW, P = RATE_GEOM(w);
+    var xt = decades(P.x0, P.x1, narrow), yt = [0, 1, 2, 3, 4];
+    var s = [svgOpen(w, P.h, "Carbon dioxide growth at Mauna Loa by year, with the ENSO-removed trend")];
+    s.push(paper(P, P.X, P.Y, xt, yt));
+    s.push(yAxis(P, yt, function(v){ return v + (narrow || v !== 4 ? "" : " ppm"); }));
+    s.push(xAxis(P, xt, String));
+    // the band and the trend
+    var xs = YR.map(function(r){ return r.y + 0.5; });
+    var up = YR.map(function(r){ return P.X(r.y + 0.5).toFixed(1) + "," + P.Y(r.fit + r.band).toFixed(1); });
+    var dn = YR.map(function(r){ return P.X(r.y + 0.5).toFixed(1) + "," + P.Y(r.fit - r.band).toFixed(1); }).reverse();
+    s.push('<path class="band" d="M' + up.join("L") + "L" + dn.join("L") + 'Z"/>');
+    // the measured years, as the pen drew them
+    s.push('<path class="pen r thin" style="opacity:.55" d="' + trace(xs, YR.map(function(r){ return r.g; }), P.X, P.Y) + '"/>');
+    s.push('<path class="pen trend" d="' + trace(xs, YR.map(function(r){ return r.fit; }), P.X, P.Y) + '"/>');
+    YR.forEach(function(r){
+      s.push('<circle class="dot ' + (r.pin ? "hollow" : "r") + '" cx="' + P.X(r.y + 0.5).toFixed(1) +
+             '" cy="' + P.Y(r.g).toFixed(1) + '" r="' + (narrow ? 3.4 : 4.2) + '"/>');
+    });
+    // pencil notes on the years the text names
+    var r92 = yearRow(1992), r98 = yearRow(1998), r16 = yearRow(2016), r24 = yearRow(2024);
+    s.push(note(P.X(1992.5) + 10, P.Y(r92.g) + 24, "Pinatubo", "start",
+                [P.X(1992.5) + 3, P.Y(r92.g) + 5, P.X(1992.5) + 10, P.Y(r92.g) + 14]));
+    s.push(note(P.X(1998.5), P.Y(r98.g) - 14, narrow ? "1998" : "1998 El Ni\u00f1o", "middle"));
+    if (!narrow){
+      s.push(note(P.X(2016.5) - 8, P.Y(r16.g) - 16, "2016", "end"));
+      s.push(note(P.X(2024.5) - 6, P.Y(r24.g) - 16, "2023, 2024", "end"));
+    }
+    s.push('<text class="hand halo" x="' + (P.X(1960) ).toFixed(1) + '" y="' + (P.Y(3.55)).toFixed(1) +
+           '">ppm added in the year</text>');
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var P = RATE_GEOM(w);
+    hover(host, P, YR.map(function(r){ return r.y + 0.5; }), function(i){
+      var r = YR[i];
+      return "<b>" + r.y + (r.pin ? ", after Pinatubo" : "") + "</b>" +
+        row("Growth", r.g.toFixed(2) + " ppm") +
+        row("NOAA published", r.pub === null ? "&ndash;" : r.pub.toFixed(2)) +
+        row("ONI, lagged", fSigned(r.oni, 2)) +
+        row("ENSO part", fSigned(r.enso, 2)) +
+        row("ENSO removed", r.adj.toFixed(2)) +
+        row("Trend", r.fit.toFixed(2));
+    });
+  }
+  var f = fig("fig-rate", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("rateNote").innerHTML = "The latest twelve months, " + esc(ST.latest_from) + " to " + esc(ST.latest_to) +
+      ", added " + ST.latest12.toFixed(2) + " ppm; they are not a calendar year, so they are not drawn. " +
+      "NOAA&rsquo;s own published rates would sit on top of these dots: they differ by at most " +
+      CK.pub_worst.toFixed(3) + " ppm.";
+  } };
+})();
+
+/* ---- 2. two pens: the swing and the Pacific ------------------------------ */
+
+var ENSO_GEOM = function(w){
+  var narrow = w < NARROW;
+  return frame(w, narrow ? 260 : 320, [14, 10, 26, narrow ? 38 : 44], 1958, 2026.6, -2, 2);
+};
+
+var ensoFig = (function(){
+  function build(w){
+    var narrow = w < NARROW, P = ENSO_GEOM(w);
+    var xt = decades(P.x0, P.x1, narrow), yt = [-2, -1, 0, 1, 2];
+    var s = [svgOpen(w, P.h, "Growth above or below trend, monthly, against the ENSO term")];
+    s.push('<rect class="shade g" x="' + P.X(1991).toFixed(1) + '" y="' + P.T + '" width="' +
+           (P.X(1994) - P.X(1991)).toFixed(1) + '" height="' + P.ih + '"/>');
+    s.push(paper(P, P.X, P.Y, xt, yt));
+    s.push('<line class="zero" x1="' + P.L + '" x2="' + (P.L + P.iw) + '" y1="' + P.Y(0).toFixed(1) +
+           '" y2="' + P.Y(0).toFixed(1) + '"/>');
+    s.push(yAxis(P, yt, function(v){ return v > 0 ? "+" + v : v < 0 ? MINUS + Math.abs(v) : "0"; }));
+    s.push(xAxis(P, xt, String));
+    s.push('<path class="pen r" style="stroke-width:1.1" d="' + trace(monT, MON.anom, P.X, P.Y) + '"/>');
+    s.push('<path class="pen b" style="stroke-width:2.4" d="' + trace(monT, MON.enso, P.X, P.Y) + '"/>');
+    s.push(note(P.X(1992.5), P.Y(-1.62), "Pinatubo", "middle"));
+    if (!narrow){
+      s.push(note(P.X(1998.6) + 8, P.Y(1.62), "1997 to 1998", "start"));
+      s.push(note(P.X(2016) + 10, P.Y(1.55), "2015 to 2016", "start"));
+    }
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var P = ENSO_GEOM(w);
+    hover(host, P, monT, function(i){
+      if (MON.anom[i] === null && MON.enso[i] === null) return null;
+      return "<b>Twelve months centred on " + monName(i) + "</b>" +
+        row("Growth", MON.g[i] === null ? "&ndash;" : MON.g[i].toFixed(2) + " ppm") +
+        row("Above trend", MON.anom[i] === null ? "&ndash;" : fSigned(MON.anom[i], 2)) +
+        row("ENSO term", MON.enso[i] === null ? "&ndash;" : fSigned(MON.enso[i], 2));
+    });
+  }
+  var f = fig("fig-enso", build, wire);
+  return { draw: function(){
+    f.draw();
+    var scan = ST.lag_scan.map(function(s){ return (s.L === 1 ? "1 month" : s.L + " months") + ", " + fPct(s.r2); });
+    el("ensoNote").textContent = "Share of the year-to-year variance the index explains, by how many months it leads: " +
+      scan.join("; ") + ". Monthly growth runs from " + ST.gmon_first + " to " + ST.gmon_last +
+      ", because each value needs six months on either side.";
+  } };
+})();
+
+/* ---- 3. the steps -------------------------------------------------------- */
+
+var STEPS_GEOM = function(w){
+  var narrow = w < NARROW;
+  return frame(w, narrow ? 330 : 400, [16, 12, 26, narrow ? 36 : 44], 1957.5, Math.max(2050, ST.proj_hi + 2), 0.5, 3.25);
+};
+
+var steps = (function(){
+  var CR = ST.cross;
+  function build(w){
+    var narrow = w < NARROW, P = STEPS_GEOM(w);
+    var xt = decades(P.x0, P.x1, narrow), yt = [0.5, 1, 1.5, 2, 2.5, 3];
+    var s = [svgOpen(w, P.h, "Years the ENSO-removed trend crossed each half part per million a year")];
+    s.push(paper(P, P.X, P.Y, xt, yt));
+    s.push(yAxis(P, yt, function(v){ return v.toFixed(1); }));
+    s.push(xAxis(P, xt, String));
+    var up = YR.map(function(r){ return P.X(r.y + 0.5).toFixed(1) + "," + P.Y(r.fit + r.band).toFixed(1); });
+    var dn = YR.map(function(r){ return P.X(r.y + 0.5).toFixed(1) + "," + P.Y(r.fit - r.band).toFixed(1); }).reverse();
+    s.push('<path class="band" d="M' + up.join("L") + "L" + dn.join("L") + 'Z"/>');
+    s.push('<path class="pen trend" d="' + trace(YR.map(function(r){ return r.y + 0.5; }),
+           YR.map(function(r){ return r.fit; }), P.X, P.Y) + '"/>');
+    // on at the whole record's pace
+    var t0 = ST.last + 0.5, tEnd = t0 + (3 - ST.now) / (ST.slope / 10);
+    s.push('<path class="pen proj" d="M' + P.X(t0).toFixed(1) + "," + P.Y(ST.now).toFixed(1) +
+           "L" + P.X(tEnd).toFixed(1) + "," + P.Y(3).toFixed(1) + '"/>');
+    var marks = CR.map(function(c){ return { level: c.level, year: c.year, lo: c.lo, hi: c.hi, t: c.t }; });
+    marks.push({ level: 3, year: ST.proj, lo: ST.proj_lo, hi: ST.proj_hi, t: tEnd, proj: true });
+    marks.forEach(function(c, k){
+      var y = P.Y(c.level);
+      s.push('<line class="lvl" x1="' + P.L + '" x2="' + P.X(c.t).toFixed(1) + '" y1="' + y.toFixed(1) +
+             '" y2="' + y.toFixed(1) + '"/>');
+      s.push('<path class="ebar" d="M' + P.X(c.lo).toFixed(1) + "," + (y - 5).toFixed(1) + "v10M" +
+             P.X(c.lo).toFixed(1) + "," + y.toFixed(1) + "H" + P.X(c.hi + 1).toFixed(1) + "M" +
+             P.X(c.hi + 1).toFixed(1) + "," + (y - 5).toFixed(1) + "v10" + '"/>');
+      s.push('<circle class="mark" cx="' + P.X(c.t).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5"/>');
+      s.push('<rect class="hit" data-k="' + k + '" x="' + (P.X(c.lo) - 6).toFixed(1) + '" y="' + (y - 12).toFixed(1) +
+             '" width="' + (P.X(c.hi + 1) - P.X(c.lo) + 12).toFixed(1) + '" height="24"/>');
+      var lab = (c.proj ? "about " : "") + c.year;
+      if (c.proj){
+        s.push('<text class="dlab strong halo" x="' + P.X(c.t).toFixed(1) + '" y="' + (y - 11).toFixed(1) +
+               '" text-anchor="middle">' + lab + '</text>');
+      } else {
+        s.push('<text class="dlab strong halo" x="' + (P.X(c.hi + 1) + 8).toFixed(1) + '" y="' + (y + 4).toFixed(1) + '">' +
+               lab + '</text>');
+      }
+    });
+    // the two spans the title is about, bracketed under the trend
+    var c1 = marks[0], c2 = marks[2], c3 = marks[marks.length - 1];
+    var yb = P.Y(0.72);
+    function bracket(a, b, yy, text, dashed){
+      var xa = P.X(a), xb = P.X(b);
+      return '<path class="hand-ln"' + (dashed ? ' style="stroke-dasharray:4 4"' : '') + ' d="M' + xa.toFixed(1) + "," + (yy - 6).toFixed(1) +
+             "V" + yy.toFixed(1) + "H" + xb.toFixed(1) + "V" + (yy - 6).toFixed(1) + '"/>' +
+             note((xa + xb) / 2, yy + 18, text, "middle");
+    }
+    s.push(bracket(c1.t, c2.t, yb, ST.span12 + " years from 1 to 2"));
+    s.push(bracket(c2.t, c3.t, narrow ? P.Y(1.3) : yb, ST.proj_span + (narrow ? " years to 3" : " years from 2 to 3, at this pace"), true));
+    // the spans, pencilled between the steps
+    if (!narrow){
+      for (var k = 0; k < marks.length - 1; k++){
+        var a = marks[k], b = marks[k + 1];
+        var xm = (P.X(a.t) + P.X(b.t)) / 2, ym = (P.Y(a.level) + P.Y(b.level)) / 2;
+        s.push(note(xm - 26, ym - 2, (b.year - a.year) + " years" + (b.proj ? ", at this pace" : ""), "end"));
+      }
+    }
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host){
+    var svg = host.querySelector("svg");
+    if (!svg) return;
+    svg.addEventListener("mousemove", function(ev){
+      var t = ev.target, k = t && t.getAttribute ? t.getAttribute("data-k") : null;
+      if (k === null){ hideTip(); return; }
+      k = +k;
+      if (k < CR.length){
+        var c = CR[k];
+        showTip(ev, "<b>" + c.level.toFixed(1) + " ppm a year</b>" + row("Crossed for good", c.year) +
+          row("Nine draws in ten", c.lo + " to " + c.hi) +
+          '<div class="n">' + fPct(c.share) + " of draws are above it by " + ST.last + "</div>");
+      } else {
+        showTip(ev, "<b>3.0 ppm a year</b>" + row("At the whole record&rsquo;s pace", "about " + ST.proj) +
+          row("Nine draws in ten", ST.proj_lo + " to " + ST.proj_hi));
+      }
+    });
+    svg.addEventListener("mouseleave", hideTip);
+  }
+  var f = fig("fig-steps", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("stepsNote").textContent = "Crossing years are where the trend reaches a level and stays above it to " + ST.last +
+      ". The model-free rule (five-year running mean, centred) gives " +
+      ST.rule.filter(function(r){ return r.year !== null; }).map(function(r){ return r.level.toFixed(1) + " in " + r.year; }).join(", ") +
+      ", and has not reached 3.0. Its last centred mean is for " + ST.rule_last + ".";
+  } };
+})();
+
+/* ---- 4. the acceleration, twenty years at a time ------------------------- */
+
+var ACCEL_GEOM = function(w){
+  var narrow = w < NARROW;
+  var lo = Math.min.apply(null, WIN.map(function(x){ return x.s - x.ci; }));
+  var hi = Math.max.apply(null, WIN.map(function(x){ return x.s + x.ci; }));
+  return frame(w, narrow ? 260 : 320, [16, 12, 26, narrow ? 40 : 46], WIN[0].end - 1, WIN[WIN.length - 1].end + 1,
+               Math.floor(lo * 5) / 5, Math.ceil(hi * 5) / 5);
+};
+
+var accel = (function(){
+  function build(w){
+    var narrow = w < NARROW, P = ACCEL_GEOM(w);
+    var xt = ticks(P.x0, P.x1, narrow ? 3 : 6), yt = [], v;
+    for (v = P.y0; v <= P.y1 + 1e-9; v += 0.2) yt.push(+v.toFixed(1));
+    var s = [svgOpen(w, P.h, "Slope of the ENSO-removed growth rate in each twenty-year window")];
+    s.push(paper(P, P.X, P.Y, xt, yt));
+    s.push('<line class="zero" x1="' + P.L + '" x2="' + (P.L + P.iw) + '" y1="' + P.Y(0).toFixed(1) +
+           '" y2="' + P.Y(0).toFixed(1) + '"/>');
+    s.push(yAxis(P, yt, function(v){ return fFix(v, 1); }));
+    s.push(xAxis(P, xt, String));
+    var xs = WIN.map(function(x){ return x.end; });
+    var up = WIN.map(function(x){ return P.X(x.end).toFixed(1) + "," + P.Y(x.s + x.ci).toFixed(1); });
+    var dn = WIN.map(function(x){ return P.X(x.end).toFixed(1) + "," + P.Y(x.s - x.ci).toFixed(1); }).reverse();
+    s.push('<path class="shade r" d="M' + up.join("L") + "L" + dn.join("L") + 'Z"/>');
+    s.push('<line class="pen proj" x1="' + P.L + '" x2="' + (P.L + P.iw) + '" y1="' + P.Y(ST.slope).toFixed(1) +
+           '" y2="' + P.Y(ST.slope).toFixed(1) + '"/>');
+    s.push('<path class="pen r" d="' + trace(xs, WIN.map(function(x){ return x.s; }), P.X, P.Y) + '"/>');
+    var last = WIN[WIN.length - 1];
+    s.push('<circle class="dot r" cx="' + P.X(last.end).toFixed(1) + '" cy="' + P.Y(last.s).toFixed(1) + '" r="4.5"/>');
+    s.push(note(P.L + 6, P.Y(ST.slope) + 17, "whole record, " + ST.slope.toFixed(2), "start"));
+    s.push(note(P.X(1980), P.Y(0) + 20, "no acceleration", "start"));
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var P = ACCEL_GEOM(w);
+    hover(host, P, WIN.map(function(x){ return x.end; }), function(i){
+      var x = WIN[i];
+      return "<b>" + (x.end - D.stats.window + 1) + " to " + x.end + "</b>" +
+        row("Slope", x.s.toFixed(2) + " per decade") +
+        row("95% range", fFix(x.s - x.ci, 2) + " to " + fFix(x.s + x.ci, 2)) +
+        row("Years fitted", x.n);
+    });
+  }
+  var f = fig("fig-accel", build, wire);
+  return { draw: function(){
+    f.draw();
+    var fewest = Math.min.apply(null, WIN.map(function(x){ return x.n; }));
+    el("accelNote").textContent = "Each window drops the Pinatubo years it contains, so some fit as few as " + fewest +
+      " years rather than " + ST.window + ". Units: ppm a year gained per decade.";
+  } };
+})();
+
+/* ---- 5. the mountain and the world ---------------------------------------- */
+
+var WORLD_YR = YR.filter(function(r){ return r.gl !== undefined; });
+
+var WORLD_GEOM = function(w){
+  var narrow = w < NARROW;
+  return frame(w, narrow ? 250 : 300, [14, 10, 26, narrow ? 36 : 42], W.lvl[0].y - 0.5, WORLD_YR[WORLD_YR.length - 1].y + 1.5, 0, 4);
+};
+
+var world = (function(){
+  function build(w){
+    var narrow = w < NARROW, P = WORLD_GEOM(w);
+    var xt = decades(P.x0, P.x1, narrow), yt = [0, 1, 2, 3, 4];
+    var s = [svgOpen(w, P.h, "Growth at Mauna Loa against the global mean")];
+    s.push(paper(P, P.X, P.Y, xt, yt));
+    s.push(yAxis(P, yt, String));
+    s.push(xAxis(P, xt, String));
+    var xs = WORLD_YR.map(function(r){ return r.y + 0.5; });
+    s.push('<path class="pen b" d="' + trace(xs, WORLD_YR.map(function(r){ return r.gl; }), P.X, P.Y) + '"/>');
+    s.push('<path class="pen r" d="' + trace(xs, WORLD_YR.map(function(r){ return r.g; }), P.X, P.Y) + '"/>');
+    WORLD_YR.forEach(function(r){
+      s.push('<circle class="dot b" cx="' + P.X(r.y + 0.5).toFixed(1) + '" cy="' + P.Y(r.gl).toFixed(1) + '" r="3"/>');
+      s.push('<circle class="dot r" cx="' + P.X(r.y + 0.5).toFixed(1) + '" cy="' + P.Y(r.g).toFixed(1) + '" r="3"/>');
+    });
+    var g = yearRow(W.gap_y);
+    s.push(note(P.X(W.gap_y + 0.5) - 12, P.Y(g.g) - 12, narrow ? String(W.gap_y) : W.gap_y + ", the widest gap", "end"));
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var P = WORLD_GEOM(w);
+    hover(host, P, WORLD_YR.map(function(r){ return r.y + 0.5; }), function(i){
+      var r = WORLD_YR[i];
+      return "<b>" + r.y + "</b>" + row("Mauna Loa", r.g.toFixed(2) + " ppm") +
+        row("Global mean", r.gl.toFixed(2) + " ppm") + row("Difference", fSigned(r.g - r.gl, 2));
+    });
+  }
+  var f = fig("fig-world", build, wire);
+  return { draw: f.draw };
+})();
+
+var LEVEL_GEOM = function(w){
+  var narrow = w < NARROW;
+  var hi = Math.ceil(Math.max.apply(null, W.lvl.map(function(r){ return r.d; })) * 2) / 2;
+  var lo = Math.min(0, Math.floor(Math.min.apply(null, W.lvl.map(function(r){ return r.d; })) * 2) / 2);
+  return frame(w, narrow ? 130 : 150, [10, 10, 24, narrow ? 36 : 42], W.lvl[0].y - 0.5, WORLD_YR[WORLD_YR.length - 1].y + 1.5, lo, hi);
+};
+
+var level = (function(){
+  function build(w){
+    var narrow = w < NARROW, P = LEVEL_GEOM(w);
+    var xt = decades(P.x0, P.x1, narrow), yt = ticks(P.y0, P.y1, 3);
+    var s = [svgOpen(w, P.h, "Mauna Loa's annual mean minus the global mean")];
+    s.push(paper(P, P.X, P.Y, xt, yt));
+    s.push('<line class="zero" x1="' + P.L + '" x2="' + (P.L + P.iw) + '" y1="' + P.Y(0).toFixed(1) +
+           '" y2="' + P.Y(0).toFixed(1) + '"/>');
+    s.push(yAxis(P, yt, function(v){ return fFix(v, 1); }));
+    s.push(xAxis(P, xt, String));
+    s.push('<path class="pen r" d="' + trace(W.lvl.map(function(r){ return r.y + 0.5; }),
+           W.lvl.map(function(r){ return r.d; }), P.X, P.Y) + '"/>');
+    s.push(note(P.L + 8, P.T + 16, "Mauna Loa above the world, ppm", "start"));
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var P = LEVEL_GEOM(w);
+    hover(host, P, W.lvl.map(function(r){ return r.y + 0.5; }), function(i){
+      var r = W.lvl[i];
+      return "<b>" + r.y + "</b>" + row("Mauna Loa minus global", fSigned(r.d, 2) + " ppm");
+    });
+  }
+  var f = fig("fig-level", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("worldNote").textContent = "Growth by NOAA's rule for both records, from the global file's deseasonalised trend column. " +
+      "Annual means are of the twelve monthly means; " + W.lvl_first.y + " is the first full year of the global record.";
+  } };
+})();
+
+/* ---- 6. methane ----------------------------------------------------------- */
+
+var CH4_YR = YR.filter(function(r){ return r.ch4 !== undefined; });
+
+var CH4_GEOM = function(w){
+  var narrow = w < NARROW;
+  var lo = Math.floor(Math.min.apply(null, CH4_YR.map(function(r){ return r.ch4; })) / 5) * 5;
+  var hi = Math.ceil(Math.max.apply(null, CH4_YR.map(function(r){ return r.ch4; })) / 5) * 5;
+  return frame(w, narrow ? 250 : 300, [14, 10, 26, narrow ? 34 : 40], CH4_YR[0].y - 0.5, CH4_YR[CH4_YR.length - 1].y + 1.5, lo, hi);
+};
+
+var ch4 = (function(){
+  function build(w){
+    var narrow = w < NARROW, P = CH4_GEOM(w);
+    var xt = decades(P.x0, P.x1, narrow), yt = ticks(P.y0, P.y1, 5);
+    var s = [svgOpen(w, P.h, "Global methane growth by year")];
+    s.push('<rect class="shade g" x="' + P.X(1999).toFixed(1) + '" y="' + P.T + '" width="' +
+           (P.X(2007) - P.X(1999)).toFixed(1) + '" height="' + P.ih + '"/>');
+    s.push(paper(P, P.X, P.Y, xt, yt));
+    s.push('<line class="zero" x1="' + P.L + '" x2="' + (P.L + P.iw) + '" y1="' + P.Y(0).toFixed(1) +
+           '" y2="' + P.Y(0).toFixed(1) + '"/>');
+    s.push(yAxis(P, yt, function(v){ return fFix(v, 0); }));
+    s.push(xAxis(P, xt, String));
+    CH4_YR.forEach(function(r){
+      var x = P.X(r.y + 0.5).toFixed(1);
+      s.push('<line class="stem v" x1="' + x + '" x2="' + x + '" y1="' + P.Y(0).toFixed(1) + '" y2="' + P.Y(r.ch4).toFixed(1) + '"/>');
+      s.push('<circle class="dot v" cx="' + x + '" cy="' + P.Y(r.ch4).toFixed(1) + '" r="' + (narrow ? 3 : 3.6) + '"/>');
+    });
+    s.push(note(P.X(2003), P.Y(P.y1) + 22, "the stall", "middle"));
+    s.push(note(P.X(CH.peak_y + 0.5) - 10, P.Y(CH.peak) + 4, CH.peak_y + ", " + fFix(CH.peak, 1), "end"));
+    s.push('</svg>');
+    return s.join("");
+  }
+  function wire(host, w){
+    var P = CH4_GEOM(w);
+    hover(host, P, CH4_YR.map(function(r){ return r.y + 0.5; }), function(i){
+      var r = CH4_YR[i];
+      return "<b>" + r.y + "</b>" + row("Methane growth", fFix(r.ch4, 1) + " ppb");
+    });
+  }
+  var f = fig("fig-ch4", build, wire);
+  return { draw: function(){
+    f.draw();
+    el("ch4Note").textContent = "Growth by NOAA's rule, from the global methane file's deseasonalised trend column, " +
+      CH.ch4_first + " to " + CH.ch4_last + ". The last " + CH.prelim_n + " months, from " + CH.prelim_from +
+      ", carry no uncertainty yet.";
+  } };
+})();
+
+/* ------------------------------------------------------------- lists, table */
+
+function lists(){
+  el("decList").textContent = ST.dec.map(function(d){
+    return (d.n < 10 ? d.d + " to " + (d.d + d.n - 1) : d.d + "s") + " " + d.g.toFixed(2);
+  }).join(", ") + " ppm a year";
+  el("topList").textContent = ST.top.map(function(y){ return y + " (" + yearRow(y).g.toFixed(2) + ")"; }).join(", ");
+  var gaps = W.dec.map(function(d){ return Math.abs(d.mlo - d.gl); });
+  el("worldDecGap").textContent = Math.max.apply(null, gaps).toFixed(2) + " ppm a year or better";
+  el("lvlFirst").textContent = Math.abs(W.lvl_first.d).toFixed(2);
+  el("ch4Neg").textContent = CH.neg.length === 3 ? CH.neg[0] + ", " + CH.neg[1] + " and " + CH.neg[2]
+                            : CH.neg.join(", ");
+  el("proj20hi").textContent = ST.proj20_hi === null ? "after 2100" : String(ST.proj20_hi);
+}
+
+function buildTable(){
+  var body = el("tblBody");
+  if (!body) return;
+  var out = [], i;
+  function c(v, dp){ return v === null || v === undefined ? "&ndash;" : fFix(v, dp); }
+  for (i = YR.length - 1; i >= 0; i--){
+    var r = YR[i];
+    out.push("<tr" + (r.pin ? ' class="pin"' : "") + "><td>" + r.y + (r.pin ? " *" : "") + "</td><td>" + c(r.g, 2) +
+      "</td><td>" + c(r.b, 2) + "</td><td>" + c(r.pub, 2) + "</td><td>" + c(r.oni, 2) +
+      "</td><td>" + c(r.enso, 2) + "</td><td>" + c(r.adj, 2) + "</td><td>" + c(r.fit, 2) +
+      "</td><td>" + c(r.gl, 2) + "</td><td>" + c(r.ch4, 1) + "</td></tr>");
+  }
+  body.innerHTML = out.join("");
+}
+
+/* ------------------------------------------------------------------- wire */
+
+fillNumbers();
+lists();
+buildTable();
+
+el("srcs").innerHTML = "Carbon dioxide: NOAA Global Monitoring Laboratory, " +
+  "<a href=\"https://gml.noaa.gov/ccgg/trends/\">Trends in Atmospheric Carbon Dioxide</a>: " +
+  "the Mauna Loa monthly means (<code>co2_mm_mlo.txt</code>), with " + esc(M.mlo_first) +
+  " to April 1974 from the Scripps Institution of Oceanography; the global marine-surface monthly means " +
+  "(<code>co2_mm_gl.txt</code>); and NOAA&rsquo;s annual Mauna Loa growth rates (<code>co2_gr_mlo.txt</code>), " +
+  "used only as a check. Methane: the same laboratory&rsquo;s global monthly means (<code>ch4_mm_gl.txt</code>). " +
+  "ENSO: NOAA Climate Prediction Center, the Oceanic Ni&ntilde;o Index (<code>oni.ascii.txt</code>), " +
+  "three-month seasons centred on " + esc(M.oni_first) + " to " + esc(M.oni_last) + ". The NOAA files were written on " + esc(M.created) +
+  " and fetched on " + esc(M.fetched) + "; NOAA revises recent months, so a later fetch can move the last " +
+  "year&rsquo;s numbers. Every growth rate, fit, range and crossing year on this page is computed from those " +
+  "files; the script, the checks and the figures are in <code>carbon/</code>.";
+
+var t = null;
+window.addEventListener("resize", function(){
+  clearTimeout(t);
+  t = setTimeout(function(){ REDRAW.forEach(function(f){ f(); }); }, 120);
+});
+
+hero.draw();
+rate.draw();
+ensoFig.draw();
+steps.draw();
+accel.draw();
+world.draw();
+level.draw();
+ch4.draw();
+})();
+</script>
+</body>
+</html>
