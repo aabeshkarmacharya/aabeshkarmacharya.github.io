@@ -508,19 +508,14 @@ figure{border-color:#2C4A36}
 <header class="top">
 <div class="look-art" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker">NOAA Global Monitoring Laboratory &middot; carbon dioxide at Mauna Loa &middot;
-      <span data-n="meta.mlo_first"></span> to <span data-n="meta.mlo_last"></span></p>
+    <p class="kicker">Carbon dioxide at Mauna Loa, 1958 to 2026</p>
     <h1>Thirty-Six Years From One to Two</h1>
-    <p class="sub">The rate at which carbon dioxide builds up in the air took
-      <b><span data-n="stats.span12"></span> years</b> to climb from 1 part per
-      million a year to 2, from <span data-n="stats.y1"></span> to
-      <span data-n="stats.y2"></span> on the trend left once El Ni&ntilde;o is
-      taken out. It has not stopped climbing. Over the whole record the growth
-      rate has risen by <span data-n="stats.slope" data-fmt="2"></span> ppm a
-      year every decade, and over the last twenty years by
-      <span data-n="stats.s20" data-fmt="2"></span>. At that pace it reaches 3
-      around <span data-n="stats.proj"></span>,
-      <span data-n="stats.proj_span"></span> years after it reached 2.</p>
+    <p class="sub">In September 1958 the air on Mauna Loa, in Hawaii, had 313 parts per million of
+      carbon dioxide in it. In September 2026 it had 426. It goes up every year, and it goes up
+      faster than it used to. In <span data-n="stats.y1"></span> it was rising by about 1 part per
+      million a year, and by <span data-n="stats.y2"></span> it was 2. That took
+      <span data-n="stats.span12"></span> years. At the same pace it&rsquo;ll be 3 in about
+      <span data-n="stats.proj"></span>.</p>
     <div class="hero-rec">
       <p class="hero-cap" id="heroCap"></p>
       <div id="fig-hero"></div>
@@ -530,91 +525,29 @@ figure{border-color:#2C4A36}
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Read this first</p>
-    <h2>One mountain, and a noisy rate</h2>
-    <p class="lede">Everyone has seen the curve above. This page is about how
-      steep it is, and whether the steepness is still growing. That is a
-      derivative of a record kept on one mountain, and a derivative is much
-      noisier than the record it comes from.</p>
-
-    <p><b>One mountain.</b> Before <span data-n="world.gl_first"></span> the
-      files read here hold only Mauna Loa Observatory, on the side of a volcano
-      in Hawaii. NOAA&rsquo;s global network of air samples, averaged over the
-      sea surface, begins then. The first <span data-n="meta.sio_months" data-fmt="int"></span>
-      months, to April 1974, are the Scripps Institution of Oceanography&rsquo;s.
-      NOAA&rsquo;s own run from May 1974, with
-      <span data-n="meta.interp" data-fmt="int"></span> month interpolated. When Mauna Loa erupted in November 2022 the measurements
-      moved to Maunakea, about 21 miles (34 km) north, until July 2023. This page
-      tests the mountain against the world from 1979 on, and it holds up for the
-      growth rate but not for the level.</p>
-
-    <p><b>Revisions.</b> NOAA warns that the last year of every file can change
-      when its reference gases are recalibrated, and earlier years
-      occasionally. This page read files NOAA wrote on
-      <span data-n="meta.created"></span>, fetched on
-      <span data-n="meta.fetched"></span>. The latest
-      <span data-n="methane.prelim_n" data-fmt="int"></span> months of the
-      methane file carry no uncertainty yet: NOAA has not calculated it.</p>
-
-    <p><b>Noise.</b> The growth rate swings around its trend by
-      <span data-n="stats.sd_raw" data-fmt="2"></span> ppm a year (one standard
-      deviation), and by <span data-n="stats.sd_res" data-fmt="2"></span>
-      even after El Ni&ntilde;o is removed. The trend itself rises by about
-      <span data-n="stats.slope" data-fmt="2"></span> ppm a year per decade. At
-      that ratio it takes <span data-n="stats.need" data-fmt="int"></span>
-      years of record before a rise of that size can be told from no rise at
-      all. A single record year says nothing about the trend, and neither does
-      a single decade.</p>
-
-    <div class="stats">
-      <div class="stat"><b data-n="meta.n_months" data-fmt="int"></b><span>Monthly means at Mauna Loa</span></div>
-      <div class="stat"><b data-n="stats.n_years" data-fmt="int"></b><span>Calendar years of growth</span></div>
-      <div class="stat r"><b data-n="checks.pub_worst" data-fmt="3"></b><span>Largest gap from NOAA&rsquo;s published rates, ppm</span></div>
-      <div class="stat"><b data-n="stats.need" data-fmt="int"></b><span>Years to see the trend in the rate</span></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="eyebrow">The growth rate</p>
-    <h2>The growth rate, year by year</h2>
-    <p>NOAA states each year&rsquo;s growth as the level at the end of the
-      year minus the level at its start. The level at the turn of a year is
-      the mean of November to February in the deseasonalised series. Computed
-      here from the monthly file, that rule reproduces all
-      <span data-n="checks.pub_n" data-fmt="int"></span> of NOAA&rsquo;s
-      published annual rates to within
-      <span data-n="checks.pub_worst" data-fmt="3"></span> ppm, which is
-      rounding. The four months matter: December and January alone miss the
-      published rates by up to <span data-n="checks.dj_worst" data-fmt="2"></span>
-      ppm.</p>
-
-    <p>A second method needs no seasonal correction at all: the monthly mean
-      six months ahead minus the monthly mean six months back. The two months
-      are a year apart, so the seasonal swing cancels. Averaged over each
-      calendar year, it agrees with NOAA&rsquo;s rule to a median of
-      <span data-n="checks.ab_med" data-fmt="2"></span> ppm a year; the worst
-      year, <span data-n="checks.ab_worst_y"></span>, differs by
-      <span data-n="checks.ab_worst" data-fmt="2"></span>. The two differ
-      mainly in how they spread a year&rsquo;s growth into its neighbours.
-      The rest of the page uses NOAA&rsquo;s rule.</p>
+    <p class="eyebrow">Year by year</p>
+    <h2>How much it goes up each year</h2>
+    <p>The chart at the top is how much carbon dioxide there is. The next one is how much it went up
+      each year, which is a lot bumpier. The 1990s were slower than the 1980s, but apart from that
+      every decade has been faster than the last. In the 1960s it was 0.86 ppm a year, and in 2020 to
+      2025 it was 2.56.</p>
+    <p>The five biggest years were 2024, 2023, 2016, 1998 and 2015. Each of them was during or just
+      after an El Ni&ntilde;o, which is when the middle of the Pacific gets warmer than usual.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">How much carbon dioxide the air gained, each year</p>
-        <p class="fig-note">Growth at Mauna Loa by calendar year, ppm. The line
-          is the trend with El Ni&ntilde;o taken out, fitted together with the
-          ENSO term, and its 95% band. The three years after the Pinatubo
-          eruption are hollow and were left out of the fit.</p>
+        <p class="fig-title">How much it rose each year</p>
+        <p class="fig-note">Parts per million (ppm) at Mauna Loa. The line is the trend once El
+          Ni&ntilde;o is taken out, and the band shows how far out it could be. I left the three
+          hollow years out of the trend, because they came after Mount Pinatubo erupted.</p>
       </div>
       <div class="legend">
-        <span><i class="disc" style="background:var(--pen-r)"></i>Growth in the year</span>
-        <span><i class="ring"></i>After Pinatubo, not fitted</span>
-        <span><i style="background:var(--trend)"></i>Trend, ENSO removed</span>
-        <span><i class="sw" style="background:var(--band)"></i>95% band</span>
+        <span><i class="disc" style="background:var(--pen-r)"></i>The rise that year</span>
+        <span><i class="ring"></i>After Pinatubo</span>
+        <span><i style="background:var(--trend)"></i>Trend, without El Ni&ntilde;o</span>
+        <span><i class="sw" style="background:var(--band)"></i>95% range</span>
       </div>
       <div class="fig-body">
         <div id="fig-rate"></div>
@@ -624,52 +557,42 @@ figure{border-color:#2C4A36}
   </div>
 
   <div class="wrap">
-    <p>Decade by decade the rate has climbed, the 1990s apart:
-      <span id="decList"></span>. The
-      biggest single years are <span id="topList"></span>. Every one of them
-      falls in or just after an El Ni&ntilde;o, and the deepest dip below the
-      trend, <span data-n="stats.dip_y"></span>, follows the eruption of
-      Pinatubo. A typical year&rsquo;s swing,
-      <span data-n="stats.sd_raw" data-fmt="2"></span> ppm, is as much as the
-      trend gains in <span data-n="stats.sd_years" data-fmt="int"></span>
-      years, which is why the next section takes the swings out before asking
-      anything of the trend.</p>
+    <p>One record year doesn&rsquo;t tell you much. The rise is usually about
+      <span data-n="stats.sd_raw" data-fmt="2"></span> ppm above or below the trend, and it takes the
+      trend itself <span data-n="stats.sd_years" data-fmt="int"></span> years to go up by that much. You
+      need about <span data-n="stats.need" data-fmt="int"></span> years of measurements before you can be
+      sure it&rsquo;s speeding up at all.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">El Ni&ntilde;o and Pinatubo</p>
-    <h2>Half the swing is the Pacific</h2>
-    <p>NOAA&rsquo;s Oceanic Ni&ntilde;o Index is the sea-surface temperature
-      anomaly in the central equatorial Pacific, in three-month seasons, the
-      first centred on <span data-n="meta.oni_first"></span>. Positive is
-      El Ni&ntilde;o. Each
-      year&rsquo;s growth was regressed on the index averaged over twelve
-      months, plus a smooth trend, with the index shifted back by 0 to 8
-      months. The fit is best when the index leads by
-      <b><span data-n="stats.lag"></span> months</b>. There, each degree of
-      the index adds <span data-n="stats.beta" data-fmt="2"></span> ppm to the
-      year&rsquo;s growth (95% range &plusmn;<span data-n="stats.beta_ci" data-fmt="2"></span>),
-      and the index explains <b data-n="stats.r2" data-fmt="pct"></b> of the
-      year-to-year variance around the trend. Month by month, with twelve-month
-      growth set against the same twelve months of the index, it explains
-      <span data-n="stats.r2_month" data-fmt="pct"></span>.</p>
+    <p class="eyebrow">El Ni&ntilde;o</p>
+    <h2>About half of the bumps come from the Pacific</h2>
+    <p>NOAA keeps an index of how warm the middle of the Pacific is. When it goes up, carbon dioxide
+      starts rising faster about three months later. The index explains
+      <span data-n="stats.r2" data-fmt="pct"></span> of the ups and downs around the trend, and each extra
+      degree adds about <span data-n="stats.beta" data-fmt="2"></span> ppm to the year (give or take
+      <span data-n="stats.beta_ci" data-fmt="2"></span>).</p>
+    <p>2016 is the clearest one. It was <span data-n="named.2016.anom" data-fmt="a2"></span> ppm above the
+      trend, and El Ni&ntilde;o accounts for all of it. In 1998 it was
+      <span data-n="named.1998.anom" data-fmt="a2"></span> above, and El Ni&ntilde;o only accounts for
+      <span data-n="named.1998.enso" data-fmt="a2"></span>. 1992 should&rsquo;ve been a fast year too, and it
+      was <span data-n="named.1992.anom" data-fmt="a2"></span> below. That&rsquo;s the furthest from the trend
+      it&rsquo;s ever been, and it was the year after Pinatubo went up.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Two pens: the growth rate&rsquo;s swing, and the Pacific</p>
-        <p class="fig-note">Red: twelve-month growth at Mauna Loa minus the
-          trend, monthly. Blue: what the fitted ENSO term predicts for the same
-          months, from the index <span data-n="stats.lag"></span> months
-          earlier. Both in ppm a year. The shaded stretch is the Pinatubo years.</p>
+        <p class="fig-title">The bumps, and El Ni&ntilde;o&rsquo;s part in them</p>
+        <p class="fig-note">Red is how far above or below the trend each twelve months was, in ppm. Blue is
+          what you&rsquo;d expect from El Ni&ntilde;o on its own. The shaded years came after
+          Pinatubo.</p>
       </div>
       <div class="legend">
-        <span><i style="background:var(--pen-r)"></i>Growth above or below trend</span>
-        <span><i style="background:var(--pen-b)"></i>ENSO term</span>
-        <span><i class="sw" style="background:var(--grid)"></i>Pinatubo, not fitted</span>
+        <span><i style="background:var(--pen-r)"></i>Above or below the trend</span>
+        <span><i style="background:var(--pen-b)"></i>El Ni&ntilde;o&rsquo;s part</span>
       </div>
       <div class="fig-body">
         <div id="fig-enso"></div>
@@ -679,92 +602,42 @@ figure{border-color:#2C4A36}
   </div>
 
   <div class="wrap">
-    <p>So a single year can be read three ways: how far it sat from the trend,
-      how much of that the index accounts for, and what is left.</p>
-    <ul class="plain">
-      <li><b>1998</b> grew <span data-n="named.1998.anom" data-fmt="a2"></span>
-        ppm more than its trend. The index accounts for
-        <span data-n="named.1998.enso" data-fmt="a2"></span>, leaving
-        <span data-n="named.1998.left" data-fmt="a2"></span> it does not
-        explain.</li>
-      <li><b>2016</b> grew <span data-n="named.2016.anom" data-fmt="a2"></span>
-        more than its trend, and the index accounts for
-        <span data-n="named.2016.enso" data-fmt="a2"></span> of it: all of it,
-        to rounding.</li>
-      <li><b>2023</b> grew <span data-n="named.2023.anom" data-fmt="a2"></span>
-        more than its trend at Mauna Loa, with an index that had only just
-        turned positive and accounts for
-        <span data-n="named.2023.enso" data-fmt="a2"></span>.
-        <b>2024</b>, with the El Ni&ntilde;o at full strength, grew
-        <span data-n="named.2024.anom" data-fmt="a2"></span> more, of which the
-        index accounts for <span data-n="named.2024.enso" data-fmt="a2"></span>.
-        The global network splits these two years differently, below.</li>
-      <li><b>1992</b> grew <span data-n="named.1992.anom" data-fmt="a2"></span>
-        less than its trend, in an El Ni&ntilde;o year that should have added
-        <span data-n="named.1992.enso" data-fmt="a2"></span>. Pinatubo had
-        erupted the June before. That leaves a shortfall of
-        <span data-n="named.1992.left" data-fmt="a2"></span>, the largest
-        departure in the record, which is why the three years after the
-        eruption are kept out of every fit on this page.</li>
-    </ul>
-
-    <p class="note warn">The index for <span data-n="stats.oni_months"></span>
-      <span data-n="stats.oni_year"></span> is
-      <b>+<span data-n="stats.oni_last" data-fmt="2"></span></b>, the highest
-      for those months in all <span data-n="stats.oni_n" data-fmt="int"></span>
-      years of the index; the next highest are
-      <span data-n="stats.oni_prev.1.y"></span> and
-      <span data-n="stats.oni_prev.2.y"></span>. By the fitted relation, a
-      year averaging +2 grows about
-      <span data-n="stats.beta2" data-fmt="2"></span> ppm faster than its
-      trend. A record year in 2027, if it comes, would say no more about the
-      acceleration than 2016 did.</p>
+    <p class="note warn">There was a very strong El Ni&ntilde;o on when I downloaded this. From
+      <span data-n="stats.oni_months"></span> <span data-n="stats.oni_year"></span> the index was at
+      <b>+<span data-n="stats.oni_last" data-fmt="2"></span></b>, the highest for those months in the
+      <span data-n="stats.oni_n" data-fmt="int"></span> years it&rsquo;s been going. A year that averaged +2
+      would come out about 1 ppm above the trend. So if 2027 turns out to be a record, that&rsquo;s probably
+      most of the reason.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">From one to two</p>
-    <h2><span data-n="stats.span12"></span> years from 1 ppm a year to 2</h2>
-    <p>The trend through the growth rate is a smooth curve (a natural cubic
-      spline with five degrees of freedom) fitted at the same time as the ENSO
-      term, so the trend is what is left once the Pacific is accounted for.
-      It first reaches 1 ppm a year in <b data-n="stats.y1"></b> and stays
-      above it, 1.5 in <span data-n="stats.y15"></span>, 2 in
-      <b data-n="stats.y2"></b> and 2.5 in <span data-n="stats.y25"></span>.
-      From 1 to 2 took <b><span data-n="stats.span12"></span> years</b>. Drawing
-      the curve <span data-n="meta.draws" data-fmt="int"></span> times from the
-      uncertainty of its fit puts that span between
-      <span data-n="stats.span12_lo"></span> and
-      <span data-n="stats.span12_hi"></span> years in nine draws out of ten.
-      How smooth the curve is allowed to be matters less. From a straight
-      line to a curve with <span data-n="stats.sens_df_hi"></span> degrees of
-      freedom, the span runs from <span data-n="stats.sens_lo"></span> to
-      <span data-n="stats.sens_hi"></span> years; the straight line gives
-      <span data-n="stats.lin_span"></span>.</p>
-
-    <p>A rule with no model in it lands close by. Take the growth rate&rsquo;s
-      running five-year mean, centred, and find the first year from which it
-      never again falls below a level. That is
-      <span data-n="stats.rule1"></span> for 1 ppm a year and
-      <span data-n="stats.rule2"></span> for 2, a span of
-      <span data-n="stats.rule_span"></span> years. By that rule 3 ppm a year
-      has not been reached at all.</p>
+    <p class="eyebrow">The trend</p>
+    <h2>From 1 to 2, and on to 3</h2>
+    <p>The trend is a smooth curve fitted through the yearly rises with El Ni&ntilde;o taken out. It got to 1
+      ppm a year in <span data-n="stats.y1"></span>, 1.5 in <span data-n="stats.y15"></span>, 2 in
+      <span data-n="stats.y2"></span> and 2.5 in <span data-n="stats.y25"></span>. You can&rsquo;t pin it down
+      to the exact year, though. Getting from 1 to 2 most likely took somewhere between
+      <span data-n="stats.span12_lo"></span> and <span data-n="stats.span12_hi"></span> years. Letting the curve
+      bend more or less doesn&rsquo;t change it much. I get anything from <span data-n="stats.sens_lo"></span>
+      to <span data-n="stats.sens_hi"></span>.</p>
+    <p>You can do it without a curve as well. The average over five years went above 1 for good in
+      <span data-n="stats.rule1"></span> and above 2 in <span data-n="stats.rule2"></span>, which is
+      <span data-n="stats.rule_span"></span> years.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">When the trend reached each half part per million a year</p>
-        <p class="fig-note">The ENSO-removed trend from the first figure, with
-          the year it crossed each level for good and the range of that year in
-          nine draws out of ten. The dashed line carries the trend on at the
-          whole record&rsquo;s pace to 3 ppm a year.</p>
+        <p class="fig-title">When the trend got to each level</p>
+        <p class="fig-note">The bar on each dot covers nine chances out of ten. The dashed line carries on at the
+          same pace until it gets to 3.</p>
       </div>
       <div class="legend">
-        <span><i style="background:var(--trend)"></i>Trend, ENSO removed</span>
-        <span><i class="dash"></i>At the whole record&rsquo;s pace</span>
-        <span><i class="sw" style="background:var(--band)"></i>95% band</span>
+        <span><i style="background:var(--trend)"></i>Trend, without El Ni&ntilde;o</span>
+        <span><i class="dash"></i>If it keeps the same pace</span>
+        <span><i class="sw" style="background:var(--band)"></i>95% range</span>
       </div>
       <div class="fig-body">
         <div id="fig-steps"></div>
@@ -774,72 +647,37 @@ figure{border-color:#2C4A36}
   </div>
 
   <div class="wrap">
-    <p>The trend stood at <span data-n="stats.now" data-fmt="2"></span> ppm a
-      year in <span data-n="stats.last"></span> (95% band
-      <span data-n="stats.now_lo" data-fmt="2"></span> to
-      <span data-n="stats.now_hi" data-fmt="2"></span>). At the whole
-      record&rsquo;s pace it reaches 3 in about <b data-n="stats.proj"></b>,
-      somewhere between <span data-n="stats.proj_lo"></span> and
-      <span data-n="stats.proj_hi"></span>: <span data-n="stats.proj_span"></span>
-      years after it reached 2, against <span data-n="stats.span12"></span>
-      from 1 to 2. On the last twenty years&rsquo; straight line alone it is
-      <span data-n="stats.proj20"></span>, with a range from
-      <span data-n="stats.proj20_lo"></span> to
-      <span id="proj20hi"></span>, because twenty years pin the slope much
-      less tightly than the whole record does.</p>
-    <p>The half-steps took <span data-n="stats.span1_15"></span>,
-      <span data-n="stats.span15_2"></span> and
-      <span data-n="stats.span2_25"></span> years. They are not getting
-      shorter. The growth rate has gained about one part per million a year
-      every <span data-n="stats.per_ppm"></span> years since the record began:
-      a steady acceleration, with no sign of the acceleration itself speeding
-      up.</p>
+    <p>In <span data-n="stats.last"></span> the trend was at <span data-n="stats.now" data-fmt="2"></span> ppm a
+      year, give or take 0.3. If it keeps the pace it&rsquo;s had since 1958, it&rsquo;ll get to 3 in about
+      <span data-n="stats.proj"></span>, and it could be any time from <span data-n="stats.proj_lo"></span> to
+      <span data-n="stats.proj_hi"></span>. That&rsquo;d be <span data-n="stats.proj_span"></span> years after it
+      got to 2, so about the same as last time.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Has it levelled off?</p>
-    <h2>The last twenty years rose at the long-run pace</h2>
-    <p>Fit a straight line to the ENSO-removed growth rate and its slope is
-      the acceleration. Over all <span data-n="stats.n_years" data-fmt="int"></span>
-      years it is <b><span data-n="stats.slope" data-fmt="2"></span> ppm a year
-      per decade</b> (95% range <span data-n="stats.slope_lo" data-fmt="2"></span>
-      to <span data-n="stats.slope_hi" data-fmt="2"></span>). Up to
-      <span data-n="stats.sprior_to"></span> it is
-      <span data-n="stats.sprior" data-fmt="2"></span>
-      (<span data-n="stats.sprior_lo" data-fmt="2"></span> to
-      <span data-n="stats.sprior_hi" data-fmt="2"></span>). From
-      <span data-n="stats.s20_from"></span> on it is
-      <span data-n="stats.s20" data-fmt="2"></span>
-      (<span data-n="stats.s20_lo" data-fmt="2"></span> to
-      <span data-n="stats.s20_hi" data-fmt="2"></span>). The last twenty years
-      match the record, and the bottom of their range is still above zero.</p>
-
-    <p>Shorter spans say less. From <span data-n="stats.s15_from"></span> the
-      slope is <span data-n="stats.s15" data-fmt="2"></span>, anywhere from
-      <span data-n="stats.s15_lo" data-fmt="s2"></span> to
-      <span data-n="stats.s15_hi" data-fmt="2"></span>. From
-      <span data-n="stats.s10_from"></span> it is
-      <span data-n="stats.s10" data-fmt="2"></span>, anywhere from
-      <span data-n="stats.s10_lo" data-fmt="s2"></span> to
-      <span data-n="stats.s10_hi" data-fmt="2"></span>. Ten years cannot tell a
-      flattening from a doubling.</p>
+    <p class="eyebrow">Speeding up</p>
+    <h2>It hasn&rsquo;t slowed down yet</h2>
+    <p>Since 1959 the yearly rise has grown by <span data-n="stats.slope" data-fmt="2"></span> ppm every ten
+      years. Up to <span data-n="stats.sprior_to"></span> it was
+      <span data-n="stats.sprior" data-fmt="2"></span>, and since <span data-n="stats.s20_from"></span> it&rsquo;s
+      been <span data-n="stats.s20" data-fmt="2"></span>, so the last twenty years look like all the others.</p>
+    <p>I can&rsquo;t say anything about less than that. If I only use the last ten years, it could be anywhere
+      from 0.41 slower to 1.41 faster. The last fifteen aren&rsquo;t enough either.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">The acceleration, twenty years at a time</p>
-        <p class="fig-note">Slope of the ENSO-removed growth rate over each
-          twenty-year window, plotted at the window&rsquo;s last year, in ppm a
-          year per decade, with its 95% range. The level line is the slope over
-          the whole record.</p>
+        <p class="fig-title">How much it sped up over every twenty years</p>
+        <p class="fig-note">How much the yearly rise grew per ten years, in ppm, plotted at the last of the twenty
+          years. The dashed line is what it is for all the years together.</p>
       </div>
       <div class="legend">
-        <span><i style="background:var(--pen-r)"></i>Slope of the window</span>
+        <span><i style="background:var(--pen-r)"></i>Over twenty years</span>
         <span><i class="sw" style="background:var(--pen-r-wash)"></i>95% range</span>
-        <span><i class="dash"></i>Whole record</span>
+        <span><i class="dash"></i>Over all of them</span>
       </div>
       <div class="fig-body">
         <div id="fig-accel"></div>
@@ -849,119 +687,77 @@ figure{border-color:#2C4A36}
   </div>
 
   <div class="wrap">
-    <p>The earliest windows ran fastest, up to
-      <span data-n="stats.win_early" data-fmt="2"></span> for the twenty
-      years to <span data-n="stats.win_early_end"></span>. The windows that
-      end in the 1990s dip, as low as
-      <span data-n="stats.win_dip" data-fmt="2"></span> for the twenty years
-      to <span data-n="stats.win_dip_end"></span>. That is the slow stretch
-      the steps above show, <span data-n="stats.span15_2"></span> years from
-      1.5 to 2: with Pinatubo&rsquo;s years left out and El Ni&ntilde;o
-      removed, the 1990s still averaged
-      <span data-n="stats.dec.3.adj" data-fmt="2"></span> ppm a year against
-      <span data-n="stats.dec.2.adj" data-fmt="2"></span> in the 1980s. Every
-      window ending since 2000 lies between
-      <span data-n="stats.win_since_lo" data-fmt="2"></span> and
-      <span data-n="stats.win_since_hi" data-fmt="2"></span>, and every one of
-      their ranges takes in the whole record&rsquo;s pace.</p>
-    <p class="note">The ranges here are, if anything, too wide. One
-      turn-of-year level enters two neighbouring years&rsquo; growth with
-      opposite signs, so the scatter from one year to the next is negatively
-      correlated (<span data-n="stats.rho" data-fmt="s2"></span> in the
-      residuals), and an ordinary least-squares range assumes it is not.</p>
+    <p>It sped up the most in the twenty years to <span data-n="stats.win_early_end"></span>, by
+      <span data-n="stats.win_early" data-fmt="2"></span>, and the least in the twenty years to
+      <span data-n="stats.win_dip_end"></span>, by <span data-n="stats.win_dip" data-fmt="2"></span>. Since 2000
+      it&rsquo;s always been close enough to the dashed line that I can&rsquo;t tell the two apart.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">One mountain and the world</p>
-    <h2>The mountain reads the world&rsquo;s rate, not its level</h2>
-    <p>NOAA&rsquo;s global marine-surface mean is built from air samples
-      collected at sites around the world, from <span data-n="world.gl_first"></span> to
-      <span data-n="world.gl_last"></span>. Read with the same rule, its growth
-      from <span data-n="world.first"></span> to
-      <span data-n="world.last"></span> differs from Mauna Loa&rsquo;s by
-      <span data-n="world.mean_d" data-fmt="2"></span> ppm a year on average,
-      with a typical gap of <span data-n="world.rms" data-fmt="2"></span> in a
-      single year and a correlation of <span data-n="world.r" data-fmt="2"></span>.
-      Decade by decade the two agree to <span id="worldDecGap"></span>.</p>
+    <p class="eyebrow">The rest of the world</p>
+    <h2>One mountain gets it nearly right</h2>
+    <p>Mauna Loa is only one place, so I checked it against NOAA&rsquo;s average for the whole world. That comes
+      from air collected at sea level all over the planet, and it starts in 1979. The yearly rises usually come
+      out within about <span data-n="world.rms" data-fmt="2"></span> ppm of each other. Over ten years
+      they&rsquo;re never more than 0.06 apart.</p>
+    <p>The furthest apart they&rsquo;ve been is <span data-n="world.gap_y"></span>. It went up by
+      <span data-n="world.gap_ml" data-fmt="2"></span> at Mauna Loa and by
+      <span data-n="world.gap_gl" data-fmt="2"></span> around the world. In 2024 it was
+      <span data-n="world.next_ml" data-fmt="2"></span> and <span data-n="world.next_gl" data-fmt="2"></span>. Going
+      by El Ni&ntilde;o, 2024 should&rsquo;ve been the bigger year by a lot, so Mauna Loa was early and I
+      don&rsquo;t know why. The volcano erupted in November 2022, and until July 2023 they measured from Maunakea
+      instead, 34 km to the north. I don&rsquo;t think that&rsquo;s it, though, because the numbers from those
+      months don&rsquo;t look any different.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Mauna Loa against the global mean: growth, and level</p>
-        <p class="fig-note">Above, each year&rsquo;s growth by the same rule,
-          ppm. Below, Mauna Loa&rsquo;s annual mean minus the global
-          mean&rsquo;s, ppm.</p>
+        <p class="fig-title">Mauna Loa and the world</p>
+        <p class="fig-note">The top chart is how much each one rose that year, in ppm. The bottom one is how much more
+          carbon dioxide Mauna Loa had than the world&rsquo;s average.</p>
       </div>
       <div class="legend">
         <span><i style="background:var(--pen-r)"></i>Mauna Loa</span>
-        <span><i style="background:var(--pen-b)"></i>Global marine-surface mean</span>
+        <span><i style="background:var(--pen-b)"></i>The world</span>
       </div>
       <div class="fig-body">
         <div id="fig-world"></div>
         <div id="fig-level" style="margin-top:14px"></div>
       </div>
-      <figcaption id="worldNote"></figcaption>
     </figure>
   </div>
 
   <div class="wrap">
-    <p>The widest gap in a single year is <span data-n="world.gap_y"></span>:
-      <span data-n="world.gap_ml" data-fmt="2"></span> at Mauna Loa against
-      <span data-n="world.gap_gl" data-fmt="2"></span> for the world. The year
-      before went the other way (<span data-n="world.prev_ml" data-fmt="2"></span>
-      against <span data-n="world.prev_gl" data-fmt="2"></span>) and the year
-      after too (<span data-n="world.next_ml" data-fmt="2"></span> against
-      <span data-n="world.next_gl" data-fmt="2"></span>). Globally the
-      El Ni&ntilde;o jump lands in 2024, where the index says it should;
-      Mauna Loa reads it a year early, as much in 2023 as in 2024. The turn
-      of 2022 into 2023, which both years&rsquo; growth rests on, is when the
-      record came from Maunakea, but the gap between the two records during
-      those months, <span data-n="world.mk_off" data-fmt="2"></span> ppm, sits between
-      the year before (<span data-n="world.pre_off" data-fmt="2"></span>) and
-      the year after (<span data-n="world.post_off" data-fmt="2"></span>), so
-      the archive does not show the stand-in site reading differently. It
-      cannot say why the mountain ran early.</p>
-    <p>The level is another matter. In <span data-n="world.lvl_first.y"></span>
-      Mauna Loa&rsquo;s annual mean was within
-      <span id="lvlFirst"></span> ppm of the world&rsquo;s; in
-      <span data-n="world.lvl_last.y"></span> it was
-      <span data-n="world.lvl_last.d" data-fmt="2"></span> ppm above it. Most
-      emissions are in the northern hemisphere, and the mountain is in it.
-      For how fast the air is filling, one mountain will do. For how full it
-      is, it reads high.</p>
+    <p>It isn&rsquo;t as good for how much there is. In 1979 Mauna Loa had the same as the rest of the world, and in
+      <span data-n="world.lvl_last.y"></span> it had <span data-n="world.lvl_last.d" data-fmt="2"></span> ppm more.
+      Most of the carbon dioxide people put out is in the northern half of the world, and so is Hawaii.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <p class="eyebrow">Methane</p>
-    <h2>Methane stalled for eight years, then started again</h2>
-    <p>The same global network has measured methane since
-      <span data-n="methane.ch4_first"></span>. Read with the same rule, its
-      growth averaged <span data-n="methane.early" data-fmt="1"></span> parts
-      per billion a year from <span data-n="methane.first"></span> to 1998.
-      From 1999 to 2006 it averaged <b><span data-n="methane.stall" data-fmt="1"></span></b>,
-      and fell in <span id="ch4Neg"></span>. Then it resumed:
-      <span data-n="methane.after" data-fmt="1"></span> a year from 2007 to
-      2013, <span data-n="methane.late" data-fmt="1"></span> from 2014 to 2019,
-      and <span data-n="methane.surge" data-fmt="1"></span> from 2020 to 2022,
-      peaking at <span data-n="methane.peak" data-fmt="1"></span> in
-      <span data-n="methane.peak_y"></span>. In
-      <span data-n="methane.last"></span> it was
-      <span data-n="methane.last_g" data-fmt="1"></span>, the slowest since
-      <span data-n="methane.slowest_since"></span>, and resting partly on
-      months whose uncertainty NOAA has not yet calculated.</p>
+    <h2>Methane stopped for eight years</h2>
+    <p>NOAA measures methane all over the world too. Until 1998 it was going up by
+      <span data-n="methane.early" data-fmt="1"></span> parts per billion a year. Then from 1999 to 2006 it hardly
+      moved. It was <span data-n="methane.stall" data-fmt="1"></span> a year, and in 2000, 2001 and 2004 it went down.
+      After that it started again, with <span data-n="methane.after" data-fmt="1"></span> a year up to 2013,
+      <span data-n="methane.late" data-fmt="1"></span> up to 2019 and
+      <span data-n="methane.surge" data-fmt="1"></span> from 2020 to 2022. In
+      <span data-n="methane.last"></span> it was <span data-n="methane.last_g" data-fmt="1"></span>, the slowest since
+      <span data-n="methane.slowest_since"></span>.</p>
+    <p>Carbon dioxide has never done that. Its slowest year was <span data-n="stats.min_y"></span>, and it still went
+      up by <span data-n="stats.min_g" data-fmt="2"></span> ppm.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">How much methane the air gained, each year</p>
-        <p class="fig-note">Global marine-surface mean, growth by calendar
-          year, parts per billion. The shaded years are the stall.</p>
+        <p class="fig-title">How much methane rose each year</p>
+        <p class="fig-note">Parts per billion, averaged over the world. The eight slow years are shaded.</p>
       </div>
       <div class="fig-body">
         <div id="fig-ch4"></div>
@@ -969,47 +765,36 @@ figure{border-color:#2C4A36}
       <figcaption id="ch4Note"></figcaption>
     </figure>
   </div>
-
-  <div class="wrap">
-    <p>Carbon dioxide has no stretch like it. In
-      <span data-n="stats.n_years" data-fmt="int"></span> years its growth has
-      never fallen below <span data-n="stats.min_g" data-fmt="2"></span> ppm a
-      year, and that was in <span data-n="stats.min_y"></span>.
-      Methane&rsquo;s growth all but stopped for eight years and then came
-      back faster than before. The archive records when that happened. It
-      says nothing about why: methane has wetlands, cattle, rice, gas fields
-      and a chemical sink in the air, and none of them is in these files.</p>
-  </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">What is not here</p>
-    <h2>Four things the record will not say</h2>
-    <p><b>Why.</b> Growth in the air is emissions minus what the oceans and
-      the land take up. None of the files measures either, so this page
-      cannot say whether the steady acceleration is emissions rising or sinks
-      weakening, or how much of the air&rsquo;s gain each year came from
-      fossil fuel.</p>
-    <p><b>Next year.</b> The fitted ENSO term needs the index for the whole
-      year, which does not exist yet. The page forecasts nothing.</p>
-    <p><b>Temperature and the sea.</b> What the gas does is on the
-      site&rsquo;s other climate pages: how much one weather station has
-      warmed, on <a href="https://aabeshkarmacharya.github.io/warmed/">How Much Has It Warmed Here?</a>,
-      and what the tide gauges show, on
-      <a href="https://aabeshkarmacharya.github.io/sealevel/">Where the Sea Is Falling</a>.</p>
-    <p><b>The rest of the world, site by site.</b> The global mean is an
-      average of sea-surface sites. This page uses it only to test Mauna Loa,
-      not to map where the gas is.</p>
+    <p class="eyebrow">About the numbers</p>
+    <h2>What&rsquo;s in here and what isn&rsquo;t</h2>
+    <p>This only says how much is in the air. It doesn&rsquo;t say how much people put there, or how much the sea and
+      the land took back out, so I can&rsquo;t tell you why it&rsquo;s speeding up or why methane stopped and
+      started.</p>
+    <p>I worked out the yearly rises the way NOAA does it, by averaging November to February at each end of the year.
+      All <span data-n="checks.pub_n" data-fmt="int"></span> of them match NOAA&rsquo;s own to within 0.01 ppm. I tried
+      a second way as well, taking each month away from the same month a year later. It&rsquo;s usually about
+      <span data-n="checks.ab_med" data-fmt="2"></span> different, and the worst year is
+      <span data-n="checks.ab_worst_y"></span>, with <span data-n="checks.ab_worst" data-fmt="2"></span>. Both are in the
+      table.</p>
+    <p>NOAA sometimes corrects its last year of measurements, and now and then an older one, so the latest numbers could
+      still move a bit.</p>
+    <p>I&rsquo;ve also made pages about <a href="https://aabeshkarmacharya.github.io/warmed/">how much it&rsquo;s warmed</a>
+      in different places and <a href="https://aabeshkarmacharya.github.io/sealevel/">where the sea is going up or
+      down</a>.</p>
 
     <details>
-      <summary>Every year in the record</summary>
+      <summary>Every year since 1959</summary>
       <div class="tablewrap">
         <table id="tbl">
-          <thead><tr><th>Year</th><th>Growth, ppm</th><th>Second method</th><th>NOAA published</th><th>ONI, lagged</th><th>ENSO part</th><th>ENSO removed</th><th>Trend</th><th>Global</th><th>Methane, ppb</th></tr></thead>
+          <thead><tr><th>Year</th><th>Rise, ppm</th><th>Second way</th><th>NOAA&rsquo;s figure</th><th>El Ni&ntilde;o index</th><th>El Ni&ntilde;o&rsquo;s part</th><th>Without El Ni&ntilde;o</th><th>Trend</th><th>The world</th><th>Methane, ppb</th></tr></thead>
           <tbody id="tblBody"></tbody>
         </table>
       </div>
+      <p>The years with a star came after Pinatubo.</p>
     </details>
   </div>
 </section>
@@ -1298,13 +1083,13 @@ var hero = (function(){
     var hi = Math.ceil(Math.max.apply(null, MON.avg) / 10) * 10 + 5;
     var P = frame(w, narrow ? 200 : 250, [12, 8, 24, narrow ? 34 : 40], monT[0] - 0.4, monT[monT.length - 1] + 0.4, lo, hi);
     hover(host, P, monT, function(i){
-      return "<b>" + monName(i) + "</b>" + row("Monthly mean", MON.avg[i].toFixed(2) + " ppm");
+      return "<b>" + monName(i) + "</b>" + row("Average", MON.avg[i].toFixed(2) + " ppm");
     });
   }
   var f = fig("fig-hero", build, wire);
   return { draw: function(){
     f.draw();
-    el("heroCap").textContent = "Mauna Loa, monthly mean carbon dioxide, ppm, " + M.mlo_first + " to " + M.mlo_last;
+    el("heroCap").textContent = "The average for each month, in parts per million, " + M.mlo_first + " to " + M.mlo_last;
   } };
 })();
 
@@ -1319,7 +1104,7 @@ var rate = (function(){
   function build(w){
     var narrow = w < NARROW, P = RATE_GEOM(w);
     var xt = decades(P.x0, P.x1, narrow), yt = [0, 1, 2, 3, 4];
-    var s = [svgOpen(w, P.h, "Carbon dioxide growth at Mauna Loa by year, with the ENSO-removed trend")];
+    var s = [svgOpen(w, P.h, "How much carbon dioxide rose each year at Mauna Loa, with the trend")];
     s.push(paper(P, P.X, P.Y, xt, yt));
     s.push(yAxis(P, yt, function(v){ return v + (narrow || v !== 4 ? "" : " ppm"); }));
     s.push(xAxis(P, xt, String));
@@ -1345,7 +1130,7 @@ var rate = (function(){
       s.push(note(P.X(2024.5) - 6, P.Y(r24.g) - 16, "2023, 2024", "end"));
     }
     s.push('<text class="hand halo" x="' + (P.X(1960) ).toFixed(1) + '" y="' + (P.Y(3.55)).toFixed(1) +
-           '">ppm added in the year</text>');
+           '">ppm added each year</text>');
     s.push('</svg>');
     return s.join("");
   }
@@ -1354,21 +1139,19 @@ var rate = (function(){
     hover(host, P, YR.map(function(r){ return r.y + 0.5; }), function(i){
       var r = YR[i];
       return "<b>" + r.y + (r.pin ? ", after Pinatubo" : "") + "</b>" +
-        row("Growth", r.g.toFixed(2) + " ppm") +
-        row("NOAA published", r.pub === null ? "&ndash;" : r.pub.toFixed(2)) +
-        row("ONI, lagged", fSigned(r.oni, 2)) +
-        row("ENSO part", fSigned(r.enso, 2)) +
-        row("ENSO removed", r.adj.toFixed(2)) +
+        row("Rise", r.g.toFixed(2) + " ppm") +
+        row("NOAA&rsquo;s figure", r.pub === null ? "&ndash;" : r.pub.toFixed(2)) +
+        row("El Ni&ntilde;o index", fSigned(r.oni, 2)) +
+        row("El Ni&ntilde;o&rsquo;s part", fSigned(r.enso, 2)) +
+        row("Without El Ni&ntilde;o", r.adj.toFixed(2)) +
         row("Trend", r.fit.toFixed(2));
     });
   }
   var f = fig("fig-rate", build, wire);
   return { draw: function(){
     f.draw();
-    el("rateNote").innerHTML = "The latest twelve months, " + esc(ST.latest_from) + " to " + esc(ST.latest_to) +
-      ", added " + ST.latest12.toFixed(2) + " ppm; they are not a calendar year, so they are not drawn. " +
-      "NOAA&rsquo;s own published rates would sit on top of these dots: they differ by at most " +
-      CK.pub_worst.toFixed(3) + " ppm.";
+    el("rateNote").innerHTML = "From " + esc(ST.latest_from) + " to " + esc(ST.latest_to) + " it went up by " +
+      ST.latest12.toFixed(2) + " ppm. That isn&rsquo;t a calendar year, so it isn&rsquo;t on the chart.";
   } };
 })();
 
@@ -1383,7 +1166,7 @@ var ensoFig = (function(){
   function build(w){
     var narrow = w < NARROW, P = ENSO_GEOM(w);
     var xt = decades(P.x0, P.x1, narrow), yt = [-2, -1, 0, 1, 2];
-    var s = [svgOpen(w, P.h, "Growth above or below trend, monthly, against the ENSO term")];
+    var s = [svgOpen(w, P.h, "How far above or below the trend each twelve months was, and El Ni\u00f1o's part in it")];
     s.push('<rect class="shade g" x="' + P.X(1991).toFixed(1) + '" y="' + P.T + '" width="' +
            (P.X(1994) - P.X(1991)).toFixed(1) + '" height="' + P.ih + '"/>');
     s.push(paper(P, P.X, P.Y, xt, yt));
@@ -1405,19 +1188,18 @@ var ensoFig = (function(){
     var P = ENSO_GEOM(w);
     hover(host, P, monT, function(i){
       if (MON.anom[i] === null && MON.enso[i] === null) return null;
-      return "<b>Twelve months centred on " + monName(i) + "</b>" +
-        row("Growth", MON.g[i] === null ? "&ndash;" : MON.g[i].toFixed(2) + " ppm") +
-        row("Above trend", MON.anom[i] === null ? "&ndash;" : fSigned(MON.anom[i], 2)) +
-        row("ENSO term", MON.enso[i] === null ? "&ndash;" : fSigned(MON.enso[i], 2));
+      return "<b>The twelve months around " + monName(i) + "</b>" +
+        row("Rise", MON.g[i] === null ? "&ndash;" : MON.g[i].toFixed(2) + " ppm") +
+        row("Against the trend", MON.anom[i] === null ? "&ndash;" : fSigned(MON.anom[i], 2)) +
+        row("El Ni&ntilde;o&rsquo;s part", MON.enso[i] === null ? "&ndash;" : fSigned(MON.enso[i], 2));
     });
   }
   var f = fig("fig-enso", build, wire);
   return { draw: function(){
     f.draw();
-    var scan = ST.lag_scan.map(function(s){ return (s.L === 1 ? "1 month" : s.L + " months") + ", " + fPct(s.r2); });
-    el("ensoNote").textContent = "Share of the year-to-year variance the index explains, by how many months it leads: " +
-      scan.join("; ") + ". Monthly growth runs from " + ST.gmon_first + " to " + ST.gmon_last +
-      ", because each value needs six months on either side.";
+    var scan = ST.lag_scan.map(function(s){ return fPct(s.r2); });
+    el("ensoNote").textContent = "I tried giving the index a head start of 0 to " + (scan.length - 1) +
+      " months. It explained " + scan.slice(0, -1).join(", ") + " and " + scan[scan.length - 1] + ".";
   } };
 })();
 
@@ -1433,7 +1215,7 @@ var steps = (function(){
   function build(w){
     var narrow = w < NARROW, P = STEPS_GEOM(w);
     var xt = decades(P.x0, P.x1, narrow), yt = [0.5, 1, 1.5, 2, 2.5, 3];
-    var s = [svgOpen(w, P.h, "Years the ENSO-removed trend crossed each half part per million a year")];
+    var s = [svgOpen(w, P.h, "The years the trend got to each level, from 1 to 3 ppm a year")];
     s.push(paper(P, P.X, P.Y, xt, yt));
     s.push(yAxis(P, yt, function(v){ return v.toFixed(1); }));
     s.push(xAxis(P, xt, String));
@@ -1498,12 +1280,11 @@ var steps = (function(){
       k = +k;
       if (k < CR.length){
         var c = CR[k];
-        showTip(ev, "<b>" + c.level.toFixed(1) + " ppm a year</b>" + row("Crossed for good", c.year) +
-          row("Nine draws in ten", c.lo + " to " + c.hi) +
-          '<div class="n">' + fPct(c.share) + " of draws are above it by " + ST.last + "</div>");
+        showTip(ev, "<b>" + c.level.toFixed(1) + " ppm a year</b>" + row("Got there in", c.year) +
+          row("90% range", c.lo + " to " + c.hi));
       } else {
-        showTip(ev, "<b>3.0 ppm a year</b>" + row("At the whole record&rsquo;s pace", "about " + ST.proj) +
-          row("Nine draws in ten", ST.proj_lo + " to " + ST.proj_hi));
+        showTip(ev, "<b>3.0 ppm a year</b>" + row("At the same pace", "about " + ST.proj) +
+          row("90% range", ST.proj_lo + " to " + ST.proj_hi));
       }
     });
     svg.addEventListener("mouseleave", hideTip);
@@ -1511,10 +1292,9 @@ var steps = (function(){
   var f = fig("fig-steps", build, wire);
   return { draw: function(){
     f.draw();
-    el("stepsNote").textContent = "Crossing years are where the trend reaches a level and stays above it to " + ST.last +
-      ". The model-free rule (five-year running mean, centred) gives " +
-      ST.rule.filter(function(r){ return r.year !== null; }).map(function(r){ return r.level.toFixed(1) + " in " + r.year; }).join(", ") +
-      ", and has not reached 3.0. Its last centred mean is for " + ST.rule_last + ".";
+    var got = ST.rule.filter(function(r){ return r.year !== null; }).map(function(r){ return r.level + " in " + r.year; });
+    el("stepsNote").textContent = "Going by the five-year average, it got to " + got.slice(0, -1).join(", ") + " and " +
+      got[got.length - 1] + ". It hasn\u2019t got to 3 yet.";
   } };
 })();
 
@@ -1533,7 +1313,7 @@ var accel = (function(){
     var narrow = w < NARROW, P = ACCEL_GEOM(w);
     var xt = ticks(P.x0, P.x1, narrow ? 3 : 6), yt = [], v;
     for (v = P.y0; v <= P.y1 + 1e-9; v += 0.2) yt.push(+v.toFixed(1));
-    var s = [svgOpen(w, P.h, "Slope of the ENSO-removed growth rate in each twenty-year window")];
+    var s = [svgOpen(w, P.h, "How much the yearly rise sped up over each twenty years")];
     s.push(paper(P, P.X, P.Y, xt, yt));
     s.push('<line class="zero" x1="' + P.L + '" x2="' + (P.L + P.iw) + '" y1="' + P.Y(0).toFixed(1) +
            '" y2="' + P.Y(0).toFixed(1) + '"/>');
@@ -1548,8 +1328,8 @@ var accel = (function(){
     s.push('<path class="pen r" d="' + trace(xs, WIN.map(function(x){ return x.s; }), P.X, P.Y) + '"/>');
     var last = WIN[WIN.length - 1];
     s.push('<circle class="dot r" cx="' + P.X(last.end).toFixed(1) + '" cy="' + P.Y(last.s).toFixed(1) + '" r="4.5"/>');
-    s.push(note(P.L + 6, P.Y(ST.slope) + 17, "whole record, " + ST.slope.toFixed(2), "start"));
-    s.push(note(P.X(1980), P.Y(0) + 20, "no acceleration", "start"));
+    s.push(note(P.L + 6, P.Y(ST.slope) + 17, "all the years, " + ST.slope.toFixed(2), "start"));
+    s.push(note(P.X(1980), P.Y(0) + 20, "not speeding up", "start"));
     s.push('</svg>');
     return s.join("");
   }
@@ -1558,17 +1338,16 @@ var accel = (function(){
     hover(host, P, WIN.map(function(x){ return x.end; }), function(i){
       var x = WIN[i];
       return "<b>" + (x.end - D.stats.window + 1) + " to " + x.end + "</b>" +
-        row("Slope", x.s.toFixed(2) + " per decade") +
+        row("Sped up by", x.s.toFixed(2) + " in ten years") +
         row("95% range", fFix(x.s - x.ci, 2) + " to " + fFix(x.s + x.ci, 2)) +
-        row("Years fitted", x.n);
+        row("Years used", x.n);
     });
   }
   var f = fig("fig-accel", build, wire);
   return { draw: function(){
     f.draw();
     var fewest = Math.min.apply(null, WIN.map(function(x){ return x.n; }));
-    el("accelNote").textContent = "Each window drops the Pinatubo years it contains, so some fit as few as " + fewest +
-      " years rather than " + ST.window + ". Units: ppm a year gained per decade.";
+    el("accelNote").textContent = "Some of these only have " + fewest + " years in them, because I left out the ones after Pinatubo.";
   } };
 })();
 
@@ -1585,7 +1364,7 @@ var world = (function(){
   function build(w){
     var narrow = w < NARROW, P = WORLD_GEOM(w);
     var xt = decades(P.x0, P.x1, narrow), yt = [0, 1, 2, 3, 4];
-    var s = [svgOpen(w, P.h, "Growth at Mauna Loa against the global mean")];
+    var s = [svgOpen(w, P.h, "How much carbon dioxide rose each year at Mauna Loa and around the world")];
     s.push(paper(P, P.X, P.Y, xt, yt));
     s.push(yAxis(P, yt, String));
     s.push(xAxis(P, xt, String));
@@ -1597,7 +1376,7 @@ var world = (function(){
       s.push('<circle class="dot r" cx="' + P.X(r.y + 0.5).toFixed(1) + '" cy="' + P.Y(r.g).toFixed(1) + '" r="3"/>');
     });
     var g = yearRow(W.gap_y);
-    s.push(note(P.X(W.gap_y + 0.5) - 12, P.Y(g.g) - 12, narrow ? String(W.gap_y) : W.gap_y + ", the widest gap", "end"));
+    s.push(note(P.X(W.gap_y + 0.5) - 12, P.Y(g.g) - 12, narrow ? String(W.gap_y) : W.gap_y + ", the furthest apart", "end"));
     s.push('</svg>');
     return s.join("");
   }
@@ -1606,7 +1385,7 @@ var world = (function(){
     hover(host, P, WORLD_YR.map(function(r){ return r.y + 0.5; }), function(i){
       var r = WORLD_YR[i];
       return "<b>" + r.y + "</b>" + row("Mauna Loa", r.g.toFixed(2) + " ppm") +
-        row("Global mean", r.gl.toFixed(2) + " ppm") + row("Difference", fSigned(r.g - r.gl, 2));
+        row("The world", r.gl.toFixed(2) + " ppm") + row("Difference", fSigned(r.g - r.gl, 2));
     });
   }
   var f = fig("fig-world", build, wire);
@@ -1624,7 +1403,7 @@ var level = (function(){
   function build(w){
     var narrow = w < NARROW, P = LEVEL_GEOM(w);
     var xt = decades(P.x0, P.x1, narrow), yt = ticks(P.y0, P.y1, 3);
-    var s = [svgOpen(w, P.h, "Mauna Loa's annual mean minus the global mean")];
+    var s = [svgOpen(w, P.h, "How much more carbon dioxide Mauna Loa has than the world's average")];
     s.push(paper(P, P.X, P.Y, xt, yt));
     s.push('<line class="zero" x1="' + P.L + '" x2="' + (P.L + P.iw) + '" y1="' + P.Y(0).toFixed(1) +
            '" y2="' + P.Y(0).toFixed(1) + '"/>');
@@ -1632,7 +1411,7 @@ var level = (function(){
     s.push(xAxis(P, xt, String));
     s.push('<path class="pen r" d="' + trace(W.lvl.map(function(r){ return r.y + 0.5; }),
            W.lvl.map(function(r){ return r.d; }), P.X, P.Y) + '"/>');
-    s.push(note(P.L + 8, P.T + 16, "Mauna Loa above the world, ppm", "start"));
+    s.push(note(P.L + 8, P.T + 16, "how much more Mauna Loa has, ppm", "start"));
     s.push('</svg>');
     return s.join("");
   }
@@ -1640,15 +1419,11 @@ var level = (function(){
     var P = LEVEL_GEOM(w);
     hover(host, P, W.lvl.map(function(r){ return r.y + 0.5; }), function(i){
       var r = W.lvl[i];
-      return "<b>" + r.y + "</b>" + row("Mauna Loa minus global", fSigned(r.d, 2) + " ppm");
+      return "<b>" + r.y + "</b>" + row("Mauna Loa against the world", fSigned(r.d, 2) + " ppm");
     });
   }
   var f = fig("fig-level", build, wire);
-  return { draw: function(){
-    f.draw();
-    el("worldNote").textContent = "Growth by NOAA's rule for both records, from the global file's deseasonalised trend column. " +
-      "Annual means are of the twelve monthly means; " + W.lvl_first.y + " is the first full year of the global record.";
-  } };
+  return { draw: f.draw };
 })();
 
 /* ---- 6. methane ----------------------------------------------------------- */
@@ -1666,7 +1441,7 @@ var ch4 = (function(){
   function build(w){
     var narrow = w < NARROW, P = CH4_GEOM(w);
     var xt = decades(P.x0, P.x1, narrow), yt = ticks(P.y0, P.y1, 5);
-    var s = [svgOpen(w, P.h, "Global methane growth by year")];
+    var s = [svgOpen(w, P.h, "How much methane rose each year around the world")];
     s.push('<rect class="shade g" x="' + P.X(1999).toFixed(1) + '" y="' + P.T + '" width="' +
            (P.X(2007) - P.X(1999)).toFixed(1) + '" height="' + P.ih + '"/>');
     s.push(paper(P, P.X, P.Y, xt, yt));
@@ -1679,7 +1454,7 @@ var ch4 = (function(){
       s.push('<line class="stem v" x1="' + x + '" x2="' + x + '" y1="' + P.Y(0).toFixed(1) + '" y2="' + P.Y(r.ch4).toFixed(1) + '"/>');
       s.push('<circle class="dot v" cx="' + x + '" cy="' + P.Y(r.ch4).toFixed(1) + '" r="' + (narrow ? 3 : 3.6) + '"/>');
     });
-    s.push(note(P.X(2003), P.Y(P.y1) + 22, "the stall", "middle"));
+    s.push(note(P.X(2003), P.Y(P.y1) + 22, "the slow years", "middle"));
     s.push(note(P.X(CH.peak_y + 0.5) - 10, P.Y(CH.peak) + 4, CH.peak_y + ", " + fFix(CH.peak, 1), "end"));
     s.push('</svg>');
     return s.join("");
@@ -1688,32 +1463,18 @@ var ch4 = (function(){
     var P = CH4_GEOM(w);
     hover(host, P, CH4_YR.map(function(r){ return r.y + 0.5; }), function(i){
       var r = CH4_YR[i];
-      return "<b>" + r.y + "</b>" + row("Methane growth", fFix(r.ch4, 1) + " ppb");
+      return "<b>" + r.y + "</b>" + row("Rise", fFix(r.ch4, 1) + " ppb");
     });
   }
   var f = fig("fig-ch4", build, wire);
   return { draw: function(){
     f.draw();
-    el("ch4Note").textContent = "Growth by NOAA's rule, from the global methane file's deseasonalised trend column, " +
-      CH.ch4_first + " to " + CH.ch4_last + ". The last " + CH.prelim_n + " months, from " + CH.prelim_from +
-      ", carry no uncertainty yet.";
+    el("ch4Note").textContent = "The measurements go from " + CH.ch4_first + " to " + CH.ch4_last +
+      ". NOAA hasn\u2019t said how accurate the last " + CH.prelim_n + " months are yet.";
   } };
 })();
 
 /* ------------------------------------------------------------- lists, table */
-
-function lists(){
-  el("decList").textContent = ST.dec.map(function(d){
-    return (d.n < 10 ? d.d + " to " + (d.d + d.n - 1) : d.d + "s") + " " + d.g.toFixed(2);
-  }).join(", ") + " ppm a year";
-  el("topList").textContent = ST.top.map(function(y){ return y + " (" + yearRow(y).g.toFixed(2) + ")"; }).join(", ");
-  var gaps = W.dec.map(function(d){ return Math.abs(d.mlo - d.gl); });
-  el("worldDecGap").textContent = Math.max.apply(null, gaps).toFixed(2) + " ppm a year or better";
-  el("lvlFirst").textContent = Math.abs(W.lvl_first.d).toFixed(2);
-  el("ch4Neg").textContent = CH.neg.length === 3 ? CH.neg[0] + ", " + CH.neg[1] + " and " + CH.neg[2]
-                            : CH.neg.join(", ");
-  el("proj20hi").textContent = ST.proj20_hi === null ? "after 2100" : String(ST.proj20_hi);
-}
 
 function buildTable(){
   var body = el("tblBody");
@@ -1733,20 +1494,14 @@ function buildTable(){
 /* ------------------------------------------------------------------- wire */
 
 fillNumbers();
-lists();
 buildTable();
 
-el("srcs").innerHTML = "Carbon dioxide: NOAA Global Monitoring Laboratory, " +
-  "<a href=\"https://gml.noaa.gov/ccgg/trends/\">Trends in Atmospheric Carbon Dioxide</a>: " +
-  "the Mauna Loa monthly means (<code>co2_mm_mlo.txt</code>), with " + esc(M.mlo_first) +
-  " to April 1974 from the Scripps Institution of Oceanography; the global marine-surface monthly means " +
-  "(<code>co2_mm_gl.txt</code>); and NOAA&rsquo;s annual Mauna Loa growth rates (<code>co2_gr_mlo.txt</code>), " +
-  "used only as a check. Methane: the same laboratory&rsquo;s global monthly means (<code>ch4_mm_gl.txt</code>). " +
-  "ENSO: NOAA Climate Prediction Center, the Oceanic Ni&ntilde;o Index (<code>oni.ascii.txt</code>), " +
-  "three-month seasons centred on " + esc(M.oni_first) + " to " + esc(M.oni_last) + ". The NOAA files were written on " + esc(M.created) +
-  " and fetched on " + esc(M.fetched) + "; NOAA revises recent months, so a later fetch can move the last " +
-  "year&rsquo;s numbers. Every growth rate, fit, range and crossing year on this page is computed from those " +
-  "files; the script, the checks and the figures are in <code>carbon/</code>.";
+el("srcs").innerHTML = "The carbon dioxide and methane measurements are from " +
+  "<a href=\"https://gml.noaa.gov/ccgg/trends/\">NOAA&rsquo;s Global Monitoring Laboratory</a>, except the first " +
+  M.sio_months + " months at Mauna Loa, up to April 1974, which are from the Scripps Institution of Oceanography. The El " +
+  "Ni&ntilde;o index is the Oceanic Ni&ntilde;o Index from NOAA&rsquo;s Climate Prediction Center, " + esc(M.oni_first) +
+  " to " + esc(M.oni_last) + ". The files are co2_mm_mlo.txt, co2_mm_gl.txt, co2_gr_mlo.txt, ch4_mm_gl.txt and oni.ascii.txt. NOAA " +
+  "wrote them on " + esc(M.created) + " and I downloaded them on " + esc(M.fetched) + ".";
 
 var t = null;
 window.addEventListener("resize", function(){

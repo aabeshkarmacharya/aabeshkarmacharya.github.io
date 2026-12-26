@@ -449,379 +449,309 @@ footer a{color:#FFFFFF}
 <header class="top">
 <div class="look-art" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker">Nepal Rastra Bank bulletins &middot;
-      <span data-n="meta.parsed" data-fmt="int"></span> months,
-      <span data-n="meta.first"></span>&ndash;<span data-n="meta.last"></span></p>
+    <p class="kicker">Nepal, 2013 to 2026</p>
     <h1>The Spread That Closed</h1>
-    <p class="sub">In mid-2013 a Nepali commercial bank charged its borrowers
-      <span data-n="stats.sp_max" data-fmt="2"></span> points more than it paid
-      its depositors. The gap is now
-      <span data-n="stats.sp_last" data-fmt="2"></span>. It halved while both
-      prices collapsed. Hardly any of the halving happened during the
-      collapse.</p>
+    <p class="sub">In June 2013, Nepal&rsquo;s banks charged borrowers
+      <span data-n="stats.sp_max" data-fmt="2"></span> percentage points more
+      than they paid savers. By <span data-n="meta.last" data-fmt="my"></span>
+      the gap was down to <span data-n="stats.sp_last" data-fmt="2"></span>.</p>
   </div>
 </header>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Read this first</p>
-    <h2>There is no series. There is a stack of PDFs</h2>
-    <p class="lede">Nepal Rastra Bank publishes one typed monthly snapshot of
-      the banking system and nothing else. No CSV, no API, no table anyone can
-      download. The URL that looks like a page serves
-      <code>application/pdf</code>. Everything on this page was read back out
-      of that prose.</p>
+    <p class="eyebrow">Loans and deposits</p>
+    <h2>What the banks charge and what they pay</h2>
+    <p class="lede">There are two rates here, both averaged over all of
+      Nepal&rsquo;s commercial banks. One is what they charge on loans and the
+      other is what they pay on deposits. The gap between the two is called the
+      spread.</p>
 
-    <p><span data-n="meta.listed" data-fmt="int"></span> English bulletins are
-      listed in the bank&rsquo;s sitemaps.
-      <span data-n="meta.extracts" data-fmt="int"></span> of them come back as
-      real PDFs with a text layer. Of those,
-      <b data-n="meta.parsed" data-fmt="int"></b> state the weighted-average
-      deposit and lending rates of commercial banks in a form this page could
-      read. <span data-n="meta.silent" data-fmt="int"></span> never state them
-      at all, and <span data-n="meta.unreadable" data-fmt="int"></span> use the
-      words but print a number the parser would have had to guess at, so they
-      were dropped. That is the whole accounting. Nothing was filled in from
-      anywhere else.</p>
+    <p>Rates have gone up a long way and come back down again. In
+      <span data-n="crunch.from" data-fmt="my"></span> the deposit rate was
+      <span data-n="crunch.dep_from" data-fmt="2"></span>%. It went up every
+      month for the next <span data-n="crunch.months" data-fmt="int"></span>
+      months, to <span data-n="crunch.dep_to" data-fmt="2"></span>% in
+      <span data-n="crunch.to" data-fmt="my"></span>. It&rsquo;s fallen in
+      <span data-n="glut.dep_down" data-fmt="int"></span> of the
+      <span data-n="glut.months" data-fmt="int"></span> months since, and by
+      <span data-n="meta.last" data-fmt="my"></span> it was
+      <span data-n="stats.dep_last" data-fmt="2"></span>%. The lending rate went
+      from <span data-n="crunch.lend_from" data-fmt="2"></span>% to
+      <span data-n="stats.lend_max" data-fmt="2"></span>% in
+      <span data-n="stats.lend_max_at" data-fmt="my"></span>, and it&rsquo;s now
+      <span data-n="stats.lend_last" data-fmt="2"></span>%.</p>
 
-    <p>The wording moved constantly. The same fact is written as
-      &ldquo;the weighted average deposit rate of commercial banks stood at
-      6.49 percent and lending rate at 12.47 percent&rdquo; in one year and as
-      &ldquo;weighted average deposit rate and lending rate of commercial banks
-      stood at 6.93 percent and 10.60 percent respectively&rdquo; in another,
-      and after 2022 as one limb of a sentence that also covers development
-      banks and finance companies. On top of that the text layer sprays spaces
-      through words and numbers (<code>Deposit s</code>,
-      <code>com mercial</code>, <code>5. 96 percent</code>,
-      <code>1 0.55 percent</code>), so every phrase the parser looks for
-      is matched with any amount of whitespace allowed between any two
-      characters, and every number is closed up before it is read.</p>
-
-    <p class="note"><b>The series is checked against itself.</b> Each bulletin
-      restates both rates as they stood twelve months earlier. That restatement
-      is never used to fill a month; it is used to test one.
-      <span data-n="meta.checks" data-fmt="int"></span> months can be tested
-      this way, and in all
-      <span data-n="meta.checks" data-fmt="int"></span> the figure parsed from
-      the bulletin a year earlier matches the figure the later bulletin says it
-      was, to the last printed digit. The build refuses to write this page if
-      even one disagrees.</p>
-
-    <div class="stats">
-      <div class="stat"><b data-n="meta.extracts" data-fmt="int"></b><span>Bulletins with a text layer</span></div>
-      <div class="stat"><b data-n="meta.parsed" data-fmt="int"></b><span>Months recovered</span></div>
-      <div class="stat"><b data-n="meta.missing" data-fmt="int"></b><span>Months missing inside the span</span></div>
-      <div class="stat"><b data-n="meta.checks" data-fmt="int"></b><span>Months checked against a later issue</span></div>
-    </div>
+    <p>You can see the shortage of money behind the climb in what the central
+      bank was doing. In 2022/23 it was putting cash into the banks, and every
+      year since it&rsquo;s been taking cash out. There&rsquo;s more on that on
+      the page about <a href="../credit/">bank lending</a>.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Which months the archive actually yields</p>
-        <p class="fig-note">One cell per month from
-          <span data-n="meta.first"></span> to <span data-n="meta.last"></span>.
-          Solid where a bulletin states both rates and this page could read
-          them; faint where it does not.</p>
-      </div>
-      <div class="fig-body">
-        <div id="fig-cover"></div>
-      </div>
-      <figcaption id="coverNote"></figcaption>
-    </figure>
-  </div>
-
-  <div class="wrap">
-    <p>The hole in the middle is not a download failure. Between
-      <span data-n="meta.gap_from"></span> and
-      <span data-n="meta.gap_to"></span>
-      (<b data-n="meta.gap_months" data-fmt="int"></b> months), the
-      bulletins stop printing the two rates and print a single
-      &ldquo;interest rate spread&rdquo; instead, computed to the bank&rsquo;s
-      own directive. <span data-n="meta.directive" data-fmt="int"></span>
-      issues do this. That number is not lending minus deposit and it is not
-      drawn here, because putting it on the same line would be inventing a
-      quantity the archive never published.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="eyebrow">The limitation that matters</p>
-    <h2>A weighted average is not a price anyone was charged</h2>
-    <p class="lede">Every number on this page is a weighted average across all
-      commercial banks. It is the system&rsquo;s mean, weighted by the size of
-      the loans and deposits behind it. No borrower was ever offered it.</p>
-
-    <p>A bank lends to a hydropower company at one rate and to a shopkeeper in
-      Birgunj at another. Some of the spread in the figures below is the cost
-      of running a bank; some of it is the difference between those two
-      customers. The bulletin collapses all of it into one number a month, and
-      it publishes nothing about the shape underneath: no range, no
-      quartiles, no breakdown by borrower, no distribution across banks.</p>
-
-    <p class="note warn"><b>So this page cannot show you the spread any
-      individual borrower faced, and it does not try.</b> That is not a
-      modelling choice. The archive never published it. A dispersion figure
-      here would have to be invented, and a made-up range around a real average
-      is worse than no range at all, because it looks like evidence.</p>
-
-    <p>Read everything below as a statement about the banking system in
-      aggregate. It is a real quantity and it moves for real reasons. It is
-      simply not the quantity a person walking into a branch is quoted.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="eyebrow">The two prices</p>
-    <h2>They move together, and they have both collapsed</h2>
-    <p class="lede">The lending rate peaked at
-      <b data-n="stats.lend_max" data-fmt="2"></b> per cent in
-      <span data-n="stats.lend_max_at"></span> and is now
-      <b data-n="stats.lend_last" data-fmt="2"></b>. The deposit rate peaked at
-      <b data-n="stats.dep_max" data-fmt="2"></b> in
-      <span data-n="stats.dep_max_at"></span> and is now
-      <b data-n="stats.dep_last" data-fmt="2"></b>. In three and a half years
-      the price of credit lost
-      <span data-n="cycle.lend_range" data-fmt="2"></span> points and the
-      price of a deposit lost
-      <span data-n="cycle.dep_range" data-fmt="2"></span>.</p>
-
-    <p>The shape is a credit cycle and it is easy to read. Cheap money first:
-      the deposit rate bottoms out at
-      <b data-n="crunch.dep_from" data-fmt="2"></b> per cent in
-      <span data-n="crunch.from"></span>, with banks holding more deposits
-      than they can lend. Then the crunch. Deposits stop arriving, banks bid
-      for them, and the deposit rate rises in every one of the next
-      <b data-n="crunch.months" data-fmt="int"></b> months, to
-      <b data-n="crunch.dep_to" data-fmt="2"></b> per cent in
-      <span data-n="crunch.to"></span>. Then the glut, longer than the crunch
-      and still running: over the
-      <b data-n="glut.months" data-fmt="int"></b> months since, the deposit
-      rate has fallen in <span data-n="glut.dep_down" data-fmt="int"></span>
-      and risen in <span data-n="glut.dep_up" data-fmt="int"></span>.</p>
-
-    <p>The lending rate does the same thing at the same time, a little bigger
-      each way. That is the whole of the figure below: two lines that never
-      cross, never stop moving, and never move very far apart.</p>
-  </div>
-
-  <div class="wide figspace">
-    <figure>
-      <div class="fig-head">
-        <p class="fig-title">Weighted-average lending and deposit rates of commercial banks</p>
-        <p class="fig-note">Monthly, per cent. The shaded band is the spread
-          between them. Gaps in the record are drawn as gaps, not bridged.
-          Hover for a month.</p>
+        <p class="fig-title">Lending and deposit rates</p>
+        <p class="fig-note">Per cent, by month. The shaded part is the spread.
+          The lines break where I don&rsquo;t have the figures.</p>
       </div>
       <div class="ctl">
         <button class="chip" id="c-base" aria-pressed="true">Show the base rate</button>
-        <button class="chip" id="c-zero" aria-pressed="false">Axis from zero</button>
+        <button class="chip" id="c-zero" aria-pressed="false">Start the axis at zero</button>
       </div>
       <div class="legend">
         <span><i style="background:var(--lend)"></i>Lending rate</span>
         <span><i style="background:var(--dep)"></i>Deposit rate</span>
-        <span><i class="sw" style="background:var(--band)"></i>The spread</span>
+        <span><i class="sw" style="background:var(--band)"></i>Spread</span>
         <span><i style="background:var(--base)"></i>Base rate</span>
       </div>
       <div class="fig-body">
         <div id="fig-band"></div>
       </div>
-      <figcaption id="bandNote"></figcaption>
+      <figcaption>Of the months I have, the spread was widest in
+        <span data-n="stats.sp_max_at" data-fmt="my"></span>, at
+        <span data-n="stats.sp_max" data-fmt="2"></span> points, and narrowest in
+        <span data-n="stats.sp_min_at" data-fmt="my"></span>, at
+        <span data-n="stats.sp_min" data-fmt="2"></span>.</figcaption>
     </figure>
   </div>
 
   <div class="wrap">
-    <p>The dashed line is the average base rate of commercial banks, which the
-      bulletins report in
-      <span data-n="stats.base_n" data-fmt="int"></span> of the same months. It
-      is a bank&rsquo;s own declared cost of funding a loan. Lending sits
-      <b data-n="stats.margin_mean" data-fmt="2"></b> points above it on
-      average, with a standard deviation of only
-      <span data-n="stats.margin_sd" data-fmt="2"></span> points across
-      thirteen years, and
-      <span data-n="stats.margin_last" data-fmt="2"></span> points above it in
-      the last month of the record. The markup over declared cost is the
-      steadiest thing in the archive.</p>
+    <p>The dashed line is the base rate, which is what a bank says it costs it
+      to fund a loan. On average the lending rate has been
+      <span data-n="stats.margin_mean" data-fmt="2"></span> points above it, give
+      or take <span data-n="stats.margin_sd" data-fmt="2"></span>, and in
+      <span data-n="meta.last" data-fmt="my"></span> it was
+      <span data-n="stats.margin_last" data-fmt="2"></span> above. The reports
+      give a base rate for all
+      <span data-n="stats.base_n" data-fmt="int"></span> of the months I
+      have.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The finding</p>
-    <h2>The gap closed before the cycle, not during it</h2>
-    <p class="lede">Over the
-      <b data-n="cycle.months" data-fmt="int"></b> months since
-      <span data-n="cycle.from"></span> the lending rate travelled
-      <b data-n="cycle.lend_range" data-fmt="2"></b> points, from
-      <span data-n="crunch.lend_from" data-fmt="2"></span> up to
-      <span data-n="cycle.lend_hi" data-fmt="2"></span> and back down to
-      <span data-n="cycle.lend_lo" data-fmt="2"></span>. Over the same months
-      the spread moved <b data-n="cycle.sp_range" data-fmt="2"></b> points,
-      between <span data-n="cycle.sp_lo" data-fmt="2"></span> and
-      <span data-n="cycle.sp_hi" data-fmt="2"></span>. The price of credit is
-      about <b data-n="cycle.steadier" data-fmt="1"></b> times as volatile as
-      the bank&rsquo;s share of it.</p>
+    <p class="eyebrow">The gap</p>
+    <h2>When did the spread close?</h2>
+    <p class="lede">Mostly before July 2021. It had already come down from
+      <span data-n="stats.sp_max" data-fmt="2"></span> points to
+      <span data-n="crunch.sp_from" data-fmt="2"></span> by then. In the five
+      years since, with rates going all the way up and back down, it&rsquo;s only
+      come down by another 0.45.</p>
 
-    <p>That holds across the whole record, not just the cycle. Over the
-      <span data-n="moves.n" data-fmt="int"></span> overlapping twelve-month
-      windows the archive supplies, the median move in the lending rate is
-      <b data-n="moves.med_lend" data-fmt="2"></b> points and the median move
-      in the spread is <b data-n="moves.med_sp" data-fmt="2"></b>. In a typical
-      year the lending rate travels about
-      <b data-n="moves.ratio" data-fmt="1"></b> times as far as the gap between
-      it and the deposit rate. The biggest
-      twelve-month move the lending rate makes anywhere is
-      <span data-n="moves.max_lend" data-fmt="2"></span> points. The biggest
-      the spread makes is <span data-n="moves.max_sp" data-fmt="2"></span>.</p>
+    <p>It wasn&rsquo;t a steady fall. Over the first
+      <span data-n="stats.sp_early_n" data-fmt="int"></span> months the spread
+      averaged <span data-n="stats.sp_early" data-fmt="2"></span>. Then
+      there&rsquo;s a four-year hole in my figures, and on the other side of it,
+      in July 2018, the spread was 5.98. The biggest drop in any twelve months
+      was <span data-n="moves.max_sp" data-fmt="2"></span> points, from July 2019
+      to July 2020. It got to its lowest in
+      <span data-n="cycle.sp_lo_at" data-fmt="my"></span>, when the deposit rate
+      was climbing fast and the lending rate hadn&rsquo;t caught up yet. By
+      <span data-n="cycle.sp_hi_at" data-fmt="my"></span> it was back at
+      <span data-n="cycle.sp_hi" data-fmt="2"></span>, and it&rsquo;s been
+      drifting down since then. Over the last twelve months it&rsquo;s averaged
+      <span data-n="stats.sp_recent" data-fmt="2"></span>, about half what it was
+      at the start.</p>
 
-    <p>Take the steepest fall. Between
-      <span data-n="year.from"></span> and <span data-n="year.to"></span> the
-      lending rate dropped <b data-n="year.lend_fall" data-fmt="2"></b> points,
-      from <span data-n="year.lend_from" data-fmt="2"></span> to
-      <span data-n="year.lend_to" data-fmt="2"></span>, while the deposit rate
-      fell <span data-n="year.dep_fall" data-fmt="2"></span>, from
-      <span data-n="year.dep_from" data-fmt="2"></span> to
-      <span data-n="year.dep_to" data-fmt="2"></span>. Credit got three points
-      cheaper in a year and the bank&rsquo;s margin closed by
-      <b data-n="year.sp_fall" data-fmt="2"></b>, close to the largest
-      change the spread makes in any year of this record. The most recent year
-      is more typical: lending down
-      <span data-n="year_now.lend_fall" data-fmt="2"></span>, deposit down
-      <span data-n="year_now.dep_fall" data-fmt="2"></span>, spread down
+    <p>The lending rate moves around a lot more than the spread does. Since July
+      2021 it&rsquo;s covered a range of
+      <span data-n="cycle.lend_range" data-fmt="2"></span> points and the deposit
+      rate a range of <span data-n="cycle.dep_range" data-fmt="2"></span>, while
+      the spread has stayed between
+      <span data-n="cycle.sp_lo" data-fmt="2"></span> and
+      <span data-n="cycle.sp_hi" data-fmt="2"></span>. It&rsquo;s the same if I
+      go back to the start. I can compare
+      <span data-n="moves.n" data-fmt="int"></span> months with the same month a
+      year before, and the median change is
+      <span data-n="moves.med_lend" data-fmt="2"></span> points for the lending
+      rate and <span data-n="moves.med_sp" data-fmt="2"></span> for the
+      spread.</p>
+
+    <p>The most the lending rate has fallen in a year is
+      <span data-n="year.lend_fall" data-fmt="2"></span> points, from
+      <span data-n="year.lend_from" data-fmt="2"></span>% in
+      <span data-n="year.from" data-fmt="my"></span> to
+      <span data-n="year.lend_to" data-fmt="2"></span>% in
+      <span data-n="year.to" data-fmt="my"></span>. (Its biggest rise was
+      <span data-n="moves.max_lend" data-fmt="2"></span>.) The deposit rate only
+      went from <span data-n="year.dep_from" data-fmt="2"></span>% to
+      <span data-n="year.dep_to" data-fmt="2"></span>%, so the spread closed by
+      <span data-n="year.sp_fall" data-fmt="2"></span>. The latest year has been
+      quieter: the lending rate fell by
+      <span data-n="year_now.lend_fall" data-fmt="2"></span>, the deposit rate by
+      <span data-n="year_now.dep_fall" data-fmt="2"></span> and the spread by
       <span data-n="year_now.sp_fall" data-fmt="2"></span>.</p>
-
-    <p>So where did the halving come from? Not from the cycle. Across the
-      <span data-n="meta.years" data-fmt="1"></span> years the archive covers,
-      the spread averaged <b data-n="stats.sp_early" data-fmt="2"></b> points
-      over the first <span data-n="stats.sp_early_n" data-fmt="int"></span>
-      months it records and
-      <b data-n="stats.sp_recent" data-fmt="2"></b> over the last twelve
-      (<span data-n="stats.sp_halved" data-fmt="pct"></span> of what it
-      was). It did not fall in one step and it did not fall during the cycle.
-      It reached its narrowest,
-      <b data-n="cycle.sp_lo" data-fmt="2"></b>, in
-      <span data-n="cycle.sp_lo_at"></span>, when the deposit rate was
-      climbing fastest and the lending rate had not caught up; widened to
-      <span data-n="cycle.sp_hi" data-fmt="2"></span> by
-      <span data-n="cycle.sp_hi_at"></span> as the crunch peaked; and has been
-      drifting down again ever since.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">The spread against the deposit rate, month by month</p>
-        <p class="fig-note">Each dot is one month: the deposit rate across,
-          the spread up. The line joins consecutive months, so the record
-          draws a path rather than a cloud. Older months are faint, recent
-          ones solid.</p>
+        <p class="fig-title">The spread against the deposit rate</p>
+        <p class="fig-note">Each dot is a month, and the line joins them in
+          order. The older ones are fainter.</p>
       </div>
       <div class="fig-body">
         <div id="fig-phase"></div>
       </div>
-      <figcaption>A vertical move is the spread changing with funding costs
-        held still; a horizontal move is funding costs changing with the
-        spread held still. Nepal&rsquo;s record is mostly horizontal.</figcaption>
+      <figcaption>Where the line runs sideways, the deposit rate was changing and
+        the spread wasn&rsquo;t. Since 2021 it&rsquo;s mostly run
+        sideways.</figcaption>
     </figure>
   </div>
 
   <div class="wrap">
-    <p>The flat sweep across the bottom of the plot is the crunch and the
-      glut. The record runs right along it and comes back: the deposit rate covers
-      <span data-n="cycle.dep_range" data-fmt="2"></span> points of ground
-      while the spread stays inside a band
-      <span data-n="cycle.sp_range" data-fmt="2"></span> points tall. What a
-      depositor was paid changed enormously. What the bank kept barely
-      moved.</p>
-
-    <p>One consequence is worth stating in the other direction. A spread of
-      <span data-n="stats.sp_last" data-fmt="2"></span> points on a deposit
-      rate of <span data-n="stats.dep_last" data-fmt="2"></span> means a
-      borrower now pays
-      <b data-n="stats.ratio_last" data-fmt="2"></b> times what the depositor
-      is paid. At the peak of the crunch the same ratio was
-      <span data-n="stats.ratio_at_peak" data-fmt="2"></span>. The spread
-      narrowed in points and widened as a multiple, and which of those two a
-      reader finds more meaningful depends entirely on whether they are
-      borrowing or saving.</p>
+    <p>You can also divide one rate by the other, and then it looks different. In
+      <span data-n="meta.last" data-fmt="my"></span> borrowers paid
+      <span data-n="stats.ratio_last" data-fmt="2"></span> times what savers got.
+      In <span data-n="stats.dep_max_at" data-fmt="my"></span>, when deposit rates
+      were at their highest, it was
+      <span data-n="stats.ratio_at_peak" data-fmt="2"></span> times. So since then
+      the gap has got smaller in points and bigger as a ratio.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Pass-through</p>
-    <h2>A point on deposits is a point and a bit on loans</h2>
-    <p class="lede">Fit the twelve-month change in the lending rate against the
-      twelve-month change in the deposit rate, over every pair of months the
-      archive supplies both ends for, and the line is almost the data. Slope
-      <b data-n="passthrough.beta12" data-fmt="2"></b>, correlation
-      <b data-n="passthrough.r12" data-fmt="2"></b>, over
-      <span data-n="passthrough.n12" data-fmt="int"></span> overlapping
-      years.</p>
+    <p class="eyebrow">Moving together</p>
+    <h2>If deposits go up a point, what happens to loans?</h2>
+    <p class="lede">They usually go up by about
+      <span data-n="passthrough.beta12" data-fmt="2"></span> points. I compared
+      each month with the same month a year before, and the two rates move
+      together very closely, with a correlation of
+      <span data-n="passthrough.r12" data-fmt="2"></span>.</p>
 
-    <p>A slope above one means the lending rate moves further than the deposit
-      rate in both directions: the spread widens when money is dear and
-      narrows when it is cheap. The intercept says the rest. With the deposit
-      rate unchanged over a year, the lending rate still falls
-      <b data-n="passthrough.drift" data-fmt="2"></b> points. That drift is the
-      closing, and it is running underneath everything else in this
-      archive.</p>
+    <p>That&rsquo;s why the spread tends to widen when rates are going up and
+      narrow when they&rsquo;re coming down. There&rsquo;s a slow drift as well.
+      If the deposit rate ends a year where it started, you&rsquo;d still expect
+      the lending rate to be
+      <span data-n="passthrough.drift" data-fmt="2"></span> points lower.</p>
 
-    <p>Month to month the relationship is looser (slope
-      <span data-n="passthrough.beta1" data-fmt="2"></span>, standard error
-      <span data-n="passthrough.se1" data-fmt="2"></span>, over
-      <span data-n="passthrough.n1" data-fmt="int"></span> consecutive pairs),
-      which is what you would expect if banks reprice deposits and
-      loans on different schedules and catch up within the year. Differences
-      are only taken where both months are present, so none of them is
-      computed across a gap.</p>
+    <p>From one month to the next they don&rsquo;t match as well. The figure is
+      <span data-n="passthrough.beta1" data-fmt="2"></span> instead of
+      <span data-n="passthrough.beta12" data-fmt="2"></span>, with a standard
+      error of <span data-n="passthrough.se1" data-fmt="2"></span>, over
+      <span data-n="passthrough.n1" data-fmt="int"></span> pairs of months.
+      That&rsquo;s what you&rsquo;d expect if banks change their loan rates and
+      their deposit rates at different times, and catch up within the year.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Twelve-month change in the lending rate against the deposit rate</p>
-        <p class="fig-note">One dot per month with a month twelve before it in
-          the record. The solid line is the fit; the dashed line is
-          one-for-one.</p>
+        <p class="fig-title">How much each rate changed over a year</p>
+        <p class="fig-note">A dot for each month I can compare with the same month
+          a year before. The solid line is the best fit. On the dashed line both
+          rates would have changed by the same amount.</p>
       </div>
       <div class="fig-body">
         <div id="fig-pass"></div>
       </div>
-      <figcaption id="passNote"></figcaption>
+      <figcaption>The fit is ordinary least squares on
+        <span data-n="passthrough.n12" data-fmt="int"></span> pairs: a slope of
+        <span data-n="passthrough.beta12" data-fmt="2"></span> (standard error
+        <span data-n="passthrough.se12" data-fmt="2"></span>) and an intercept of
+        <span data-n="passthrough.a12" data-fmt="2"></span>. The years overlap, so
+        there&rsquo;s less to go on than that number of dots makes it
+        look.</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">What is not here</p>
-    <h2>Three things the archive will not support</h2>
+    <p class="eyebrow">The data</p>
+    <h2>Where the rates come from</h2>
+    <p class="lede">Nepal Rastra Bank, the central bank, gives both rates in its
+      monthly report on the economy. The reports are PDFs, so I had to get the
+      numbers out of the sentences.</p>
 
-    <p><b>The dispersion.</b> Stated once already and worth stating again,
-      because it is the limit that matters most on this page. These are
-      weighted averages. The spread a particular borrower pays is not in the
-      archive in any month, in any issue, in any form.</p>
+    <p>Its website has <span data-n="meta.listed" data-fmt="int"></span> links to
+      reports in English, and
+      <span data-n="meta.extracts" data-fmt="int"></span> of them open a PDF. The
+      two rates are in <span data-n="meta.parsed" data-fmt="int"></span> of those.
+      Another <span data-n="meta.silent" data-fmt="int"></span> don&rsquo;t give
+      them at all, and there are three where I couldn&rsquo;t be sure of the
+      numbers, so I left those out.</p>
 
-    <p><b>The interbank rate.</b> It is in these bulletins and it would have
-      made the liquidity cycle visible directly. It is not drawn here because
-      the definition changes underneath it: the earlier issues report a rate
-      among commercial banks and a separate one among other financial
-      institutions, and the later issues report one rate among all
-      banks and financial institutions. Splicing the two would put a step in
-      the line that no bank ever felt, and there is nothing in the archive
-      that converts between them.</p>
+    <p>The bank has the rates in Excel too, in the
+      <a href="https://www.nrb.org.np/database-on-nepalese-economy/financial-sector/">database
+      on its website</a>, for every month from October 2012 to July 2026. I
+      haven&rsquo;t used that file for anything on this page except checking. It
+      agrees with my figures to the second decimal, apart from the lending rate
+      for July 2021, which is 8.46% there and 8.43% in the report.</p>
 
-    <p><b>Anything before <span data-n="meta.first"></span>.</b> The bulletins
-      go back further, and they are in the archive, but they report short-term
-      rates (treasury bills, interbank, refinance) and not the
-      deposit and lending rates of the banking system. The series starts where
-      the publishing does.</p>
+    <p>The long gap runs from July 2014 to June 2018. That&rsquo;s
+      <span data-n="meta.gap_months" data-fmt="int"></span> months when the
+      reports stopped giving the two rates.
+      <span data-n="meta.directive" data-fmt="int"></span> of them give a spread
+      worked out by a new method instead, and it isn&rsquo;t the same thing. For
+      July 2014 it was 5.15 points, but the lending rate minus the deposit rate
+      was 6.46, so it isn&rsquo;t on the charts. In the Excel file the spread stays
+      between 4.93 and 6.46 for those four years.</p>
+
+    <p>The wording keeps changing. One year it&rsquo;s &ldquo;the weighted average
+      deposit rate of commercial banks stood at 6.49 percent and lending rate at
+      12.47 percent&rdquo;, and another it&rsquo;s &ldquo;weighted average deposit
+      rate and lending rate of commercial banks stood at 6.93 percent and 10.60
+      percent respectively&rdquo;. In the latest reports the same sentence covers
+      development banks and finance companies as well. The text also has stray
+      spaces all through it, like <code>com mercial</code> or
+      <code>1 0.55 percent</code>.</p>
+
+    <p>To check I&rsquo;d read them right, I used the fact that each report also
+      says what the rates were a year earlier. I can do that for
+      <span data-n="meta.checks" data-fmt="int"></span> months, and all of them
+      match.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">The months I have</p>
+        <p class="fig-note">One bar for each month from
+          <span data-n="meta.first" data-fmt="my"></span> to
+          <span data-n="meta.last" data-fmt="my"></span>. The faint ones are the
+          <span data-n="meta.missing" data-fmt="int"></span> that are
+          missing.</p>
+      </div>
+      <div class="fig-body">
+        <div id="fig-cover"></div>
+      </div>
+      <figcaption>Besides the long gap, I don&rsquo;t have August to December 2018
+        or October 2020.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Limits</p>
+    <h2>You wouldn&rsquo;t have been offered these rates</h2>
+    <p>They&rsquo;re averages across the whole banking system, weighted by the size
+      of the loans and deposits. A bank charges a hydropower company one rate and a
+      shopkeeper in Birgunj another, so part of the spread is just the difference
+      between customers. The reports don&rsquo;t break it down by borrower or by
+      bank, or say how far apart the highest and lowest rates are, so I can&rsquo;t
+      show you that.</p>
+
+    <p>A note in the bank&rsquo;s Excel file says its rates up to October 2013 are
+      simple averages and not weighted ones. The reports from 2013 call them
+      weighted. The numbers are the same in both, and there&rsquo;s no jump when
+      it changes, so I&rsquo;ve left those months in.</p>
+
+    <p>The reports also have the rate banks charge each other, which would show
+      when they were short of cash. I left it out because what it measures changes.
+      The older reports have one rate for commercial banks and another for other
+      financial institutions, and the newer ones have a single rate for all of
+      them.</p>
+
+    <p>I have reports from before
+      <span data-n="meta.first" data-fmt="my"></span> as well, but their text only
+      covers short-term rates, like the ones on treasury bills.</p>
 
     <details>
-      <summary>Every month in the series</summary>
+      <summary>All the figures, month by month</summary>
       <div class="tablewrap">
         <table id="tbl">
           <thead><tr><th>Month</th><th>Deposit</th><th>Lending</th><th>Spread</th><th>Base</th></tr></thead>
@@ -835,7 +765,13 @@ footer a{color:#FFFFFF}
 <footer>
   <div class="wrap">
     <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
-    <p class="srcs" id="srcs"></p>
+    <p class="srcs">The data is from
+      <a href="https://www.nrb.org.np/">Nepal Rastra Bank</a>&rsquo;s monthly
+      reports in English, <i>Current Macroeconomic and Financial Situation</i>, as
+      they were on its website on
+      <span data-n="meta.retrieved" data-fmt="date"></span>. They&rsquo;re the same
+      PDFs I used for the page on <a href="../remittances/">remittances</a>. I
+      looked at the Excel file on 24 December 2026.</p>
   </div>
 </footer>
 
@@ -846,22 +782,25 @@ footer a{color:#FFFFFF}
 "use strict";
 
 var D = window.RATES_DATA;
-var M = D.meta, S = D.series, RUNS = D.runs, ST = D.stats, PT = D.passthrough;
+var S = D.series, RUNS = D.runs, PT = D.passthrough;
 
 function el(id){ return document.getElementById(id); }
 
 /* ---------------------------------------------------------------- numbers */
 
-function fFix(v, dp){ return Number(v).toFixed(dp); }
+function fFix(v, dp){ return (v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(dp); }
 function fInt(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 function fPct(v){ return (100 * v).toFixed(0) + "%"; }
 function esc(s){
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var MONTHS = ["January","February","March","April","May","June","July","August",
+              "September","October","November","December"];
 
 function monthName(row){ return MONTHS[row.m - 1] + " " + row.y; }
+function fMonth(s){ var p = s.split("-"); return MONTHS[p[1] - 1] + " " + p[0]; }
+function fDate(s){ var p = s.split("-"); return (+p[2]) + " " + MONTHS[p[1] - 1] + " " + p[0]; }
 function keyToYear(k){ return Math.floor(k / 12); }
 
 /* Every number in the prose is written as a path into the payload rather than
@@ -886,6 +825,8 @@ function fillNumbers(){
     if (v === undefined || v === null){ missing.push(n.getAttribute("data-n")); continue; }
     n.textContent = f === "int" ? fInt(v)
                   : f === "pct" ? fPct(v)
+                  : f === "my" ? fMonth(v)
+                  : f === "date" ? fDate(v)
                   : (f && /^\d$/.test(f)) ? fFix(v, +f)
                   : String(v);
   }
@@ -975,7 +916,7 @@ var cover = (function(){
     var h = T + barH + B;
     var iw = w - L - R;
     var cw = iw / C.n;
-    var s = [svgOpen(w, h, "Coverage of the archive month by month")];
+    var s = [svgOpen(w, h, "Which months have figures")];
     var i, x;
     for (i = 0; i < C.n; i++){
       x = L + i * cw;
@@ -1003,17 +944,7 @@ var cover = (function(){
   }
 
   var f = fig("fig-cover", build);
-  return { draw: function(){
-    f.draw();
-    var note = el("coverNote");
-    if (note){
-      note.textContent = M.parsed + " of the " + C.n + " months between " +
-        M.first + " and " + M.last + " are present. The " + M.gap_months +
-        "-month hole from " + M.gap_from + " to " + M.gap_to +
-        " is the period when the bulletins printed a directive-defined spread " +
-        "rate instead of the two levels.";
-    }
-  } };
+  return { draw: f.draw };
 })();
 
 /* ---- 2. the two lines and the band --------------------------------------
@@ -1107,8 +1038,11 @@ var band = (function(){
     // last month, where there is always room because the axis ends there.
     if (!narrow){
       var lastRow = S[S.length - 1];
-      s.push('<text class="dlab halo" x="' + (X(lastRow.k) - 6).toFixed(1) + '" y="' +
-             (Y(lastRow.lend) - 7).toFixed(1) + '" text-anchor="end" fill="var(--lend)">lending ' +
+      // clear of the line, which is higher at the label's left end than its right
+      var top = Y(lastRow.lend);
+      S.forEach(function(q){ if (X(q.k) > X(lastRow.k) - 84) top = Math.min(top, Y(q.lend)); });
+      s.push('<text class="dlab halo" x="' + (X(lastRow.k) - 2).toFixed(1) + '" y="' +
+             (top - 8).toFixed(1) + '" text-anchor="end" fill="var(--lend)">lending ' +
              lastRow.lend.toFixed(2) + '</text>');
       s.push('<text class="dlab halo" x="' + (X(lastRow.k) - 6).toFixed(1) + '" y="' +
              (Y(lastRow.dep) + 14).toFixed(1) + '" text-anchor="end" fill="var(--dep)">deposit ' +
@@ -1173,17 +1107,7 @@ var band = (function(){
   chip("c-base", function(on){ showBase = on; f.draw(); }, true);
   chip("c-zero", function(on){ fromZero = on; f.draw(); }, false);
 
-  return { draw: function(){
-    f.draw();
-    var note = el("bandNote");
-    if (note){
-      note.textContent = "Weighted averages across all commercial banks, from " +
-        M.parsed + " bulletins. The band is the lending rate minus the deposit " +
-        "rate: widest at " + ST.sp_max.toFixed(2) + " points in " + ST.sp_max_at +
-        ", narrowest at " + ST.sp_min.toFixed(2) + " in " + ST.sp_min_at +
-        ", and " + ST.sp_last.toFixed(2) + " in " + M.last + ".";
-    }
-  } };
+  return { draw: f.draw };
 })();
 
 /* ---- 3. the spread against the level ------------------------------------
@@ -1209,7 +1133,7 @@ var phase = (function(){
     var X = function(v){ return L + (v - xlo) / (xhi - xlo) * (w - L - R); };
     var Y = function(v){ return T + (yhi - v) / (yhi - ylo) * (h - T - B); };
 
-    var s = [svgOpen(w, h, "The lending spread plotted against the deposit rate")];
+    var s = [svgOpen(w, h, "The spread plotted against the deposit rate, a dot a month")];
     ticks(ylo, yhi, narrow ? 4 : 6).forEach(function(v){
       s.push('<line class="gl" x1="' + L + '" y1="' + Y(v).toFixed(1) + '" x2="' +
              (w - R) + '" y2="' + Y(v).toFixed(1) + '"/>');
@@ -1224,7 +1148,7 @@ var phase = (function(){
            '" y2="' + (h - B) + '"/>');
     s.push('<text class="axlab" x="' + ((L + w - R) / 2).toFixed(1) + '" y="' + (h - 6) +
            '" text-anchor="middle">' +
-           (narrow ? "deposit rate %" : "weighted-average deposit rate, per cent") +
+           (narrow ? "deposit rate, %" : "deposit rate, per cent") +
            '</text>');
     s.push('<text class="axlab" transform="translate(11,' + ((T + h - B) / 2).toFixed(1) +
            ') rotate(-90)" text-anchor="middle">' +
@@ -1251,19 +1175,18 @@ var phase = (function(){
 
     // Label the corners of the loop.  Four names fit on a wide column and two
     // on a narrow one; the rest is the tooltip's job.
-    var marks = [{i: 0, t: "left"}, {i: S.length - 1, t: "left"}];
+    var marks = [{i: 0, t: "above"}, {i: S.length - 1, t: narrow ? "below" : "before"}];
     var iDepHi = 0, iSpLo = 0;
     for (i = 0; i < S.length; i++){
       if (S[i].dep > S[iDepHi].dep) iDepHi = i;
       if (S[i].sp < S[iSpLo].sp) iSpLo = i;
     }
-    if (!narrow) marks.push({i: iDepHi, t: "right"}, {i: iSpLo, t: "below"});
+    if (!narrow) marks.push({i: iDepHi, t: "after"}, {i: iSpLo, t: "below"});
     marks.forEach(function(mk){
       var rw = S[mk.i], x = X(rw.dep), y = Y(rw.sp);
-      var anchor = mk.t === "right" ? "end" : "start";
-      var dx = mk.t === "right" ? -8 : 8;
-      var dy = mk.t === "below" ? 15 : 4;
-      if (x + dx > w - R - 40) { anchor = "end"; dx = -8; }
+      var anchor = mk.t === "before" ? "end" : mk.t === "after" ? "start" : "middle";
+      var dx = mk.t === "before" ? -9 : mk.t === "after" ? 9 : 0;
+      var dy = mk.t === "below" ? 18 : mk.t === "above" ? -20 : 4;
       s.push('<text class="dlab halo" x="' + (x + dx).toFixed(1) + '" y="' +
              (y + dy).toFixed(1) + '" text-anchor="' + anchor + '">' +
              esc(monthName(rw)) + '</text>');
@@ -1313,14 +1236,14 @@ var pass = (function(){
     var X = function(v){ return L + (v - lo) / (hi - lo) * (w - L - R); };
     var Y = function(v){ return T + (hi - v) / (hi - lo) * (h - T - B); };
 
-    var s = [svgOpen(w, h, "Twelve-month change in the lending rate against the deposit rate")];
+    var s = [svgOpen(w, h, "Change over a year in the lending rate, against the change in the deposit rate")];
     ticks(lo, hi, narrow ? 4 : 6).forEach(function(v){
       s.push('<line class="gl" x1="' + L + '" y1="' + Y(v).toFixed(1) + '" x2="' +
              (w - R) + '" y2="' + Y(v).toFixed(1) + '"/>');
       s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Y(v) + 3.5).toFixed(1) +
-             '" text-anchor="end">' + (v > 0 ? "+" : "") + v.toFixed(0) + '</text>');
+             '" text-anchor="end">' + (v > 0 ? "+" : "") + fFix(v, 0) + '</text>');
       s.push('<text class="tk" x="' + X(v).toFixed(1) + '" y="' + (h - B + 16) +
-             '" text-anchor="middle">' + (v > 0 ? "+" : "") + v.toFixed(0) + '</text>');
+             '" text-anchor="middle">' + (v > 0 ? "+" : "") + fFix(v, 0) + '</text>');
     });
     s.push('<line class="ax" x1="' + L + '" y1="' + Y(0).toFixed(1) + '" x2="' +
            (w - R) + '" y2="' + Y(0).toFixed(1) + '"/>');
@@ -1347,18 +1270,18 @@ var pass = (function(){
 
     s.push('<text class="axlab" x="' + ((L + w - R) / 2).toFixed(1) + '" y="' + (h - 6) +
            '" text-anchor="middle">' +
-           (narrow ? "deposit rate, 12m change" :
-                     "change in the deposit rate over twelve months, points") + '</text>');
+           (narrow ? "deposit rate, change over a year" :
+                     "change in the deposit rate over a year, points") + '</text>');
     s.push('<text class="axlab" transform="translate(11,' + ((T + h - B) / 2).toFixed(1) +
            ') rotate(-90)" text-anchor="middle">' +
-           (narrow ? "lending, 12m change" : "change in the lending rate, points") +
+           (narrow ? "lending rate, change" : "change in the lending rate, points") +
            '</text>');
     var lx = X(lo) + 10, ly = T + 16;
     s.push('<text class="dlab halo" x="' + lx.toFixed(1) + '" y="' + ly +
            '" fill="var(--lend)">slope ' + PT.beta12.toFixed(2) + '</text>');
     if (!narrow){
       s.push('<text class="dlab halo" x="' + lx.toFixed(1) + '" y="' + (ly + 15) +
-             '">dashed: one for one</text>');
+             '">dashed: the same change in both</text>');
     }
     s.push('</svg>');
     return s.join("");
@@ -1371,27 +1294,17 @@ var pass = (function(){
       var t = ev.target;
       if (!t || !t.getAttribute || t.getAttribute("data-i") === null){ hideTip(); return; }
       var p = P[+t.getAttribute("data-i")];
-      showTip(ev, "<b>One year</b>" +
+      showTip(ev, "<b>Change over a year</b>" +
         '<div class="r"><span>Deposit</span><span class="v">' +
-        (p[0] > 0 ? "+" : "") + p[0].toFixed(2) + "</span></div>" +
+        (p[0] > 0 ? "+" : "") + fFix(p[0], 2) + "</span></div>" +
         '<div class="r"><span>Lending</span><span class="v">' +
-        (p[1] > 0 ? "+" : "") + p[1].toFixed(2) + "</span></div>");
+        (p[1] > 0 ? "+" : "") + fFix(p[1], 2) + "</span></div>");
     });
     svg.addEventListener("mouseleave", hideTip);
   }
 
   var f = fig("fig-pass", build, wire);
-  return { draw: function(){
-    f.draw();
-    var note = el("passNote");
-    if (note){
-      note.textContent = "Ordinary least squares on " + PT.n12 +
-        " overlapping twelve-month windows: slope " + PT.beta12.toFixed(2) +
-        " (standard error " + PT.se12.toFixed(2) + "), intercept " +
-        PT.a12.toFixed(2) + ", correlation " + PT.r12.toFixed(2) +
-        ". Windows are only formed where both ends are in the record.";
-    }
-  } };
+  return { draw: f.draw };
 })();
 
 /* ------------------------------------------------------------------ table */
@@ -1414,15 +1327,6 @@ function buildTable(){
 
 fillNumbers();
 buildTable();
-
-el("srcs").innerHTML = "Every figure computed from " + esc(M.source) +
-  ", read out of the bulletin PDFs themselves. " + fInt(M.listed) +
-  " bulletins listed, " + fInt(M.extracts) + " with a usable text layer, " +
-  fInt(M.parsed) + " months recovered; archive last refreshed " + esc(M.retrieved) +
-  ". The bulletins were downloaded for <a href=\"../remittances/\">the remittance " +
-  "essay</a>, which reads the same archive for a different quantity; this " +
-  "page fetches nothing of its own. Parser, checks and figures are in " +
-  "<code>rates/</code>.";
 
 var t = null;
 window.addEventListener("resize", function(){

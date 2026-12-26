@@ -1,0 +1,1512 @@
+<!doctype html>
+<html lang="en" data-look="answersheet" data-page="rotation">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131315">
+<meta name="description" content="Turning Shapes in Your Head">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%23F5C11A%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23121212%27%3EMR%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>Turning Shapes in Your Head</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --ground:#FFFFFF; --surface:#FFFFFF; --surface-2:#FCEEF1; --sunk:#FCEEF1;
+  --ink:#16161A; --ink-2:#3F3F46; --ink-3:#65656E; --rule:#F2B9C6; --rule-2:#D9567A;
+  --accent:#BE1E55;
+  --wide:1040px; --gutter:20px;
+  --mq-pen:#16161A; --mq-pen-ink:#FFFFFF;
+  --mq-good:#1D6B3A; --mq-bad:#B3261E;
+  --mq-f0:#77777E; --mq-f1:#A3A3A9; --mq-f2:#C9C9CD; --mq-f3:#E6E6E8; --mq-f4:#FFFFFF; --mq-edge:#16161A;
+  --mq-label:var(--t-f-label,"Archivo Narrow"),"Arial Narrow",Arial,sans-serif;
+  --mq-text:var(--t-f-body,"Tinos"),"Times New Roman",Times,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --ground:#131315; --surface:#1B1B1F; --surface-2:#261C20; --sunk:#261C20;
+    --ink:#F1EEEA; --ink-2:#CFCAC4; --ink-3:#A49F99; --rule:#4A2F37; --rule-2:#B4577A;
+    --accent:#FF8FB0;
+    --mq-pen:#F1EEEA; --mq-pen-ink:#16161A;
+    --mq-good:#7FD39B; --mq-bad:#FF9A8F;
+    --mq-f0:#2A2A2F; --mq-f1:#414148; --mq-f2:#5B5B63; --mq-f3:#7A7A83; --mq-f4:#9C9CA5; --mq-edge:#F1EEEA;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--ground); color:var(--ink); font-family:var(--mq-text); font-size:19px; line-height:1.55}
+.wrap{max-width:calc(var(--wide) + 2 * var(--gutter)); margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+h1,h2,h3{margin:0; font-family:var(--t-f-display,"Archivo Narrow"),"Arial Narrow",Arial,sans-serif; font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+button{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+header.top{padding-block:22px 18px}
+header.top .kicker{margin:0 0 8px; font-family:var(--mq-label); font-size:13px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--accent)}
+header.top h1{font-size:clamp(30px,5.2vw,56px); line-height:1.02; text-transform:uppercase; letter-spacing:.01em}
+header.top .sub{margin:12px 0 0; max-width:74ch; color:var(--ink-2)}
+main > section{padding-block:clamp(26px,4.5vw,48px)}
+main > section + section{border-top:1px solid var(--rule)}
+.mq-sheet{position:relative; border:2px solid var(--rule-2); background:var(--surface); max-width:920px; margin-inline:auto;
+  scroll-margin-top:8px}
+.mq-strip{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 16px;
+  background:var(--surface-2); border-bottom:2px solid var(--rule-2); font-family:var(--mq-label); font-size:15px;
+  font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); min-height:44px}
+.mq-strip b{color:var(--ink); font-weight:700}
+.mq-clock{font-variant-numeric:tabular-nums; white-space:nowrap}
+.mq-clock[data-low="1"]{color:var(--mq-bad)}
+.mq-track{height:6px; background:var(--rule)}
+.mq-track i{display:block; height:100%; width:100%; background:var(--mq-pen); transform-origin:left center}
+.mq-body{padding:20px 16px 22px}
+@media (min-width:700px){ .mq-body{padding:26px 30px 30px} }
+.mq-body > h2{font-size:clamp(23px,2.8vw,30px); text-transform:uppercase; letter-spacing:.03em; line-height:1.15; margin:0 0 12px}
+.mq-body > h3{font-size:20px; margin:20px 0 8px}
+.mq-body p,.mq-body li{max-width:68ch}
+.mq-body ul,.mq-body ol{margin:0 0 1em; padding-left:1.25em}
+.mq-body li{margin:0 0 .35em}
+.mq-prompt{font-size:20px; margin:0 0 14px; max-width:60ch}
+.mq-small{font-family:var(--mq-label); font-size:15px; color:var(--ink-3); letter-spacing:.02em}
+.mq-live{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.mq-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:18px}
+.mq-go,.mq-alt{font-family:var(--mq-label); font-size:17px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+  min-height:48px; padding:11px 24px; cursor:pointer; border:2px solid var(--mq-pen); border-radius:0;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation}
+.mq-go{background:var(--mq-pen); color:var(--mq-pen-ink)}
+.mq-alt{background:transparent; color:var(--ink)}
+.mq-go:disabled{opacity:.38; cursor:default}
+.mq-go:focus-visible,.mq-alt:focus-visible{outline-offset:3px}
+.mq-hint{font-family:var(--mq-label); font-size:15px; color:var(--ink-3)}
+.mq-keys{display:none}
+@media (hover:hover) and (pointer:fine){ .mq-keys{display:inline} p.mq-keys{display:block} }
+.mq-opts{display:grid; gap:10px; margin:0; padding:0; border:0; min-width:0}
+.mq-opts.mq-pics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mq-opts.mq-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:560px){ .mq-opts.mq-four{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.mq-opts.mq-words{grid-template-columns:1fr}
+.mq-opts.mq-short{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:560px){ .mq-opts.mq-short{grid-template-columns:repeat(6,minmax(0,1fr))} .mq-opts.mq-days{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.mq-opts.mq-days{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:560px){ .mq-opts.mq-days{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.mq-opt{position:relative; display:flex; align-items:center; gap:10px; min-height:50px; padding:8px 10px; margin:0;
+  background:var(--surface); border:2px solid var(--rule-2); border-radius:0; cursor:pointer; text-align:left;
+  font-family:var(--mq-text); font-size:19px; line-height:1.25; color:var(--ink);
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation}
+@media (hover:hover){ .mq-opt:hover{border-color:var(--ink-2)} }
+.mq-bub{flex:none; width:30px; height:30px; border-radius:50%; border:2px solid var(--rule-2); display:flex; align-items:center;
+  justify-content:center; font-family:var(--mq-label); font-size:15px; font-weight:700; color:var(--accent); line-height:1}
+.mq-opt[aria-checked="true"]{border-color:var(--mq-pen); box-shadow:inset 0 0 0 1px var(--mq-pen)}
+.mq-opt[aria-checked="true"] .mq-bub{background:var(--mq-pen); border-color:var(--mq-pen); color:var(--mq-pen-ink)}
+.mq-pics .mq-opt,.mq-four .mq-opt{flex-direction:column; align-items:stretch; gap:4px; padding:6px}
+.mq-pics .mq-bub,.mq-four .mq-bub{width:26px; height:26px; font-size:14px}
+.mq-opt svg{display:block; width:100%; height:auto}
+.mq-short .mq-opt{justify-content:flex-start; font-family:var(--mq-label); font-size:22px; font-weight:700}
+.mq-opt[data-mark="right"]{border-color:var(--mq-good); box-shadow:inset 0 0 0 1px var(--mq-good)}
+.mq-opt[data-mark="wrong"]{border-color:var(--mq-bad); box-shadow:inset 0 0 0 1px var(--mq-bad)}
+.mq-opt:disabled{cursor:default; color:var(--ink)}
+.mq-two-col{display:grid; gap:18px; align-items:start}
+@media (min-width:760px){ .mq-two-col{grid-template-columns:minmax(0,360px) minmax(0,1fr); gap:30px} }
+.mq-matrix{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; width:100%; max-width:360px; margin-inline:auto;
+  border:2px solid var(--ink)}
+.mq-matrix > div{aspect-ratio:1; border:1px solid var(--ink-3); display:flex; align-items:center; justify-content:center; color:var(--ink)}
+.mq-matrix svg{display:block; width:100%; height:100%}
+.mq-matrix .mq-gap{background:var(--surface-2); font-family:var(--mq-label); font-weight:700; font-size:44px; color:var(--accent)}
+.mq-series{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 20px}
+.mq-series span{min-width:52px; height:56px; padding:0 8px; border:2px solid var(--rule-2); display:flex; align-items:center;
+  justify-content:center; font-family:var(--mq-label); font-size:28px; font-weight:700; font-variant-numeric:tabular-nums}
+.mq-series .mq-gap{background:var(--surface-2); color:var(--accent)}
+.mq-lines{margin:0 0 14px; padding:0; list-style:none; font-size:21px; line-height:1.4}
+.mq-lines li{margin:0 0 .3em; max-width:none}
+.mq-ask{font-size:21px; font-weight:700; margin:0 0 14px}
+.mq-target{max-width:230px; margin:0 auto 4px; border:2px solid var(--ink); background:var(--surface)}
+.mq-target svg{display:block; width:100%; height:auto}
+.mq-blocks polygon{stroke:var(--mq-edge); stroke-width:1.1; stroke-linejoin:round}
+.mq-f0{fill:var(--mq-f0)} .mq-f1{fill:var(--mq-f1)} .mq-f2{fill:var(--mq-f2)} .mq-f3{fill:var(--mq-f3)} .mq-f4{fill:var(--mq-f4)}
+.mq-digit{height:150px; display:flex; align-items:center; justify-content:center; font-family:var(--mq-label); font-weight:700;
+  font-size:110px; line-height:1; font-variant-numeric:tabular-nums; border:2px solid var(--rule-2); background:var(--surface-2); margin:0 0 16px}
+.mq-typed{min-height:58px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 14px}
+.mq-typed span{width:40px; height:50px; border:2px solid var(--rule-2); display:flex; align-items:center; justify-content:center;
+  font-family:var(--mq-label); font-size:28px; font-weight:700}
+.mq-typed .mq-empty{border-style:dashed; color:var(--ink-3); width:auto; padding:0 12px; font-size:16px; font-weight:400; letter-spacing:.02em}
+.mq-pad{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; max-width:330px}
+.mq-pad button{min-height:54px; font-family:var(--mq-label); font-size:24px; font-weight:700; background:var(--surface);
+  border:2px solid var(--rule-2); border-radius:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+.mq-pad button:active{background:var(--surface-2)}
+.mq-pad .mq-wide{grid-column:span 2; font-size:17px; letter-spacing:.05em; text-transform:uppercase}
+.mq-pad .mq-ok{background:var(--mq-pen); color:var(--mq-pen-ink); border-color:var(--mq-pen); font-size:17px; letter-spacing:.05em; text-transform:uppercase}
+.mq-figure{margin:18px 0; padding:0; border:0; background:transparent}
+.mq-figure svg{display:block; width:100%; height:auto; overflow:visible}
+.mq-figure text{font-family:var(--t-f-chart,"Archivo Narrow"),"Arial Narrow",Arial,sans-serif; fill:var(--ink-2)}
+.mq-key{display:flex; flex-wrap:wrap; gap:6px 20px; font-family:var(--mq-label); font-size:15px; color:var(--ink-2); margin:4px 0 12px; max-width:none}
+.mq-key i{display:inline-block; width:22px; height:0; border-top:3px solid var(--mq-pen); vertical-align:middle; margin-right:6px}
+.mq-key i.mq-theirs{border-top:3px dashed var(--accent)}
+.mq-cap{font-family:var(--mq-label); font-size:15px; color:var(--ink-3); margin:6px 0 0; max-width:74ch; background:transparent; border:0; padding:0}
+.mq-answer{font-size:clamp(22px,3vw,28px); line-height:1.3; margin:0 0 12px; max-width:32ch; font-weight:700}
+.mq-parts{display:grid; gap:10px; margin:14px 0; max-width:640px}
+.mq-part{display:grid; grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto; gap:10px; align-items:center; font-family:var(--mq-label); font-size:17px}
+.mq-part .mq-meter{position:relative; height:16px; border:2px solid var(--rule-2); background:var(--surface)}
+.mq-part .mq-meter i{position:absolute; left:0; top:0; bottom:0; background:var(--mq-pen)}
+.mq-part .mq-meter b{position:absolute; top:-5px; bottom:-5px; width:3px; margin-left:-1.5px; background:var(--accent)}
+.mq-part .mq-num{font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700; min-width:4.6em}
+@media (max-width:560px){
+  .mq-part{grid-template-columns:minmax(0,1fr) auto; gap:4px 10px}
+  .mq-part .mq-meter{grid-column:1 / -1; grid-row:2}
+  .mq-part .mq-num{min-width:0; text-align:right}
+}
+.mq-table{border-collapse:collapse; margin:10px 0 16px; font-size:17px; width:100%; max-width:640px}
+.mq-table th,.mq-table td{text-align:left; padding:6px 10px 6px 0; border-bottom:1px solid var(--rule); vertical-align:top;
+  font-variant-numeric:tabular-nums}
+.mq-table th{font-family:var(--mq-label); font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); font-weight:700;
+  position:static; box-shadow:none; background:transparent}
+.mq-table td.mq-n,.mq-table th.mq-n{text-align:right; padding-right:0; padding-left:10px}
+.mq-table td.mq-digits{font-family:var(--mq-label); font-size:19px; letter-spacing:.12em; white-space:nowrap}
+.mq-scroll{overflow-x:auto; max-width:100%}
+details.mq-more{border:2px solid var(--rule); background:var(--surface); margin:16px 0; padding:0}
+details.mq-more > summary{cursor:pointer; padding:12px 14px; font-family:var(--mq-label); font-size:17px; font-weight:700;
+  letter-spacing:.04em; text-transform:uppercase}
+details.mq-more > div{padding:4px 14px 14px}
+.mq-review{display:grid; gap:18px; margin:0; padding:0; list-style:none}
+.mq-review > li{border-top:1px solid var(--rule); padding-top:14px; max-width:none}
+.mq-review .mq-matrix{max-width:210px; margin:0}
+.mq-review .mq-target{max-width:150px; margin:0}
+.mq-review .mq-thumbs{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin:8px 0}
+.mq-review .mq-thumb{width:84px; border:2px solid var(--rule); padding:3px; font-family:var(--mq-label); font-size:13px; text-align:center; color:var(--ink-3)}
+.mq-review .mq-thumb svg{display:block; width:100%; height:auto; color:var(--ink)}
+.mq-review .mq-thumb[data-mark="right"]{border-color:var(--mq-good); color:var(--mq-good)}
+.mq-review .mq-thumb[data-mark="wrong"]{border-color:var(--mq-bad); color:var(--mq-bad)}
+.mq-tick{color:var(--mq-good); font-weight:700} .mq-cross{color:var(--mq-bad); font-weight:700}
+.mq-form{display:flex; flex-wrap:wrap; gap:14px 18px; align-items:flex-end; margin:12px 0 14px}
+.mq-form label{display:grid; gap:4px; font-family:var(--mq-label); font-size:14px; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3)}
+.mq-form .mq-in{font-family:var(--mq-label); font-size:22px; font-weight:700; color:var(--ink); background-color:var(--surface);
+  border:2px solid var(--rule-2); border-radius:0; padding:8px 10px; min-height:48px; width:8.5em; max-width:100%}
+.mq-form select.mq-in{width:auto; font-size:18px; font-weight:400}
+.mq-notes h2{font-size:clamp(23px,2.8vw,30px); text-transform:uppercase; letter-spacing:.03em; line-height:1.15; margin:0 0 14px}
+.mq-notes h3{font-size:21px; margin:24px 0 8px}
+.mq-notes p,.mq-notes li{max-width:74ch}
+.mq-notes ul,.mq-notes ol{margin:0 0 1em; padding-left:1.25em}
+.mq-notes li{margin:0 0 .4em}
+.mq-links{display:flex; flex-wrap:wrap; gap:8px 22px; margin:0; padding:0; list-style:none; font-family:var(--mq-label); font-size:18px}
+.mq-links li{margin:0}
+footer{padding-block:26px 40px; background:var(--surface-2)}
+footer p{max-width:86ch; font-size:16.5px; line-height:1.5}
+footer .srcs{color:var(--ink-2)}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
+@media print{ .mq-row,.mq-pad,.mq-strip,.mq-track{display:none !important} }
+.mq-duo{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:560px; margin:0 auto 14px}
+.mq-duo > div{border:2px solid var(--ink); background:var(--surface); aspect-ratio:1; display:flex; align-items:center; justify-content:center}
+.mq-duo svg{display:block; width:100%; height:100%}
+.mq-duo[data-note] > div{border-color:var(--rule-2)}
+.mq-verdict{min-height:1.6em; text-align:center; font-family:var(--mq-label); font-size:19px; font-weight:700; margin:0 0 10px}
+.mq-sd{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:560px; margin:0 auto}
+.mq-sd button{min-height:60px; font-family:var(--mq-label); font-size:20px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+  background:var(--surface); border:2px solid var(--mq-pen); border-radius:0; cursor:pointer; color:var(--ink);
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none}
+.mq-sd button:active{background:var(--surface-2)}
+.mq-sd kbd{font-family:var(--mq-label); font-size:13px; font-weight:400; color:var(--ink-3); margin-left:8px; display:none}
+@media (hover:hover) and (pointer:fine){ .mq-sd kbd{display:inline} }
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#FCEEF1;
+  --t-ink:#16161A; --t-ink-2:#3F3F46; --t-ink-3:#65656E;
+  --t-line:#F2B9C6; --t-line-2:#D9567A; --t-grid:rgba(190,30,85,.12);
+  --t-accent:#BE1E55; --t-accent-2:#16161A; --t-accent-ink:#FFFFFF;
+  --t-head-bg:#FFFFFF; --t-head-ink:#16161A; --t-head-ink-2:#3F3F46; --t-head-kick:#BE1E55;
+  --t-head-rule:0 solid transparent; --t-hero-bg:#FFFFFF;
+  --t-foot-bg:#FCEEF1; --t-foot-ink:#3F3F46; --t-foot-ink-2:#65656E;
+  --t-f-display:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --t-f-body:"Tinos","Times New Roman",Times,serif;
+  --t-f-label:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --t-f-num:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --t-f-chart:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --t-body-size:19px; --t-body-lh:1.55;
+  --t-h1-size:clamp(30px,5.2vw,56px); --t-h1-weight:700; --t-h1-case:uppercase; --t-h1-track:.01em; --t-h1-lh:1.02;
+  --t-h2-size:clamp(23px,2.8vw,30px); --t-h2-weight:700; --t-h2-case:uppercase; --t-h2-track:.03em; --t-h2-lh:1.15;
+  --t-h3-weight:700;
+  --t-label-size:13px; --t-label-track:.08em; --t-label-weight:700; --t-label-ink:#BE1E55;
+  --t-radius:0;
+  --as-mark:#16161A;
+}
+
+header.top{position:relative; padding-bottom:30px; border-bottom:2px solid var(--t-line-2);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Crect width='15' height='8' fill='%2316161A'/%3E%3C/svg%3E");
+  background-repeat:repeat-x; background-position:left 20px bottom 9px; background-size:30px 8px}
+header.top .kicker{font-family:var(--t-f-label); font-weight:700; font-size:13px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--t-head-kick)}
+header.top .sub{color:var(--t-ink-2)}
+
+header.top .look-art{display:none}
+@media (min-width:1000px){
+  header.top .look-art{display:block; position:absolute; right:max(24px, calc((100% - 1040px) / 2)); top:26px;
+    width:188px; height:44px; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 44'%3E%3Cg fill='none' stroke='%23D9567A' stroke-width='2.4'%3E%3Ccircle cx='22' cy='22' r='17'/%3E%3Ccircle cx='70' cy='22' r='17'/%3E%3Ccircle cx='166' cy='22' r='17'/%3E%3C/g%3E%3Ccircle cx='118' cy='22' r='18' fill='%2316161A'/%3E%3Cg font-family='Arial Narrow,Arial,sans-serif' font-size='17' font-weight='700' fill='%23BE1E55' text-anchor='middle'%3E%3Ctext x='22' y='28'%3EA%3C/text%3E%3Ctext x='70' y='28'%3EB%3C/text%3E%3Ctext x='166' y='28'%3ED%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-size:contain}
+  header.top .sub{max-width:min(74ch, calc(100% - 230px))}
+}
+
+.mq-notes{counter-reset:asq}
+.mq-notes h2{position:relative; padding-left:1.75em}
+.mq-notes h2::before{counter-increment:asq; content:counter(asq); position:absolute; left:0; top:.02em;
+  width:1.32em; height:1.32em; border:2px solid var(--t-line-2); border-radius:50%; box-sizing:border-box;
+  display:flex; align-items:center; justify-content:center; font-size:.78em; letter-spacing:0; color:var(--t-accent)}
+a{color:var(--t-ink); text-decoration-color:var(--t-accent); text-underline-offset:3px}
+
+footer{position:relative; border-top:2px solid var(--t-line-2); padding-top:34px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Crect width='15' height='8' fill='%2316161A'/%3E%3C/svg%3E");
+  background-repeat:repeat-x; background-position:left 20px top 11px; background-size:30px 8px}
+footer a{color:var(--t-foot-ink)}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#131315; --t-paper:#1B1B1F; --t-paper-2:#261C20;
+  --t-ink:#F1EEEA; --t-ink-2:#CFCAC4; --t-ink-3:#A49F99;
+  --t-line:#4A2F37; --t-line-2:#B4577A; --t-grid:rgba(255,143,176,.14);
+  --t-accent:#FF8FB0; --t-accent-2:#F1EEEA; --t-accent-ink:#1B1B1F;
+  --t-head-bg:#131315; --t-head-ink:#F1EEEA; --t-head-ink-2:#CFCAC4; --t-head-kick:#FF8FB0;
+  --t-hero-bg:#131315;
+  --t-foot-bg:#1B1B1F; --t-foot-ink:#CFCAC4; --t-foot-ink-2:#A49F99;
+  --t-label-ink:#FF8FB0;
+  --as-mark:#F1EEEA;
+}
+
+header.top{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Crect width='15' height='8' fill='%23F1EEEA'/%3E%3C/svg%3E")}
+footer{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Crect width='15' height='8' fill='%23F1EEEA'/%3E%3C/svg%3E")}
+@media (min-width:1000px){
+  header.top .look-art{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 44'%3E%3Cg fill='none' stroke='%23B4577A' stroke-width='2.4'%3E%3Ccircle cx='22' cy='22' r='17'/%3E%3Ccircle cx='70' cy='22' r='17'/%3E%3Ccircle cx='166' cy='22' r='17'/%3E%3C/g%3E%3Ccircle cx='118' cy='22' r='18' fill='%23F1EEEA'/%3E%3Cg font-family='Arial Narrow,Arial,sans-serif' font-size='17' font-weight='700' fill='%23FF8FB0' text-anchor='middle'%3E%3Ctext x='22' y='28'%3EA%3C/text%3E%3Ctext x='70' y='28'%3EB%3C/text%3E%3Ctext x='166' y='28'%3ED%3C/text%3E%3C/g%3E%3C/svg%3E")}
+}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">About five minutes</p>
+    <h1>Turning shapes in your head</h1>
+    <p class="sub">Are two block figures the same object seen from different sides, or mirror
+      images? The further apart the two views are, the longer people take to say, as if they
+      were turning one figure round at a steady speed to see whether it fits. This page measures
+      your speed.</p>
+  </div>
+</header>
+
+<main>
+  <section aria-label="The test">
+    <div class="wrap">
+      <div class="mq-sheet" id="sheet">
+        <div class="mq-body"><p>The test is drawn by a script, and scripts are switched off in this browser.</p></div>
+      </div>
+      <p class="mq-live" id="live" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="mq-notes" id="what">
+    <div class="wrap">
+      <h2>What it measures</h2>
+      <p>In 1971 Roger Shepard and Jacqueline Metzler showed eight people 1,600 pairs of drawings
+        like these and timed every answer. The time to say &ldquo;same&rdquo; rose in a straight
+        line with the angle between the two drawings, from about a second when they were lined
+        up to between four and six seconds at 180 degrees. They concluded that people turn one
+        figure in their heads until it can be laid over the other, at, in their words,
+        &ldquo;roughly 60&deg; per second&rdquo;.</p>
+      <p>This page copies the layout of a later study that published all its numbers: Giorgio
+        Ganis and Rogier Kievit&rsquo;s, from 2015. Their 54 volunteers judged pairs that differed
+        by 0, 50, 100 or 150 degrees, turned about the upright axis, with seven and a half
+        seconds to answer. In half the pairs the second figure was a different object, close to
+        a mirror image of the first. Their times rose by 9.56 ms for each degree. That works out
+        at 105 degrees a second, which they round to about 100 degrees a second.</p>
+      <p>Your speed is worked out as theirs was. A straight line is fitted to your times against
+        the angle, on the pairs you got right. Its slope is in milliseconds a degree, and a
+        thousand divided by that is degrees a second.</p>
+      <p>The block figures are made by this page and aren&rsquo;t theirs. Each is ten cubes with
+        three right-angle bends, the kind Shepard and Metzler drew, and each is checked before it
+        is shown: every cube has to be in view, no arm may point straight at you, and a mirror
+        image is never posed so that its outline matches the original&rsquo;s.</p>
+    </div>
+  </section>
+
+  <section class="mq-notes" id="limits">
+    <div class="wrap">
+      <h2>What to keep in mind</h2>
+      <p>Forty-eight pairs make a rough speed. The page gives a range with it, and the range is
+        often wide.</p>
+      <p>The two published speeds are far apart: 60 degrees a second in one study and about
+        100 in the other. The drawings, the angles and the people were all different, so the
+        answer clearly depends on the set-up. Yours was measured with a third set of pictures.
+        Treat the comparison as rough.</p>
+      <p>Ganis and Kievit&rsquo;s volunteers made mistakes too. They got 5% of pairs wrong when
+        the figures were lined up and 19% at 150 degrees. The table shows your errors next to
+        theirs, because a quick speed with many errors isn&rsquo;t the same thing as a quick
+        speed with few.</p>
+      <p>The speed only means something if you were turning the figures. There are ways to answer
+        without turning anything, such as comparing the two arm by arm, and they needn&rsquo;t
+        take longer at bigger angles. If your times don&rsquo;t rise with the angle, there is no
+        speed to report.</p>
+      <p>Your screen and keyboard add a delay to every answer. It&rsquo;s about the same at every
+        angle, so it moves the whole line up and leaves the slope, and with it the speed,
+        alone.</p>
+    </div>
+  </section>
+
+  <section class="mq-notes" id="more">
+    <div class="wrap">
+      <h2>The other tests</h2>
+      <ul class="mq-links">
+        <li><a href="../iq/">A rough IQ test</a></li>
+        <li><a href="../span/">How many digits can you hold?</a></li>
+        <li><a href="../reaction/">How fast do you react?</a></li>
+        <li><a href="../stroop/">The Stroop test</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs" id="srcs">Where the figures come from. Roger Shepard and Jacqueline Metzler,
+      <a href="https://doi.org/10.1126/science.171.3972.701">&ldquo;Mental rotation of
+      three-dimensional objects&rdquo;</a>, <em>Science</em> 171 (1971). Giorgio Ganis and Rogier
+      Kievit, <a href="https://openpsychologydata.metajnl.com/articles/10.5334/jopd.ai">&ldquo;A
+      new set of three-dimensional shapes for investigating mental rotation processes: validation
+      data and stimulus set&rdquo;</a>, <em>Journal of Open Psychology Data</em> 3 (2015),
+      table 1.</p>
+  </div>
+</footer>
+
+<script>
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  function mix(a, b) {
+    var h = (a ^ 0x9E3779B9) >>> 0;
+    h = Math.imul(h ^ (b >>> 0), 0x85EBCA6B) >>> 0;
+    h ^= h >>> 13;
+    h = Math.imul(h, 0xC2B2AE35) >>> 0;
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+  MQ.mix = mix;
+  MQ.rng = function (seed) {
+    var a = seed >>> 0;
+    function next() {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    next.seed = seed >>> 0;
+    next.int = function (n) { return Math.floor(next() * n); };
+    next.range = function (lo, hi) { return lo + Math.floor(next() * (hi - lo + 1)); };
+    next.pick = function (arr) { return arr[Math.floor(next() * arr.length)]; };
+    next.chance = function (p) { return next() < p; };
+    next.shuffle = function (arr) {
+      var out = arr.slice(), i, j, t;
+      for (i = out.length - 1; i > 0; i--) {
+        j = Math.floor(next() * (i + 1));
+        t = out[i]; out[i] = out[j]; out[j] = t;
+      }
+      return out;
+    };
+    next.sample = function (arr, k) { return next.shuffle(arr).slice(0, k); };
+    next.fork = function (k) { return MQ.rng(mix(seed >>> 0, k)); };
+    return next;
+  };
+  function erfc(x) {
+    if (x < 0) return 2 - erfc(-x);
+    if (x < 2.5) {
+      var sum = x, term = x, n = 0;
+      while (Math.abs(term) > 1e-17 * Math.abs(sum) && n < 200) {
+        n++;
+        term = -term * x * x / n;
+        sum += term / (2 * n + 1);
+      }
+      return 1 - 2 / Math.sqrt(Math.PI) * sum;
+    }
+    if (x > 27) return 0;
+    var tiny = 1e-300, f = x, C = x, D = 0, k, an, delta;
+    for (k = 1; k < 400; k++) {
+      an = k / 2;
+      D = x + an * D; if (D === 0) D = tiny;
+      C = x + an / C; if (C === 0) C = tiny;
+      D = 1 / D;
+      delta = C * D;
+      f *= delta;
+      if (Math.abs(delta - 1) < 1e-16) break;
+    }
+    return Math.exp(-x * x) / Math.sqrt(Math.PI) / f;
+  }
+  MQ.erfc = erfc;
+  MQ.phi = function (z) { return 0.5 * erfc(-z / Math.SQRT2); };
+  MQ.upper = function (z) { return 0.5 * erfc(z / Math.SQRT2); };
+  MQ.density = function (z) { return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI); };
+  MQ.phiInv = function (p) {
+    if (!(p > 0 && p < 1)) return p <= 0 ? -Infinity : Infinity;
+    var q = p < 0.5 ? p : 1 - p;
+    var t = Math.sqrt(-2 * Math.log(q));
+    var z = t - (2.515517 + 0.802853 * t + 0.010328 * t * t) /
+                (1 + 1.432788 * t + 0.189269 * t * t + 0.001308 * t * t * t);
+    z = p < 0.5 ? -z : z;
+    for (var i = 0; i < 60; i++) {
+      var err = (z < 0 ? MQ.phi(z) - p : (1 - p) - MQ.upper(z));
+      var step = err / MQ.density(z);
+      z -= step;
+      if (Math.abs(step) < 1e-13) break;
+    }
+    return z;
+  };
+  MQ.sum = function (a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; };
+  MQ.mean = function (a) { return a.length ? MQ.sum(a) / a.length : NaN; };
+  MQ.sd = function (a) {
+    if (a.length < 2) return NaN;
+    var m = MQ.mean(a), s = 0;
+    for (var i = 0; i < a.length; i++) s += (a[i] - m) * (a[i] - m);
+    return Math.sqrt(s / (a.length - 1));
+  };
+  MQ.sorted = function (a) { return a.slice().sort(function (x, y) { return x - y; }); };
+  MQ.quantile = function (a, q) {
+    if (!a.length) return NaN;
+    var s = MQ.sorted(a), pos = (s.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return s[lo] + (s[hi] - s[lo]) * (pos - lo);
+  };
+  MQ.median = function (a) { return MQ.quantile(a, 0.5); };
+  MQ.linreg = function (xs, ys) {
+    var n = xs.length, mx = MQ.mean(xs), my = MQ.mean(ys), sxx = 0, sxy = 0, i;
+    for (i = 0; i < n; i++) { sxx += (xs[i] - mx) * (xs[i] - mx); sxy += (xs[i] - mx) * (ys[i] - my); }
+    if (n < 3 || sxx === 0) return { n: n, slope: NaN, intercept: NaN, se: NaN, r2: NaN };
+    var slope = sxy / sxx, intercept = my - slope * mx, sse = 0, sst = 0, e;
+    for (i = 0; i < n; i++) {
+      e = ys[i] - (intercept + slope * xs[i]);
+      sse += e * e;
+      sst += (ys[i] - my) * (ys[i] - my);
+    }
+    return { n: n, slope: slope, intercept: intercept,
+             se: Math.sqrt(sse / (n - 2) / sxx), r2: sst > 0 ? 1 - sse / sst : NaN };
+  };
+  MQ.digits = function (r, n) {
+    for (var tries = 0; tries < 500; tries++) {
+      var out = [], ok = true, i, d, k, pool;
+      for (i = 0; i < n && ok; i++) {
+        pool = [];
+        for (d = 1; d <= 9; d++) {
+          var clash = false;
+          for (k = Math.max(0, i - 4); k < i; k++) if (out[k] === d) clash = true;
+          if (i >= 2 && out[i - 1] - out[i - 2] === 1 && d - out[i - 1] === 1) clash = true;
+          if (i >= 2 && out[i - 1] - out[i - 2] === -1 && d - out[i - 1] === -1) clash = true;
+          if (!clash) pool.push(d);
+        }
+        if (!pool.length) ok = false; else out.push(r.pick(pool));
+      }
+      if (ok) return out;
+    }
+    throw new Error("no digit string of length " + n);
+  };
+  MQ.digitPair = function (r, n) {
+    var a = MQ.digits(r, n), b = MQ.digits(r, n), tries = 0;
+    while (a.join("") === b.join("") && tries++ < 100) b = MQ.digits(r, n);
+    return [a, b];
+  };
+  MQ.digitsOk = function (seq) {
+    for (var i = 0; i < seq.length; i++) {
+      if (!(seq[i] >= 1 && seq[i] <= 9) || seq[i] !== Math.floor(seq[i])) return false;
+      for (var k = Math.max(0, i - 4); k < i; k++) if (seq[k] === seq[i]) return false;
+      if (i >= 2 && seq[i - 1] - seq[i - 2] === 1 && seq[i] - seq[i - 1] === 1) return false;
+      if (i >= 2 && seq[i - 1] - seq[i - 2] === -1 && seq[i] - seq[i - 1] === -1) return false;
+    }
+    return true;
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = MQ;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  var B = MQ.blocks = {};
+  function mul(A, C) {
+    var out = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], i, j, k;
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) for (k = 0; k < 3; k++) out[i][j] += A[i][k] * C[k][j];
+    return out;
+  }
+  function apply(M, v) {
+    return [M[0][0] * v[0] + M[0][1] * v[1] + M[0][2] * v[2],
+            M[1][0] * v[0] + M[1][1] * v[1] + M[1][2] * v[2],
+            M[2][0] * v[0] + M[2][1] * v[1] + M[2][2] * v[2]];
+  }
+  function transpose(M) {
+    return [[M[0][0], M[1][0], M[2][0]], [M[0][1], M[1][1], M[2][1]], [M[0][2], M[1][2], M[2][2]]];
+  }
+  function turn(axis, deg) {
+    var n = Math.sqrt(axis[0] * axis[0] + axis[1] * axis[1] + axis[2] * axis[2]);
+    var x = axis[0] / n, y = axis[1] / n, z = axis[2] / n, a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), t = 1 - c;
+    return [[t * x * x + c, t * x * y - s * z, t * x * z + s * y],
+            [t * x * y + s * z, t * y * y + c, t * y * z - s * x],
+            [t * x * z - s * y, t * y * z + s * x, t * z * z + c]];
+  }
+  var IDENTITY = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  B.mul = mul; B.apply = apply; B.turn = turn; B.IDENTITY = IDENTITY;
+  B.angleBetween = function (M1, M2) {
+    var R = mul(M2, transpose(M1)), tr = R[0][0] + R[1][1] + R[2][2];
+    return Math.acos(Math.max(-1, Math.min(1, (tr - 1) / 2))) * 180 / Math.PI;
+  };
+  var ROTS = (function () {
+    var perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    var parity = [1, -1, -1, 1, 1, -1], out = [], p, sx, sy, sz, s, M;
+    for (p = 0; p < 6; p++) {
+      for (sx = -1; sx <= 1; sx += 2) for (sy = -1; sy <= 1; sy += 2) for (sz = -1; sz <= 1; sz += 2) {
+        if (parity[p] * sx * sy * sz !== 1) continue;
+        s = [sx, sy, sz];
+        M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+        M[0][perms[p][0]] = s[0]; M[1][perms[p][1]] = s[1]; M[2][perms[p][2]] = s[2];
+        out.push(M);
+      }
+    }
+    return out;
+  })();
+  B.ROTS = ROTS;
+  function normal(cubes) {
+    var mn = [Infinity, Infinity, Infinity], i, k, out = [];
+    for (i = 0; i < cubes.length; i++) for (k = 0; k < 3; k++) if (cubes[i][k] < mn[k]) mn[k] = cubes[i][k];
+    for (i = 0; i < cubes.length; i++) out.push([cubes[i][0] - mn[0], cubes[i][1] - mn[1], cubes[i][2] - mn[2]]);
+    out.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
+    return out;
+  }
+  B.canon = function (cubes) {
+    var best = null, i, k, pts, key;
+    for (i = 0; i < ROTS.length; i++) {
+      pts = [];
+      for (k = 0; k < cubes.length; k++) pts.push(apply(ROTS[i], cubes[k]));
+      key = JSON.stringify(normal(pts));
+      if (best === null || key < best) best = key;
+    }
+    return best;
+  };
+  B.mirror = function (cubes) {
+    var out = [];
+    for (var i = 0; i < cubes.length; i++) out.push([-cubes[i][0], cubes[i][1], cubes[i][2]]);
+    return out;
+  };
+  B.chiral = function (cubes) { return B.canon(cubes) !== B.canon(B.mirror(cubes)); };
+  B.same = function (a, b) { return B.canon(a) === B.canon(b); };
+  var AXES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  B.build = function (dirs, steps) {
+    var pos = [0, 0, 0], cubes = [[0, 0, 0]], seen = { "0,0,0": 0 }, i, k, key, a, b;
+    for (i = 0; i < dirs.length; i++) {
+      for (k = 0; k < steps[i]; k++) {
+        pos = [pos[0] + dirs[i][0], pos[1] + dirs[i][1], pos[2] + dirs[i][2]];
+        key = pos.join(",");
+        if (seen.hasOwnProperty(key)) return null;
+        seen[key] = cubes.length;
+        cubes.push(pos);
+      }
+    }
+    for (a = 0; a < cubes.length; a++) for (b = a + 2; b < cubes.length; b++) {
+      if (Math.abs(cubes[a][0] - cubes[b][0]) + Math.abs(cubes[a][1] - cubes[b][1]) + Math.abs(cubes[a][2] - cubes[b][2]) === 1) return null;
+    }
+    return cubes;
+  };
+  B.snake = function (r, steps) {
+    for (var tries = 0; tries < 500; tries++) {
+      var dirs = [r.pick(AXES)], i, d, choices;
+      for (i = 1; i < steps.length; i++) {
+        choices = [];
+        for (d = 0; d < 6; d++) {
+          if (dot(AXES[d], dirs[i - 1]) !== 0) continue;
+          if (i === 2 && dot(AXES[d], dirs[0]) !== 0) continue;
+          choices.push(AXES[d]);
+        }
+        dirs.push(r.pick(choices));
+      }
+      var cubes = B.build(dirs, steps);
+      if (cubes && B.chiral(cubes)) return { dirs: dirs, steps: steps.slice(), cubes: cubes };
+    }
+    throw new Error("no snake for " + steps.join("-"));
+  };
+  B.variants = function (fig) {
+    var out = [], last = fig.dirs.length - 1, d, dirs, cubes;
+    for (d = 0; d < 6; d++) {
+      if (dot(AXES[d], fig.dirs[last - 1]) !== 0) continue;
+      if (AXES[d][0] === fig.dirs[last][0] && AXES[d][1] === fig.dirs[last][1] && AXES[d][2] === fig.dirs[last][2]) continue;
+      dirs = fig.dirs.slice(0, last).concat([AXES[d]]);
+      cubes = B.build(dirs, fig.steps);
+      if (cubes) out.push({ dirs: dirs, steps: fig.steps.slice(), cubes: cubes });
+    }
+    return out;
+  };
+  var CAMERA = mul(turn([1, 0, 0], 24), turn([0, 1, 0], -28));
+  var LIGHT = (function () { var v = [-0.45, 0.8, 0.4], n = Math.sqrt(dot(v, v)); return [v[0] / n, v[1] / n, v[2] / n]; })();
+  B.CAMERA = CAMERA;
+  var FACES = [
+    { n: [1, 0, 0], c: [[.5, -.5, -.5], [.5, .5, -.5], [.5, .5, .5], [.5, -.5, .5]] },
+    { n: [-1, 0, 0], c: [[-.5, -.5, -.5], [-.5, -.5, .5], [-.5, .5, .5], [-.5, .5, -.5]] },
+    { n: [0, 1, 0], c: [[-.5, .5, -.5], [-.5, .5, .5], [.5, .5, .5], [.5, .5, -.5]] },
+    { n: [0, -1, 0], c: [[-.5, -.5, -.5], [.5, -.5, -.5], [.5, -.5, .5], [-.5, -.5, .5]] },
+    { n: [0, 0, 1], c: [[-.5, -.5, .5], [.5, -.5, .5], [.5, .5, .5], [-.5, .5, .5]] },
+    { n: [0, 0, -1], c: [[-.5, -.5, -.5], [-.5, .5, -.5], [.5, .5, -.5], [.5, -.5, -.5]] }
+  ];
+  function centre(cubes) {
+    var c = [0, 0, 0], i;
+    for (i = 0; i < cubes.length; i++) { c[0] += cubes[i][0]; c[1] += cubes[i][1]; c[2] += cubes[i][2]; }
+    return [c[0] / cubes.length, c[1] / cubes.length, c[2] / cubes.length];
+  }
+  function reach(cubes, c) {
+    var best = 0, i, sx, sy, sz, dx, dy, dz, d;
+    for (i = 0; i < cubes.length; i++) for (sx = -.5; sx <= .5; sx += 1) for (sy = -.5; sy <= .5; sy += 1) for (sz = -.5; sz <= .5; sz += 1) {
+      dx = cubes[i][0] + sx - c[0]; dy = cubes[i][1] + sy - c[1]; dz = cubes[i][2] + sz - c[2];
+      d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (d > best) best = d;
+    }
+    return best;
+  }
+  function blocked(p, v, q) {
+    var t0 = 1e-6, t1 = Infinity, k, lo, hi, a, b;
+    for (k = 0; k < 3; k++) {
+      lo = q[k] - .5; hi = q[k] + .5;
+      if (Math.abs(v[k]) < 1e-12) { if (p[k] <= lo || p[k] >= hi) return false; continue; }
+      a = (lo - p[k]) / v[k]; b = (hi - p[k]) / v[k];
+      if (a > b) { var s = a; a = b; b = s; }
+      if (a > t0) t0 = a;
+      if (b < t1) t1 = b;
+      if (t0 >= t1) return false;
+    }
+    return true;
+  }
+  B.frame = function (cubes, M, size) {
+    size = size || 100;
+    var T = mul(CAMERA, M), c = centre(cubes), scale = (size / 2 - 3) / reach(cubes, c);
+    return { T: T, centre: c, scale: scale, size: size,
+             toEye: apply(transpose(T), [0, 0, 1]),
+             place: function (p) {
+               var w = apply(T, [p[0] - c[0], p[1] - c[1], p[2] - c[2]]);
+               return [size / 2 + w[0] * scale, size / 2 - w[1] * scale, w[2]];
+             } };
+  };
+  B.view = function (cubes, M, size) {
+    size = size || 100;
+    var T = mul(CAMERA, M), c = centre(cubes), scale = (size / 2 - 3) / reach(cubes, c);
+    var occupied = {}, i, f, k, order = [], polys = [], shown = [];
+    for (i = 0; i < cubes.length; i++) occupied[cubes[i].join(",")] = true;
+    for (i = 0; i < cubes.length; i++) {
+      order.push({ i: i, z: apply(T, [cubes[i][0] - c[0], cubes[i][1] - c[1], cubes[i][2] - c[2]])[2] });
+    }
+    order.sort(function (a, b) { return a.z - b.z || a.i - b.i; });
+    var toEye = apply(transpose(T), [0, 0, 1]);
+    for (var o = 0; o < order.length; o++) {
+      i = order[o].i;
+      var q = cubes[i], seen = 0, tested = 0;
+      for (f = 0; f < 6; f++) {
+        var face = FACES[f], n = apply(T, face.n);
+        if (n[2] <= 1e-9) continue;
+        if (occupied[(q[0] + face.n[0]) + "," + (q[1] + face.n[1]) + "," + (q[2] + face.n[2])]) continue;
+        var pts = [];
+        for (k = 0; k < 4; k++) {
+          var w = apply(T, [q[0] + face.c[k][0] - c[0], q[1] + face.c[k][1] - c[1], q[2] + face.c[k][2] - c[2]]);
+          pts.push([Math.round((size / 2 + w[0] * scale) * 100) / 100, Math.round((size / 2 - w[1] * scale) * 100) / 100]);
+        }
+        var lit = Math.max(0, dot(n, LIGHT));
+        polys.push({ pts: pts, shade: Math.min(4, Math.floor(lit * 5)), cube: i, face: f });
+        for (var u = 1; u <= 3; u++) for (var v2 = 1; v2 <= 3; v2++) {
+          var a = u / 4, b = v2 / 4, p = [0, 0, 0], hit = false;
+          for (k = 0; k < 3; k++) {
+            p[k] = q[k] + face.c[0][k] + (face.c[1][k] - face.c[0][k]) * a + (face.c[3][k] - face.c[0][k]) * b;
+          }
+          for (k = 0; k < cubes.length && !hit; k++) if (k !== i && blocked(p, toEye, cubes[k])) hit = true;
+          tested++;
+          if (!hit) seen++;
+        }
+      }
+      shown[i] = tested ? seen / 9 : 0;
+    }
+    var least = Infinity;
+    for (i = 0; i < cubes.length; i++) if (shown[i] < least) least = shown[i];
+    return { polys: polys, size: size, least: least };
+  };
+  B.endOn = function (dirs, M) {
+    var T = mul(CAMERA, M), worst = 0, i;
+    for (i = 0; i < dirs.length; i++) worst = Math.max(worst, Math.abs(apply(T, dirs[i])[2]));
+    return worst;
+  };
+  B.ARM = 0.75; B.AXIS = 0.9; B.SEEN = 4 / 9;
+  B.goodView = function (fig, M) {
+    return B.endOn(fig.dirs, M) < B.ARM && B.endOn([[1, 0, 0], [0, 1, 0], [0, 0, 1]], M) < B.AXIS && B.view(fig.cubes, M).least >= B.SEEN;
+  };
+  B.dots = function (cubes, M) {
+    var fr = B.frame(cubes, M, 100), out = [], i, p;
+    for (i = 0; i < cubes.length; i++) { p = fr.place(cubes[i]); out.push([(p[0] - 50) / fr.scale, (p[1] - 50) / fr.scale]); }
+    return out;
+  };
+  function farthest(dotsA, dotsB) {
+    var worst = 0, i, k, best, d;
+    for (i = 0; i < dotsA.length; i++) {
+      best = Infinity;
+      for (k = 0; k < dotsB.length; k++) {
+        d = Math.sqrt(Math.pow(dotsA[i][0] - dotsB[k][0], 2) + Math.pow(dotsA[i][1] - dotsB[k][1], 2));
+        if (d < best) best = d;
+      }
+      if (best > worst) worst = best;
+    }
+    return worst;
+  }
+  B.alike = function (dotsA, dotsB) {
+    if (dotsA.length !== dotsB.length) return false;
+    return Math.min(farthest(dotsA, dotsB), farthest(dotsB, dotsA)) < 0.45;
+  };
+  B.svg = function (view, cls) {
+    var out = ['<svg viewBox="0 0 ' + view.size + " " + view.size + '" class="' + (cls || "mq-blocks") + '" aria-hidden="true" focusable="false">'], i, k, p;
+    for (i = 0; i < view.polys.length; i++) {
+      p = [];
+      for (k = 0; k < 4; k++) p.push(view.polys[i].pts[k][0] + "," + view.polys[i].pts[k][1]);
+      out.push('<polygon class="mq-f' + view.polys[i].shade + '" points="' + p.join(" ") + '"/>');
+    }
+    out.push("</svg>");
+    return out.join("");
+  };
+  B.anyTurn = function (r, minDeg, maxDeg) {
+    var z = 2 * r() - 1, phi = 2 * Math.PI * r(), s = Math.sqrt(1 - z * z);
+    return turn([s * Math.cos(phi), s * Math.sin(phi), z], minDeg + (maxDeg - minDeg) * r());
+  };
+  B.pose = function (r, fig) {
+    for (var tries = 0; tries < 200; tries++) {
+      var M = mul(B.anyTurn(r, 8, 22), ROTS[r.int(24)]);
+      if (B.goodView(fig, M)) return M;
+    }
+    throw new Error("no pose");
+  };
+  var ROT = {
+    R1: { steps: [2, 2, 2], turn: [50, 80] },
+    R2: { steps: [3, 2, 2], turn: [80, 120] },
+    R3: { steps: [2, 2, 2, 2], turn: [60, 100] },
+    R4: { steps: [3, 2, 2, 2], turn: [90, 130] },
+    R5: { steps: [2, 3, 2, 2], turn: [120, 160] },
+    R6: { steps: [3, 2, 3, 2], turn: [140, 180] }
+  };
+  B.ROT_SLOTS = ["R1", "R2", "R3", "R4", "R5", "R6"];
+  B.rotationItem = function (slot, r) {
+    var spec = ROT[slot];
+    for (var tries = 0; tries < 300; tries++) {
+      var fig = B.snake(r, spec.steps), i, k, others = [], vs = B.variants(fig), names = {};
+      var mirrorFig = { dirs: fig.dirs.map(function (d) { return [-d[0], d[1], d[2]]; }), steps: fig.steps, cubes: B.mirror(fig.cubes) };
+      names[B.canon(fig.cubes)] = true;
+      var pool = [mirrorFig];
+      vs = r.shuffle(vs);
+      for (i = 0; i < vs.length; i++) {
+        pool.push(vs[i]);
+        pool.push({ dirs: vs[i].dirs.map(function (d) { return [-d[0], d[1], d[2]]; }), steps: vs[i].steps, cubes: B.mirror(vs[i].cubes) });
+      }
+      for (i = 0; i < pool.length && others.length < 3; i++) {
+        var name = B.canon(pool[i].cubes);
+        if (names[name]) continue;
+        names[name] = true;
+        others.push(pool[i]);
+      }
+      if (others.length < 3) continue;
+      var base, ok = true, options = [];
+      try { base = B.pose(r, fig); } catch (e) { continue; }
+      var figs = r.shuffle([fig].concat(others)), key = figs.indexOf(fig), shownDots = [B.dots(fig.cubes, base)];
+      for (i = 0; i < 4 && ok; i++) {
+        var found = null;
+        for (k = 0; k < 60 && !found; k++) {
+          var M = mul(B.anyTurn(r, spec.turn[0], spec.turn[1]), base);
+          if (!B.goodView(figs[i], M)) continue;
+          var dd = B.dots(figs[i].cubes, M), clash = false;
+          for (var s = 0; s < shownDots.length; s++) if (B.alike(dd, shownDots[s])) clash = true;
+          if (!clash) { found = M; shownDots.push(dd); }
+        }
+        if (!found) ok = false; else options.push({ cubes: figs[i].cubes, dirs: figs[i].dirs, M: found });
+      }
+      if (!ok) continue;
+      return { kind: "rotation", slot: slot, target: { cubes: fig.cubes, dirs: fig.dirs, M: base }, options: options, key: key,
+               why: "Only this one is the top figure turned round. The others are a mirror image or have an arm bent another way." };
+    }
+    throw new Error("no rotation item for " + slot);
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = MQ;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  var RO = MQ.rot = {}, B = MQ.blocks;
+  RO.ANGLES = [0, 50, 100, 150];
+  RO.PER = 6;
+  RO.PRACTICE = 4;
+  RO.LIMIT = 7500;
+  RO.FAST = 300;
+  RO.STEPS = [[3, 2, 2, 2], [2, 3, 2, 2], [2, 2, 3, 2], [2, 2, 2, 3]];
+  RO.pair = function (r, angle, same) {
+    for (var tries = 0; tries < 400; tries++) {
+      var fig = B.snake(r, r.pick(RO.STEPS)), M0, M1, other;
+      try { M0 = B.pose(r, fig); } catch (e) { continue; }
+      M1 = B.mul(B.turn([0, 1, 0], r.chance(0.5) ? angle : -angle), M0);
+      other = same ? fig : { cubes: B.mirror(fig.cubes), steps: fig.steps, dirs: fig.dirs.map(function (d) { return [-d[0], d[1], d[2]]; }) };
+      if (!B.goodView(other, M1)) continue;
+      if (!same && B.alike(B.dots(fig.cubes, M0), B.dots(other.cubes, M1))) continue;
+      return { angle: angle, same: same, left: { cubes: fig.cubes, dirs: fig.dirs, M: M0 }, right: { cubes: other.cubes, dirs: other.dirs, M: M1 } };
+    }
+    throw new Error("no pair at " + angle);
+  };
+  function okAt(list, i) {
+    if (i >= 3 && list[i].same === list[i - 1].same && list[i].same === list[i - 2].same && list[i].same === list[i - 3].same) return false;
+    if (i >= 2 && list[i].angle === list[i - 1].angle && list[i].angle === list[i - 2].angle) return false;
+    return true;
+  }
+  RO.okOrder = function (list) { for (var i = 1; i < list.length; i++) if (!okAt(list, i)) return false; return true; };
+  function deal(r, cards) {
+    for (var tries = 0; tries < 400; tries++) {
+      var left = r.shuffle(cards), down = [], k, found;
+      while (left.length) {
+        found = -1;
+        for (k = 0; k < left.length && found < 0; k++) {
+          down.push(left[k]);
+          if (okAt(down, down.length - 1)) found = k; else down.pop();
+        }
+        if (found < 0) break;
+        left.splice(found, 1);
+      }
+      if (!left.length) return down;
+    }
+    throw new Error("no order");
+  }
+  RO.plan = function (seed) {
+    var r = MQ.rng(seed), kinds = [], a, s, k, i;
+    for (a = 0; a < RO.ANGLES.length; a++) for (s = 0; s < 2; s++) for (k = 0; k < RO.PER; k++) kinds.push({ angle: RO.ANGLES[a], same: s === 0 });
+    var order = deal(r.fork(1), kinds), trials = [], rp = r.fork(2);
+    for (i = 0; i < order.length; i++) trials.push(RO.pair(rp, order[i].angle, order[i].same));
+    var pr = r.fork(3), practice = [RO.pair(pr, 0, true), RO.pair(pr, 100, false), RO.pair(pr, 50, true), RO.pair(pr, 150, false)];
+    return { seed: seed >>> 0, practice: practice, trials: trials };
+  };
+  RO.summary = function (log) {
+    var out = { n: log.length, right: 0, none: 0, byAngle: {}, xs: [], ys: [] }, i, t, a, cell;
+    var blank = function () { return { n: 0, right: 0, times: [] }; };
+    for (i = 0; i < RO.ANGLES.length; i++) out.byAngle[RO.ANGLES[i]] = { same: blank(), different: blank(), all: blank() };
+    for (i = 0; i < log.length; i++) {
+      t = log[i]; cell = out.byAngle[t.angle][t.same ? "same" : "different"];
+      cell.n++; out.byAngle[t.angle].all.n++;
+      if (t.answer === null) { out.none++; continue; }
+      if (t.answer !== t.same) continue;
+      out.right++; cell.right++; out.byAngle[t.angle].all.right++;
+      if (t.ms >= RO.FAST && t.ms <= RO.LIMIT) {
+        cell.times.push(t.ms);
+        out.byAngle[t.angle].all.times.push(t.ms);
+        out.xs.push(t.angle); out.ys.push(t.ms);
+      }
+    }
+    for (a in out.byAngle) if (out.byAngle.hasOwnProperty(a)) {
+      ["same", "different", "all"].forEach(function (k) {
+        var c = out.byAngle[a][k];
+        c.mean = c.times.length ? MQ.mean(c.times) : NaN;
+        c.errors = c.n ? 1 - c.right / c.n : NaN;
+      });
+    }
+    out.accuracy = out.n ? out.right / out.n : NaN;
+    out.fit = MQ.linreg(out.xs, out.ys);
+    var every = true;
+    for (i = 0; i < RO.ANGLES.length; i++) if (out.byAngle[RO.ANGLES[i]].all.times.length < 3) every = false;
+    out.enough = out.accuracy >= 0.65 && every && out.xs.length >= 20;
+    out.clear = out.enough && out.fit.slope > 2 * out.fit.se && out.fit.slope > 0;
+    out.rate = out.clear ? 1000 / out.fit.slope : NaN;
+    out.rateLow = out.clear ? 1000 / (out.fit.slope + 2 * out.fit.se) : NaN;
+    out.rateHigh = out.clear ? 1000 / (out.fit.slope - 2 * out.fit.se) : NaN;
+    return out;
+  };
+  RO.NORMS = {
+    ganis: { n: 54, age: 22.3, rt: { 0: 1801, 50: 2415, 100: 3026, 150: 3191 }, errors: { 0: 5.3, 50: 7.3, 100: 13.4, 150: 18.8 },
+             slope: 9.56, intercept: 1891.3, url: "https://openpsychologydata.metajnl.com/articles/10.5334/jopd.ai" },
+    shepard: { n: 8, rate: 60, url: "https://doi.org/10.1126/science.171.3972.701" }
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = MQ;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  var U = MQ.ui = {};
+  U.esc = function (s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  };
+  U.params = function () {
+    var out = {}, q = (root.location && root.location.search || "").replace(/^\?/, "").split("&"), i, kv;
+    for (i = 0; i < q.length; i++) {
+      if (!q[i]) continue;
+      kv = q[i].split("=");
+      out[decodeURIComponent(kv[0])] = kv.length > 1 ? decodeURIComponent(kv[1]) : "1";
+    }
+    return out;
+  };
+  U.store = function (key) {
+    return {
+      get: function () {
+        try { var v = root.localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+      },
+      set: function (value) {
+        try { root.localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+      },
+      clear: function () { try { root.localStorage.removeItem(key); } catch (e) { return; } }
+    };
+  };
+  U.seed = function () {
+    var p = U.params();
+    if (p.seed && /^\d+$/.test(p.seed)) return Number(p.seed) >>> 0;
+    try {
+      var a = new Uint32Array(1);
+      root.crypto.getRandomValues(a);
+      return a[0] >>> 0;
+    } catch (e) {
+      return (Math.floor(Math.random() * 4294967296) ^ new Date().getTime()) >>> 0;
+    }
+  };
+  U.now = function () { return root.performance && root.performance.now ? root.performance.now() : new Date().getTime(); };
+  U.today = function () {
+    var d = new Date(), m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    return d.getDate() + " " + m[d.getMonth()] + " " + d.getFullYear();
+  };
+  U.round = function (x, places) { var k = Math.pow(10, places || 0); return Math.round(x * k) / k; };
+  U.commas = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+  U.clockText = function (seconds) {
+    var s = Math.max(0, Math.ceil(seconds));
+    return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+  };
+  U.plural = function (n, word, many) { return n + " " + (n === 1 ? word : (many || word + "s")); };
+  var SMALL = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  U.count = function (n) { return n >= 0 && n < SMALL.length ? SMALL[n] : String(n); };
+  U.widthOf = function (el, fallback) {
+    var w = el && el.getBoundingClientRect ? el.getBoundingClientRect().width : 0;
+    return Math.max(260, Math.round(w || fallback || 600));
+  };
+  U.onResize = function (fn) {
+    var last = root.innerWidth, timer = null;
+    root.addEventListener("resize", function () {
+      if (root.innerWidth === last) return;
+      last = root.innerWidth;
+      if (timer) root.clearTimeout(timer);
+      timer = root.setTimeout(fn, 150);
+    });
+  };
+  U.strip = function (o) {
+    var w = o.w, padL = 14, padR = 14, top = 40, humpH = 74, base = top + humpH, h = base + 48;
+    var x = function (v) { return padL + (v - o.min) / (o.max - o.min) * (w - padL - padR); };
+    var fmt = o.fmt || function (v) { return String(v); }, out = [], i, v;
+    out.push('<svg viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + U.esc(o.alt || "") + '">');
+    if (typeof o.mean === "number" && o.sd > 0) {
+      var d = [], steps = 80, peak = 1 / (o.sd * Math.sqrt(2 * Math.PI));
+      for (i = 0; i <= steps; i++) {
+        v = o.min + (o.max - o.min) * i / steps;
+        var dens = Math.exp(-0.5 * Math.pow((v - o.mean) / o.sd, 2)) / (o.sd * Math.sqrt(2 * Math.PI));
+        d.push((i ? "L" : "M") + U.round(x(v), 1) + " " + U.round(base - dens / peak * (humpH - 6), 1));
+      }
+      out.push('<path d="' + d.join(" ") + " L" + U.round(x(o.max), 1) + " " + base + " L" + U.round(x(o.min), 1) + " " + base + ' Z" fill="var(--surface-2)" stroke="var(--rule-2)" stroke-width="1.5"/>');
+    }
+    out.push('<line x1="' + x(o.min) + '" y1="' + base + '" x2="' + x(o.max) + '" y2="' + base + '" stroke="var(--ink)" stroke-width="2"/>');
+    for (i = 0; i < o.ticks.length; i++) {
+      v = o.ticks[i];
+      out.push('<line x1="' + U.round(x(v), 1) + '" y1="' + base + '" x2="' + U.round(x(v), 1) + '" y2="' + (base + 7) + '" stroke="var(--ink)" stroke-width="2"/>');
+      out.push('<text x="' + U.round(x(v), 1) + '" y="' + (base + 23) + '" text-anchor="middle" font-size="14">' + U.esc(fmt(v)) + "</text>");
+    }
+    if (o.axisLabel) out.push('<text x="' + (w / 2) + '" y="' + (base + 42) + '" text-anchor="middle" font-size="13" style="fill:var(--ink-3)">' + U.esc(o.axisLabel) + "</text>");
+    var clamp = function (val) { return Math.max(o.min, Math.min(o.max, val)); };
+    if (o.band) {
+      var b0 = x(clamp(o.band.lo)), b1 = x(clamp(o.band.hi));
+      out.push('<rect x="' + U.round(b0, 1) + '" y="' + (base - 22) + '" width="' + U.round(Math.max(3, b1 - b0), 1) + '" height="22" fill="var(--accent)" fill-opacity=".28"/>');
+    }
+    if (o.mark) {
+      var mx = x(clamp(o.mark.at));
+      out.push('<line x1="' + U.round(mx, 1) + '" y1="' + (base - 30) + '" x2="' + U.round(mx, 1) + '" y2="' + base + '" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 4"/>');
+    }
+    if (o.dots) {
+      for (i = 0; i < o.dots.length; i++) {
+        out.push('<circle cx="' + U.round(x(clamp(o.dots[i])), 1) + '" cy="' + (base - 9) + '" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-opacity=".7"/>');
+      }
+    }
+    if (typeof o.lo === "number" && typeof o.hi === "number") {
+      var x0 = x(clamp(o.lo)), x1 = x(clamp(o.hi)), mid = (x0 + x1) / 2;
+      out.push('<rect x="' + U.round(x0, 1) + '" y="' + (top - 16) + '" width="' + U.round(Math.max(4, x1 - x0), 1) + '" height="' + (base - top + 16) + '" fill="var(--mq-pen)" fill-opacity=".13"/>');
+      out.push('<rect x="' + U.round(x0, 1) + '" y="' + (top - 16) + '" width="' + U.round(Math.max(4, x1 - x0), 1) + '" height="7" fill="var(--mq-pen)"/>');
+      if (o.openLo) out.push('<path d="M' + U.round(x0, 1) + " " + (top - 21) + " l-11 8.5 l11 8.5 z" + '" fill="var(--mq-pen)"/>');
+      if (o.openHi) out.push('<path d="M' + U.round(x1, 1) + " " + (top - 21) + " l11 8.5 l-11 8.5 z" + '" fill="var(--mq-pen)"/>');
+      var tx = Math.max(60, Math.min(w - 60, mid));
+      out.push('<text x="' + U.round(tx, 1) + '" y="' + (top - 24) + '" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--ink)">' + U.esc(o.youLabel || "") + "</text>");
+    } else if (typeof o.you === "number") {
+      var xy = x(clamp(o.you)), tx2 = Math.max(70, Math.min(w - 70, xy));
+      out.push('<line x1="' + U.round(xy, 1) + '" y1="' + (top - 14) + '" x2="' + U.round(xy, 1) + '" y2="' + base + '" stroke="var(--mq-pen)" stroke-width="3"/>');
+      out.push('<circle cx="' + U.round(xy, 1) + '" cy="' + (top - 14) + '" r="6" fill="var(--mq-pen)"/>');
+      out.push('<text x="' + U.round(tx2, 1) + '" y="' + (top - 26) + '" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--ink)">' + U.esc(o.youLabel || "") + "</text>");
+    }
+    out.push("</svg>");
+    return out.join("");
+  };
+  U.onset = function (change, then) {
+    var changed = false, done = false, guard = null;
+    function finish(t) {
+      if (done) return;
+      done = true;
+      if (guard) root.clearTimeout(guard);
+      if (!changed) { changed = true; change(); }
+      then(t);
+    }
+    root.requestAnimationFrame(function () {
+      if (done) return;
+      changed = true;
+      change();
+      root.requestAnimationFrame(function (t) { finish(t); });
+    });
+    guard = root.setTimeout(function () { finish(U.now()); }, 500);
+  };
+  U.stamp = function (e) {
+    var now = U.now(), ts = e && e.timeStamp;
+    return (typeof ts === "number" && ts > 0 && ts <= now + 1 && now - ts < 250) ? ts : now;
+  };
+  U.frame = function (done) {
+    var stamps = [], want = 41;
+    function tick(t) {
+      stamps.push(t);
+      if (stamps.length < want) { root.requestAnimationFrame(tick); return; }
+      var gaps = [], i;
+      for (i = 1; i < stamps.length; i++) gaps.push(stamps[i] - stamps[i - 1]);
+      done(MQ.median(gaps));
+    }
+    root.requestAnimationFrame(tick);
+  };
+  U.sheet = function (el, live) {
+    var acts = {}, onKey = null, sheet = {};
+    sheet.strip = function (left, right) {
+      return '<div class="mq-strip"><span>' + left + '</span><span class="mq-clock" id="clock">' + (right || "") + "</span></div>";
+    };
+    sheet.show = function (html, newActs, keyFn) {
+      el.innerHTML = html;
+      acts = newActs || {};
+      onKey = keyFn || null;
+      var r = el.getBoundingClientRect();
+      if (r.top < 0 || r.top > root.innerHeight * 0.5) el.scrollIntoView();
+    };
+    sheet.acts = function (newActs, keyFn) { acts = newActs || {}; onKey = keyFn || null; };
+    sheet.say = function (text) { if (!live) return; live.textContent = ""; root.setTimeout(function () { live.textContent = text; }, 60); };
+    sheet.focus = function (sel) { var n = el.querySelector(sel); if (n) n.focus(); };
+    el.addEventListener("click", function (e) {
+      var t = e.target;
+      while (t && t !== el && !(t.getAttribute && t.getAttribute("data-act"))) t = t.parentNode;
+      if (!t || t === el || t.disabled) return;
+      var name = t.getAttribute("data-act");
+      if (acts[name]) acts[name](t.getAttribute("data-arg"), e);
+    });
+    root.document.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || !onKey) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      var active = root.document.activeElement;
+      if (active === root.document.body || active === null || el.contains(active)) onKey(e);
+    });
+    return sheet;
+  };
+  U.digitTrial = function (o, then) {
+    var sheet = o.sheet, seq = o.seq, typed = [], i = 0, on = o.fast ? 120 : 750, off = o.fast ? 40 : 250, t0, spoiled = false, showing = true;
+    function hidden() { if (showing && root.document.hidden) spoiled = true; }
+    root.document.addEventListener("visibilitychange", hidden);
+    sheet.show(sheet.strip(o.head, "") + '<div class="mq-body"><p class="mq-prompt">Watch the digits.</p>' +
+               '<div class="mq-digit" id="digit" aria-live="assertive" aria-atomic="true"></div></div>', {}, null);
+    var box = root.document.getElementById("digit");
+    t0 = U.now() + 700;
+    function step() {
+      if (i >= seq.length) {
+        showing = false;
+        root.document.removeEventListener("visibilitychange", hidden);
+        if (spoiled) then(null, true); else recall();
+        return;
+      }
+      box.textContent = String(seq[i]);
+      root.setTimeout(function () {
+        box.textContent = "";
+        i++;
+        root.setTimeout(step, Math.max(0, t0 + i * (on + off) - U.now()));
+      }, Math.max(0, t0 + i * (on + off) + on - U.now()));
+    }
+    root.setTimeout(step, 700);
+    function recall() {
+      function finish() { if (typed.length) { sheet.acts({}, null); then(typed.slice(), false); } }
+      function draw() {
+        var boxes = typed.length ? typed.map(function (d) { return "<span>" + d + "</span>"; }).join("") : '<span class="mq-empty">nothing typed yet</span>';
+        var pad = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button type="button" data-act="digit" data-arg="' + d + '">' + d + "</button>"; }).join("");
+        sheet.show(sheet.strip(o.head, "") + '<div class="mq-body"><p class="mq-prompt">' + o.ask + "</p>" +
+                   '<div class="mq-typed" aria-live="polite" aria-label="Typed so far">' + boxes + "</div>" +
+                   '<div class="mq-pad">' + pad + '<button type="button" class="mq-wide" data-act="back">Delete</button>' +
+                   '<button type="button" class="mq-ok" data-act="ok"' + (typed.length ? "" : " disabled") + ">Done</button></div>" +
+                   '<p class="mq-hint mq-keys" style="margin-top:12px">Keys: the digits, Backspace, Enter.</p></div>',
+                   { digit: function (d) { if (typed.length < seq.length + 3) { typed.push(Number(d)); draw(); } },
+                     back: function () { typed.pop(); draw(); }, ok: finish },
+                   function (e) {
+                     if (e.key && e.key.length === 1 && e.key >= "1" && e.key <= "9") { e.preventDefault(); if (typed.length < seq.length + 3) { typed.push(Number(e.key)); draw(); } }
+                     else if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); typed.pop(); draw(); }
+                     else if (e.key === "Enter") { e.preventDefault(); finish(); }
+                   });
+      }
+      draw();
+    }
+  };
+  U.standing = function (z) {
+    var a = Math.abs(z);
+    if (a < 0.5) return "about average";
+    if (a < 1.25) return z > 0 ? "above average" : "below average";
+    return z > 0 ? "well above average" : "well below average";
+  };
+  U.share = function (p) {
+    var pc = p * 100;
+    if (pc >= 99.95) return "more than 99.9%";
+    if (pc < 0.05) return "less than 0.1%";
+    if (pc >= 99 || pc < 1) return U.round(pc, 1) + "%";
+    return Math.round(pc) + "%";
+  };
+  U.oneIn = function (n) {
+    if (n < 10) return "about 1 in " + U.round(n, 1);
+    if (n < 1000) return "about 1 in " + Math.round(n);
+    if (n < 1e6) return "about 1 in " + U.commas(Math.round(n / Math.pow(10, Math.floor(Math.log(n) / Math.LN10) - 1)) * Math.pow(10, Math.floor(Math.log(n) / Math.LN10) - 1));
+    return "fewer than 1 in a million";
+  };
+})(typeof window !== "undefined" ? window : this);
+</script>
+<script>
+(function(){
+"use strict";
+var MQ = window.MQ, RO = MQ.rot, B = MQ.blocks, U = MQ.ui, esc = U.esc;
+var box = document.getElementById("sheet"), sheet = U.sheet(box, document.getElementById("live"));
+var P = U.params(), store = U.store("mq.rotation"), VERSION = 1, QUICK = P.fast === "1";
+var run = null, redraw = null, state = "idle", onsetAt = 0, limitTimer = null, current = null, onAnswer = null;
+function enter(fn) { return function (e) { if (e.key === "Enter") { e.preventDefault(); fn(); } }; }
+function pic(v) { return B.svg(B.view(v.cubes, v.M, 100)); }
+function intro() {
+  var saved = store.get(), runs = saved && saved.runs ? saved.runs.filter(function (r) { return r.ver === VERSION; }) : [];
+  state = "idle"; redraw = null;
+  var demo = RO.pair(MQ.rng(4).fork(9), 50, true);
+  sheet.show(sheet.strip("Mental rotation", "") + '<div class="mq-body"><h2>Before you start</h2>' +
+    "<p>You will see two figures made of ten cubes each. Sometimes the second is the first one turned round. Sometimes it is the first one&rsquo;s mirror image, turned round, and no amount of turning makes a mirror image match. Answer same or different.</p>" +
+    '<div class="mq-duo" data-note="1" role="img" aria-label="An example: two views of the same figure"><div>' + pic(demo.left) + "</div><div>" + pic(demo.right) + "</div></div>" +
+    '<p class="mq-small" style="text-align:center">These two are the same figure, turned.</p>' +
+    "<p>Be right first and quick second: the result is worked out from the pairs you get right. There are " + U.count(RO.PRACTICE) + " practice pairs and then " + RO.ANGLES.length * 2 * RO.PER +
+    " that count, each with up to seven and a half seconds. It takes about five minutes. Use the two buttons, or S for same and D for different.</p>" +
+    '<div class="mq-row"><button type="button" class="mq-go" data-act="start">Start</button>' +
+    (runs.length ? '<button type="button" class="mq-alt" data-act="last">See my last result, from ' + esc(runs[runs.length - 1].when) + "</button>" : "") + "</div></div>",
+    { start: begin, last: function () { result(runs[runs.length - 1], runs, true); } }, enter(begin));
+}
+function begin() {
+  var seed = U.seed();
+  run = { ver: VERSION, seed: seed, when: U.today(), log: [] };
+  run.plan = RO.plan(seed);
+  pairs(run.plan.practice, "Practice", true, function () {
+    state = "idle";
+    var go = function () { pairs(run.plan.trials, "Pair", false, finish); };
+    sheet.show(sheet.strip("Mental rotation", "") + '<div class="mq-body"><p><b>That was the practice.</b> The ' + run.plan.trials.length +
+      " pairs that count come next, and from here on you aren&rsquo;t told whether you were right.</p>" +
+      '<div class="mq-row"><button type="button" class="mq-go" data-act="go">Go on</button></div></div>', { go: go }, enter(go));
+    sheet.focus('[data-act="go"]');
+  });
+}
+function pairs(list, label, practice, then) {
+  var i = 0;
+  sheet.show('<div id="ro-head">' + sheet.strip(label, "") + '</div><div class="mq-body">' +
+    '<div class="mq-duo" id="duo"><div id="left"></div><div id="right"></div></div>' +
+    '<p class="mq-verdict" id="verdict" aria-live="polite"></p>' +
+    '<div class="mq-sd" id="sd"><button type="button" data-say="same">Same<kbd>S</kbd></button><button type="button" data-say="different">Different<kbd>D</kbd></button></div></div>',
+    {}, function (e) {
+      if (e.repeat || !e.key) return;
+      var k = e.key.toLowerCase();
+      if (k === "s") { e.preventDefault(); answer(true, e); }
+      else if (k === "d") { e.preventDefault(); answer(false, e); }
+    });
+  var left = document.getElementById("left"), right = document.getElementById("right"), verdict = document.getElementById("verdict"), headEl = document.getElementById("ro-head");
+  document.getElementById("sd").addEventListener("pointerdown", function (e) {
+    var t = e.target;
+    while (t && t.getAttribute && t.getAttribute("data-say") === null) t = t.parentNode;
+    if (!t || !t.getAttribute) return;
+    e.preventDefault();
+    answer(t.getAttribute("data-say") === "same", e);
+  });
+  function next() {
+    if (i >= list.length) { state = "idle"; then(); return; }
+    current = list[i];
+    headEl.innerHTML = sheet.strip(label + " <b>" + (i + 1) + " of " + list.length + "</b>", "");
+    state = "fix";
+    left.innerHTML = ""; right.innerHTML = ""; verdict.textContent = "";
+    var a = pic(current.left), b = pic(current.right);
+    window.setTimeout(function () {
+      if (state !== "fix") return;
+      U.onset(function () { left.innerHTML = a; right.innerHTML = b; }, function (t) {
+        if (state !== "fix") return;
+        onsetAt = t; state = "go";
+        limitTimer = window.setTimeout(function () { record(null, RO.LIMIT); }, RO.LIMIT);
+      });
+    }, QUICK ? 100 : 250);
+  }
+  function record(said, ms) {
+    if (state !== "go") return;
+    state = "rest";
+    if (limitTimer) { window.clearTimeout(limitTimer); limitTimer = null; }
+    if (!practice) run.log.push({ angle: current.angle, same: current.same, answer: said, ms: Math.round(ms) });
+    i++;
+    if (practice) {
+      var truth = current.same ? "the same figure, turned" : "mirror images";
+      verdict.textContent = said === null ? "Out of time. They were " + truth + "." : (said === current.same ? "Right. They are " + truth + "." : "No. They are " + truth + ".");
+      window.setTimeout(next, said === current.same ? 1100 : 2200);
+    } else window.setTimeout(next, QUICK ? 60 : 350);
+  }
+  onAnswer = function (said, e) { record(said, U.stamp(e) - onsetAt); };
+  window.setTimeout(next, 400);
+}
+function answer(said, e) { if (state === "go" && onAnswer) onAnswer(said, e); }
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden && state === "go" && onAnswer) onAnswer(null, null);
+});
+function finish() {
+  state = "idle";
+  var saved = store.get() || {}, keep = { ver: VERSION, when: run.when, log: run.log };
+  var runs = (saved.runs || []).filter(function (r) { return r.ver === VERSION; });
+  runs.push(keep);
+  if (runs.length > 12) runs = runs.slice(runs.length - 12);
+  result(keep, runs, store.set({ runs: runs }));
+}
+function chart(w, s) {
+  var G = RO.NORMS.ganis, padL = 46, padR = 16, top = 14, h = Math.round(Math.min(330, Math.max(230, w * 0.5))), base = h - 44, a, i;
+  var yMax = 4;
+  RO.ANGLES.forEach(function (ang) { var m = s.byAngle[ang].all.mean; if (m / 1000 > yMax - 0.3) yMax = Math.ceil(m / 1000 + 0.4); });
+  var x = function (ang) { return padL + ang / 150 * (w - padL - padR); }, y = function (ms) { return base - ms / 1000 / yMax * (base - top); };
+  var out = ['<svg viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="Seconds to answer against the angle between the two figures, for you and for the published group.">'];
+  for (i = 0; i <= yMax; i++) {
+    out.push('<line x1="' + padL + '" y1="' + U.round(y(i * 1000), 1) + '" x2="' + (w - padR) + '" y2="' + U.round(y(i * 1000), 1) + '" stroke="var(--rule)" stroke-width="1"/>');
+    out.push('<text x="' + (padL - 8) + '" y="' + U.round(y(i * 1000) + 5, 1) + '" text-anchor="end" font-size="14">' + i + "</text>");
+  }
+  out.push('<text x="' + (padL + 6) + '" y="' + (top + 14) + '" text-anchor="start" font-size="13" style="fill:var(--ink-3)">seconds to answer</text>');
+  out.push('<line x1="' + padL + '" y1="' + base + '" x2="' + (w - padR) + '" y2="' + base + '" stroke="var(--ink)" stroke-width="2"/>');
+  RO.ANGLES.forEach(function (ang) {
+    out.push('<line x1="' + U.round(x(ang), 1) + '" y1="' + base + '" x2="' + U.round(x(ang), 1) + '" y2="' + (base + 7) + '" stroke="var(--ink)" stroke-width="2"/>');
+    out.push('<text x="' + U.round(x(ang), 1) + '" y="' + (base + 23) + '" text-anchor="' + (ang === 150 ? "end" : (ang === 0 ? "start" : "middle")) + '" font-size="14">' + ang + "&#176;</text>");
+  });
+  out.push('<text x="' + ((padL + w - padR) / 2) + '" y="' + (base + 40) + '" text-anchor="middle" font-size="13" style="fill:var(--ink-3)">angle between the two figures</text>');
+  var d = [];
+  RO.ANGLES.forEach(function (ang, k) { d.push((k ? "L" : "M") + U.round(x(ang), 1) + " " + U.round(y(G.rt[ang]), 1)); });
+  out.push('<path d="' + d.join(" ") + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7 5"/>');
+  RO.ANGLES.forEach(function (ang) {
+    out.push('<rect x="' + U.round(x(ang) - 5, 1) + '" y="' + U.round(y(G.rt[ang]) - 5, 1) + '" width="10" height="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/>');
+  });
+  if (s.xs.length >= 3 && isFinite(s.fit.slope)) {
+    out.push('<line x1="' + U.round(x(0), 1) + '" y1="' + U.round(y(Math.max(0, s.fit.intercept)), 1) + '" x2="' + U.round(x(150), 1) + '" y2="' +
+             U.round(y(Math.max(0, Math.min(yMax * 1000, s.fit.intercept + 150 * s.fit.slope))), 1) + '" stroke="var(--mq-pen)" stroke-width="3"/>');
+  }
+  RO.ANGLES.forEach(function (ang) {
+    a = s.byAngle[ang].all.mean;
+    if (isFinite(a)) out.push('<circle cx="' + U.round(x(ang), 1) + '" cy="' + U.round(y(a), 1) + '" r="6" fill="var(--mq-pen)" stroke="var(--surface)" stroke-width="2"/>');
+  });
+  out.push("</svg>");
+  return out.join("");
+}
+function result(r, runs, kept) {
+  var s = RO.summary(r.log), G = RO.NORMS.ganis, html = [], rows = [], five = function (x) { return Math.round(x / 5) * 5; };
+  html.push(sheet.strip("Your result", esc(r.when)) + '<div class="mq-body">');
+  if (!s.enough) {
+    html.push('<p class="mq-answer">Too few right answers to work out a speed.</p><p>You got ' + s.right + " of the " + s.n +
+              " pairs right" + (s.none ? ", with " + s.none + " not answered in time" : "") + ". Guessing gets about half, and a speed needs you to be well clear of that at every angle.</p>");
+  } else if (!s.clear) {
+    html.push('<p class="mq-answer">Your times didn&rsquo;t climb steadily with the angle, so there is no speed to report.</p><p>You got ' + s.right + " of the " + s.n +
+              " pairs right. Either you weren&rsquo;t turning the figures in your head (comparing them arm by arm is another way to answer), or " + s.xs.length + " timed answers were too few to show the climb.</p>");
+  } else {
+    html.push('<p class="mq-answer">You turned the figures at about ' + five(s.rate) + " degrees a second.</p>");
+    html.push("<p>Each extra degree between the two figures cost you about " + U.round(s.fit.slope, 1) + " milliseconds, and a thousand divided by that gives the speed. " +
+              "It rests on the " + s.xs.length + " pairs you got right, so it&rsquo;s rough: anything from about " + five(s.rateLow) + " to " + (s.rateHigh > 600 ? "several hundred" : five(s.rateHigh)) +
+              " degrees a second would fit them. You got " + s.right + " of the " + s.n + " pairs right.</p>");
+    html.push("<p>The 54 volunteers in Ganis and Kievit&rsquo;s study, whose test this one copies, slowed by 9.56 ms a degree, which is about 105 degrees a second. " +
+              (s.rateHigh <= 600 && five(s.rateHigh) < 105 ? "You turned more slowly than they did on average." : five(s.rateLow) > 105 ? "You turned faster than they did on average." : "Yours isn&rsquo;t clearly different from theirs.") + "</p>");
+  }
+  html.push('<div class="mq-figure" id="fig"></div><p class="mq-key"><span><i></i>You, on the pairs you got right</span><span><i class="mq-theirs"></i>The 54 volunteers in Ganis and Kievit&rsquo;s study</span></p>');
+  RO.ANGLES.forEach(function (a) {
+    var c = s.byAngle[a].all;
+    rows.push("<tr><td>" + a + '&#176;</td><td class="mq-n">' + (isFinite(c.mean) ? U.round(c.mean / 1000, 1).toFixed(1) + " s" : "none right") + '</td><td class="mq-n">' + U.round(G.rt[a] / 1000, 1).toFixed(1) +
+              ' s</td><td class="mq-n">' + Math.round(100 * c.errors) + '%</td><td class="mq-n">' + Math.round(G.errors[a]) + "%</td></tr>");
+  });
+  html.push('<div class="mq-scroll"><table class="mq-table"><thead><tr><th>Angle</th><th class="mq-n">Your time</th><th class="mq-n">Theirs</th><th class="mq-n">Your errors</th><th class="mq-n">Theirs</th></tr></thead><tbody>' +
+            rows.join("") + "</tbody></table></div>");
+  html.push('<p class="mq-small">Times are for the pairs you got right, same and mirror image together, which is how theirs are given. <a href="#limits">What to keep in mind</a> says how far the comparison goes.</p>');
+  if (runs.length > 1) {
+    html.push('<h3>Your results on this browser</h3><div class="mq-scroll"><table class="mq-table"><thead><tr><th>When</th><th class="mq-n">Right</th><th class="mq-n">Speed</th></tr></thead><tbody>' +
+      runs.map(function (x) {
+        var q = RO.summary(x.log);
+        return "<tr><td>" + esc(x.when) + '</td><td class="mq-n">' + q.right + " of " + q.n + '</td><td class="mq-n">' + (q.clear ? five(q.rate) + "&#176; a second" : "none") + "</td></tr>";
+      }).join("") + "</tbody></table></div>");
+  }
+  if (!kept) html.push('<p class="mq-small">Your browser wouldn&rsquo;t let this page save anything, so this result is gone when you leave.</p>');
+  html.push('<div class="mq-row"><button type="button" class="mq-go" data-act="again">Do it again with new figures</button>' +
+            '<button type="button" class="mq-alt" data-act="forget">Forget my results</button></div></div>');
+  sheet.show(html.join(""), { again: begin, forget: function () { store.clear(); intro(); } }, null);
+  redraw = function () { var el = document.getElementById("fig"); if (el) el.innerHTML = chart(U.widthOf(el, 600), s); };
+  redraw();
+  sheet.say("Your result. " + (s.clear ? "About " + five(s.rate) + " degrees a second." : "No speed to report."));
+}
+U.onResize(function () { if (redraw) redraw(); });
+if (P.test === "1") {
+  window.mqTest = { run: function () { return run; }, state: function () { return state; }, pair: function () { return current; } };
+}
+intro();
+})();
+</script>
+</body>
+</html>

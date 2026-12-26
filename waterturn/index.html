@@ -1,0 +1,1832 @@
+<!doctype html>
+<html lang="en" data-look="seedpacket" data-page="waterturn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1F5F3A">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17301F">
+<meta name="description" content="Water Turn: a daily puzzle about getting water down a hillside">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%23F5C11A%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23121212%27%3EWT%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>Water Turn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@700;800&amp;family=Mukta:wght@400;600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@700;800&amp;family=Mukta:wght@400;600&amp;display=swap"></noscript>
+<style>
+:root{
+  color-scheme: light;
+  --ground:#F3ECD8; --surface:#FBF7EA; --surface-2:#EAE0C4; --sunk:#E4D9BA;
+  --ink:#22301F; --ink-2:#44523F; --ink-3:#5A6453; --rule:#D8CCA8; --rule-2:#9E9474;
+  --accent:#1F5F3A;
+  --wide:1120px; --gutter:20px;
+  --wt-ridge:#4F7A45; --wt-ridge-2:#3C6338; --wt-sky:#EFE7CC;
+  --wt-band:#B08B55; --wt-riser:#8A683A; --wt-riser-2:#77582F;
+  --wt-field:#E6D49E; --wt-furrow:#CDB677;
+  --wt-yard:#DCCBA3;
+  --wt-water:#3D8CC6; --wt-ripple:#A9D3EE; --wt-fall:#5FA8DC; --wt-foam:#E3F2FB;
+  --wt-bed:#C8CF7C; --wt-sprout:#8B9440; --wt-lush:#1D7A36;
+  --wt-rock:#8F8C80; --wt-rock-2:#6F6C62; --wt-rock-3:#B9B6A9;
+  --wt-wall:#6E4524; --wt-wall-2:#93602F; --wt-wall-3:#4E2F16; --wt-pin:#F2D06B;
+  --wt-plaster:#FAF4E4; --wt-ochre:#B5532F; --wt-roof:#4A4E57; --wt-door:#4E2F16; --wt-glass:#4A4E57;
+  --wt-bad:#BF2F17; --wt-bad-ink:#FFFFFF;
+  --wt-line:#22301F; --wt-ghost:rgba(110,69,36,.3);
+  --wt-focus:#22301F; --wt-focus-2:#FFFFFF;
+  --wt-go:#1F5F3A; --wt-go-ink:#FBF7EA;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --ground:#131A12; --surface:#1A2318; --surface-2:#222D20; --sunk:#27321F;
+    --ink:#EDE6D0; --ink-2:#C9C3AE; --ink-3:#A6A18E; --rule:#2F3B2B; --rule-2:#566350;
+    --accent:#8FCB9B;
+    --wt-ridge:#1D2E22; --wt-ridge-2:#16241B; --wt-sky:#0E1420;
+    --wt-band:#3A3323; --wt-riser:#262114; --wt-riser-2:#1C180E;
+    --wt-field:#4A4A2E; --wt-furrow:#3C3C24;
+    --wt-yard:#45402B;
+    --wt-water:#7DB6E8; --wt-ripple:#D5E9F8; --wt-fall:#9CC9F0; --wt-foam:#F2F8FD;
+    --wt-bed:#56612F; --wt-sprout:#8E9A4A; --wt-lush:#7BE08B;
+    --wt-rock:#6C6F68; --wt-rock-2:#4D504A; --wt-rock-3:#8F928A;
+    --wt-wall:#B98450; --wt-wall-2:#D7A570; --wt-wall-3:#7C5631; --wt-pin:#F2D06B;
+    --wt-plaster:#CFC8B4; --wt-ochre:#9A4C2E; --wt-roof:#20232B; --wt-door:#2A1A0D; --wt-glass:#F5C451;
+    --wt-bad:#FF6B4F; --wt-bad-ink:#1A0A06;
+    --wt-line:#0B0F0A; --wt-ghost:rgba(215,165,112,.38);
+    --wt-focus:#F2D06B; --wt-focus-2:#131A12;
+    --wt-go:#8FCB9B; --wt-go-ink:#10180F;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--t-f-body,"Mukta"),system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:18px; line-height:1.6}
+.wrap{max-width:calc(var(--wide) + 2 * var(--gutter)); margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+h1,h2,h3{margin:0; font-family:var(--t-f-display,"Besley"),Georgia,serif; font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+header.top{padding-block:10px}
+header.top .wt-bar{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:40px}
+header.top h1{font-size:clamp(28px,4.4vw,48px); line-height:1.05; letter-spacing:0}
+header.top .kicker,header.top .sub{display:none}
+.wt-sound{font:inherit; font-family:var(--t-f-label,"Mukta"),sans-serif; font-weight:600; font-size:15px;
+  line-height:1; padding:9px 14px; min-height:40px; border-radius:999px; cursor:pointer;
+  border:2px solid currentColor; background-color:transparent; color:inherit; white-space:nowrap}
+.wt-sound[aria-pressed="false"]{border-style:dashed}
+@media (min-width:700px){
+  header.top{padding-block:20px 18px}
+  header.top .kicker{display:block; margin:0 0 6px}
+  header.top .sub{display:block; margin:10px 0 0; max-width:60ch}
+}
+.wt-play{padding-block:14px 30px}
+.wt-cols{display:grid; grid-template-columns:minmax(0,1fr); gap:10px 44px; justify-items:center}
+.wt-day{width:100%; text-align:center}
+.wt-day h2{font-size:clamp(21px,2.6vw,28px); line-height:1.15}
+.wt-day p{margin:2px 0 0; font-size:15.5px; color:var(--ink-2)}
+.wt-side{width:100%; max-width:560px; min-width:0; display:flex; flex-direction:column}
+.wt-hands{order:1}
+.wt-acts{order:2}
+.wt-status{order:3}
+.wt-done{order:4}
+.wt-how{order:5}
+.wt-stage{position:relative; width:100%; max-width:500px;
+  width:min(100%, 500px, max(308px, calc((100vh - 250px) * .769)));
+  width:min(100%, 500px, max(308px, calc((100svh - 250px) * .769)));
+  aspect-ratio:700 / 910; border-radius:10px; overflow:hidden; background:var(--wt-band);
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent}
+@media (min-width:900px){
+  .wt-play{padding-block:28px 48px}
+  .wt-cols{grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto 1fr;
+    grid-template-areas:"stage day" "stage side"; justify-items:start; align-items:start}
+  .wt-day{grid-area:day; text-align:left}
+  .wt-side{grid-area:side}
+  .wt-stage{grid-area:stage; max-width:none; width:480px; width:min(520px, max(380px, calc((100vh - 262px) * .769)));
+    width:min(520px, max(380px, calc((100svh - 262px) * .769)))}
+  .wt-status{order:1}
+  .wt-hands{order:2}
+  .wt-acts{order:3}
+}
+@supports not (aspect-ratio:1 / 1){ .wt-stage::before{content:""; display:block; padding-top:130%} }
+.wt-scene{position:absolute; left:0; top:0; width:100%; height:100%; display:block}
+.wt-grid{position:absolute; left:0; right:0; top:5.055%; height:87.912%; display:grid;
+  grid-template-columns:repeat(var(--wt-w,7),1fr); grid-template-rows:repeat(var(--wt-h,8),1fr)}
+.wt-sprite{position:absolute; width:0; height:0; overflow:hidden}
+.wt-cell{margin:0; padding:0; border:0; border-radius:14%; background:transparent; color:inherit; font:inherit;
+  cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; min-width:0; min-height:0}
+.wt-cell[aria-disabled="true"]{cursor:default}
+.wt-cell:focus:not(:focus-visible){outline:none}
+.wt-cell:focus-visible{outline:3px solid var(--wt-focus); outline-offset:-4px; box-shadow:inset 0 0 0 7px var(--wt-focus-2)}
+@media (hover:hover){
+  .wt-stage[data-left="1"] .wt-cell[data-k="field"]:hover{background:var(--wt-ghost)}
+  .wt-cell[data-k="wall"]:hover{background:rgba(255,255,255,.12)}
+}
+.wt-stage[data-over="1"] .wt-cell{cursor:default}
+.wt-scene{--wt-step:85ms}
+.wt-go .wt-w{animation:wt-in .26s ease-out both; animation-delay:calc(var(--t) * var(--wt-step))}
+.wt-go .wt-f{animation:wt-drop .2s ease-in both; animation-delay:calc(var(--t) * var(--wt-step));
+  transform-box:fill-box; transform-origin:50% 0}
+.wt-go .wt-s{animation:wt-in .16s ease-out both; animation-delay:calc(var(--t) * var(--wt-step))}
+.wt-go .wt-on{animation:wt-in .4s ease-out both; animation-delay:calc(var(--t) * var(--wt-step))}
+@keyframes wt-in{from{opacity:0} to{opacity:1}}
+@keyframes wt-drop{from{opacity:0; transform:scaleY(.1)} to{opacity:1; transform:none}}
+.wt-pop{animation:wt-pop .22s ease-out both; transform-box:fill-box; transform-origin:50% 50%}
+@keyframes wt-pop{from{transform:scale(.55); opacity:.4} to{transform:none; opacity:1}}
+.wt-stale .wt-flow{opacity:.34}
+.wt-stale .wt-marks{opacity:.5}
+.wt-spring-run{animation:wt-run 1.6s linear infinite}
+@keyframes wt-run{from{stroke-dashoffset:0} to{stroke-dashoffset:-24}}
+@media (prefers-reduced-motion: reduce){
+  .wt-go .wt-w,.wt-go .wt-f,.wt-go .wt-s,.wt-go .wt-on,.wt-pop,.wt-spring-run,.wt-late{animation:none !important}
+}
+.wt-status{margin:6px 0 12px; font-size:17.5px; min-height:3.2em}
+@media (min-width:900px){ .wt-status{margin-top:10px} }
+.wt-status strong{font-weight:600}
+.wt-late{animation:wt-in .3s ease-out both; animation-delay:var(--wt-wait,0ms)}
+.wt-hands{display:flex; align-items:center; gap:10px; margin:0 0 12px; font-weight:600; font-size:16.5px}
+.wt-pegs{display:inline-flex; gap:5px}
+.wt-pegs i{display:block; width:26px; height:16px; border-radius:4px; background:var(--wt-wall);
+  border:2px solid var(--wt-wall-3)}
+.wt-pegs i.wt-used{background:transparent; border-style:dashed; border-color:var(--rule-2)}
+.wt-buttons{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 14px}
+.wt-btn{font:inherit; font-family:var(--t-f-label,"Mukta"),sans-serif; font-weight:600; font-size:17px; line-height:1.1;
+  padding:12px 20px; min-height:48px; border-radius:999px; border:2px solid var(--ink); cursor:pointer;
+  background-color:transparent; color:var(--ink); touch-action:manipulation}
+.wt-btn:disabled{opacity:.45; cursor:default}
+.wt-btn.wt-main{background-color:var(--wt-go); border-color:var(--wt-go); color:var(--wt-go-ink); padding-inline:30px; font-size:18px}
+@media (max-width:480px){ :root{--gutter:12px} .wt-btn{padding-inline:16px} .wt-btn.wt-main{padding-inline:26px} }
+@media (max-width:340px){ :root{--gutter:6px} .wt-btn{padding-inline:13px; font-size:16px} .wt-btn.wt-main{padding-inline:20px; font-size:17px} }
+.wt-btn:focus-visible{outline:3px solid var(--wt-focus); outline-offset:3px}
+.wt-sound:focus-visible{outline:3px solid currentColor; outline-offset:3px}
+.wt-done{margin:6px 0 18px}
+.wt-done[hidden],.wt-status[hidden],.wt-hands[hidden],.wt-buttons[hidden]{display:none}
+.wt-done h3{font-size:clamp(22px,2.6vw,27px); margin:0 0 8px}
+.wt-done h3:focus{outline:none}
+.wt-done p{margin:0 0 10px; font-size:17px}
+.wt-copy{width:100%; min-height:7.5em; font:inherit; font-size:15px; padding:8px; margin:0 0 10px;
+  border:1px solid var(--rule-2); border-radius:6px; background:var(--ground); color:var(--ink)}
+.wt-copy[hidden]{display:none}
+.wt-how h3{font-size:19px; margin:0 0 6px}
+.wt-how p{margin:0 0 .7em; font-size:16.5px; line-height:1.5; max-width:60ch}
+.wt-key{display:none}
+@media (hover:hover) and (pointer:fine){ .wt-key{display:block} }
+.wt-live{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+main > section.wt-notes{padding-block:clamp(30px,5vw,56px); border-top:1px solid var(--rule)}
+.wt-notes h2{font-size:clamp(25px,3.4vw,36px); margin:0 0 12px}
+.wt-notes p{max-width:74ch}
+.wt-row{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0 0 14px}
+.wt-row[hidden],.wt-btn[hidden]{display:none}
+footer{padding-block:26px 40px}
+footer p{max-width:80ch; margin:0}
+@media print{ .wt-buttons,.wt-sound,.wt-row{display:none !important} }
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#F3ECD8; --t-paper:#FBF7EA; --t-paper-2:#EAE0C4;
+  --t-ink:#22301F; --t-ink-2:#44523F; --t-ink-3:#5A6453;
+  --t-line:#D8CCA8; --t-line-2:#9E9474; --t-grid:rgba(34,48,31,.08);
+  --t-accent:#1F5F3A; --t-accent-2:#B4431F; --t-accent-ink:#FBF7EA;
+  --sp-green:#1F5F3A; --sp-straw:#F2D06B; --sp-paper:#F3ECD8; --sp-rule:#1F5F3A;
+  --t-head-bg:#1F5F3A; --t-head-ink:#FBF7EA; --t-head-ink-2:#DDE6D2; --t-head-kick:#F2D06B;
+  --t-head-rule:0 solid transparent; --t-hero-bg:#EAE0C4;
+  --t-foot-bg:#22301F; --t-foot-ink:#F3ECD8; --t-foot-ink-2:#CFC9B2;
+  --t-f-display:"Besley",Georgia,serif; --t-f-body:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --t-f-label:"Mukta",system-ui,sans-serif; --t-f-num:"Besley",Georgia,serif;
+  --t-f-chart:"Mukta",system-ui,sans-serif;
+  --t-body-size:18px; --t-body-lh:1.6;
+  --t-h1-size:clamp(28px,4.4vw,48px); --t-h1-weight:800; --t-h1-track:0; --t-h1-lh:1.05;
+  --t-h2-size:clamp(25px,3.4vw,36px); --t-h2-weight:700; --t-h2-lh:1.12;
+  --t-h3-weight:700;
+  --t-label-size:13px; --t-label-track:.12em; --t-label-weight:600; --t-label-ink:#1F5F3A;
+  --t-radius:8px;
+}
+
+header.top{position:relative; padding-bottom:24px}
+header.top::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:11px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M0 11L11 0L22 11Z' fill='%23F3ECD8'/%3E%3C/svg%3E");
+  background-repeat:repeat-x; background-size:22px 11px}
+header.top .kicker{font-family:var(--t-f-label); font-weight:600; font-size:13px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--t-head-kick)}
+header.top .sub{font-size:17.5px}
+
+header.top .look-art{display:none}
+@media (min-width:1000px){
+  header.top .look-art{display:block; position:absolute; right:max(28px, calc((100% - 1120px) / 2)); bottom:24px;
+    width:124px; height:68px; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 104'%3E%3Cpath d='M6 98C58 94 126 70 182 12' fill='none' stroke='%23F2D06B' stroke-width='3.5' stroke-linecap='round'/%3E%3Cg fill='%23F2D06B'%3E%3Cellipse cx='70' cy='68' rx='13' ry='5.5' transform='rotate(-62 70 68)'/%3E%3Cellipse cx='84' cy='82' rx='13' ry='5.5' transform='rotate(-4 84 82)'/%3E%3Cellipse cx='96' cy='54' rx='13' ry='5.5' transform='rotate(-66 96 54)'/%3E%3Cellipse cx='111' cy='67' rx='13' ry='5.5' transform='rotate(-8 111 67)'/%3E%3Cellipse cx='120' cy='38' rx='13' ry='5.5' transform='rotate(-70 120 38)'/%3E%3Cellipse cx='136' cy='50' rx='13' ry='5.5' transform='rotate(-12 136 50)'/%3E%3Cellipse cx='143' cy='22' rx='12' ry='5' transform='rotate(-74 143 22)'/%3E%3Cellipse cx='159' cy='33' rx='12' ry='5' transform='rotate(-16 159 33)'/%3E%3Cellipse cx='172' cy='14' rx='11' ry='4.5' transform='rotate(-46 172 14)'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-size:contain}
+  header.top .sub{max-width:min(60ch, calc(100% - 170px))}
+}
+
+.wt-notes h2{padding-bottom:6px; border-bottom:3px solid var(--sp-rule); display:inline-block}
+.wt-how h3{color:var(--t-accent)}
+a{text-decoration-color:var(--t-accent); text-underline-offset:3px}
+
+footer{position:relative; border-top:0; padding-top:36px}
+footer::before{content:""; position:absolute; left:0; right:0; top:-1px; height:11px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M0 0L11 11L22 0Z' fill='%23F3ECD8'/%3E%3C/svg%3E");
+  background-repeat:repeat-x; background-size:22px 11px}
+footer a{color:var(--t-foot-ink)}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#131A12; --t-paper:#1A2318; --t-paper-2:#222D20;
+  --t-ink:#EDE6D0; --t-ink-2:#C9C3AE; --t-ink-3:#A6A18E;
+  --t-line:#2F3B2B; --t-line-2:#566350; --t-grid:rgba(237,230,208,.08);
+  --t-accent:#8FCB9B; --t-accent-2:#E08A66; --t-accent-ink:#10180F;
+  --sp-green:#17301F; --sp-paper:#131A12; --sp-rule:#8FCB9B;
+  --t-head-bg:#17301F; --t-head-ink:#EDE6D0; --t-head-ink-2:#C5CDBA; --t-head-kick:#F2D06B;
+  --t-hero-bg:#222D20;
+  --t-foot-bg:#0C110B; --t-foot-ink:#EDE6D0; --t-foot-ink-2:#B9B4A0;
+  --t-label-ink:#8FCB9B;
+}
+
+header.top::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M0 11L11 0L22 11Z' fill='%23131A12'/%3E%3C/svg%3E")}
+footer::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M0 0L11 11L22 0Z' fill='%23131A12'/%3E%3C/svg%3E")}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">A daily puzzle</p>
+    <div class="wt-bar">
+      <h1>Water Turn</h1>
+      <button class="wt-sound" id="sound" type="button" aria-pressed="false">Sound: off</button>
+    </div>
+    <p class="sub">Water comes down the hillside from a spring. Build a few mud walls to turn
+      it, so that every seedbed gets water and no house is flooded.</p>
+  </div>
+</header>
+<main>
+  <section class="wt-play" aria-label="The puzzle">
+    <div class="wrap wt-cols">
+      <div class="wt-day">
+        <h2 id="title">Today&rsquo;s hillside</h2>
+        <p id="sub">&nbsp;</p>
+      </div>
+      <div class="wt-stage" id="stage">
+        <svg class="wt-scene" viewBox="0 0 700 910" aria-hidden="true" focusable="false"></svg>
+        <div class="wt-grid" id="grid" role="group" aria-label="The hillside, top row first"></div>
+      </div>
+      <div class="wt-side">
+        <p class="wt-status" id="status">This page needs JavaScript to draw the hillside.</p>
+        <p class="wt-hands" id="left"><span class="wt-pegs" id="pegs" aria-hidden="true"></span><span id="hands"></span></p>
+        <div class="wt-buttons wt-acts" id="acts">
+          <button class="wt-btn wt-main" id="pour" type="button">Pour</button>
+          <button class="wt-btn" id="clear" type="button">Clear the walls</button>
+          <button class="wt-btn" id="hint" type="button">Hint</button>
+        </div>
+        <div class="wt-done" id="done" hidden>
+          <h3 id="doneHead" tabindex="-1"></h3>
+          <p id="doneFact"></p>
+          <p id="doneRun"></p>
+          <div class="wt-buttons">
+            <button class="wt-btn" id="share" type="button">Copy to share</button>
+            <button class="wt-btn" id="again" type="button">A practice hillside</button>
+          </div>
+          <textarea class="wt-copy" id="copyBox" readonly hidden aria-label="The result, to copy"></textarea>
+        </div>
+        <div class="wt-how">
+          <h3>How to play</h3>
+          <p>The hillside is rows of fields, one terrace below another, with a spring at the
+            top. The beds with green shoots are seedbeds.</p>
+          <p>Water falls straight down from the spring. When a rock or a wall is under it, it
+            splits and runs both ways along the terrace, and each stream falls again at the
+            first gap. Seedbeds and houses don&rsquo;t stop it. The water you see to begin
+            with is where it goes with no walls.</p>
+          <p>You get two, three or four walls, which is the fewest the hillside can be done
+            with. Tap an empty field to build one, and tap it again to take it down. Then
+            press Pour. You&rsquo;re done when every seedbed has water and no house is
+            flooded. If it doesn&rsquo;t work, move the walls and pour again.</p>
+          <p>Nothing is hidden and nothing is left to chance, so you can work it all out before
+            you pour. The aim is to get it on the first pour.</p>
+          <p>Hint builds one of the right walls for you. That wall stays where it is, and your
+            result will say you had a hint.</p>
+          <p class="wt-key">On a keyboard, the arrow keys move from field to field, Enter builds
+            a wall or takes it down, and P pours.</p>
+          <p>There are practice hillsides further down the page, with two, three or four
+            walls.</p>
+        </div>
+        <p class="wt-live" id="live" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+  <section class="wt-notes">
+    <div class="wrap">
+      <h2>Other days, and practice</h2>
+      <p>There&rsquo;s a new hillside every day. Everybody gets the same one on the same date.
+        Monday&rsquo;s and Tuesday&rsquo;s need two walls, the ones from Wednesday to Friday
+        need three, and Saturday&rsquo;s and Sunday&rsquo;s need four.</p>
+      <div id="days">
+        <p>You can still play the earlier ones.</p>
+        <div class="wt-row">
+          <button class="wt-btn" id="before" type="button">The day before</button>
+          <button class="wt-btn" id="after" type="button">The day after</button>
+          <button class="wt-btn" id="today" type="button">Today&rsquo;s</button>
+        </div>
+      </div>
+      <p>Practice hillsides aren&rsquo;t tied to a date. Pick how many walls:</p>
+      <div class="wt-row">
+        <button class="wt-btn" id="p0" type="button">Two walls</button>
+        <button class="wt-btn" id="p1" type="button">Three walls</button>
+        <button class="wt-btn" id="p2" type="button">Four walls</button>
+      </div>
+      <p id="record"></p>
+    </div>
+  </section>
+  <section class="wt-notes">
+    <div class="wrap">
+      <h2>How it&rsquo;s made</h2>
+      <p>Each day&rsquo;s hillside is made in your browser from the date. Nothing you do here
+        is sent anywhere. Your results stay in this browser, so they won&rsquo;t follow you to
+        another device.</p>
+      <p>The page builds the answer first. It scatters the rocks, puts the walls up one at a
+        time where the water is running, then puts seedbeds where the water ends up and houses
+        where it doesn&rsquo;t. A solver then looks for other ways of doing it. If it finds one
+        with fewer walls, the page adds a seedbed or a house that rules it out, and the solver
+        looks again. It does the same when there are too many ways with the full number of
+        walls. I allow two on a weekday and one at the weekend. So the walls you get are the
+        fewest that can work.</p>
+      <p>The solver doesn&rsquo;t try every placement. A wall changes something only if water
+        gets to it, so the solver builds only on wet ground. That should still find every
+        answer. I checked it by also trying every placement on about three thousand hillsides,
+        and the two agreed every time.</p>
+      <p>The tests also make every daily hillside for the first four years and check each one.
+        They play over a thousand whole games as well, to make sure the game can&rsquo;t get
+        stuck.</p>
+      <p>The sounds are made in your browser as the water runs. They&rsquo;re off until you
+        turn them on.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs" id="srcs">Water Turn was made in December 2026.</p>
+  </div>
+</footer>
+<svg class="wt-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="wt-field" viewBox="0 0 100 100">
+      <rect x="3" y="4" width="94" height="78" rx="10" style="fill:var(--wt-field)"/>
+      <path d="M16 28h30M56 44h28M20 62h34" fill="none" style="stroke:var(--wt-furrow)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wt-bed" viewBox="0 0 100 100">
+      <rect x="3" y="4" width="94" height="78" rx="10" style="fill:var(--wt-bed)"/>
+    </symbol>
+    <symbol id="wt-sprouts" viewBox="0 0 100 100">
+      <path d="M24 42l-5-10M24 42v-13M24 42l5-10M50 42l-5-10M50 42v-13M50 42l5-10M76 42l-5-10M76 42v-13M76 42l5-10M37 71l-5-10M37 71v-13M37 71l5-10M63 71l-5-10M63 71v-13M63 71l5-10" fill="none" style="stroke:var(--wt-sprout)" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wt-lush" viewBox="0 0 100 100">
+      <path d="M24 44l-9-15M24 44v-22M24 44l9-15M50 44l-9-15M50 44v-22M50 44l9-15M76 44l-9-15M76 44v-22M76 44l9-15M37 74l-9-15M37 74v-22M37 74l9-15M63 74l-9-15M63 74v-22M63 74l9-15" fill="none" style="stroke:var(--wt-lush)" stroke-width="5.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wt-yard" viewBox="0 0 100 100">
+      <rect x="3" y="4" width="94" height="78" rx="10" style="fill:var(--wt-yard)"/>
+    </symbol>
+    <symbol id="wt-house" viewBox="0 0 100 100">
+      <rect x="27" y="40" width="46" height="35" style="fill:var(--wt-plaster);stroke:var(--wt-line)" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="28.5" y="59" width="43" height="14.5" style="fill:var(--wt-ochre)"/>
+      <path d="M17 42L50 13L83 42Z" style="fill:var(--wt-roof);stroke:var(--wt-line)" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="44" y="55" width="12" height="20" style="fill:var(--wt-door)"/>
+      <rect x="32" y="46" width="8" height="8" style="fill:var(--wt-glass)"/>
+      <rect x="60" y="46" width="8" height="8" style="fill:var(--wt-glass)"/>
+    </symbol>
+    <symbol id="wt-flood" viewBox="0 0 100 100">
+      <rect x="6" y="7" width="88" height="72" rx="8" fill="none" style="stroke:var(--wt-bad)" stroke-width="6"/>
+      <circle cx="80" cy="21" r="14" style="fill:var(--wt-bad);stroke:var(--wt-line)" stroke-width="2"/>
+      <path d="M80 12v10" fill="none" style="stroke:var(--wt-bad-ink)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="80" cy="28.5" r="2.8" style="fill:var(--wt-bad-ink)"/>
+    </symbol>
+    <symbol id="wt-rock" viewBox="0 0 100 100">
+      <path d="M11 68C7 50 16 29 34 19C50 10 75 13 87 30C96 44 95 64 85 74C70 85 21 85 11 68Z" style="fill:var(--wt-rock);stroke:var(--wt-line)" stroke-width="3"/>
+      <path d="M30 33C40 24 58 22 70 27" fill="none" style="stroke:var(--wt-rock-3)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M24 65C36 73 62 75 78 67" fill="none" style="stroke:var(--wt-rock-2)" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wt-wall" viewBox="0 0 100 100">
+      <rect x="5" y="9" width="90" height="69" rx="12" style="fill:var(--wt-wall);stroke:var(--wt-line)" stroke-width="3"/>
+      <path d="M14 18h72" fill="none" style="stroke:var(--wt-wall-2)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M8 33h84M8 55h84M36 12v20M66 12v20M22 34v20M50 34v20M78 34v20M36 56v20M66 56v20" fill="none" style="stroke:var(--wt-wall-3)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wt-pin" viewBox="0 0 100 100">
+      <rect x="12" y="16" width="76" height="55" rx="7" fill="none" style="stroke:var(--wt-pin)" stroke-width="4" stroke-dasharray="9 7"/>
+      <circle cx="50" cy="45" r="10" style="fill:var(--wt-pin);stroke:var(--wt-line)" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="wt-spring" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="43" rx="34" ry="28" style="fill:var(--wt-rock);stroke:var(--wt-line)" stroke-width="3"/>
+      <ellipse cx="50" cy="43" rx="23" ry="18" style="fill:var(--wt-water);stroke:var(--wt-line)" stroke-width="2.5"/>
+      <path d="M38 42q6-6 12 0t12 0" fill="none" style="stroke:var(--wt-ripple)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<script>
+(function (root) {
+  "use strict";
+  var FIELD = 0, ROCK = 1, SEED = 2, HOUSE = 3, SPRING = 4;
+  function mix(a) {
+    a = Math.imul(a ^ (a >>> 16), 0x85EBCA6B);
+    a = Math.imul(a ^ (a >>> 13), 0xC2B2AE35);
+    return (a ^ (a >>> 16)) >>> 0;
+  }
+  function rng(seed) {
+    var a = seed >>> 0;
+    function next() {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return (t ^ (t >>> 14)) >>> 0;
+    }
+    function int(n) { return Math.floor(next() / 4294967296 * n); }
+    return {
+      next: next,
+      int: int,
+      between: function (lo, hi) { return lo + int(hi - lo + 1); },
+      pick: function (list) { return list[int(list.length)]; },
+      weighted: function (list, weights) {
+        var total = 0, i;
+        for (i = 0; i < weights.length; i++) total += weights[i];
+        if (total <= 0) return list[int(list.length)];
+        var x = int(total);
+        for (i = 0; i < list.length; i++) { x -= weights[i]; if (x < 0) return list[i]; }
+        return list[list.length - 1];
+      }
+    };
+  }
+  function flow(board, walls) {
+    var w = board.w, h = board.h, n = w * h, kinds = board.kinds, i;
+    var blocked = new Array(n), t = new Array(n);
+    for (i = 0; i < n; i++) { blocked[i] = kinds[i] === ROCK; t[i] = -1; }
+    if (walls) for (i = 0; i < walls.length; i++) blocked[walls[i]] = true;
+    var order = [], edges = [], outs = [], queue = [board.spring], head = 0;
+    t[board.spring] = 0;
+    function go(from, to) {
+      edges.push([from, to]);
+      if (t[to] < 0) { t[to] = t[from] + 1; queue.push(to); }
+    }
+    while (head < queue.length) {
+      i = queue[head++];
+      order.push(i);
+      var r = Math.floor(i / w), c = i - r * w;
+      if (r === h - 1) { outs.push(i); continue; }
+      if (!blocked[i + w]) { go(i, i + w); continue; }
+      if (c > 0 && !blocked[i - 1]) go(i, i - 1);
+      if (c < w - 1 && !blocked[i + 1]) go(i, i + 1);
+    }
+    return { t: t, order: order, edges: edges, outs: outs };
+  }
+  function judge(board, f) {
+    var seeds = [], houses = [], ok = true, i;
+    for (i = 0; i < board.seeds.length; i++) {
+      seeds.push(f.t[board.seeds[i]] >= 0 ? 1 : 0);
+      if (!seeds[i]) ok = false;
+    }
+    for (i = 0; i < board.houses.length; i++) {
+      houses.push(f.t[board.houses[i]] >= 0 ? 1 : 0);
+      if (houses[i]) ok = false;
+    }
+    return { seeds: seeds, houses: houses, ok: ok };
+  }
+  function search(board, most, each) {
+    var w = board.w, h = board.h, n = w * h, kinds = board.kinds, spring = board.spring;
+    var seeds = board.seeds, houses = board.houses, bottom = n - w, i;
+    var blocked = new Int8Array(n), closed = new Int8Array(n), stamp = new Int32Array(n);
+    for (i = 0; i < n; i++) blocked[i] = kinds[i] === ROCK ? 1 : 0;
+    var bufs = [], cur = [], gen = 0, nodes = 0, stop = false;
+    for (i = 0; i <= most; i++) bufs.push(new Int16Array(n));
+    function wet(buf) {
+      var head = 0, tail = 0, x, c, y;
+      gen++;
+      buf[tail++] = spring;
+      stamp[spring] = gen;
+      while (head < tail) {
+        x = buf[head++];
+        if (x >= bottom) continue;
+        y = x + w;
+        if (!blocked[y]) { if (stamp[y] !== gen) { stamp[y] = gen; buf[tail++] = y; } continue; }
+        c = x % w;
+        if (c > 0 && !blocked[x - 1] && stamp[x - 1] !== gen) { stamp[x - 1] = gen; buf[tail++] = x - 1; }
+        if (c < w - 1 && !blocked[x + 1] && stamp[x + 1] !== gen) { stamp[x + 1] = gen; buf[tail++] = x + 1; }
+      }
+      return tail;
+    }
+    function solved() {
+      var j;
+      for (j = 0; j < seeds.length; j++) if (stamp[seeds[j]] !== gen) return false;
+      for (j = 0; j < houses.length; j++) if (stamp[houses[j]] === gen) return false;
+      return true;
+    }
+    function visit(depth) {
+      var buf = bufs[depth], count = wet(buf), k, x, shut = [];
+      nodes++;
+      if (solved()) {
+        var set = cur.slice(0, depth);
+        set.sort(function (p, q) { return p - q; });
+        if (each(set)) stop = true;
+        return;
+      }
+      if (depth >= most) return;
+      for (k = 0; k < count && !stop; k++) {
+        x = buf[k];
+        if (kinds[x] !== FIELD || closed[x]) continue;
+        blocked[x] = 1;
+        cur[depth] = x;
+        visit(depth + 1);
+        blocked[x] = 0;
+        closed[x] = 1;
+        shut.push(x);
+      }
+      for (k = 0; k < shut.length; k++) closed[shut[k]] = 0;
+    }
+    visit(0);
+    return nodes;
+  }
+  function byCells(a, b) {
+    for (var j = 0; j < a.length && j < b.length; j++) if (a[j] !== b[j]) return a[j] - b[j];
+    return a.length - b.length;
+  }
+  function solve(board, most) {
+    var found = [], min = -1, i;
+    var nodes = search(board, most, function (set) { found.push(set); return false; });
+    for (i = 0; i < found.length; i++) if (min < 0 || found[i].length < min) min = found[i].length;
+    var best = [];
+    for (i = 0; i < found.length; i++) if (found[i].length === min) best.push(found[i]);
+    best.sort(byCells);
+    return { min: min, best: best, nodes: nodes };
+  }
+  function choose(n, k) {
+    if (k < 0 || k > n) return 0;
+    var out = 1;
+    for (var i = 1; i <= k; i++) out = out * (n - k + i) / i;
+    return Math.round(out);
+  }
+  var LEVELS = [
+    { name: "easy", w: 7, h: 8, walls: 2, rocks: [7, 9], seeds: [3, 5], houses: [2, 4], answers: 2 },
+    { name: "medium", w: 7, h: 8, walls: 3, rocks: [7, 9], seeds: [4, 6], houses: [2, 5], answers: 2 },
+    { name: "hard", w: 7, h: 8, walls: 4, rocks: [7, 10], seeds: [4, 6], houses: [3, 6], answers: 1 }
+  ];
+  var TRIES = 600;
+  function has(list, x) { return list.indexOf(x) >= 0; }
+  function attempt(r, L) {
+    var w = L.w, h = L.h, n = w * h, kinds = new Array(n), i, k;
+    for (i = 0; i < n; i++) kinds[i] = FIELD;
+    var spring = 1 + r.int(w - 2);
+    kinds[spring] = SPRING;
+    var board = { w: w, h: h, kinds: kinds, spring: spring, seeds: [], houses: [], walls: L.walls };
+    var rocks = r.between(L.rocks[0], L.rocks[1]), guard = 0;
+    while (rocks > 0 && guard++ < 400) {
+      i = w + r.int(n - w);
+      if (kinds[i] !== FIELD || i === spring + w) continue;
+      var c = i % w;
+      var left = c > 0 && kinds[i - 1] === ROCK, right = c < w - 1 && kinds[i + 1] === ROCK;
+      if (left && right) continue;
+      if (left && c > 1 && kinds[i - 2] === ROCK) continue;
+      if (right && c < w - 2 && kinds[i + 2] === ROCK) continue;
+      kinds[i] = ROCK;
+      rocks--;
+    }
+    if (rocks > 0) return null;
+    var base = flow(board, []);
+    var answer = [], f = base;
+    for (k = 0; k < L.walls; k++) {
+      var spots = [], weights = [];
+      for (i = 0; i < f.order.length; i++) {
+        var x = f.order[i];
+        if (kinds[x] !== FIELD) continue;
+        spots.push(x);
+        weights.push(Math.floor(x / w) === h - 1 ? 1 : 4);
+      }
+      if (!spots.length) return null;
+      answer.push(r.weighted(spots, weights));
+      f = flow(board, answer);
+    }
+    answer.sort(function (a, b) { return a - b; });
+    var goal = f;
+    var without = [];
+    for (k = 0; k < answer.length; k++) {
+      var rest = answer.slice();
+      rest.splice(k, 1);
+      without.push(flow(board, rest));
+    }
+    function wetWithout(x) {
+      for (var j = 0; j < without.length; j++) if (without[j].t[x] >= 0) return true;
+      return false;
+    }
+    function seedSpots() {
+      var out = [];
+      for (var j = 0; j < n; j++) {
+        if (j >= w && kinds[j] === FIELD && goal.t[j] >= 0 && !has(answer, j)) out.push(j);
+      }
+      return out;
+    }
+    function houseSpots() {
+      var out = [];
+      for (var j = 0; j < n; j++) {
+        if (j >= w && kinds[j] === FIELD && goal.t[j] < 0 && !has(answer, j)) out.push(j);
+      }
+      return out;
+    }
+    function addSeed(x) { kinds[x] = SEED; board.seeds.push(x); }
+    function addHouse(x) { kinds[x] = HOUSE; board.houses.push(x); }
+    var list, ws, newly = 0;
+    for (k = 0; k < L.seeds[0]; k++) {
+      list = seedSpots();
+      if (!list.length) return null;
+      ws = [];
+      for (i = 0; i < list.length; i++) ws.push(base.t[list[i]] < 0 ? 6 : 1);
+      var s = r.weighted(list, ws);
+      if (base.t[s] < 0) newly++;
+      addSeed(s);
+    }
+    if (newly < 2) return null;
+    for (k = 0; k < L.houses[0]; k++) {
+      list = houseSpots();
+      ws = [];
+      var any = false;
+      for (i = 0; i < list.length; i++) {
+        var wt = base.t[list[i]] >= 0 ? 6 : (wetWithout(list[i]) ? 4 : 0);
+        if (wt) any = true;
+        ws.push(wt);
+      }
+      if (!any) break;
+      addHouse(r.weighted(list, ws));
+    }
+    if (board.houses.length < 1) return null;
+    var key = answer.join(","), res = null, rounds = 0;
+    while (rounds++ < 40) {
+      var wrong = [], spare = 0;
+      search(board, L.walls, function (set) {
+        if (set.length === L.walls) {
+          if (set.join(",") === key) return false;
+          if (spare < L.answers - 1) { spare++; return false; }
+        }
+        wrong.push(flow(board, set));
+        wrong[wrong.length - 1].set = set;
+        return wrong.length >= 8;
+      });
+      if (!wrong.length) break;
+      while (wrong.length) {
+        var fixes = [], kindsOf = [], kills = [], most = 0;
+        for (i = 0; i < n; i++) {
+          if (kinds[i] !== FIELD || has(answer, i) || i < w) continue;
+          var wetGoal = goal.t[i] >= 0, count = 0;
+          if (wetGoal ? board.seeds.length >= L.seeds[1] : board.houses.length >= L.houses[1]) continue;
+          for (k = 0; k < wrong.length; k++) {
+            if (wetGoal ? wrong[k].t[i] < 0 : (wrong[k].t[i] >= 0 || has(wrong[k].set, i))) count++;
+          }
+          if (!count) continue;
+          fixes.push(i); kindsOf.push(wetGoal ? SEED : HOUSE); kills.push(count);
+          if (count > most) most = count;
+        }
+        if (!fixes.length) return null;
+        var top = [];
+        for (i = 0; i < fixes.length; i++) if (kills[i] === most) top.push(i);
+        k = top[r.int(top.length)];
+        var at = fixes[k], asSeed = kindsOf[k] === SEED, still = [];
+        if (asSeed) addSeed(at); else addHouse(at);
+        for (i = 0; i < wrong.length; i++) {
+          var o = wrong[i];
+          if (asSeed ? o.t[at] >= 0 : (o.t[at] < 0 && !has(o.set, at))) still.push(o);
+        }
+        wrong = still;
+      }
+    }
+    res = solve(board, L.walls);
+    if (res.min !== L.walls || res.best.length > L.answers) return null;
+    board.seeds.sort(function (a, b) { return a - b; });
+    board.houses.sort(function (a, b) { return a - b; });
+    board.answers = res.best;
+    var open = 0;
+    for (i = 0; i < n; i++) if (kinds[i] === FIELD) open++;
+    board.open = open;
+    board.ways = choose(open, L.walls);
+    return board;
+  }
+  function generate(seed, level) {
+    var L = LEVELS[level];
+    for (var a = 0; a < TRIES; a++) {
+      var board = attempt(rng(mix((seed >>> 0) ^ mix(a + 1 + level * 7919))), L);
+      if (board) {
+        board.level = level;
+        board.seed = seed >>> 0;
+        board.tries = a + 1;
+        return board;
+      }
+    }
+    return spare(level, seed);
+  }
+  var SPARE = [
+    [".o.....", "#....#.", "..s..#.", "#s.s.#.", ".#hs...", ".......", ".h#....", ".h....."],
+    [".....o.", "...#..#", "#..h...", "#....#.", ".s....s", "..hh...", "....#..", ".s#...s"],
+    ["..o....", "..s..#.", "..s.#.#", "##....#", "...s...", "..h.s..", "..h#.h.", "....##."]
+  ];
+  function parse(rows, walls) {
+    var h = rows.length, w = rows[0].length, kinds = [], board;
+    board = { w: w, h: h, kinds: kinds, spring: 0, seeds: [], houses: [], walls: walls };
+    for (var r = 0; r < h; r++) {
+      for (var c = 0; c < w; c++) {
+        var ch = rows[r].charAt(c), i = r * w + c;
+        if (ch === "#") kinds.push(ROCK);
+        else if (ch === "s") { kinds.push(SEED); board.seeds.push(i); }
+        else if (ch === "h") { kinds.push(HOUSE); board.houses.push(i); }
+        else if (ch === "o") { kinds.push(SPRING); board.spring = i; }
+        else kinds.push(FIELD);
+      }
+    }
+    return board;
+  }
+  function finish(board) {
+    var res = solve(board, 5), open = 0;
+    for (var i = 0; i < board.kinds.length; i++) if (board.kinds[i] === FIELD) open++;
+    board.walls = res.min;
+    board.answers = res.best;
+    board.open = open;
+    board.ways = choose(open, res.min);
+    return board;
+  }
+  function spare(level, seed) {
+    var board = finish(parse(SPARE[level], 0));
+    board.level = level;
+    board.seed = seed >>> 0;
+    board.tries = 0;
+    return board;
+  }
+  function daysFromCivil(y, m, d) {
+    y -= m <= 2 ? 1 : 0;
+    var era = Math.floor(y / 400), yoe = y - era * 400;
+    var doy = Math.floor((153 * (m + (m > 2 ? -3 : 9)) + 2) / 5) + d - 1;
+    var doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
+    return era * 146097 + doe - 719468;
+  }
+  function civilFromDays(z) {
+    z += 719468;
+    var era = Math.floor(z / 146097), doe = z - era * 146097;
+    var yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);
+    var doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));
+    var mp = Math.floor((5 * doy + 2) / 153);
+    var d = doy - Math.floor((153 * mp + 2) / 5) + 1, m = mp < 10 ? mp + 3 : mp - 9;
+    return { y: yoe + era * 400 + (m <= 2 ? 1 : 0), m: m, d: d };
+  }
+  var FIRST = daysFromCivil(2026, 12, 25);
+  function dayNumber(y, m, d) { return daysFromCivil(y, m, d) - FIRST + 1; }
+  function dateOfDay(n) {
+    var days = FIRST + n - 1, out = civilFromDays(days);
+    out.weekday = ((days + 4) % 7 + 7) % 7;
+    return out;
+  }
+  var WEEK = [2, 0, 0, 1, 1, 1, 2];
+  function levelOfDay(n) { return WEEK[dateOfDay(n).weekday]; }
+  function seedOfDay(n) { return mix(Math.imul(n, 0x9E3779B1) ^ 0x5741544C); }
+  function daily(n) {
+    var board = generate(seedOfDay(n), levelOfDay(n));
+    board.day = n;
+    return board;
+  }
+  function Game(board, saved) {
+    this.board = board;
+    this.walls = [];
+    this.fixed = [];
+    this.pours = 0;
+    this.hints = 0;
+    this.poured = [];
+    this.history = [];
+    this.solved = false;
+    this.events = [];
+    this.water = flow(board, []);
+    this.result = judge(board, this.water);
+    if (saved) this.restore(saved);
+  }
+  function sorted(list) { return list.slice().sort(function (a, b) { return a - b; }); }
+  function cells(list, board, want) {
+    var out = [];
+    if (!list || !list.length) return out;
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i];
+      if (typeof x === "number" && x >= 0 && x < board.kinds.length && Math.floor(x) === x &&
+          board.kinds[x] === want && !has(out, x)) out.push(x);
+    }
+    return out;
+  }
+  function bits(list, n) {
+    if (!list || typeof list !== "object" || list.length !== n) return null;
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      if (list[i] !== 0 && list[i] !== 1) return null;
+      out.push(list[i]);
+    }
+    return out;
+  }
+  Game.prototype.restore = function (s) {
+    var b = this.board;
+    if (!s || typeof s !== "object") return false;
+    var walls = cells(s.w, b, FIELD), fixed = cells(s.x, b, FIELD), poured = cells(s.k, b, FIELD);
+    var same = (s.w || []).length === walls.length && (s.x || []).length === fixed.length &&
+               (s.k || []).length === poured.length;
+    for (var i = 0; i < fixed.length; i++) if (has(walls, fixed[i])) same = false;
+    var pours = s.p | 0, hints = s.n | 0;
+    if (!same || walls.length + fixed.length > b.walls || poured.length > b.walls || pours < 0 ||
+        hints < 0 || hints !== fixed.length) return false;
+    var fits = fixed.length === 0;
+    for (i = 0; i < b.answers.length && !fits; i++) {
+      fits = true;
+      for (var j = 0; j < fixed.length; j++) if (!has(b.answers[i], fixed[j])) fits = false;
+    }
+    if (!fits) return false;
+    var hist = [];
+    if (s.h && s.h.length) {
+      for (i = 0; i < s.h.length; i++) {
+        var row = s.h[i] || [], seeds = bits(row[0], b.seeds.length), houses = bits(row[1], b.houses.length);
+        if (!seeds || !houses) return false;
+        hist.push({ seeds: seeds, houses: houses });
+      }
+    }
+    if (hist.length !== pours) return false;
+    var water = flow(b, poured), result = judge(b, water);
+    if (pours === 0 && poured.length) return false;
+    if (!!s.d !== (pours > 0 && result.ok)) return false;
+    if (s.d && sorted(walls.concat(fixed)).join(",") !== sorted(poured).join(",")) return false;
+    if (pours > 0 && (hist[pours - 1].seeds.join("") !== result.seeds.join("") ||
+                      hist[pours - 1].houses.join("") !== result.houses.join(""))) return false;
+    this.walls = walls;
+    this.fixed = fixed;
+    this.pours = pours;
+    this.hints = hints;
+    this.poured = sorted(poured);
+    this.history = hist;
+    this.water = water;
+    this.result = result;
+    this.solved = !!s.d;
+    return true;
+  };
+  Game.prototype.save = function () {
+    var h = [];
+    for (var i = 0; i < this.history.length; i++) h.push([this.history[i].seeds, this.history[i].houses]);
+    return { w: this.walls.slice(), x: this.fixed.slice(), k: this.poured.slice(), p: this.pours,
+             n: this.hints, h: h, d: this.solved ? 1 : 0 };
+  };
+  Game.prototype.emit = function (name, data) {
+    var e = data || {};
+    e.e = name;
+    this.events.push(e);
+  };
+  Game.prototype.drain = function () {
+    var out = this.events;
+    this.events = [];
+    return out;
+  };
+  Game.prototype.all = function () { return sorted(this.walls.concat(this.fixed)); };
+  Game.prototype.left = function () { return this.board.walls - this.walls.length - this.fixed.length; };
+  Game.prototype.fresh = function () { return this.all().join(",") === this.poured.join(","); };
+  Game.prototype.toggle = function (i) {
+    var b = this.board;
+    if (this.solved) { this.emit("over"); return "over"; }
+    if (!(i >= 0 && i < b.kinds.length)) return "no";
+    var at = this.walls.indexOf(i);
+    if (at >= 0) {
+      this.walls.splice(at, 1);
+      this.emit("unwall", { i: i });
+      return "unwall";
+    }
+    if (has(this.fixed, i)) { this.emit("no", { i: i, why: "hint" }); return "no"; }
+    if (b.kinds[i] !== FIELD) { this.emit("no", { i: i, why: "kind" }); return "no"; }
+    if (this.left() <= 0) { this.emit("full", { i: i }); return "full"; }
+    this.walls.push(i);
+    this.emit("wall", { i: i });
+    return "wall";
+  };
+  Game.prototype.clear = function () {
+    if (this.solved || !this.walls.length) return "no";
+    this.walls = [];
+    this.emit("clear");
+    return "clear";
+  };
+  Game.prototype.pour = function () {
+    if (this.solved) { this.emit("over"); return "over"; }
+    if (this.fresh()) { this.emit("same", { none: this.pours === 0 }); return "same"; }
+    this.poured = this.all();
+    this.water = flow(this.board, this.poured);
+    this.result = judge(this.board, this.water);
+    this.pours++;
+    this.history.push({ seeds: this.result.seeds.slice(), houses: this.result.houses.slice() });
+    if (this.result.ok) this.solved = true;
+    this.emit("pour", { ok: this.result.ok, n: this.pours });
+    return this.result.ok ? "solved" : "pour";
+  };
+  Game.prototype.hint = function () {
+    var b = this.board, i, j;
+    if (this.solved) { this.emit("over"); return "over"; }
+    var best = null, bestScore = -1;
+    for (i = 0; i < b.answers.length; i++) {
+      var a = b.answers[i], fits = true, score = 0;
+      for (j = 0; j < this.fixed.length; j++) if (!has(a, this.fixed[j])) fits = false;
+      if (!fits) continue;
+      for (j = 0; j < this.walls.length; j++) if (has(a, this.walls[j])) score++;
+      if (score > bestScore) { bestScore = score; best = a; }
+    }
+    if (!best) return "no";
+    var add = -1;
+    for (i = 0; i < best.length && add < 0; i++) {
+      if (!has(this.fixed, best[i]) && !has(this.walls, best[i])) add = best[i];
+    }
+    var promoted = false;
+    if (add < 0) {
+      for (i = 0; i < best.length && add < 0; i++) if (has(this.walls, best[i])) add = best[i];
+      if (add < 0) return "no";
+      this.walls.splice(this.walls.indexOf(add), 1);
+      promoted = true;
+    }
+    var gone = -1;
+    if (!promoted && this.left() <= 0) {
+      for (i = 0; i < this.walls.length && gone < 0; i++) if (!has(best, this.walls[i])) gone = this.walls[i];
+      if (gone < 0) gone = this.walls[0];
+      this.walls.splice(this.walls.indexOf(gone), 1);
+    }
+    this.fixed.push(add);
+    this.hints++;
+    this.emit("hint", { i: add, gone: gone, kept: promoted });
+    return "hint";
+  };
+  Game.prototype.view = function () {
+    var b = this.board;
+    return {
+      w: b.w, h: b.h, kinds: b.kinds, spring: b.spring, seeds: b.seeds, houses: b.houses,
+      walls: this.walls.slice(), fixed: this.fixed.slice(), left: this.left(), total: b.walls,
+      water: this.water, fresh: this.fresh(), result: this.result,
+      pours: this.pours, hints: this.hints, solved: this.solved, history: this.history
+    };
+  };
+  function newRecord() { return { solved: 0, streak: 0, best: 0, last: 0, first: 0, helped: 0, spread: [0, 0, 0, 0, 0, 0] }; }
+  function readRecord(o) {
+    var out = newRecord(), k;
+    if (!o || typeof o !== "object") return out;
+    for (k in out) {
+      if (k === "spread") continue;
+      if (typeof o[k] === "number" && o[k] >= 0 && Math.floor(o[k]) === o[k]) out[k] = o[k];
+    }
+    if (o.spread && o.spread.length === 6) {
+      for (k = 0; k < 6; k++) if (typeof o.spread[k] === "number" && o.spread[k] >= 0) out.spread[k] = Math.floor(o.spread[k]);
+    }
+    return out;
+  }
+  function recordSolve(rec, day, today, pours, hints) {
+    var out = readRecord(rec);
+    out.solved++;
+    out.spread[Math.min(Math.max(pours, 1), 6) - 1]++;
+    if (pours === 1 && !hints) out.first++;
+    if (hints) out.helped++;
+    if (day === today && out.last !== day) {
+      out.streak = out.last === day - 1 ? out.streak + 1 : 1;
+      out.last = day;
+      if (out.streak > out.best) out.best = out.streak;
+    }
+    return out;
+  }
+  function streakNow(rec, today) { return rec.last >= today - 1 ? rec.streak : 0; }
+  var GREEN = "\uD83D\uDFE9", WHITE = "\u2B1C", RED = "\uD83D\uDFE5";
+  function shareText(name, history, hints, solved, where) {
+    var lines = [name], i, j, shown = Math.min(history.length, 8);
+    for (i = history.length - shown; i < history.length; i++) {
+      var row = "", p = history[i];
+      for (j = 0; j < p.seeds.length; j++) row += p.seeds[j] ? GREEN : WHITE;
+      for (j = 0; j < p.houses.length; j++) if (p.houses[j]) row += RED;
+      lines.push(row);
+    }
+    var n = history.length, tail;
+    if (solved) tail = n === 1 ? "Done on the first pour" : "Done on pour " + n;
+    else tail = n === 1 ? "1 pour so far" : n + " pours so far";
+    if (hints) tail += hints === 1 ? ", with a hint" : ", with " + hints + " hints";
+    lines.push(tail);
+    if (where) lines.push(where);
+    return lines.join("\n");
+  }
+  var api = {
+    FIELD: FIELD, ROCK: ROCK, SEED: SEED, HOUSE: HOUSE, SPRING: SPRING,
+    LEVELS: LEVELS, TRIES: TRIES, FIRST: FIRST,
+    mix: mix, rng: rng, flow: flow, judge: judge, search: search, solve: solve, choose: choose,
+    attempt: attempt, generate: generate, parse: parse, finish: finish, spare: spare,
+    daysFromCivil: daysFromCivil, civilFromDays: civilFromDays, dayNumber: dayNumber,
+    dateOfDay: dateOfDay, levelOfDay: levelOfDay, seedOfDay: seedOfDay, daily: daily,
+    Game: Game, newRecord: newRecord, readRecord: readRecord, recordSolve: recordSolve,
+    streakNow: streakNow, shareText: shareText
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.WaterTurnEngine = api;
+})(this);
+</script>
+<script>
+(function(){
+"use strict";
+var E = window.WaterTurnEngine;
+var doc = document;
+function $(id) { return doc.getElementById(id); }
+var stage = $("stage"), scene = stage.querySelector(".wt-scene"), grid = $("grid");
+var titleEl = $("title"), subEl = $("sub"), statusEl = $("status"), pegsEl = $("pegs"), handsEl = $("hands");
+var pourBtn = $("pour"), clearBtn = $("clear"), hintBtn = $("hint"), soundBtn = $("sound");
+var actsEl = $("acts"), leftEl = $("left");
+var doneEl = $("done"), doneHead = $("doneHead"), doneFact = $("doneFact"), doneRun = $("doneRun");
+var shareBtn = $("share"), againBtn = $("again"), copyBox = $("copyBox"), live = $("live");
+var beforeBtn = $("before"), afterBtn = $("after"), todayBtn = $("today"), recordEl = $("record");
+var practiceBtns = [$("p0"), $("p1"), $("p2")], daysRow = $("days");
+var WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+              "October", "November", "December"];
+function word(n) { return n >= 0 && n < WORDS.length ? WORDS[n] : String(n); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function commas(n) {
+  var s = String(n), out = "";
+  while (s.length > 3) { out = "," + s.slice(-3) + out; s = s.slice(0, -3); }
+  return s + out;
+}
+function sum(list) { var t = 0; for (var i = 0; i < list.length; i++) t += list[i]; return t; }
+function readParams() {
+  var out = {}, q = location.search.replace(/^\?/, "").split("&");
+  for (var i = 0; i < q.length; i++) {
+    if (!q[i]) continue;
+    var kv = q[i].split("=");
+    try { out[decodeURIComponent(kv[0])] = kv.length > 1 ? decodeURIComponent(kv[1]) : "1"; } catch (e) {}
+  }
+  return out;
+}
+var P = readParams();
+var TEST = P.test === "1";
+var KEY = TEST ? "waterturn.test" : "waterturn.v1";
+var store = (function () {
+  try {
+    var s = window.localStorage;
+    s.getItem(KEY);
+    return s;
+  } catch (e) { return null; }
+})();
+if (TEST && P.reset === "1") { try { if (store) store.removeItem(KEY); } catch (e) {} }
+function readKept() {
+  var out = { v: 1, sound: 0, rec: E.newRecord(), days: {}, prac: null }, raw = null, o = null, k;
+  try { raw = store ? store.getItem(KEY) : null; } catch (e) {}
+  if (!raw) return out;
+  try { o = JSON.parse(raw); } catch (e2) { return out; }
+  if (!o || typeof o !== "object" || o.v !== 1) return out;
+  out.sound = o.sound ? 1 : 0;
+  out.rec = E.readRecord(o.rec);
+  if (o.days && typeof o.days === "object") {
+    for (k in o.days) {
+      if (/^\d{1,6}$/.test(k) && o.days[k] && typeof o.days[k] === "object") out.days[k] = o.days[k];
+    }
+  }
+  if (o.prac && typeof o.prac === "object") out.prac = o.prac;
+  return out;
+}
+var kept = readKept();
+function persist() {
+  var keys = Object.keys(kept.days).map(Number), i;
+  function played(n) { var u = kept.days[n].u; return typeof u === "number" ? u : n; }
+  keys.sort(function (a, b) { return played(a) - played(b) || a - b; });
+  for (i = 0; i < keys.length - 60; i++) {
+    var n = keys[i], old = kept.days[n];
+    if (cur && cur.mode === "day" && cur.day === n) continue;
+    if (old.r) kept.days[n] = { r: old.r, u: played(n) };
+    else delete kept.days[n];
+  }
+  try { if (store) store.setItem(KEY, JSON.stringify(kept)); } catch (e) {}
+}
+function todayNumber() {
+  if (TEST) {
+    var t = window.waterTurn && window.waterTurn.today ? window.waterTurn.today : parseInt(P.today, 10);
+    if (t >= 1) return t;
+  }
+  var d = new Date();
+  return Math.max(1, E.dayNumber(d.getFullYear(), d.getMonth() + 1, d.getDate()));
+}
+var today = todayNumber();
+var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || (TEST && P.calm === "1");
+var cur = null, cells = [], roving = 0, landOf = null, landHTML = "", LOG = [];
+var practiceCount = 0;
+function note(e) {
+  LOG.push(e);
+  if (LOG.length > 400) LOG.shift();
+}
+function setHash(h) {
+  var want = h ? "#" + h : "";
+  if (location.hash === want) return;
+  try { history.replaceState(null, "", location.pathname + location.search + want); } catch (e) {}
+}
+function fromHash() {
+  var h = location.hash.replace(/^#/, ""), m = /^day=(\d{1,6})$/.exec(h);
+  if (m) return { day: parseInt(m[1], 10) };
+  m = /^p=([123])\.([0-9a-z]{1,7})$/.exec(h);
+  if (m) {
+    var seed = parseInt(m[2], 36);
+    if (seed >= 0 && seed <= 4294967295) return { level: +m[1] - 1, seed: seed };
+  }
+  return null;
+}
+function openDay(n, quiet) {
+  n = Math.min(Math.max(1, n | 0), today);
+  var board = E.daily(n), d = kept.days[n];
+  cur = { mode: "day", day: n, level: board.level, seed: board.seed, board: board, game: new E.Game(board, d && d.s),
+          asToday: n === today };
+  setHash(n === today ? "" : "day=" + n);
+  begin(quiet);
+}
+function openPractice(level, seed, quiet) {
+  var board = E.generate(seed, level), p = kept.prac;
+  var mine = p && p.l === level && p.seed === seed ? p.s : null;
+  cur = { mode: "practice", day: 0, level: level, seed: seed, board: board, game: new E.Game(board, mine) };
+  setHash("p=" + (level + 1) + "." + seed.toString(36));
+  begin(quiet);
+}
+function newPractice(level) {
+  var seed;
+  if (TEST && P.seed) seed = E.mix(parseInt(P.seed, 10) + (practiceCount++) * 7919);
+  else seed = Math.floor(Math.random() * 4294967296);
+  openPractice(level, seed);
+}
+function route() {
+  var h = fromHash();
+  if (h && h.day !== undefined) openDay(h.day);
+  else if (h) openPractice(h.level, h.seed);
+  else openDay(today);
+}
+function begin(quiet) {
+  var b = cur.board, n = b.w * b.h, html = "", i;
+  stage.style.setProperty("--wt-w", b.w);
+  stage.style.setProperty("--wt-h", b.h);
+  roving = b.spring + b.w;
+  for (i = 0; i < n; i++) {
+    html += '<button class="wt-cell" type="button" data-i="' + i + '" tabindex="' + (i === roving ? 0 : -1) + '"></button>';
+  }
+  grid.innerHTML = html;
+  cells = [];
+  for (i = 0; i < grid.children.length; i++) cells.push(grid.children[i]);
+  copyBox.hidden = true;
+  shareBtn.textContent = "Copy to share";
+  note({ e: "open", mode: cur.mode, day: cur.day, level: cur.level, seed: cur.seed });
+  render({ animate: !quiet });
+}
+function keep() {
+  if (cur.mode === "day") {
+    var d = kept.days[cur.day] || (kept.days[cur.day] = {});
+    d.s = cur.game.save();
+    d.u = today;
+  } else {
+    kept.prac = { l: cur.level, seed: cur.seed, s: cur.game.save() };
+  }
+  persist();
+}
+var CW = 100, TOP = 46, RIVER = 64;
+function at(i, w) { return { x: (i % w) * CW, y: TOP + Math.floor(i / w) * CW }; }
+function use(id, p, cls, style) {
+  return '<use href="#' + id + '" x="' + p.x + '" y="' + p.y + '" width="100" height="100"' +
+    (cls ? ' class="' + cls + '"' : "") + (style ? ' style="' + style + '"' : "") + "/>";
+}
+function land(b) {
+  if (landOf === b) return landHTML;
+  var W = b.w * CW, bottom = TOP + b.h * CW, s = "", r, i, p, sx = (b.spring % b.w) * CW + 50;
+  s += '<rect x="0" y="0" width="' + W + '" height="' + TOP + '" style="fill:var(--wt-sky)"/>';
+  s += '<path d="M0 30C60 8 120 34 190 22S300 8 380 24S520 36 600 18S680 14 ' + W + " 26V" + TOP + 'H0Z" style="fill:var(--wt-ridge)"/>';
+  s += '<path d="M0 41C90 28 160 45 260 37S420 29 520 41S640 35 ' + W + " 39V" + TOP + 'H0Z" style="fill:var(--wt-ridge-2)"/>';
+  for (r = 0; r < b.h; r++) {
+    var y = TOP + r * CW;
+    s += '<rect x="0" y="' + y + '" width="' + W + '" height="86" style="fill:var(--wt-band)"/>';
+    s += '<rect x="0" y="' + (y + 86) + '" width="' + W + '" height="14" style="fill:var(--wt-riser)"/>';
+    s += '<rect x="0" y="' + (y + 96) + '" width="' + W + '" height="4" style="fill:var(--wt-riser-2)"/>';
+  }
+  s += '<rect x="0" y="' + bottom + '" width="' + W + '" height="' + RIVER + '" style="fill:var(--wt-water)"/>';
+  s += '<path d="M-10 ' + (bottom + 22) + "q25-12 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0M-35 " + (bottom + 46) +
+       'q25-12 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0" fill="none" style="stroke:var(--wt-ripple)" stroke-width="4" stroke-linecap="round"/>';
+  for (i = 0; i < b.kinds.length; i++) {
+    p = at(i, b.w);
+    if (b.kinds[i] === E.SEED) s += use("wt-bed", p);
+    else if (b.kinds[i] === E.HOUSE) s += use("wt-yard", p);
+    else if (b.kinds[i] !== E.ROCK) s += use("wt-field", p);
+  }
+  s += '<path d="M' + sx + " 22V" + (TOP + 30) + '" fill="none" style="stroke:var(--wt-fall)" stroke-width="12" stroke-linecap="round"/>';
+  s += '<path class="wt-spring-run" d="M' + sx + " 24V" + (TOP + 28) + '" fill="none" style="stroke:var(--wt-foam)" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 16"/>';
+  landOf = b;
+  landHTML = s;
+  return s;
+}
+function water(b, f) {
+  var s = "", w = b.w, i, k, p, t, seen = {};
+  for (k = 0; k < f.order.length; k++) {
+    i = f.order[k];
+    p = at(i, w);
+    s += '<g class="wt-w" style="--t:' + f.t[i] + '"><rect x="' + (p.x + 3) + '" y="' + (p.y + 4) + '" width="94" height="78" rx="10" style="fill:var(--wt-water)"/>' +
+         '<path d="M' + (p.x + 16) + " " + (p.y + 30) + "q6-6 12 0t12 0M" + (p.x + 52) + " " + (p.y + 62) + 'q6-6 12 0t12 0" fill="none" style="stroke:var(--wt-ripple)" stroke-width="3" stroke-linecap="round"/></g>';
+  }
+  function fall(i2, depth) {
+    var q = at(i2, w), tt = f.t[i2] + 0.5;
+    return '<g class="wt-f" style="--t:' + tt + '"><rect x="' + (q.x + 33) + '" y="' + (q.y + 64) + '" width="34" height="' + depth + '" rx="7" style="fill:var(--wt-fall)"/>' +
+           '<path d="M' + (q.x + 44) + " " + (q.y + 70) + "v" + (depth - 12) + "M" + (q.x + 56) + " " + (q.y + 76) + "v" + (depth - 20) +
+           '" fill="none" style="stroke:var(--wt-foam)" stroke-width="3" stroke-linecap="round"/></g>';
+  }
+  for (k = 0; k < f.edges.length; k++) {
+    var a = f.edges[k][0], z = f.edges[k][1];
+    if (z === a + w) { s += fall(a, 50); continue; }
+    var lo = Math.min(a, z), key = lo + "s";
+    if (seen[key]) continue;
+    seen[key] = 1;
+    p = at(lo, w);
+    t = Math.min(f.t[a], f.t[z]) + 0.5;
+    s += '<rect class="wt-s" style="--t:' + t + ';fill:var(--wt-water)" x="' + (p.x + 91) + '" y="' + (p.y + 24) + '" width="18" height="34" rx="5"/>';
+  }
+  for (k = 0; k < f.outs.length; k++) s += fall(f.outs[k], 58);
+  return s;
+}
+function things(b, v, popped) {
+  var s = "", i, p;
+  for (i = 0; i < b.kinds.length; i++) {
+    p = at(i, b.w);
+    if (b.kinds[i] === E.SEED) s += use("wt-sprouts", p);
+    else if (b.kinds[i] === E.HOUSE) s += use("wt-house", p);
+    else if (b.kinds[i] === E.ROCK) s += use("wt-rock", p);
+    else if (b.kinds[i] === E.SPRING) s += use("wt-spring", p);
+  }
+  for (i = 0; i < v.walls.length; i++) s += use("wt-wall", at(v.walls[i], b.w), v.walls[i] === popped ? "wt-pop" : "");
+  for (i = 0; i < v.fixed.length; i++) {
+    p = at(v.fixed[i], b.w);
+    s += '<g' + (v.fixed[i] === popped ? ' class="wt-pop"' : "") + ">" + use("wt-wall", p) + use("wt-pin", p) + "</g>";
+  }
+  return s;
+}
+function marks(b, f) {
+  var s = "", i, x;
+  for (i = 0; i < b.seeds.length; i++) {
+    x = b.seeds[i];
+    if (f.t[x] >= 0) s += use("wt-lush", at(x, b.w), "wt-on", "--t:" + (f.t[x] + 1));
+  }
+  for (i = 0; i < b.houses.length; i++) {
+    x = b.houses[i];
+    if (f.t[x] >= 0) s += use("wt-flood", at(x, b.w), "wt-on", "--t:" + (f.t[x] + 1));
+  }
+  return s;
+}
+function runTime(f) {
+  var most = 0;
+  for (var i = 0; i < f.order.length; i++) if (f.t[f.order[i]] > most) most = f.t[f.order[i]];
+  return reduced ? 0 : Math.round((most + 2) * 85 + 200);
+}
+function describe(v, b) {
+  var wet = sum(v.result.seeds), all = b.seeds.length, flooded = sum(v.result.houses);
+  var houses = flooded === 1 ? "a house" : word(flooded) + " houses";
+  if (v.pours === 0) {
+    return "The water reaches " + (wet === all ? "every seedbed" : (wet === 0 ? "none" : word(wet)) + " of the " + word(all) + " seedbeds") + " now" +
+      (flooded ? " and floods " + houses : "") + ". You have " + word(v.total) + " walls to change that.";
+  }
+  var lead = "Pour " + v.pours + ": ";
+  if (wet === all) return lead + "every seedbed got water, but " + houses + " flooded.";
+  return lead + (wet === 0 ? "no seedbed" : word(wet) + " of the " + word(all) + " seedbeds") + " got water" +
+    (flooded ? ", and " + houses + " flooded." : ". The houses stayed dry.");
+}
+function dayName(n) {
+  var d = E.dateOfDay(n), now = E.dateOfDay(today);
+  return DAYS[d.weekday] + " " + d.d + " " + MONTHS[d.m - 1] + (d.y !== now.y ? " " + d.y : "");
+}
+function doneLine(v) {
+  var s = v.pours === 1 ? "Done on the first pour" : "Done on pour " + v.pours;
+  if (v.hints) s += v.hints === 1 ? ", with a hint" : ", with " + word(v.hints) + " hints";
+  return s;
+}
+function label(i, b, v, f) {
+  var kind = b.kinds[i], where = ". Row " + (Math.floor(i / b.w) + 1) + ", column " + (i % b.w + 1) + ".";
+  var wet = f.t[i] >= 0, was = v.fresh ? ", " : ", was ";
+  if (v.fixed.indexOf(i) >= 0) return "Wall from a hint" + where;
+  if (v.walls.indexOf(i) >= 0) return "Wall" + where + " Press to take it down.";
+  if (kind === E.ROCK) return "Rock" + where;
+  if (kind === E.SPRING) return "The spring" + where;
+  if (kind === E.SEED) return "Seedbed" + was + (wet ? "wet" : "dry") + where;
+  if (kind === E.HOUSE) return "House" + was + (wet ? "flooded" : "dry") + where;
+  return "Field" + was + (wet ? "wet" : "dry") + where;
+}
+function late(el, on, wait) {
+  el.classList.remove("wt-late");
+  if (!on) return;
+  el.style.setProperty("--wt-wait", wait + "ms");
+  void el.offsetWidth;
+  el.classList.add("wt-late");
+}
+function render(opts) {
+  opts = opts || {};
+  var b = cur.board, g = cur.game, v = g.view(), f = v.water, i, wait = opts.animate ? runTime(f) : 0;
+  scene.setAttribute("viewBox", "0 0 " + (b.w * CW) + " " + (TOP + b.h * CW + RIVER));
+  scene.setAttribute("class", "wt-scene" + (opts.animate && !reduced ? " wt-go" : "") + (v.fresh ? "" : " wt-stale"));
+  scene.innerHTML = "<g>" + land(b) + '</g><g class="wt-flow">' + water(b, f) + "</g><g>" + things(b, v, opts.popped) +
+    '</g><g class="wt-flow wt-marks">' + marks(b, f) + "</g>";
+  stage.setAttribute("data-left", v.left > 0 && !v.solved ? "1" : "0");
+  stage.setAttribute("data-over", v.solved ? "1" : "0");
+  for (i = 0; i < cells.length; i++) {
+    var mine = v.walls.indexOf(i) >= 0, open = b.kinds[i] === E.FIELD && v.fixed.indexOf(i) < 0;
+    cells[i].setAttribute("data-k", mine ? "wall" : open ? "field" : "x");
+    cells[i].setAttribute("aria-label", label(i, b, v, f));
+    if (!open || v.solved) cells[i].setAttribute("aria-disabled", "true");
+    else cells[i].removeAttribute("aria-disabled");
+  }
+  if (cur.mode === "day") {
+    titleEl.textContent = dayName(cur.day);
+    subEl.textContent = (cur.day === today ? "Today\u2019s hillside, number " : "Hillside number ") + cur.day + ". " + cap(word(v.total)) + " walls.";
+  } else {
+    titleEl.textContent = "A practice hillside";
+    subEl.textContent = cap(word(v.total)) + " walls.";
+  }
+  var pegs = "";
+  for (i = 0; i < v.total; i++) pegs += i < v.left ? "<i></i>" : '<i class="wt-used"></i>';
+  pegsEl.innerHTML = pegs;
+  handsEl.textContent = v.solved ? "" : v.left === 0 ? "No walls left" : word(v.left) + (v.left === 1 ? " wall left" : " walls left");
+  handsEl.textContent = handsEl.textContent ? cap(handsEl.textContent) : "";
+  var text;
+  if (opts.say) text = opts.say;
+  else if (v.solved) text = doneLine(v) + ".";
+  else if (!v.fresh) text = v.pours === 0 ? "Press Pour to see what the water does with your walls." : "The walls have changed since pour " + v.pours + ". Press Pour to see what the water does now.";
+  else text = describe(v, b);
+  statusEl.textContent = text;
+  late(statusEl, opts.animate && !opts.say && wait > 0, wait);
+  if (opts.announce !== false) live.textContent = text;
+  var held = v.solved && actsEl.contains(doc.activeElement);
+  statusEl.hidden = v.solved && !opts.say;
+  leftEl.hidden = v.solved;
+  actsEl.hidden = v.solved;
+  pourBtn.disabled = v.solved;
+  pourBtn.textContent = v.pours > 0 && !v.solved ? "Pour again" : "Pour";
+  clearBtn.disabled = v.solved || !v.walls.length;
+  hintBtn.disabled = v.solved || v.fixed.length >= v.total;
+  doneEl.hidden = !v.solved;
+  if (v.solved) {
+    var A = b.answers.length, K = v.total;
+    doneHead.textContent = doneLine(v);
+    doneFact.textContent = "It can\u2019t be done with fewer than " + word(K) + " walls. " + cap(word(K)) + " walls can go on this hillside " +
+      commas(b.ways) + " ways, and " + (A === 1 ? "only one of them works." : word(A) + " of them work.");
+    var behind = cur.mode === "day" && cur.asToday && cur.day < today;
+    var run = cur.mode === "day" && cur.day === today ? E.streakNow(kept.rec, today) : 0;
+    doneRun.textContent = behind ? "Today\u2019s hillside is ready." :
+      run >= 2 ? "That\u2019s " + word(run) + " days in a row." :
+      cur.mode === "day" && cur.day === today ? "The next one comes at midnight, your time." : "";
+    doneRun.hidden = !doneRun.textContent;
+    againBtn.textContent = behind ? "Today\u2019s hillside" : cur.mode === "practice" ? "Another practice hillside" : "A practice hillside";
+    late(doneEl, opts.animate && wait > 0, wait);
+    if (held) { try { doneHead.focus({ preventScroll: true }); } catch (e) { doneHead.focus(); } }
+  }
+  var onDay = cur.mode === "day", back = onDay ? cur.day - 1 : today - 1;
+  beforeBtn.hidden = back < 1;
+  afterBtn.hidden = !onDay || cur.day + 1 >= today;
+  todayBtn.hidden = onDay && cur.day === today;
+  if (!beforeBtn.hidden) beforeBtn.textContent = dayName(back);
+  if (!afterBtn.hidden) afterBtn.textContent = dayName(cur.day + 1);
+  daysRow.hidden = beforeBtn.hidden && afterBtn.hidden && todayBtn.hidden;
+  var rec = kept.rec, line = "";
+  if (rec.solved > 0) {
+    line = "You\u2019ve solved " + word(rec.solved) + " daily " + (rec.solved === 1 ? "hillside" : "hillsides");
+    if (rec.first === rec.solved) line += rec.solved === 1 ? ", on the first pour" : ", all on the first pour";
+    else if (rec.first > 0) line += ", " + word(rec.first) + " of them on the first pour";
+    line += ".";
+    var runNow = E.streakNow(rec, today);
+    if (runNow >= 2) line += " You\u2019re on a run of " + word(runNow) + " days.";
+    if (rec.best >= 2 && rec.best > runNow) line += " Your longest run was " + word(rec.best) + " days.";
+  }
+  recordEl.textContent = line;
+  recordEl.hidden = !line;
+}
+var audio = null, running = null;
+var NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];
+function ear() {
+  if (!kept.sound) return null;
+  if (!audio) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { audio = new AC(); } catch (e) { audio = null; }
+  }
+  if (audio && audio.state !== "running" && audio.state !== "closed") {
+    try {
+      var waking = audio.resume();
+      if (waking && waking.then) waking.then(null, function () {});
+    } catch (e2) {}
+  }
+  return audio;
+}
+function tone(ac, out, freq, to, start, len, type, vol) {
+  var o = ac.createOscillator(), g = ac.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, start);
+  if (to !== freq) o.frequency.exponentialRampToValueAtTime(to, start + len);
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(vol, start + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + len);
+  o.connect(g);
+  g.connect(out);
+  o.start(start);
+  o.stop(start + len + 0.03);
+}
+function blip(kind) {
+  var ac = ear();
+  if (!ac) return;
+  var t = ac.currentTime + 0.01, out = ac.destination;
+  if (kind === "wall") { tone(ac, out, 200, 110, t, 0.11, "triangle", 0.2); tone(ac, out, 90, 60, t, 0.09, "sine", 0.16); }
+  else if (kind === "unwall") tone(ac, out, 230, 340, t, 0.08, "triangle", 0.16);
+  else if (kind === "hint") { tone(ac, out, 660, 660, t, 0.1, "sine", 0.14); tone(ac, out, 880, 880, t + 0.09, 0.16, "sine", 0.14); }
+  else if (kind === "on") { tone(ac, out, 523.25, 523.25, t, 0.12, "sine", 0.16); tone(ac, out, 783.99, 783.99, t + 0.1, 0.2, "sine", 0.16); }
+  else tone(ac, out, 130, 100, t, 0.1, "square", 0.05);
+}
+function hush() {
+  if (!running || !audio) return;
+  try {
+    running.gain.cancelScheduledValues(audio.currentTime);
+    running.gain.setValueAtTime(0.0001, audio.currentTime);
+  } catch (e) {}
+  running = null;
+}
+function pourSound(b, v) {
+  var ac = ear();
+  hush();
+  if (!ac) return;
+  var f = v.water, step = reduced ? 0.03 : 0.085, t0 = ac.currentTime + 0.03, i, most = 0;
+  for (i = 0; i < f.order.length; i++) if (f.t[f.order[i]] > most) most = f.t[f.order[i]];
+  var len = (most + 2) * step, master = ac.createGain();
+  master.gain.setValueAtTime(0.7, t0);
+  master.connect(ac.destination);
+  running = master;
+  var n = Math.floor(ac.sampleRate * 0.5), buf = ac.createBuffer(1, n, ac.sampleRate), ch = buf.getChannelData(0), x = 12345;
+  for (i = 0; i < n; i++) { x = (Math.imul(x, 1103515245) + 12345) >>> 0; ch[i] = x / 2147483648 - 1; }
+  var src = ac.createBufferSource(), band = ac.createBiquadFilter(), hiss = ac.createGain();
+  src.buffer = buf;
+  src.loop = true;
+  band.type = "bandpass";
+  band.frequency.setValueAtTime(700, t0);
+  band.frequency.linearRampToValueAtTime(1500, t0 + len);
+  band.Q.value = 0.9;
+  hiss.gain.setValueAtTime(0.0001, t0);
+  hiss.gain.exponentialRampToValueAtTime(0.07, t0 + Math.min(0.2, len / 2));
+  hiss.gain.setValueAtTime(0.07, t0 + len);
+  hiss.gain.exponentialRampToValueAtTime(0.0001, t0 + len + 0.35);
+  src.connect(band);
+  band.connect(hiss);
+  hiss.connect(master);
+  src.start(t0);
+  src.stop(t0 + len + 0.4);
+  var reached = [];
+  for (i = 0; i < b.seeds.length; i++) if (f.t[b.seeds[i]] >= 0) reached.push(f.t[b.seeds[i]]);
+  reached.sort(function (p, q) { return p - q; });
+  for (i = 0; i < reached.length; i++) {
+    var when = t0 + (reached[i] + 1) * step;
+    tone(ac, master, NOTES[i % NOTES.length], NOTES[i % NOTES.length], when, 0.5, "sine", 0.2);
+    tone(ac, master, NOTES[i % NOTES.length] * 2, NOTES[i % NOTES.length] * 2, when, 0.18, "triangle", 0.05);
+  }
+  for (i = 0; i < b.houses.length; i++) {
+    if (f.t[b.houses[i]] < 0) continue;
+    var hit = t0 + (f.t[b.houses[i]] + 1) * step;
+    tone(ac, master, 98, 70, hit, 0.32, "sawtooth", 0.12);
+    tone(ac, master, 104, 74, hit, 0.32, "triangle", 0.2);
+  }
+  if (v.solved) {
+    var end = t0 + len + 0.12, chord = [523.25, 659.25, 783.99, 1046.5];
+    for (i = 0; i < chord.length; i++) tone(ac, master, chord[i], chord[i], end + i * 0.11, 0.6, "sine", 0.17);
+  }
+}
+function act(name, i) {
+  today = todayNumber();
+  var g = cur.game, before = g.view(), what, say = "", popped = -1, k;
+  if (name === "toggle") what = g.toggle(i);
+  else if (name === "pour") what = g.pour();
+  else if (name === "hint") what = g.hint();
+  else what = g.clear();
+  var events = g.drain();
+  for (k = 0; k < events.length; k++) {
+    var e = events[k];
+    note(e);
+    if (e.e === "wall") { popped = e.i; blip("wall"); }
+    else if (e.e === "unwall" || e.e === "clear") blip("unwall");
+    else if (e.e === "full") { say = "You have no walls left. Take one down to move it."; blip("no"); }
+    else if (e.e === "no") {
+      say = e.why === "hint" ? "That wall came from a hint, and it stays where it is." : "A wall can only go on an empty field.";
+      blip("no");
+    } else if (e.e === "same") {
+      say = e.none ? "Build a wall first: tap an empty field. What you see is where the water goes with no walls." : "Nothing has changed since the last pour.";
+      blip("no");
+    } else if (e.e === "over") say = "This one is done.";
+    else if (e.e === "hint") {
+      popped = e.i;
+      say = e.kept ? "One of your walls is right. It now stays where it is." :
+        "A wall has been built for you. It stays where it is." + (e.gone >= 0 ? " One of yours was taken down to make room." : "");
+      blip("hint");
+    }
+  }
+  var poured = what === "pour" || what === "solved";
+  var changed = what !== "no" && what !== "full" && what !== "same" && what !== "over", d = null;
+  if (cur.mode === "day" && changed) {
+    d = kept.days[cur.day] || (kept.days[cur.day] = {});
+    if (cur.day === today) d.t = 1;
+  }
+  if (what === "solved" && d && !d.r) {
+    var v = g.view();
+    d.r = [v.pours, v.hints];
+    kept.rec = E.recordSolve(kept.rec, cur.day, d.t ? cur.day : today, v.pours, v.hints);
+  }
+  if (changed) keep();
+  if (poured) pourSound(cur.board, g.view());
+  else if (before.fresh && !g.view().fresh) hush();
+  render({ animate: poured, popped: popped, say: say });
+  if (poured) watch();
+  return what;
+}
+function watch() {
+  var r = stage.getBoundingClientRect(), tall = window.innerHeight || doc.documentElement.clientHeight;
+  if (r.top >= 0 && r.bottom <= tall) return;
+  try { stage.scrollIntoView({ block: r.top < 0 ? "start" : "end", behavior: reduced ? "auto" : "smooth" }); }
+  catch (e) { stage.scrollIntoView(r.top < 0); }
+}
+function setRoving(i) {
+  if (i === roving || !cells[i]) return;
+  if (cells[roving]) cells[roving].setAttribute("tabindex", "-1");
+  roving = i;
+  cells[i].setAttribute("tabindex", "0");
+}
+function cellOf(node) {
+  while (node && node !== grid) {
+    if (node.getAttribute && node.getAttribute("data-i") !== null) return +node.getAttribute("data-i");
+    node = node.parentNode;
+  }
+  return -1;
+}
+grid.addEventListener("click", function (ev) {
+  var i = cellOf(ev.target);
+  if (i < 0) return;
+  setRoving(i);
+  try { cells[i].focus({ preventScroll: true }); } catch (e) {}
+  act("toggle", i);
+});
+grid.addEventListener("keydown", function (ev) {
+  var i = cellOf(ev.target);
+  if (i < 0 || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  var w = cur.board.w, h = cur.board.h, r = Math.floor(i / w), c = i % w, to = -1, key = ev.key;
+  if (key === "ArrowLeft" || key === "Left") to = c > 0 ? i - 1 : i;
+  else if (key === "ArrowRight" || key === "Right") to = c < w - 1 ? i + 1 : i;
+  else if (key === "ArrowUp" || key === "Up") to = r > 0 ? i - w : i;
+  else if (key === "ArrowDown" || key === "Down") to = r < h - 1 ? i + w : i;
+  else if (key === "Home") to = r * w;
+  else if (key === "End") to = r * w + w - 1;
+  else if (key === "p" || key === "P") { ev.preventDefault(); act("pour"); return; }
+  if (to < 0) return;
+  ev.preventDefault();
+  setRoving(to);
+  cells[to].focus();
+});
+pourBtn.addEventListener("click", function () { act("pour"); });
+clearBtn.addEventListener("click", function () { act("clear"); });
+hintBtn.addEventListener("click", function () { act("hint"); });
+function showSound() {
+  soundBtn.setAttribute("aria-pressed", kept.sound ? "true" : "false");
+  soundBtn.textContent = kept.sound ? "Sound: on" : "Sound: off";
+}
+soundBtn.addEventListener("click", function () {
+  kept.sound = kept.sound ? 0 : 1;
+  persist();
+  showSound();
+  if (kept.sound) blip("on"); else hush();
+});
+function result() {
+  var v = cur.game.view(), base = location.origin + location.pathname, name, where;
+  if (cur.mode === "day") { name = "Water Turn " + cur.day; where = base + (cur.day === today ? "" : "#day=" + cur.day); }
+  else { name = "Water Turn, practice"; where = base + location.hash; }
+  return E.shareText(name, v.history, v.hints, v.solved, where);
+}
+shareBtn.addEventListener("click", function () {
+  var text = result();
+  function byHand() {
+    copyBox.hidden = false;
+    copyBox.value = text;
+    copyBox.focus();
+    copyBox.select();
+    var ok = false;
+    try { ok = doc.execCommand("copy"); } catch (e) {}
+    shareBtn.textContent = ok ? "Copied" : "Copy it from the box";
+    live.textContent = ok ? "Copied." : "Copy the result from the box below.";
+    if (ok) { copyBox.hidden = true; shareBtn.focus(); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      copyBox.hidden = true;
+      shareBtn.textContent = "Copied";
+      live.textContent = "Copied.";
+    }, byHand);
+  } else byHand();
+});
+function arrive() {
+  stage.scrollIntoView(false);
+  try { cells[roving].focus({ preventScroll: true }); } catch (e) {}
+}
+againBtn.addEventListener("click", function () {
+  if (cur.mode === "day" && cur.asToday && cur.day < today) openDay(today);
+  else newPractice(cur.level);
+  arrive();
+});
+beforeBtn.addEventListener("click", function () { openDay(cur.mode === "day" ? cur.day - 1 : today - 1); arrive(); });
+afterBtn.addEventListener("click", function () { openDay(cur.day + 1); arrive(); });
+todayBtn.addEventListener("click", function () { openDay(today); arrive(); });
+practiceBtns.forEach(function (btn, level) {
+  btn.addEventListener("click", function () { newPractice(level); arrive(); });
+});
+function checkDay() {
+  var t = todayNumber(), moved = t !== today, v = cur.game.view();
+  today = t;
+  var behind = cur.mode === "day" && cur.asToday && cur.day < today;
+  if (behind && v.pours === 0 && !v.walls.length && !v.fixed.length) openDay(today);
+  else if (moved) render({ announce: false });
+}
+function resync() {
+  kept = readKept();
+  showSound();
+  var saved = null;
+  if (cur.mode === "day") saved = kept.days[cur.day] && kept.days[cur.day].s;
+  else if (kept.prac && kept.prac.l === cur.level && kept.prac.seed === cur.seed) saved = kept.prac.s;
+  if (saved) {
+    var g = new E.Game(cur.board);
+    if (g.restore(saved)) cur.game = g;
+  }
+  render({ announce: false });
+}
+window.addEventListener("storage", function (ev) { if (ev.key === KEY || ev.key === null) resync(); });
+window.addEventListener("pageshow", function (ev) { if (ev.persisted) { resync(); checkDay(); } });
+doc.addEventListener("visibilitychange", function () { if (!doc.hidden) checkDay(); });
+window.addEventListener("focus", checkDay);
+window.addEventListener("hashchange", function () { if (fromHash()) route(); });
+window.waterTurn = {
+  snapshot: function () {
+    var v = cur.game.view(), b = cur.board, rects = [];
+    for (var i = 0; i < cells.length; i++) {
+      var r = cells[i].getBoundingClientRect();
+      rects.push({ x: r.left, y: r.top, w: r.width, h: r.height });
+    }
+    return { mode: cur.mode, day: cur.day, today: today, level: cur.level, seed: cur.seed, w: b.w, h: b.h,
+             kinds: b.kinds.slice(), answers: b.answers, walls: v.walls, fixed: v.fixed, left: v.left, total: v.total,
+             pours: v.pours, hints: v.hints, solved: v.solved, fresh: v.fresh, seeds: v.result.seeds,
+             houses: v.result.houses, wet: v.water.order.slice(), status: statusEl.textContent, key: KEY,
+             sound: kept.sound, audio: audio ? audio.state : "none", reduced: reduced, record: kept.rec, cells: rects };
+  },
+  log: function () { return LOG.slice(); },
+  result: result,
+  today: 0
+};
+showSound();
+route();
+})();
+</script>
+</body>
+</html>

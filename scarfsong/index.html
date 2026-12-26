@@ -1,0 +1,2734 @@
+<!doctype html>
+<html lang="en" data-look="leaflet" data-page="scarfsong">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFBF2">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1C2239">
+<meta name="description" content="Scarf Song: a pattern game for five- and six-year-olds">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%23F5C11A%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23121212%27%3ESC%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>Scarf Song</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Young+Serif&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Young+Serif&amp;display=swap"></noscript>
+<style>
+/* A game page in the house layout: a one-line header, the stage straight
+   under it filling the screen, then notes for grown-ups and the footer.
+   Every class the game owns starts ss-, so nothing in the site's base
+   stylesheet reaches it by accident.  The stage carries no text: a child who
+   cannot read loses nothing, and play never waits for a font. */
+:root{
+  color-scheme: light;
+  --ground:#F6EFDF; --surface:#FFFBF2; --surface-2:#EEE5D0; --sunk:#EAD9C2;
+  --ink:#1E2442; --ink-2:#454A66; --ink-3:#5C617C; --rule:#D9CDB4; --rule-2:#A89B80;
+  --accent:#4F5D23;
+  --wide:1120px; --gutter:20px;
+  /* the game's own colours.  The yarns are rules of the game, not decoration:
+     the same six on both stages, three bands of lightness, two to a band. */
+  --y0:#2B4C9B; --y1:#A3243B; --y2:#1A9AA0; --y3:#E5602A; --y4:#8FD3F0; --y5:#F7B731;
+  --m0:#F3E9D6; --m1:#F3E9D6; --m2:#2A2238; --m3:#2A2238; --m4:#2A2238; --m5:#2A2238;
+  /* the day stage: a wall by a frosty window, wooden boards, birch needles */
+  --ss-wall:#EAD9C2; --ss-wall-2:#E3CCAE; --ss-board:#C9955E; --ss-board-2:#B9844F;
+  --ss-frame:#8A5A33; --ss-pane:#BCD8E8; --ss-frost:#FFFFFF; --ss-sky:#DCEAF2;
+  --ss-line:#1E2442; --ss-needle:#D8B27A; --ss-needle-2:#B98E52;
+  --ss-paper:#FFFBF2; --ss-grid:rgba(30,36,66,.16); --ss-dash:rgba(30,36,66,.55);
+  --ss-glow:rgba(255,214,140,0); --ss-hand:#FFFFFF; --ss-shadow:rgba(30,36,66,.18);
+  --ss-rope:#8A5A33; --ss-moth:#9C8B72; --ss-moth-2:#6F604B; --ss-focus:#1E2442; --ss-focus-2:#FFFFFF;
+}
+/* the stage follows the device's scheme, as the look around it does, so
+   the room and the page never disagree */
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --ground:#151A2E; --surface:#1C2239; --surface-2:#242A45; --sunk:#2B2F4F;
+    --ink:#F1EADB; --ink-2:#CEC7B6; --ink-3:#A7A293; --rule:#343A58; --rule-2:#59607F;
+    --accent:#B9D08F;
+    /* the night stage: the same room by the stove, the window dark, the frost
+       lit from inside, an ember glow on the floor */
+    --ss-wall:#2B2F4F; --ss-wall-2:#272B49; --ss-board:#4A3A35; --ss-board-2:#3D302C;
+    --ss-frame:#1B1F38; --ss-pane:#101A35; --ss-frost:#C9DCEE; --ss-sky:#0B1430;
+    --ss-line:#EFE6D4; --ss-needle:#D8B27A; --ss-needle-2:#A97F48;
+    --ss-paper:#242A45; --ss-grid:rgba(239,230,212,.16); --ss-dash:rgba(239,230,212,.6);
+    --ss-glow:rgba(242,166,90,.24); --ss-hand:#F6EEDC; --ss-shadow:rgba(0,0,0,.35);
+    --ss-rope:#C9A27A; --ss-moth:#B7A68A; --ss-moth-2:#8C7C63; --ss-focus:#EFE6D4; --ss-focus-2:#151A2E;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--t-f-body,"Andika"),system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:18px; line-height:1.6}
+.wrap{max-width:calc(var(--wide) + 2 * var(--gutter)); margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+h1,h2,h3{margin:0; font-family:var(--t-f-display,"Young Serif"),Georgia,serif; font-weight:400}
+p{margin:0 0 1em}
+
+/* ------------------------------------------------------------ header
+   One line on a phone: the title and the Sound switch.  The kicker and the
+   sub come back where there is room for them. */
+header.top{padding-block:10px}
+header.top .ss-bar{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:36px}
+header.top h1{font-size:clamp(26px,4.2vw,44px); line-height:1.05; letter-spacing:0}
+header.top .kicker,header.top .sub{display:none}
+.ss-sound{font:inherit; font-family:var(--t-f-label,"Andika"),sans-serif; font-weight:700; font-size:15px;
+  line-height:1; padding:9px 14px; min-height:40px; border-radius:999px; cursor:pointer;
+  border:2px solid currentColor; background-color:transparent; color:inherit; white-space:nowrap}
+.ss-sound[aria-pressed="false"]{opacity:.75; border-style:dashed}
+@media (min-width:600px){
+  header.top{padding-block:18px 16px}
+  header.top .kicker{display:block; margin:0 0 6px}
+  header.top .sub{display:block; margin:10px 0 0; max-width:62ch}
+}
+
+/* ------------------------------------------------------------ the stage */
+.ss-stagewrap{padding:0; margin:0 auto; max-width:calc(var(--wide) + 2 * var(--gutter))}
+@media (min-width:900px){ .ss-stagewrap{padding:16px var(--gutter) 0} }
+.ss-stage{position:relative; width:100%; height:calc(100vh - 56px); height:calc(100svh - 56px);
+  min-height:400px; max-height:900px; overflow:hidden; background:var(--ss-wall);
+  touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent; outline:none}
+@media (min-width:900px){ .ss-stage{border:3px solid var(--ss-line); border-radius:6px; max-height:760px} }
+.ss-scene{position:absolute; inset:0; width:100%; height:100%; display:block}
+.ss-layer{position:absolute; inset:0}
+.ss-sprite{position:absolute; width:0; height:0; overflow:hidden}
+
+/* everything the child can press is a real button, laid out in CSS pixels */
+.ss-btn{position:absolute; margin:0; padding:0; border:0; background:transparent; color:inherit;
+  font:inherit; cursor:pointer; touch-action:none; -webkit-tap-highlight-color:transparent;
+  display:flex; align-items:center; justify-content:center}
+.ss-btn[hidden]{display:none}
+.ss-btn:disabled{cursor:default}
+.ss-btn:focus{outline:none}
+.ss-btn:focus-visible{outline:3px solid var(--ss-focus); outline-offset:-3px;
+  box-shadow:inset 0 0 0 6px var(--ss-focus-2)}
+.ss-btn svg{display:block; overflow:visible; pointer-events:none}
+
+/* yarn balls in the basket: the face is drawn inside a tile that fills its
+   share of the row, so a tap anywhere in the tile counts */
+.ss-ball .ss-face{transition:transform .3s ease, opacity .2s}
+.ss-ball.ss-down .ss-face{transform:scale(.9)}
+.ss-stage[data-lock="1"] .ss-ball .ss-face,.ss-stage[data-state="intro"] .ss-ball .ss-face,
+.ss-stage[data-state="enter"] .ss-ball .ss-face{opacity:.55}
+.ss-slot{border-radius:10px}
+.ss-slot.ss-down,.ss-needles.ss-down,.ss-stripe.ss-down{transform:scale(.94)}
+.ss-needles{border-radius:50%}
+.ss-needles[data-ready="1"] .ss-glow{opacity:1}
+.ss-needles .ss-glow{opacity:0; transition:opacity .3s}
+.ss-start{border-radius:50%}
+.ss-start .ss-face{filter:none}
+
+/* the ghost hand that shows how, and the moth */
+.ss-hand{position:absolute; width:64px; height:64px; margin:-6px 0 0 -10px; pointer-events:none;
+  opacity:0; transition:left .9s ease-in-out, top .9s ease-in-out, opacity .3s, transform .2s}
+.ss-hand[data-on="1"]{opacity:.92}
+.ss-hand[data-press="1"]{transform:scale(.86)}
+
+/* ------------------------------------------------------------ motion
+   Decoration only.  The game never waits for an animation to end (a
+   hidden tab never runs one), and a calm stage drops them all. */
+.ss-stage:not(.ss-calm) .ss-shiver{animation:ss-shiver .16s linear infinite}
+@keyframes ss-shiver{0%,100%{transform:translateX(0)}25%{transform:translateX(calc(var(--shiver,2px) * -1))}75%{transform:translateX(var(--shiver,2px))}}
+.ss-move{transform-box:fill-box; transform-origin:50% 100%}
+.ss-stage:not(.ss-calm) .ss-move.mv0{animation:mv-squash .46s ease-out}
+.ss-stage:not(.ss-calm) .ss-move.mv1{animation:mv-sway .46s ease-in-out}
+.ss-stage:not(.ss-calm) .ss-move.mv2{animation:mv-wiggle .46s ease-in-out}
+.ss-stage:not(.ss-calm) .ss-move.mv3{animation:mv-spin .46s ease-in-out}
+.ss-stage:not(.ss-calm) .ss-move.mv4{animation:mv-stretch .46s ease-out}
+.ss-stage:not(.ss-calm) .ss-move.mv5{animation:mv-hop .46s ease-out}
+@keyframes mv-squash{40%{transform:scale(1.14,.78)}100%{transform:none}}
+@keyframes mv-sway{30%{transform:rotate(-12deg)}70%{transform:rotate(12deg)}100%{transform:none}}
+@keyframes mv-wiggle{20%{transform:translateX(-7px) rotate(-4deg)}50%{transform:translateX(7px) rotate(4deg)}80%{transform:translateX(-4px)}100%{transform:none}}
+@keyframes mv-spin{50%{transform:scaleX(-1)}100%{transform:none}}
+@keyframes mv-stretch{45%{transform:scale(.9,1.18)}100%{transform:none}}
+@keyframes mv-hop{35%{transform:translateY(-26px)}70%{transform:translateY(0) scale(1.08,.92)}100%{transform:none}}
+/* a still pose for each move, on a calm stage */
+.ss-stage.ss-calm .ss-move.mv0{transform:scale(1.08,.88)}
+.ss-stage.ss-calm .ss-move.mv1{transform:rotate(-8deg)}
+.ss-stage.ss-calm .ss-move.mv2{transform:translateX(-5px)}
+.ss-stage.ss-calm .ss-move.mv3{transform:scaleX(-1)}
+.ss-stage.ss-calm .ss-move.mv4{transform:scale(.94,1.1)}
+.ss-stage.ss-calm .ss-move.mv5{transform:translateY(-14px)}
+.ss-stage:not(.ss-calm) .ss-pulse{animation:ss-pulse 1s ease-in-out infinite}
+@keyframes ss-pulse{50%{opacity:.35}}
+.ss-stage:not(.ss-calm) .ss-wiggle{animation:ss-wiggle .7s ease-in-out infinite}
+@keyframes ss-wiggle{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.ss-stage.ss-calm .ss-wiggle{outline:4px dashed var(--ss-line); outline-offset:-2px; border-radius:50%}
+.ss-stage:not(.ss-calm) .ss-bounce{animation:ss-bounce .5s ease-out 2}
+@keyframes ss-bounce{40%{transform:translateY(-22px)}100%{transform:none}}
+.ss-stage:not(.ss-calm) .ss-blink{animation:ss-blink .3s linear 3}
+@keyframes ss-blink{50%{opacity:.2}}
+.ss-stage:not(.ss-calm) .ss-wobble{animation:ss-wobble .45s ease-in-out}
+@keyframes ss-wobble{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ss-stage:not(.ss-calm) .ss-flutter{animation:ss-flutter .18s linear infinite}
+@keyframes ss-flutter{50%{transform:scaleX(.55)}}
+.ss-stage:not(.ss-calm) .ss-pop{animation:ss-pop .5s ease-out}
+@keyframes ss-pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:none}}
+.ss-stage:not(.ss-calm) .ss-face.ss-roll{transition:transform .3s ease}
+.ss-ring,.ss-pop,.ss-flutter{transform-box:fill-box; transform-origin:50% 50%}
+
+/* the live line for screen readers: what just happened, in a word or two */
+.ss-live{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+/* ------------------------------------------------------------ the notes for grown-ups */
+main > section{padding-block:clamp(36px,6vw,64px)}
+main > section + section{border-top:1px solid var(--rule)}
+.ss-notes h2{font-size:clamp(26px,3.6vw,38px); margin:0 0 14px}
+.ss-notes h3{font-size:21px; margin:26px 0 8px}
+.ss-notes p,.ss-notes li{max-width:72ch}
+.ss-notes ul{margin:0 0 1em; padding-left:1.2em}
+.ss-notes li{margin:0 0 .4em}
+.ss-controls{display:flex; flex-wrap:wrap; gap:12px; margin:18px 0 8px}
+.ss-control{font:inherit; font-family:var(--t-f-label,"Andika"),sans-serif; font-weight:700; font-size:16px;
+  padding:12px 18px; min-height:48px; border-radius:999px; border:2px solid var(--ink); cursor:pointer;
+  background-color:transparent; color:var(--ink)}
+.ss-control[aria-pressed="true"]{background-color:var(--ink); color:var(--ground)}
+.ss-control.ss-armed{background-color:#A3243B; border-color:#A3243B; color:#FFFFFF}
+.ss-ladder{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:18px; margin:16px 0}
+.ss-rung{border:2px solid var(--rule-2); border-radius:8px; padding:14px 16px; background:var(--surface)}
+.ss-rung h3{margin:0 0 6px; font-size:20px}
+.ss-rung p{margin:0; font-size:16.5px}
+.ss-swatch{display:inline-flex; gap:3px; vertical-align:-5px; margin:0 2px}
+.ss-swatch i{display:inline-block; width:14px; height:20px; border:2px solid var(--ink); border-radius:2px}
+footer{padding-block:28px 40px}
+footer p{max-width:80ch}
+@media print{ .ss-stagewrap,.ss-sound,.ss-controls{display:none !important} }
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#F6EFDF; --t-paper:#FFFBF2; --t-paper-2:#EEE5D0;
+  --t-ink:#1E2442; --t-ink-2:#454A66; --t-ink-3:#5C617C;
+  --t-line:#D9CDB4; --t-line-2:#A89B80; --t-grid:rgba(30,36,66,.08);
+  --t-accent:#4F5D23; --t-accent-2:#2B4C9B; --t-accent-ink:#FFFBF2;
+  --lf-navy:#1E2442; --lf-cream:#F6EFDF; --lf-moss:#4F5D23; --lf-birch:#D8B27A;
+  --t-head-bg:#FFFBF2; --t-head-ink:#1E2442; --t-head-ink-2:#454A66; --t-head-kick:#4F5D23;
+  --t-head-rule:0 solid transparent; --t-hero-bg:#FFFBF2;
+  --t-foot-bg:#1E2442; --t-foot-ink:#F6EFDF; --t-foot-ink-2:#D3CAB6;
+  --t-f-display:"Young Serif",Georgia,serif; --t-f-body:"Andika",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --t-f-label:"Andika",system-ui,sans-serif; --t-f-num:"Young Serif",Georgia,serif;
+  --t-f-chart:"Andika",system-ui,sans-serif;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(26px,4.2vw,44px); --t-h1-weight:400; --t-h1-track:0; --t-h1-lh:1.05;
+  --t-h2-size:clamp(26px,3.6vw,38px); --t-h2-weight:400; --t-h2-lh:1.1;
+  --t-h3-weight:400;
+  --t-label-size:13px; --t-label-track:.1em; --t-label-weight:700; --t-label-ink:#4F5D23;
+  --t-radius:8px;
+}
+
+header.top{position:relative; padding-bottom:22px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14'%3E%3Cpath d='M3 3L9 11L15 3' fill='none' stroke='%231E2442' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:repeat-x; background-position:left bottom 4px; background-size:18px 14px}
+header.top h1{color:var(--lf-navy)}
+header.top .kicker{font-family:var(--t-f-label); font-weight:700; font-size:13px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--lf-moss)}
+header.top .sub{color:var(--t-ink-2); font-size:17px}
+
+header.top .look-art{display:none}
+@media (min-width:1000px){
+  header.top .look-art{display:block; position:absolute; right:max(24px, calc((100% - 1120px) / 2)); bottom:30px;
+    width:170px; height:78px; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 78'%3E%3Crect x='22' y='16' width='126' height='48' rx='4' fill='%23A3243B' stroke='%231E2442' stroke-width='3'/%3E%3Cpath d='M30 26l6 8 6-8M44 26l6 8 6-8M58 26l6 8 6-8M72 26l6 8 6-8M86 26l6 8 6-8M100 26l6 8 6-8M114 26l6 8 6-8M128 26l6 8 6-8M30 42l6 8 6-8M44 42l6 8 6-8M58 42l6 8 6-8M72 42l6 8 6-8M86 42l6 8 6-8M100 42l6 8 6-8M114 42l6 8 6-8M128 42l6 8 6-8' fill='none' stroke='%23F3E9D6' stroke-opacity='.55' stroke-width='2'/%3E%3Cpath d='M4 70L166 8M4 8L166 70' stroke='%231E2442' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M4 70L166 8M4 8L166 70' stroke='%23D8B27A' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-size:contain}
+  header.top .sub{max-width:min(80ch, calc(100% - 210px))}
+}
+
+.ss-notes h2{color:var(--lf-navy); padding-bottom:8px; border-bottom:3px solid var(--lf-moss); display:inline-block}
+.ss-notes h3{color:var(--lf-navy)}
+.ss-rung{background:var(--t-paper); border:2px dashed var(--t-line-2); border-radius:8px}
+.ss-rung h3{color:var(--lf-moss)}
+.ss-control{border-color:var(--lf-navy); color:var(--lf-navy)}
+.ss-control[aria-pressed="true"]{background-color:var(--lf-navy); color:var(--lf-cream)}
+a{color:var(--lf-navy); text-decoration-color:var(--lf-moss); text-underline-offset:3px}
+
+footer{position:relative; border-top:0; padding-top:40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14'%3E%3Cpath d='M3 11L9 3L15 11' fill='none' stroke='%23F6EFDF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:repeat-x; background-position:left top 8px; background-size:18px 14px}
+footer a{color:var(--lf-cream)}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#151A2E; --t-paper:#1C2239; --t-paper-2:#242A45;
+  --t-ink:#F1EADB; --t-ink-2:#CEC7B6; --t-ink-3:#A7A293;
+  --t-line:#343A58; --t-line-2:#59607F; --t-grid:rgba(241,234,219,.08);
+  --t-accent:#B9D08F; --t-accent-2:#8FD3F0; --t-accent-ink:#151A2E;
+  --lf-navy:#F1EADB; --lf-cream:#151A2E; --lf-moss:#B9D08F;
+  --t-head-bg:#1C2239; --t-head-ink:#F1EADB; --t-head-ink-2:#CEC7B6; --t-head-kick:#B9D08F;
+  --t-hero-bg:#1C2239;
+  --t-foot-bg:#0D1020; --t-foot-ink:#F1EADB; --t-foot-ink-2:#BDB6A5;
+  --t-label-ink:#B9D08F;
+}
+
+header.top{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14'%3E%3Cpath d='M3 3L9 11L15 3' fill='none' stroke='%23EFE6D4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+header.top .sub{color:#CEC7B6}
+footer a{color:#F1EADB}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">A pattern game for five- and six-year-olds</p>
+    <div class="ss-bar">
+      <h1>Scarf Song</h1>
+      <button class="ss-sound" id="sound" type="button" aria-pressed="true">Sound on</button>
+    </div>
+    <p class="sub">A penguin, a yak, a snowman and a giraffe are cold, and each of them needs a striped
+      scarf. Your child works out which stripe comes next. Every yarn has its own colour, shape, note and
+      dance step, so a finished scarf is a tune and a dance too. There&rsquo;s nothing to read.</p>
+  </div>
+</header>
+
+<main>
+  <section class="ss-stagewrap" aria-label="The game">
+    <div class="ss-stage" id="stage" data-state="title">
+      <svg class="ss-scene" aria-hidden="true" focusable="false"></svg>
+      <div class="ss-layer" id="layer"></div>
+      <div class="ss-hand" id="hand" aria-hidden="true"><svg viewBox="0 0 100 100" width="64" height="64"><use href="#ss-hand"/></svg></div>
+      <p class="ss-live" id="live" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="ss-notes" id="grownups">
+    <div class="wrap">
+      <h2>For grown-ups</h2>
+      <p>Scarf Song is about patterns that repeat, like <em>star, dot, star, dot</em> or <em>moon, moon,
+        heart, moon, moon, heart</em>. There are three kinds of puzzle, and each kind has its own levels.</p>
+      <div class="ss-ladder">
+        <div class="ss-rung">
+          <h3>Knit the next stripe</h3>
+          <p>The needles play the scarf so far, and your child taps the yarn that comes next. It starts with
+            two yarns taking turns and goes up to patterns that are four stripes long.</p>
+        </div>
+        <div class="ss-rung">
+          <h3>Mend the moth&rsquo;s stripe</h3>
+          <p>A moth has changed one stripe, and your child taps it to put it right. At first it&rsquo;s a
+            colour the scarf doesn&rsquo;t use anywhere else. Later on it&rsquo;s one of the scarf&rsquo;s own
+            colours, so you have to follow the pattern to find it.</p>
+        </div>
+        <div class="ss-rung">
+          <h3>Fill the knitting chart</h3>
+          <p>Your child fills in the part that repeats, then taps the needles to knit the rest of the scarf.
+            If it&rsquo;s wrong, the scarf comes undone where the pattern breaks. On the hardest level moths
+            have eaten holes in the last few stripes, so just copying those won&rsquo;t work.</p>
+        </div>
+      </div>
+
+      <h3>Why patterns?</h3>
+      <p>A study in the US followed 517 children from low-income families from the age of four to eleven. How
+        well they did with patterns in preschool was one of the things that predicted how good they were at
+        maths at the end of fifth grade. That doesn&rsquo;t prove that practising patterns makes children
+        better at maths.</p>
+
+      <h3>How it gets harder</h3>
+      <p>Every game is four scarves, and the first one is always easy. A puzzle goes up a level after two
+        scarves in a row with no mistakes, and down a level after one with three mistakes or two wrong
+        charts. There&rsquo;s no timer and no score.</p>
+      <p>If your child stops for eight seconds, the needles play the pattern again. After 16 seconds the game
+        shows them where to look, and after 24 the right thing to tap starts to wiggle. If it gets as far as
+        the wiggle, that scarf doesn&rsquo;t count towards the next level.</p>
+
+      <h3>Playing together</h3>
+      <ul>
+        <li>Say the pattern out loud together, in whatever language you speak at home. Then clap it or stamp
+          it.</li>
+        <li>Look for patterns around you, on floor tiles, a string of beads, a fence, a sweater or some
+          prayer flags.</li>
+        <li>If your child mixes up colours, use the shapes. Each yarn has its own, and they&rsquo;re a moon, a
+          heart, a zigzag, a diamond, a dot and a star.</li>
+      </ul>
+
+      <h3>Sound and movement</h3>
+      <p>You can play with the sound off, because everything you&rsquo;d hear has a picture to go with it. If
+        the dancing is too much, turn on Calm motion and the animals hold a pose instead. It&rsquo;s already
+        on if your device is set to reduce motion. Your child&rsquo;s progress is saved in this browser and
+        isn&rsquo;t sent anywhere. There are no accounts and no ads.</p>
+      <div class="ss-controls">
+        <button class="ss-control" id="calm" type="button" aria-pressed="false">Calm motion</button>
+        <button class="ss-control" id="reset" type="button">Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ss-notes">
+    <div class="wrap">
+      <h2>How it&rsquo;s made</h2>
+      <p>The dark yarns have the low notes and the light ones have the high notes. They&rsquo;re all from a
+        five-note scale (C, D, E, G, A and the next C), so any scarf makes a tune that sounds right. The
+        dance goes with the notes, from a crouch on the lowest to a hop on the highest. You can tell all six colours apart with any of the three
+        common kinds of colour blindness. In black and white some of them look the same, which is another
+        reason for the shapes.</p>
+      <p>The scarves are made up at random, so I had to make sure none of them has two right answers. In the
+        moth puzzle there&rsquo;s only ever one stripe that mends the scarf, and there&rsquo;s only one way to
+        fill in a chart that keeps the pattern going. I test both on thousands of scarves. I also have three
+        pretend players play hundreds of games: one never makes a mistake, one gets everything wrong first,
+        and one just taps at random.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs" id="srcs">The study is
+      <a href="https://doi.org/10.1111/cdev.12662">&ldquo;Early math trajectories: low-income
+      children&rsquo;s mathematics knowledge from ages 4 to 11&rdquo;</a> by Bethany Rittle-Johnson, Emily
+      Fyfe, Kerry Hofer and Dale Farran, in <em>Child Development</em> 88 (2017).</p>
+  </div>
+</footer>
+
+<svg class="ss-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ss-m0" viewBox="0 0 100 100"><path d="M62 8A44 44 0 1 0 94 66A36 36 0 0 1 62 8Z" fill="currentColor"/></symbol>
+    <symbol id="ss-m1" viewBox="0 0 100 100"><path d="M50 90C20 68 6 52 6 33C6 18 17 8 30 8C40 8 47 14 50 23C53 14 60 8 70 8C83 8 94 18 94 33C94 52 80 68 50 90Z" fill="currentColor"/></symbol>
+    <symbol id="ss-m2" viewBox="0 0 100 100"><path d="M8 72L29 30L50 72L71 30L92 72" fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="ss-m3" viewBox="0 0 100 100"><path d="M50 5L93 50L50 95L7 50Z" fill="currentColor"/></symbol>
+    <symbol id="ss-m4" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="currentColor"/></symbol>
+    <symbol id="ss-m5" viewBox="0 0 100 100"><path d="M50 4L62 36L96 37L69 58L79 92L50 72L21 92L31 58L4 37L38 36Z" fill="currentColor"/></symbol>
+    <symbol id="ss-hand" viewBox="0 0 100 100"><path d="M36 6c-6 0-10 5-10 11v38l-7-7c-5-5-14-2-12 6l13 25c6 11 14 17 28 17h8c15 0 26-11 26-26V45c0-7-9-9-12-3c0-8-10-10-13-3c0-7-10-9-13-2V17c0-6-4-11-8-11z" style="fill:var(--ss-hand);stroke:var(--ss-line)" stroke-width="5" stroke-linejoin="round"/></symbol>
+    <symbol id="ss-needles" viewBox="0 0 100 100"><g stroke-linecap="round"><line x1="16" y1="90" x2="78" y2="12" style="stroke:var(--ss-line)" stroke-width="13"/><line x1="16" y1="90" x2="78" y2="12" style="stroke:var(--ss-needle)" stroke-width="7"/><line x1="84" y1="90" x2="22" y2="12" style="stroke:var(--ss-line)" stroke-width="13"/><line x1="84" y1="90" x2="22" y2="12" style="stroke:var(--ss-needle)" stroke-width="7"/></g><circle cx="78" cy="12" r="9" style="fill:var(--ss-needle-2);stroke:var(--ss-line)" stroke-width="3"/><circle cx="22" cy="12" r="9" style="fill:var(--ss-needle-2);stroke:var(--ss-line)" stroke-width="3"/></symbol>
+  </defs>
+</svg>
+
+<script>
+/* Scarf Song: the rules and the flow of the game.
+
+   Everything the game decides is decided here: which scarf comes next, what
+   the right yarn is, whether a knitting chart holds the repeat, how far each
+   skill has climbed, and what happens when, on a clock of its own.  The page
+   around it only draws what this file says and plays the sounds it names.
+
+   Pure logic.  No DOM, no real timers and no randomness of its own: time
+   moves only when advance(ms) is called, and every chance takes a seeded
+   generator, so node can play whole visits and get the same events back
+   every time.  Plain ES5 and ASCII; the page embeds this file verbatim. */
+(function (root) {
+  "use strict";
+
+  // ------------------------------------------------------------ the yarns
+  // Yarns are numbered 0..YARNS-1, from the darkest and lowest note to the
+  // lightest and highest, two to each of three bands of lightness: 0 and 1
+  // dark, 2 and 3 middle, 4 and 5 light.  The page decides what each one
+  // looks, sounds and dances like.
+  var YARNS = 6;
+  function tier(y) { return Math.floor(y / 2); }
+
+  // Repeating units, by the letters a teacher would write.  Every one is
+  // primitive (not itself a repeat of something shorter), so two whole
+  // repeats of it pin the pattern down: no shorter period fits them.
+  var UNITS = {
+    AB: [0, 1], AAB: [0, 0, 1], ABB: [0, 1, 1], ABC: [0, 1, 2],
+    AABB: [0, 0, 1, 1], ABCD: [0, 1, 2, 3]
+  };
+
+  // ------------------------------------------------------------ the ladders
+  // Each skill climbs its own ladder, easiest rung first.
+  var EXTEND = [
+    { units: ["AB"], balls: 2 },
+    { units: ["AAB", "ABB"], balls: 3 },
+    { units: ["ABC"], balls: 3 },
+    { units: ["AABB", "ABCD"], balls: 4 }
+  ];
+  // alien: the moth's yarn is one the scarf never uses, so it stands out by
+  // colour alone; otherwise it is one of the scarf's own yarns and only the
+  // pattern gives it away.  moth: the moth stays sitting on its mischief.
+  var FIX = [
+    { units: ["AB"], alien: true, moth: true },
+    { units: ["AB", "AAB", "ABB"], alien: true, moth: false },
+    { units: ["AB", "AAB", "ABB"], alien: false, moth: false },
+    { units: ["ABC"], alien: false, moth: false }
+  ];
+  // empty: how many of the chart's slots the child fills ("ghost": every
+  // slot shows a faint yarn to trace).  holes: moths have eaten stripes out
+  // of the repeat nearest the chart.  Copying the last few stripes always
+  // works on a whole scarf, so the holes make the child find the same place
+  // in an earlier repeat: that is finding the unit, not copying it.
+  var CHART = [
+    { units: ["AB"], empty: "ghost", holes: 0 },
+    { units: ["AB", "AAB", "ABB"], empty: 1, holes: 0 },
+    { units: ["AB", "AAB", "ABB"], empty: 2, holes: 0 },
+    { units: ["AAB", "ABB", "ABC"], empty: 3, holes: 0 },
+    { units: ["AABB", "ABCD"], empty: 4, holes: 0 },
+    { units: ["ABC", "AABB", "ABCD"], empty: 4, holes: 2 }
+  ];
+  var RUNGS = { extend: EXTEND, fix: FIX, chart: CHART };
+  var KINDS = ["extend", "fix", "chart"];
+  // Scarves stay twelve stripes long or less, so a phone held upright still
+  // shows every stripe big enough to see its motif.
+  var KNIT = 6;          // stitches the child knits on an extend scarf...
+  var KNIT4 = 4;         // ...or four, on a pattern four yarns long
+  var FIX_REPEATS = 3;   // so a lone wrong stripe is outvoted two to one
+  var ANIMALS = ["penguin", "yak", "snowman", "giraffe"];
+  var LINE_KEEP = 12;    // scarves kept on the washing line between visits
+  var LOG_KEEP = 2000;
+
+  // Every duration in the game, in milliseconds at normal speed.
+  var D = {
+    enter: 900,          // the animal comes to the window
+    introStitch: 500,    // the needles play the scarf so far, stitch by stitch
+    introGap: 160,       // and breathe between repeats, on the lowest rungs
+    lift: 1200,          // first chart: the last repeat lifts into the chart
+    reach: 1100,         // the ghost hand travels to its target
+    press: 450,          // and presses it
+    right: 700,          // a right stitch: click, stripe, note, move, chirp
+    slot: 400,           // a chart slot filled or emptied
+    wrong: 600,          // a wrong stitch frays away
+    replayStitch: 380,   // then the last good repeat lights up, stitch by stitch
+    wobble: 700,         // fix: not this stripe
+    mend: 700,           // fix: the stripe mended
+    swooshSlow: 220,     // the needles knit a chart, speeding up
+    swooshFast: 110,
+    seam: 900,           // a broken repeat gapes at the seam
+    fray: 100,           // then unravels, per stitch
+    bracketStitch: 520,  // second broken chart: slow replay, repeats bracketed
+    step: 460,           // one dance step at the end of a scarf
+    finish: 1400,        // the scarf wraps the animal before the dance
+    rest: 900,           // after the dance, before the next animal
+    sing: 1700,          // each scarf on the washing line sings in turn
+    hint1: 8000, hint2: 16000, hint3: 24000
+  };
+
+  // ------------------------------------------------------------ chance
+
+  // sfc32, seeded through splitmix32 so nearby seeds diverge at once.
+  function rng(seed) {
+    var s = seed >>> 0;
+    function mix() {
+      s = (s + 0x9E3779B9) >>> 0;
+      var z = s;
+      z = Math.imul(z ^ (z >>> 16), 0x85EBCA6B) >>> 0;
+      z = Math.imul(z ^ (z >>> 13), 0xC2B2AE35) >>> 0;
+      return (z ^ (z >>> 16)) >>> 0;
+    }
+    var a = mix(), b = mix(), c = mix(), d = mix();
+    return function () {
+      var t = (((a + b) >>> 0) + d) >>> 0;
+      d = (d + 1) >>> 0;
+      a = b ^ (b >>> 9);
+      b = (c + (c << 3)) >>> 0;
+      c = ((c << 21) | (c >>> 11)) >>> 0;
+      c = (c + t) >>> 0;
+      return t / 4294967296;
+    };
+  }
+  function below(r, n) { return Math.floor(r() * n); }
+  function pick(r, arr) { return arr[below(r, arr.length)]; }
+  function shuffle(r, arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = below(r, i + 1), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+  function distinct(arr) {
+    var out = [];
+    for (var i = 0; i < arr.length; i++) if (out.indexOf(arr[i]) < 0) out.push(arr[i]);
+    return out;
+  }
+  function without(arr, drop) {
+    return arr.filter(function (x) { return drop.indexOf(x) < 0; });
+  }
+  function byNumber(x, y) { return x - y; }
+
+  // ------------------------------------------------------------ patterns
+
+  function repeatTo(unit, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(unit[i % unit.length]);
+    return out;
+  }
+
+  // The smallest period running through the whole sequence with at least
+  // two whole repeats of it, or 0 if there is none.
+  function period(seq) {
+    for (var p = 1; p * 2 <= seq.length; p++) {
+      var ok = true;
+      for (var i = p; i < seq.length; i++) if (seq[i] !== seq[i - p]) { ok = false; break; }
+      if (ok) return p;
+    }
+    return 0;
+  }
+
+  // A unit's letters, each given a yarn of its own.  A pattern of two or
+  // three yarns takes each from a different band of lightness, so it still
+  // reads in greyscale and to colour-blind eyes, and two yarns sit at least
+  // two notes apart, so they never sound like a slip of the needle.
+  function dress(r, name) {
+    var letters = UNITS[name], k = Math.max.apply(null, letters) + 1;
+    for (var tries = 0; tries < 500; tries++) {
+      var yarns = shuffle(r, range(YARNS)).slice(0, k);
+      if (k <= 3 && distinct(yarns.map(tier)).length < k) continue;
+      if (k === 2 && Math.abs(yarns[0] - yarns[1]) < 2) continue;
+      return letters.map(function (l) { return yarns[l]; });
+    }
+    throw new Error("no yarns for " + name);
+  }
+
+  // The yarn balls on offer: every yarn the pattern uses, then strangers,
+  // up to n, in the basket's own order (the page shuffles where they sit).
+  function ballsFor(r, unit, n) {
+    var own = distinct(unit);
+    var extra = shuffle(r, without(range(YARNS), own)).slice(0, Math.max(0, n - own.length));
+    return own.concat(extra).sort(byNumber);
+  }
+
+  // Every single-stripe change that turns seq into a clean repeat, as
+  // [position, yarn] pairs.
+  function fixesOf(seq) {
+    var out = [];
+    for (var i = 0; i < seq.length; i++) {
+      for (var y = 0; y < YARNS; y++) {
+        if (y === seq[i]) continue;
+        var t = seq.slice();
+        t[i] = y;
+        if (period(t)) out.push([i, y]);
+      }
+    }
+    return out;
+  }
+
+  // ------------------------------------------------------------ tasks
+
+  function clampLevel(kind, level) {
+    var top = RUNGS[kind].length - 1;
+    level = Math.floor(+level) || 0;
+    return level < 0 ? 0 : level > top ? top : level;
+  }
+
+  function extendTask(r, level) {
+    var rung = EXTEND[level], name = pick(r, rung.units), unit = dress(r, name);
+    var shown = Math.max(2 * unit.length, 4);
+    var all = repeatTo(unit, shown + (unit.length === 4 ? KNIT4 : KNIT));
+    return { kind: "extend", level: level, name: name, unit: unit,
+             shown: all.slice(0, shown), knit: all.slice(shown),
+             balls: ballsFor(r, unit, rung.balls) };
+  }
+
+  function fixTask(r, level) {
+    var rung = FIX[level];
+    for (var tries = 0; tries < 500; tries++) {
+      var name = pick(r, rung.units), unit = dress(r, name);
+      var right = repeatTo(unit, unit.length * FIX_REPEATS);
+      // never in the first repeat, which is where a child starts reading,
+      // and never the last stripe, which could pass for an unfinished end
+      var at = unit.length + below(r, right.length - unit.length - 1);
+      var pool = rung.alien ? without(range(YARNS), distinct(unit))
+                            : without(distinct(unit), [right[at]]);
+      var wrong = pick(r, pool), scarf = right.slice();
+      scarf[at] = wrong;
+      var fixes = fixesOf(scarf);
+      // exactly one stripe, and one yarn for it, mends the scarf
+      if (fixes.length === 1 && fixes[0][0] === at && fixes[0][1] === right[at])
+        return { kind: "fix", level: level, name: name, unit: unit, scarf: scarf,
+                 right: right, at: at, wrong: wrong, moth: rung.moth, alien: rung.alien };
+    }
+    throw new Error("no unambiguous fix scarf at level " + level);
+  }
+
+  function chartTask(r, level) {
+    var rung = CHART[level], name = pick(r, rung.units), unit = dress(r, name);
+    // the model: three repeats of a two-yarn pattern, two of a longer one;
+    // the needles then knit two repeats from the chart, or one of four yarns
+    var n = unit.length, model = repeatTo(unit, (n === 2 ? 3 : 2) * n);
+    var stamps = n === 4 ? 1 : 2;
+    // holes: in the repeat nearest the chart, at different places, never all
+    // of it, so every hole's yarn still shows in the first repeat
+    var last = model.length - n;
+    var holes = shuffle(r, range(n)).slice(0, Math.min(rung.holes, n - 1))
+      .map(function (k) { return last + k; }).sort(byNumber);
+    var ghost = rung.empty === "ghost";
+    var empty = ghost ? n : Math.min(rung.empty, n);
+    var open = shuffle(r, range(n)).slice(0, empty);
+    var slots = unit.map(function (y, k) { return open.indexOf(k) >= 0 ? null : y; });
+    return { kind: "chart", level: level, name: name, unit: unit, model: model,
+             holes: holes, slots: slots, ghost: ghost, stamps: stamps,
+             balls: ballsFor(r, unit, Math.max(3, distinct(unit).length + 1)) };
+  }
+
+  function makeTask(kind, level, r) {
+    level = clampLevel(kind, level);
+    if (kind === "extend") return extendTask(r, level);
+    if (kind === "fix") return fixTask(r, level);
+    if (kind === "chart") return chartTask(r, level);
+    throw new Error("unknown kind " + kind);
+  }
+
+  // A finished chart, knitted task.stamps times after the model: ok, or
+  // the stamped stitch (counted from the first one) where the scarf breaks,
+  // which is the first one that does not carry the pattern on.
+  function checkChart(task, chart) {
+    var n = task.unit.length, stamps = task.stamps || 1;
+    if (chart.length !== n) throw new Error("chart has " + chart.length + " slots, wants " + n);
+    for (var k = 0; k < n; k++) if (chart[k] === null || chart[k] === undefined) return { ok: false, full: false };
+    var start = task.model.length;
+    for (var i = 0; i < n * stamps; i++) {
+      if (chart[i % n] !== task.unit[(start + i) % n]) return { ok: false, full: true, breakAt: i };
+    }
+    return { ok: true, full: true };
+  }
+
+  // ------------------------------------------------------------ the staircase
+
+  function newProfile() {
+    return { v: 1, visits: 0, scarves: 0, line: [],
+             skills: { extend: { level: 0, clean: 0 }, fix: { level: 0, clean: 0 },
+                       chart: { level: 0, clean: 0 } } };
+  }
+
+  // Whatever came out of storage, made safe: anything missing, mistyped or
+  // out of range falls back to a fresh start rather than breaking the game.
+  function loadProfile(raw) {
+    var p = newProfile();
+    if (!raw || typeof raw !== "object" || raw.v !== 1) return p;
+    var count = function (x) { return typeof x === "number" && x >= 0 && x < 1e7 ? Math.floor(x) : 0; };
+    p.visits = count(raw.visits);
+    p.scarves = count(raw.scarves);
+    KINDS.forEach(function (k) {
+      var s = raw.skills && raw.skills[k];
+      if (s && typeof s === "object") {
+        p.skills[k].level = clampLevel(k, count(s.level));
+        p.skills[k].clean = Math.min(1, count(s.clean));
+      }
+    });
+    if (raw.line && raw.line.length) {
+      for (var i = 0; i < raw.line.length && p.line.length < LINE_KEEP; i++) {
+        var e = raw.line[i];
+        if (!e || ANIMALS.indexOf(e.a) < 0 || !e.y || !e.y.length || e.y.length > 32) continue;
+        var ok = true;
+        for (var j = 0; j < e.y.length; j++) if (!(e.y[j] >= 0 && e.y[j] < YARNS)) ok = false;
+        if (ok) p.line.push({ a: e.a, y: e.y.slice(), c: !!e.c });
+      }
+    }
+    return p;
+  }
+
+  // Two clean scarves in a row move a skill up a rung.  A scarf with three
+  // misses, or two broken charts, moves it down.  A review scarf and a
+  // demonstration move nothing.  Returns "up", "down" or "".
+  function record(profile, task, misses, helped) {
+    profile.scarves++;
+    if (task.review || task.demo) return "";
+    var s = profile.skills[task.kind], top = RUNGS[task.kind].length - 1;
+    var heavy = task.kind === "chart" ? 2 : 3;
+    if (misses === 0 && !helped) {
+      s.clean++;
+      if (s.clean >= 2) { s.clean = 0; if (s.level < top) { s.level++; return "up"; } }
+      return "";
+    }
+    s.clean = 0;
+    if (misses >= heavy && s.level > 0) { s.level--; return "down"; }
+    return "";
+  }
+
+  // How far up its ladder a skill is, 0 to 1.
+  function reach(profile, kind) {
+    return profile.skills[kind].level / (RUNGS[kind].length - 1);
+  }
+
+  // A visit is four scarves.  The first visit introduces everything, each
+  // new kind with a demonstration: two extend scarves, a traced chart, a fix
+  // with the moth sitting on its mischief.  After that: an easy review, then
+  // extend or fix in turn, a chart, and whichever skill is furthest behind.
+  // level -1 means "wherever the skill is when the scarf starts".
+  function planVisit(profile, r) {
+    if (profile.visits === 0) {
+      return [{ kind: "extend", level: 0, demo: true },
+              { kind: "extend", level: -1 },
+              { kind: "chart", level: 0, demo: true },
+              { kind: "fix", level: 0, demo: true }];
+    }
+    var easy = pick(r, KINDS);
+    var weakest = KINDS.slice().sort(function (x, y) {
+      return reach(profile, x) - reach(profile, y) || KINDS.indexOf(x) - KINDS.indexOf(y);
+    })[0];
+    return [{ kind: easy, level: Math.max(0, profile.skills[easy].level - 1), review: true },
+            { kind: profile.visits % 2 ? "fix" : "extend", level: -1 },
+            { kind: "chart", level: -1 },
+            { kind: weakest, level: -1 }];
+  }
+
+  // ------------------------------------------------------------ the game
+
+  // A game on its own clock.  Feed it taps with tap(target) and time with
+  // advance(ms); read what to draw from view() and what just happened from
+  // drain().  Targets: {on:"start"}, {on:"ball",y}, {on:"slot",i},
+  // {on:"needles"}, {on:"stripe",i}, {on:"animal"}, {on:"scarf"},
+  // {on:"line",i}, {on:"again"}.
+  // opts: seed, speed (1, or 0.1 to run ten times faster), saved (what
+  // saveState() returned last time, from storage: its profile is loaded and
+  // its visit picked up again at the first Start).
+  function Game(opts) {
+    opts = opts || {};
+    var saved = opts.saved && typeof opts.saved === "object" ? opts.saved : {};
+    this.seed = (opts.seed >>> 0) || 1;
+    this.speed = opts.speed > 0 ? opts.speed : 1;
+    this.profile = loadProfile(saved.profile);
+    this.pending = saved.cur || null;
+    this.t = 0;
+    this.n = 0;              // queue tie-break: first scheduled, first run
+    this.queue = [];
+    this.out = [];
+    this.log = [];
+    this.lockUntil = 0;
+    this.made = 0;           // tasks made by this game, for their seeds
+    this.cosmetic = rng(this.seed ^ 0x5CA4F00D);
+    this.visit = null;
+    this.s = null;
+    this.hint = 0;
+    this.hidden = false;
+    this.state = "";
+    this.go("title");
+  }
+
+  var G = Game.prototype;
+
+  G.emit = function (e, data) {
+    var ev = { t: Math.round(this.t), e: e };
+    if (data) for (var k in data) if (Object.prototype.hasOwnProperty.call(data, k)) ev[k] = data[k];
+    this.out.push(ev);
+    this.log.push(ev);
+    if (this.log.length > LOG_KEEP) this.log.shift();
+    return ev;
+  };
+
+  G.drain = function () { var o = this.out; this.out = []; return o; };
+
+  // Run fn ms (game time, scaled by speed) from now.
+  G.after = function (ms, fn, tag) {
+    this.queue.push({ at: this.t + ms * this.speed, n: this.n++, fn: fn, tag: tag || "" });
+  };
+  G.cancel = function (tag) {
+    this.queue = this.queue.filter(function (q) { return q.tag !== tag; });
+  };
+
+  // Move the clock on, running everything that falls due on the way, in
+  // order.  A page whose timers were held back (a hidden tab wakes about
+  // once a second) catches up in one call and lands in the same state.
+  G.advance = function (ms) {
+    var end = this.t + Math.max(0, ms || 0);
+    for (;;) {
+      var k = -1;
+      for (var i = 0; i < this.queue.length; i++) {
+        var q = this.queue[i], b = this.queue[k];
+        if (q.at <= end && (k < 0 || q.at < b.at || (q.at === b.at && q.n < b.n))) k = i;
+      }
+      if (k < 0) break;
+      var item = this.queue.splice(k, 1)[0];
+      if (item.at > this.t) this.t = item.at;
+      item.fn.call(this);
+    }
+    this.t = end;
+  };
+
+  // Milliseconds of game time until something is due, or -1.
+  G.nextDue = function () {
+    var best = -1;
+    for (var i = 0; i < this.queue.length; i++) {
+      var d = this.queue[i].at - this.t;
+      if (best < 0 || d < best) best = d;
+    }
+    return best < 0 ? -1 : Math.max(0, best);
+  };
+
+  G.lock = function (ms) { this.lockUntil = Math.max(this.lockUntil, this.t + ms * this.speed); };
+
+  G.setHidden = function (hidden) {
+    hidden = !!hidden;
+    if (hidden === this.hidden) return;
+    this.hidden = hidden;
+    this.emit("hidden", { hidden: hidden });
+    if (hidden) this.cancel("hint");
+    else if (this.state === "await") this.idle();
+  };
+
+  // Every change of state empties the queue first, so nothing left over
+  // from one scene (a hint, a cheer) fires into the next.
+  G.go = function (state) {
+    this.queue = [];
+    this.state = state;
+    this.emit("state", { state: state });
+  };
+
+  // ------------------------------------------------------------ input
+
+  G.tap = function (target) {
+    target = target || {};
+    var st = this.state, on = target.on;
+    if (this.t < this.lockUntil) {
+      this.emit("locked", { on: on });
+      return false;
+    }
+    this.emit("tap", { on: on, i: target.i, y: target.y });
+    if (st === "title") {
+      if (on !== "start") return false;
+      var cur = this.pending;
+      this.pending = null;
+      if (!(cur && this.resume(cur))) this.startVisit();
+      return true;
+    }
+    if (st === "enter" || st === "intro") { this.skipIntro(); return true; }
+    if (st === "demo") {
+      // a child who joins in has seen enough: the hand goes, the tap counts
+      this.s.hand = null;
+      this.emit("hand", { phase: "away" });
+      this.toAwait(true);
+      return this.answer(target);
+    }
+    if (st === "await") return this.answer(target);
+    if (st === "line") {
+      if (on === "again") { this.startVisit(); return true; }
+      if (on === "line") { this.singOne(target.i); return true; }
+      return false;
+    }
+    this.emit("busy", { on: on });
+    return false;
+  };
+
+  G.answer = function (target) {
+    var s = this.s, kind = s.task.kind, on = target.on;
+    this.cancel("hint");
+    this.cancel("replay");
+    s.ring = -1;
+    this.hint = 0;
+    if (s.wiggle !== null) { s.wiggle = null; }
+    if (kind === "extend" && on === "ball") return this.knitStitch(target.y);
+    if (kind === "fix" && on === "stripe") return this.pickStripe(target.i);
+    if (kind === "chart" && on === "ball") return this.fillSlot(target.y);
+    if (kind === "chart" && on === "slot") return this.emptySlot(target.i);
+    if (kind === "chart" && on === "needles") return this.knitChart();
+    if (on === "animal" || on === "scarf") { this.replay(); return true; }
+    if (on === "needles") this.emit("blink", { slots: this.emptySlots() });
+    this.idle();
+    return false;
+  };
+
+  // ------------------------------------------------------------ a visit
+
+  G.startVisit = function () {
+    var p = this.profile;
+    this.visit = { plan: planVisit(p, rng(this.seed + 0x9E37 * (p.visits + 1))), i: 0, done: [] };
+    this.emit("visit", { n: p.visits + 1, plan: this.visit.plan.map(function (x) { return x.kind; }) });
+    this.startScarf();
+  };
+
+  // A new scarf, or (with `back`, from a save) the one the child was
+  // knitting when the page went away: same task, same stitches, same chart.
+  G.startScarf = function (back) {
+    var v = this.visit, slot = v.plan[v.i], p = this.profile;
+    var level = slot.level < 0 ? p.skills[slot.kind].level : slot.level;
+    var seed = back ? back.seed >>> 0 : (this.seed + 0x2545F491 * ++this.made) >>> 0;
+    var task = makeTask(slot.kind, back ? back.level : level, rng(seed));
+    task.demo = !!slot.demo;
+    task.review = !!slot.review;
+    var s = this.s = {
+      animal: ANIMALS[v.i % ANIMALS.length], task: task, seed: seed, stitches: [], k: 0,
+      misses: 0, stitchMisses: 0, helped: false, ring: -1, pale: null, wiggle: null,
+      hand: null, moth: -1, bracket: false, balls: [], chart: null, length: 0,
+      finished: false, resumed: false
+    };
+    var mark = function (k) { return function (y) { return { y: y, k: k }; }; };
+    if (task.kind === "extend") {
+      s.stitches = task.shown.map(mark("shown"));
+      s.length = task.shown.length + task.knit.length;
+      s.balls = shuffle(this.cosmetic, task.balls);
+    } else if (task.kind === "fix") {
+      s.stitches = task.scarf.map(mark("shown"));
+      s.length = task.scarf.length;
+      if (task.moth) s.moth = task.at;
+    } else {
+      s.stitches = task.model.map(function (y, i) {
+        return task.holes.indexOf(i) >= 0 ? { y: -1, k: "hole" } : { y: y, k: "shown" };
+      });
+      s.length = task.model.length + task.unit.length * task.stamps;
+      s.balls = shuffle(this.cosmetic, task.balls);
+      s.chart = { slots: task.slots.slice(),
+                  fixed: task.slots.map(function (y) { return y !== null; }),
+                  ghost: task.ghost ? task.unit.slice() : null };
+    }
+    if (back) {
+      s.resumed = true;
+      s.misses = back.misses;
+      s.helped = back.helped;
+      if (task.kind === "extend") {
+        s.k = Math.min(back.k, task.knit.length - 1);
+        for (var j = 0; j < s.k; j++) s.stitches.push({ y: task.knit[j], k: "knit" });
+      } else if (task.kind === "chart" && back.slots) {
+        for (var q = 0; q < task.unit.length; q++) {
+          // a slot the scarf came with stays as it was; the rest come back
+          if (s.chart.fixed[q]) continue;
+          var y0 = back.slots[q];
+          s.chart.slots[q] = y0 >= 0 && y0 < YARNS ? y0 : null;
+          if (back.fixed && back.fixed[q] && s.chart.slots[q] === task.unit[q]) s.chart.fixed[q] = true;
+        }
+      }
+    }
+    this.go("enter");
+    this.emit("scarf", { animal: s.animal, kind: task.kind, name: task.name, level: task.level,
+                         demo: task.demo, review: task.review, n: v.i + 1 });
+    this.after(D.enter, function () { this.intro(); });
+  };
+
+  // The needles play the scarf so far, one stitch to a beat, with a breath
+  // between repeats on the lowest rungs so the unit can be heard.
+  G.intro = function () {
+    var s = this.s, task = s.task, n = task.unit.length;
+    var gap = task.level <= 1 ? D.introGap : 0;
+    this.go("intro");
+    var at = 0, self = this;
+    s.stitches.forEach(function (st, i) {
+      if (i > 0 && i % n === 0) at += gap;
+      self.after(at, function () { s.ring = i; if (st.y >= 0) this.emit("play", { i: i, y: st.y }); });
+      at += D.introStitch;
+    });
+    this.after(at, function () { s.ring = -1; this.afterIntro(); });
+  };
+
+  G.skipIntro = function () {
+    this.s.ring = -1;
+    this.emit("skip");
+    this.afterIntro();
+  };
+
+  G.afterIntro = function () {
+    var s = this.s, task = s.task;
+    if (task.kind === "fix") this.emit("moth", { phase: task.moth ? "sit" : "visit", i: task.at });
+    if (task.demo && !s.resumed) this.demo();
+    else this.toAwait(false);
+  };
+
+  // ------------------------------------------------------------ demonstrations
+
+  G.demo = function () {
+    var s = this.s, task = s.task;
+    this.go("demo");
+    if (task.kind === "extend") {
+      var y = task.knit[0];
+      s.hand = { on: "ball", y: y };
+      this.emit("hand", { phase: "reach", on: "ball", y: y });
+      this.after(D.reach, function () {
+        this.emit("hand", { phase: "press", on: "ball", y: y });
+        this.after(D.press, function () {
+          s.hand = null;
+          this.emit("hand", { phase: "away" });
+          this.toAwait(true);
+          this.knitStitch(y, true);
+        });
+      });
+    } else if (task.kind === "chart") {
+      // the last repeat lifts off the scarf into the chart, then the hand
+      // fills the first slot from the same yarn balls
+      this.emit("lift", { from: task.model.length - task.unit.length, n: task.unit.length });
+      this.after(D.lift, function () {
+        var k = this.emptySlots()[0], yy = task.unit[k];
+        s.hand = { on: "ball", y: yy };
+        this.emit("hand", { phase: "reach", on: "ball", y: yy });
+        this.after(D.reach, function () {
+          this.emit("hand", { phase: "press", on: "ball", y: yy });
+          this.after(D.press, function () {
+            s.hand = null;
+            this.emit("hand", { phase: "away" });
+            this.toAwait(true);
+            this.fillSlot(yy, true);
+          });
+        });
+      });
+    } else {
+      // the moth sits on its mischief and the hand points at it
+      s.hand = { on: "stripe", i: task.at };
+      this.emit("hand", { phase: "reach", on: "stripe", i: task.at });
+      this.after(D.reach + D.press, function () { this.toAwait(false); });
+    }
+  };
+
+  // ------------------------------------------------------------ waiting
+
+  G.toAwait = function (quiet) {
+    this.go("await");
+    this.hint = 0;
+    if (!quiet) this.emit("turn", { kind: this.s.task.kind });
+    this.idle();
+  };
+
+  // Hints come only to a child who has stopped: any tap starts the wait
+  // over, and time with the page hidden (a phone call, another app) never
+  // counts, so nobody comes back to an answer already given away.
+  G.idle = function () {
+    this.cancel("hint");
+    if (this.hidden) return;
+    this.after(D.hint1, function () { this.giveHint(1); }, "hint");
+    this.after(D.hint2, function () { this.giveHint(2); }, "hint");
+    this.after(D.hint3, function () { this.giveHint(3); }, "hint");
+  };
+
+  // 1: the needles play the last good repeat again.  2: the hand points at
+  // the gap.  3: the right thing to tap wiggles, and the scarf counts as
+  // helped.
+  G.giveHint = function (n) {
+    var s = this.s, exp = this.expected();
+    this.hint = n;
+    this.emit("hint", { n: n, expected: exp });
+    if (n === 1) { this.replay(true); return; }
+    if (n === 2) {
+      if (s.task.kind === "fix") { s.moth = s.task.at; this.emit("moth", { phase: "hover", i: s.task.at }); }
+      else this.emit("point", { at: s.task.kind === "chart" ? "slot" : "gap" });
+      return;
+    }
+    s.helped = true;
+    s.wiggle = exp;
+    if (s.task.kind === "fix") s.hand = { on: "stripe", i: s.task.at };
+  };
+
+  // The needles play the stitches that show the pattern: the last whole
+  // repeat and what has been knitted of the current one (a fix scarf, the
+  // whole of it, so the odd note is heard where it is).
+  G.replay = function (fromHint) {
+    var s = this.s, task = s.task, n = task.unit.length, len = s.stitches.length;
+    var from = 0;
+    if (task.kind !== "fix") from = Math.max(0, Math.floor(len / n) * n - n);
+    this.cancel("replay");
+    var at = 0, self = this;
+    for (var i = from; i < len; i++) {
+      (function (i) {
+        self.after(at, function () {
+          s.ring = i;
+          if (s.stitches[i].y >= 0) this.emit("play", { i: i, y: s.stitches[i].y, hint: !!fromHint });
+        }, "replay");
+      })(i);
+      at += D.replayStitch;
+    }
+    this.after(at, function () { s.ring = -1; }, "replay");
+    if (!fromHint) this.idle();
+  };
+
+  // ------------------------------------------------------------ extend
+
+  G.knitStitch = function (y, byHand) {
+    var s = this.s, task = s.task, want = task.knit[s.k];
+    if (y === want) {
+      s.stitches.push({ y: y, k: "knit" });
+      s.k++;
+      s.stitchMisses = 0;
+      this.go("judge");
+      this.lock(D.right);
+      this.emit("right", { y: y, i: s.stitches.length - 1, hand: !!byHand });
+      this.emit("save");
+      if (s.k >= task.knit.length) {
+        this.after(D.right, function () { this.finishScarf(); });
+      } else {
+        s.balls = shuffle(this.cosmetic, s.balls);
+        this.emit("reshuffle", { balls: s.balls.slice() });
+        this.after(D.right, function () { this.toAwait(true); });
+      }
+      return true;
+    }
+    s.misses++;
+    s.stitchMisses++;
+    var at = s.stitches.length, n = task.unit.length;
+    s.pale = { i: at, y: y };
+    this.go("judge");
+    this.emit("wrong", { y: y, i: at, want: want });
+    this.emit("save");
+    var from = Math.max(0, Math.floor(at / n) * n - n), self = this, t = D.wrong;
+    this.after(D.wrong, function () { s.pale = null; this.emit("fray", { i: at }); });
+    for (var i = from; i < at; i++) {
+      (function (i, t) {
+        self.after(t, function () { s.ring = i; this.emit("play", { i: i, y: s.stitches[i].y }); });
+      })(i, t);
+      t += D.replayStitch;
+    }
+    this.lock(t);
+    this.after(t, function () {
+      s.ring = -1;
+      if (s.stitchMisses >= 2) { s.wiggle = { ball: want }; this.emit("bounce", { y: want }); }
+      this.toAwait(true);
+    });
+    return true;
+  };
+
+  // ------------------------------------------------------------ fix
+
+  G.pickStripe = function (i) {
+    var s = this.s, task = s.task;
+    if (!(i >= 0 && i < s.stitches.length)) { this.idle(); return false; }
+    if (i === task.at) {
+      s.stitches[i] = { y: task.right[i], k: "mended" };
+      s.moth = -1;
+      s.hand = null;
+      this.go("judge");
+      this.emit("mend", { i: i, y: task.right[i], was: task.wrong });
+      this.emit("moth", { phase: "leave" });
+      // then the needles play the mended scarf from the top
+      var at = D.mend, self = this;
+      s.stitches.forEach(function (st, j) {
+        self.after(at, function () { s.ring = j; this.emit("play", { i: j, y: st.y }); });
+        at += D.replayStitch * 0.6;
+      });
+      this.lock(at);
+      this.after(at, function () { s.ring = -1; this.finishScarf(); });
+      return true;
+    }
+    s.misses++;
+    this.go("judge");
+    this.lock(D.wobble);
+    this.emit("wobble", { i: i });
+    this.emit("save");
+    if (s.misses >= 2) { s.moth = task.at; this.emit("moth", { phase: "hover", i: task.at }); }
+    if (s.misses >= 3) { s.helped = true; s.hand = { on: "stripe", i: task.at }; this.emit("hand", { phase: "reach", on: "stripe", i: task.at }); }
+    this.after(D.wobble, function () { this.toAwait(true); });
+    return true;
+  };
+
+  // ------------------------------------------------------------ chart
+
+  G.emptySlots = function () {
+    var c = this.s.chart, out = [];
+    if (!c) return out;
+    for (var k = 0; k < c.slots.length; k++) if (c.slots[k] === null) out.push(k);
+    return out;
+  };
+
+  G.fillSlot = function (y, byHand) {
+    var s = this.s, c = s.chart, k = this.emptySlots()[0];
+    if (k === undefined) { this.emit("full"); this.idle(); return false; }
+    c.slots[k] = y;
+    this.lock(D.slot);
+    this.emit("fill", { slot: k, y: y, hand: !!byHand });
+    if (!this.emptySlots().length) this.emit("ready");
+    this.emit("save");
+    this.idle();
+    return true;
+  };
+
+  G.emptySlot = function (k) {
+    var c = this.s.chart;
+    if (!(k >= 0 && k < c.slots.length) || c.slots[k] === null || c.fixed[k]) {
+      this.emit("blink", { slots: this.emptySlots() });
+      this.idle();
+      return false;
+    }
+    var y = c.slots[k];
+    c.slots[k] = null;
+    this.lock(D.slot);
+    this.emit("unpick", { slot: k, y: y });
+    this.emit("save");
+    this.idle();
+    return true;
+  };
+
+  G.knitChart = function () {
+    var s = this.s, task = s.task, c = s.chart, n = task.unit.length;
+    if (this.emptySlots().length) {
+      this.emit("blink", { slots: this.emptySlots() });
+      this.idle();
+      return false;
+    }
+    var res = checkChart(task, c.slots), base = s.stitches.length;
+    var upto = res.ok ? n * task.stamps : res.breakAt + 1;
+    this.go("knit");
+    this.emit("knit", { ok: res.ok, n: upto });
+    var at = 0, self = this;
+    for (var j = 0; j < upto; j++) {
+      (function (j) {
+        var y = c.slots[j % n];
+        self.after(at, function () {
+          s.stitches.push({ y: y, k: "stamp" });
+          s.ring = base + j;
+          this.emit("stamp", { i: base + j, y: y });
+        });
+      })(j);
+      // the needles gather speed: slow for the first repeat, fast after
+      at += j < n ? D.swooshSlow - (D.swooshSlow - D.swooshFast) * j / n : D.swooshFast;
+    }
+    if (res.ok) {
+      this.lock(at);
+      this.after(at, function () {
+        s.ring = -1;
+        // the moths' holes get darned with the yarn the repeat says
+        task.holes.forEach(function (h) { s.stitches[h] = { y: task.model[h], k: "darned" }; });
+        if (task.holes.length) this.emit("darn", { holes: task.holes.slice() });
+        this.finishScarf();
+      });
+      return true;
+    }
+    s.misses++;
+    this.emit("save");
+    var seamAt = base + res.breakAt;
+    var t = at + D.seam;
+    this.after(at, function () { s.ring = -1; this.emit("seam", { i: seamAt, want: task.unit[(task.model.length + res.breakAt) % n] }); });
+    for (var f = upto - 1; f >= 0; f--) {
+      (function (idx, t) {
+        self.after(t, function () { s.stitches.length = idx; this.emit("fray", { i: idx }); });
+      })(base + f, t);
+      t += D.fray;
+    }
+    if (s.misses === 2) {
+      // second broken chart: the model again, slowly, each repeat bracketed
+      var sing = 0;
+      this.after(t, function () { s.bracket = true; this.emit("bracket", { n: n }); });
+      for (var i = 0; i < task.model.length; i++) {
+        (function (i, tt) {
+          self.after(tt, function () {
+            s.ring = i;
+            if (s.stitches[i].y >= 0) this.emit("play", { i: i, y: s.stitches[i].y });
+          });
+        })(i, t + sing);
+        sing += D.bracketStitch;
+      }
+      t += sing;
+    }
+    if (s.misses >= 3) {
+      // the hand puts one slot right, and stays out of the rest
+      this.after(t, function () {
+        var k;
+        for (k = 0; k < n; k++) if (c.slots[k] !== task.unit[k]) break;
+        if (k < n) {
+          c.slots[k] = task.unit[k];
+          c.fixed[k] = true;
+          s.helped = true;
+          this.emit("handfix", { slot: k, y: task.unit[k] });
+          this.emit("save");
+        }
+      });
+      t += D.reach;
+    }
+    this.lock(t);
+    this.after(t, function () { s.ring = -1; s.bracket = false; this.toAwait(false); });
+    return true;
+  };
+
+  // ------------------------------------------------------------ a finished scarf
+
+  G.finishScarf = function () {
+    var s = this.s, task = s.task, p = this.profile, v = this.visit;
+    var clean = s.misses === 0 && !s.helped;
+    var stripes = s.stitches.map(function (x) { return x.y; });
+    this.go("done");
+    this.emit("castoff", { clean: clean });
+    var dir = record(p, task, s.misses, s.helped);
+    if (dir) this.emit("level", { kind: task.kind, dir: dir, level: p.skills[task.kind].level });
+    // two broken charts: the next scarf is an extend one, to steady things
+    if (task.kind === "chart" && s.misses >= 2 && v.i + 1 < v.plan.length)
+      v.plan[v.i + 1] = { kind: "extend", level: -1 };
+    var entry = { a: s.animal, y: stripes, c: clean };
+    v.done.push(entry);
+    p.line.unshift(entry);
+    if (p.line.length > LINE_KEEP) p.line.length = LINE_KEEP;
+    s.finished = true;
+    // the last scarf of a visit finishes the visit, even if the page is
+    // closed during the dance
+    if (v.i + 1 >= v.plan.length) p.visits++;
+    this.emit("save");
+    // the scarf goes round the animal's neck, then it dances one repeat
+    // twice, a step per stitch
+    var at = D.finish, unit = task.unit, self = this;
+    this.emit("wrap", { clean: clean });
+    for (var r = 0; r < 2; r++) {
+      for (var j = 0; j < unit.length; j++) {
+        (function (y, t) {
+          self.after(t, function () { this.emit("step", { y: y }); });
+        })(unit[j], at);
+        at += D.step;
+      }
+    }
+    this.after(at, function () { this.emit("cheer", { clean: clean }); });
+    at += D.rest;
+    this.lock(at);
+    this.after(at, function () { this.nextScarf(); });
+  };
+
+  G.nextScarf = function () {
+    var v = this.visit;
+    v.i++;
+    if (v.i < v.plan.length) { this.startScarf(); return; }
+    this.s = null;
+    this.go("line");
+    this.emit("line", { scarves: v.done.length });
+    this.emit("save");
+    var self = this;
+    v.done.forEach(function (e, i) {
+      self.after(600 + i * D.sing, function () { this.emit("sing", { i: i, y: e.y.slice(0, 8) }); });
+    });
+  };
+
+  G.singOne = function (i) {
+    var v = this.visit;
+    if (!v || !(i >= 0 && i < v.done.length)) return;
+    this.emit("sing", { i: i, y: v.done[i].y.slice(0, 8) });
+  };
+
+  // ------------------------------------------------------------ saving
+
+  // What a reload needs to carry on: the profile, and where the visit had
+  // got to, down to the last stitch.  A scarf already finished is saved as
+  // the start of the next one, so a reload never credits it twice.
+  G.saveState = function () {
+    var out = { v: 1, profile: this.profile };
+    var v = this.visit, s = this.s;
+    if (!v || this.state === "line" || this.state === "title") return out;
+    var i = v.i, back = null;
+    if (s && s.finished) i++;
+    else if (s) back = { seed: s.seed, level: s.task.level, k: s.k, misses: s.misses, helped: s.helped,
+                         slots: s.chart ? s.chart.slots.slice() : null,
+                         fixed: s.chart ? s.chart.fixed.slice() : null };
+    if (i >= v.plan.length) return out;
+    out.cur = { plan: v.plan, i: i, done: v.done, back: back };
+    return out;
+  };
+
+  // Carry on from a save's `cur`; false if there is nothing sound in it.
+  G.resume = function (cur) {
+    if (!cur || typeof cur !== "object" || !cur.plan || !cur.plan.length || cur.plan.length > 8) return false;
+    var plan = [];
+    for (var k = 0; k < cur.plan.length; k++) {
+      var x = cur.plan[k];
+      if (!x || KINDS.indexOf(x.kind) < 0) return false;
+      plan.push({ kind: x.kind, level: x.level === -1 ? -1 : clampLevel(x.kind, x.level),
+                  demo: !!x.demo, review: !!x.review });
+    }
+    var i = Math.floor(cur.i);
+    if (!(i >= 0 && i < plan.length)) return false;
+    var done = [];
+    (cur.done && cur.done.length ? cur.done : []).forEach(function (e) {
+      if (!e || ANIMALS.indexOf(e.a) < 0 || !e.y || !e.y.length) return;
+      var y = e.y.slice(0, 32).filter(function (q) { return q >= 0 && q < YARNS; });
+      if (y.length) done.push({ a: e.a, y: y, c: !!e.c });
+    });
+    var b = cur.back, back = null;
+    if (b && typeof b === "object") {
+      back = { seed: b.seed >>> 0, level: clampLevel(plan[i].kind, b.level),
+               k: Math.max(0, Math.floor(b.k) || 0), misses: Math.max(0, Math.floor(b.misses) || 0),
+               helped: !!b.helped,
+               slots: b.slots && b.slots.length ? b.slots.slice(0, 4) : null,
+               fixed: b.fixed && b.fixed.length ? b.fixed.slice(0, 4) : null };
+    }
+    this.visit = { plan: plan, i: i, done: done };
+    this.emit("resume", { i: i, back: !!back });
+    this.startScarf(back);
+    return true;
+  };
+
+  // ------------------------------------------------------------ what to draw
+
+  // What the child should tap now, for the hints and for the tests.
+  G.expected = function () {
+    var s = this.s;
+    if (this.state === "title") return { on: "start" };
+    if (this.state === "line") return { on: "again" };
+    if (!s) return null;
+    var task = s.task;
+    if (task.kind === "extend") return s.k < task.knit.length ? { on: "ball", y: task.knit[s.k] } : null;
+    if (task.kind === "fix") return { on: "stripe", i: task.at };
+    var c = s.chart, e = this.emptySlots();
+    if (e.length) return { on: "ball", y: task.unit[e[0]], slot: e[0] };
+    for (var k = 0; k < c.slots.length; k++) if (c.slots[k] !== task.unit[k]) return { on: "slot", i: k };
+    return { on: "needles" };
+  };
+
+  G.view = function () {
+    var s = this.s, p = this.profile;
+    var v = {
+      state: this.state, t: Math.round(this.t),
+      lockLeft: Math.max(0, Math.round(this.lockUntil - this.t)),
+      hint: this.hint, speed: this.speed, seed: this.seed,
+      levels: { extend: p.skills.extend.level, fix: p.skills.fix.level, chart: p.skills.chart.level },
+      visits: p.visits, scarves: p.scarves,
+      expected: this.expected()
+    };
+    if (this.visit) v.visit = { i: this.visit.i, of: this.visit.plan.length };
+    if (s) {
+      var task = s.task;
+      v.animal = s.animal;
+      v.kind = task.kind;
+      v.name = task.name;
+      v.level = task.level;
+      v.demo = task.demo;
+      v.review = task.review;
+      v.unit = task.unit.slice();
+      v.stitches = s.stitches.map(function (x) { return { y: x.y, k: x.k }; });
+      v.length = s.length;
+      v.ring = s.ring;
+      v.pale = s.pale ? { i: s.pale.i, y: s.pale.y } : null;
+      v.wiggle = s.wiggle;
+      v.hand = s.hand;
+      v.moth = s.moth;
+      v.bracket = s.bracket;
+      v.misses = s.misses;
+      v.helped = s.helped;
+      v.balls = task.kind === "fix" ? [] : s.balls.slice();
+      v.chart = s.chart ? { slots: s.chart.slots.slice(), fixed: s.chart.fixed.slice(),
+                            ghost: s.chart.ghost ? s.chart.ghost.slice() : null } : null;
+    }
+    if (this.state === "line" && this.visit) {
+      v.line = this.visit.done.map(function (e) { return { a: e.a, y: e.y.slice(), c: e.c }; });
+    }
+    return v;
+  };
+
+  var api = {
+    YARNS: YARNS, UNITS: UNITS, RUNGS: RUNGS, KINDS: KINDS, KNIT: KNIT, KNIT4: KNIT4,
+    FIX_REPEATS: FIX_REPEATS, ANIMALS: ANIMALS, D: D, tier: tier,
+    rng: rng, shuffle: shuffle, repeatTo: repeatTo, period: period, fixesOf: fixesOf,
+    makeTask: makeTask, checkChart: checkChart, clampLevel: clampLevel,
+    newProfile: newProfile, loadProfile: loadProfile, record: record, reach: reach,
+    planVisit: planVisit, Game: Game
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.ScarfEngine = api;
+})(this);
+</script>
+<script>
+(function(){
+"use strict";
+/* The page around the rules.  engine.js (embedded above, verbatim) decides
+   everything; this draws what its view() says, plays what its events name,
+   turns presses into taps, keeps progress in this browser, and moves the
+   engine's clock with one timer that sleeps until the next thing is due. */
+var E = window.ScarfEngine;
+var doc = document;
+var stage = doc.getElementById("stage"), layer = doc.getElementById("layer");
+var scene = stage.querySelector(".ss-scene"), handEl = doc.getElementById("hand");
+var live = doc.getElementById("live"), soundBtn = doc.getElementById("sound");
+var calmBtn = doc.getElementById("calm"), resetBtn = doc.getElementById("reset");
+var header = doc.querySelector("header.top");
+
+// ------------------------------------------------------------ the yarns, as seen and heard
+// Darkest and lowest first: the order the engine numbers them in.
+var YARN = [
+  { name: "navy", shape: "moon", note: 523.25 },
+  { name: "red", shape: "heart", note: 587.33 },
+  { name: "teal", shape: "zigzag", note: 659.25 },
+  { name: "orange", shape: "diamond", note: 783.99 },
+  { name: "sky blue", shape: "dot", note: 880.0 },
+  { name: "yellow", shape: "star", note: 1046.5 }
+];
+function yc(y) { return "var(--y" + y + ")"; }
+function mc(y) { return "var(--m" + y + ")"; }
+
+// ------------------------------------------------------------ settings and the address bar
+function readParams() {
+  var out = {}, q = location.search.replace(/^\?/, "").split("&");
+  for (var i = 0; i < q.length; i++) {
+    if (!q[i]) continue;
+    var kv = q[i].split("=");
+    try { out[decodeURIComponent(kv[0])] = kv.length > 1 ? decodeURIComponent(kv[1]) : "1"; } catch (e) {}
+  }
+  return out;
+}
+var P = readParams();
+var store = (function () {
+  try {
+    var s = window.localStorage, k = "scarfsong.probe";
+    s.setItem(k, "1");
+    s.removeItem(k);
+    return s;
+  } catch (e) { return null; }
+})();
+function getItem(k) { try { return store ? store.getItem(k) : null; } catch (e) { return null; } }
+function setItem(k, v) { try { if (store) store.setItem(k, v); } catch (e) {} }
+// Start over takes only this game's keys: other pages keep theirs on the
+// same site.
+function clearOurs() {
+  try {
+    if (!store) return;
+    var ks = [];
+    for (var i = 0; i < store.length; i++) {
+      var k = store.key(i);
+      if (k && k.indexOf("scarfsong.") === 0) ks.push(k);
+    }
+    ks.forEach(function (k) { store.removeItem(k); });
+  } catch (e) {}
+}
+// A seeded run (the tests') keeps its progress apart from a child's.
+var KEY = P.seed ? "scarfsong.test" : "scarfsong.v1";
+if (P.reset) clearOurs();
+
+function randomSeed() {
+  try {
+    var a = new Uint32Array(1);
+    window.crypto.getRandomValues(a);
+    if (a[0]) return a[0];
+  } catch (e) {}
+  return (Date.now() % 4294967291) >>> 0 || 1;
+}
+function loadSaved() {
+  var raw = getItem(KEY), saved = null;
+  if (raw) { try { saved = JSON.parse(raw); } catch (e) { saved = null; } }
+  if (P.lv) {
+    // ?lv=extend:3,chart:2 starts those skills on those rungs
+    saved = saved && typeof saved === "object" ? saved : { v: 1 };
+    var prof = E.loadProfile(saved.profile);
+    String(P.lv).split(",").forEach(function (kv) {
+      var p = kv.split(":");
+      if (prof.skills[p[0]]) prof.skills[p[0]].level = E.clampLevel(p[0], +p[1]);
+    });
+    prof.visits = Math.max(1, prof.visits);
+    saved.profile = prof;
+    saved.cur = null;
+  }
+  return saved;
+}
+
+var game, manual = P.clock === "manual";
+function newGame() {
+  game = new E.Game({ seed: P.seed ? (parseInt(P.seed, 10) >>> 0) || 1 : randomSeed(),
+                      speed: P.fast ? 0.1 : 1, saved: loadSaved() });
+  game.setHidden(doc.hidden);
+}
+
+// ------------------------------------------------------------ sound
+// Every sound is made here, from oscillators and a little noise.  Nothing
+// waits for a sound to finish, and nothing plays until the AudioContext is
+// running, which a browser allows only after the first tap.
+var Snd = {
+  ctx: null, out: null, noise: null, on: getItem("scarfsong.sound") !== "0", live: 0,
+  unlock: function () {
+    if (!this.ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try { this.ctx = new AC(); } catch (e) { this.ctx = null; return; }
+      var c = this.ctx, comp = c.createDynamicsCompressor();
+      comp.threshold.value = -14; comp.ratio.value = 4;
+      this.out = c.createGain();
+      this.out.gain.value = 0.9;
+      this.out.connect(comp);
+      comp.connect(c.destination);
+      var n = c.sampleRate, buf = c.createBuffer(1, n, n), d = buf.getChannelData(0), r = E.rng(9);
+      for (var i = 0; i < n; i++) d[i] = r() * 2 - 1;
+      this.noise = buf;
+    }
+    if (this.ctx.state === "suspended") {
+      try { var p = this.ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }
+  },
+  ready: function () { return this.on && this.ctx && this.ctx.state === "running"; },
+  t: function (dt) { return this.ctx.currentTime + (dt || 0); },
+  env: function (g, t, peak, attack, decay) {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+  },
+  osc: function (type, f, t, dur, peak, attack, dest) {
+    var c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f, t);
+    this.env(g, t, peak, attack || 0.004, dur);
+    o.connect(g);
+    g.connect(dest || this.out);
+    o.start(t);
+    o.stop(t + (attack || 0.004) + dur + 0.05);
+    return o;
+  },
+  // a felt bell: the note, its octave for small speakers, a short strike
+  bell: function (f, dt, vol) {
+    if (!this.ready()) return;
+    var t = this.t(dt), v = vol || 0.22;
+    this.osc("sine", f, t, 0.7, v, 0.003);
+    this.osc("sine", f * 2, t, 0.45, v * 0.32, 0.003);
+    this.osc("sine", f * 2.76, t, 0.09, v * 0.4, 0.002);
+  },
+  hiss: function (dt, dur, freq, q, peak, type) {
+    if (!this.ready()) return;
+    var c = this.ctx, t = this.t(dt), s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this.noise;
+    f.type = type || "bandpass";
+    f.frequency.value = freq;
+    f.Q.value = q;
+    this.env(g, t, peak, 0.003, dur);
+    s.connect(f); f.connect(g); g.connect(this.out);
+    s.start(t);
+    s.stop(t + dur + 0.05);
+  },
+  // two wooden needles meeting
+  clack: function (dt) { this.hiss(dt, 0.03, 2600, 7, 0.5); this.hiss((dt || 0) + 0.07, 0.03, 2100, 7, 0.4); },
+  tick: function (dt) { this.hiss(dt, 0.02, 3200, 9, 0.25); },
+  // a wrong stitch: one muffled note sagging flat, and nothing else
+  sour: function (f, dt) {
+    if (!this.ready()) return;
+    var c = this.ctx, t = this.t(dt), o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(f, t);
+    o.detune.setValueAtTime(-40, t);
+    o.detune.linearRampToValueAtTime(-120, t + 0.3);
+    lp.type = "lowpass"; lp.frequency.value = 900;
+    this.env(g, t, 0.16, 0.01, 0.42);
+    o.connect(lp); lp.connect(g); g.connect(this.out);
+    o.start(t); o.stop(t + 0.5);
+  },
+  // the seam gives: the note slides down three semitones
+  slide: function (f, dt) {
+    if (!this.ready()) return;
+    var c = this.ctx, t = this.t(dt), o = c.createOscillator(), g = c.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(f, t);
+    o.frequency.exponentialRampToValueAtTime(f * Math.pow(2, -3 / 12), t + 0.4);
+    this.env(g, t, 0.2, 0.01, 0.5);
+    o.connect(g); g.connect(this.out);
+    o.start(t); o.stop(t + 0.6);
+  },
+  // the animals' voices: one shape of tune for each feeling, a voice each
+  VOICE: { penguin: ["sine", 1200], yak: ["sawtooth", 196], snowman: ["triangle", 880], giraffe: ["sine", 700] },
+  chirp: function (animal, mood, dt) {
+    if (!this.ready()) return;
+    var v = this.VOICE[animal] || this.VOICE.penguin, c = this.ctx, t = this.t(dt);
+    var o = c.createOscillator(), g = c.createGain(), f0 = v[1];
+    o.type = v[0];
+    if (v[0] === "sawtooth") {
+      var lp = c.createBiquadFilter();
+      lp.type = "lowpass"; lp.frequency.value = 900; lp.Q.value = 8;
+      o.connect(lp); lp.connect(g);
+    } else o.connect(g);
+    var fr = o.frequency, dur = 0.26;
+    fr.setValueAtTime(f0, t);
+    if (mood === "up") fr.exponentialRampToValueAtTime(f0 * 1.68, t + 0.18);
+    else if (mood === "hm") {
+      fr.setValueAtTime(f0, t);
+      fr.setValueAtTime(f0 * 0.84, t + 0.16);
+      fr.exponentialRampToValueAtTime(f0 * 1.12, t + 0.34);
+      dur = 0.4;
+    } else fr.exponentialRampToValueAtTime(f0 * 0.84, t + 0.2);
+    this.env(g, t, v[0] === "sawtooth" ? 0.12 : 0.1, 0.02, dur);
+    g.connect(this.out);
+    o.start(t); o.stop(t + dur + 0.1);
+  },
+  pomf: function (dt) {
+    if (!this.ready()) return;
+    var t = this.t(dt), o = this.osc("sine", 170, t, 0.2, 0.3, 0.005);
+    o.frequency.exponentialRampToValueAtTime(80, t + 0.18);
+  },
+  flutter: function (dt) {
+    if (!this.ready()) return;
+    for (var i = 0; i < 8; i++) this.hiss((dt || 0) + i * 0.045, 0.03, 1800, 2, 0.12, "highpass");
+  },
+  rustle: function (dt) { this.hiss(dt, 0.22, 3500, 1, 0.18); this.hiss((dt || 0) + 0.12, 0.18, 2600, 1, 0.12); },
+  tune: function (ys, gap, dt) {
+    for (var i = 0; i < ys.length; i++) if (ys[i] >= 0) this.bell(YARN[ys[i]].note, (dt || 0) + i * gap, 0.18);
+  },
+  arpeggio: function (dt) { this.tune([0, 2, 3, 5], 0.11, dt); }
+};
+
+// ------------------------------------------------------------ the scene, drawn
+function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+function r1(x) { return Math.round(x * 10) / 10; }
+
+// Where everything sits on a stage W by H, for what the view shows.  An
+// upright phone hangs the scarf down the left with the animal beside it;
+// anything wider runs the scarf across the top with the animal at its end.
+// The basket of yarn balls is always the bottom row, nearest the thumbs.
+function layout(W, H, v) {
+  var L = { W: W, H: H }, kind = v.kind || "";
+  var pad = L.pad = Math.round(clamp(Math.min(W, H) * 0.035, 10, 24));
+  var portrait = L.portrait = W < 620 || H > W * 1.05;
+  var nb = (kind === "extend" || kind === "chart") ? (v.balls || []).length : 0;
+  var basketH = nb ? Math.round(clamp(H * (portrait ? 0.2 : 0.22), 100, 150)) : 0;
+  if (nb) {
+    var rowW = Math.min(W - 2 * pad, nb * (portrait ? 150 : 180));
+    var tileW = rowW / nb;
+    L.basket = { x: (W - rowW) / 2, y: H - basketH, w: rowW, h: basketH, tile: tileW,
+                 face: Math.round(clamp(Math.min(tileW - 14, basketH - 24), 60, 96)) };
+  }
+  var top = pad, bottom = H - basketH - pad;
+  L.floor = bottom;
+  var len = Math.max(1, v.length || 1);
+  var chart = kind === "chart", n = v.unit ? v.unit.length : 0;
+  if (portrait) {
+    var T = Math.round(clamp(W * (kind === "fix" ? 0.3 : 0.22), 64, kind === "fix" ? 130 : 110));
+    var sx = pad + (kind === "fix" ? 34 : 8);
+    var avail = bottom - top - (chart ? 0 : 26);
+    var s = clamp(avail / len, 16, 64);
+    L.scarf = { axis: "down", x: sx, y: top, t: T, s: s, len: len };
+    var rightX = sx + T + (kind === "fix" ? 44 : 18), rightW = W - pad - rightX;
+    if (chart) {
+      // the chart sits beside the part of the scarf it will knit, with the
+      // needles just above it, ready to knit it in; the animal stands by
+      var slot = Math.round(clamp(Math.min(rightW * 0.36, (bottom - top) / (n + 2.6)), 60, 84));
+      var gap = 6, colH = n * slot + (n - 1) * gap, nd = Math.round(clamp(slot * 1.05, 72, 92));
+      var want = top + (len - n) * s, cy = clamp(want, top + nd + 14, bottom - colH);
+      L.chart = { axis: "down", x: rightX, y: cy, slot: slot, gap: gap, n: n };
+      L.needles = { x: rightX + (slot - nd) / 2, y: cy - nd - 10, w: nd, h: nd };
+      var ax = rightX + slot + 12, A = Math.round(clamp(Math.min(W - pad - ax, (bottom - top) * 0.5), 80, 220));
+      L.animal = { x: W - pad - A, y: bottom - A, s: A };
+    } else {
+      var A2 = Math.round(clamp(Math.min(rightW, (bottom - top) * 0.62), 96, 250));
+      L.animal = { x: rightX + (rightW - A2) / 2, y: bottom - A2, s: A2 };
+    }
+  } else {
+    var A3 = Math.round(clamp(Math.min((bottom - top) * 0.86, W * 0.26), 110, 300));
+    L.animal = { x: W - pad - A3, y: bottom - A3, s: A3 };
+    var x0 = pad + 6, x1 = W - pad - A3 - (chart ? 100 : 40);
+    var T2 = Math.round(clamp((bottom - top) * (kind === "fix" ? 0.42 : 0.34), 60, kind === "fix" ? 160 : 130));
+    var s2 = clamp((x1 - x0) / len, 22, 84);
+    var sy = top + (chart ? 6 : Math.max(0, (bottom - top - T2) * 0.32));
+    L.scarf = { axis: "right", x: x0, y: sy, t: T2, s: s2, len: len };
+    if (chart) {
+      var slot2 = Math.round(clamp(Math.min((bottom - sy - T2 - 30) * 0.9, 96), 60, 96));
+      var gap2 = 8, rowW2 = n * slot2 + (n - 1) * gap2;
+      var cx = clamp(x0 + (len - n) * s2 + (n * s2 - rowW2) / 2, pad, W - pad - rowW2 - 110);
+      L.chart = { axis: "right", x: cx, y: sy + T2 + 24, slot: slot2, gap: gap2, n: n };
+      L.needles = { x: cx + rowW2 + 16, y: sy + T2 + 24 + (slot2 - 96) / 2, w: 96, h: 96 };
+    }
+  }
+  return L;
+}
+
+// The rectangle of stitch i.
+function stitchRect(L, i) {
+  var sc = L.scarf;
+  if (sc.axis === "down") return { x: sc.x, y: sc.y + i * sc.s, w: sc.t, h: sc.s };
+  return { x: sc.x + i * sc.s, y: sc.y, w: sc.s, h: sc.t };
+}
+function slotRect(L, k) {
+  var c = L.chart;
+  if (c.axis === "down") return { x: c.x, y: c.y + k * (c.slot + c.gap), w: c.slot, h: c.slot };
+  return { x: c.x + k * (c.slot + c.gap), y: c.y, w: c.slot, h: c.slot };
+}
+
+function drawBackground(L) {
+  var W = L.W, H = L.H, out = [];
+  out.push('<defs>' +
+    '<radialGradient id="ss-frost" cx="0" cy="0" r="1"><stop offset="0" stop-color="var(--ss-frost)" stop-opacity=".95"/><stop offset=".55" stop-color="var(--ss-frost)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ss-frost)" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="ss-ember" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="var(--ss-glow)"/><stop offset="1" stop-color="var(--ss-glow)" stop-opacity="0"/></radialGradient>' +
+    '<pattern id="ss-knit-d" width="10" height="9" patternUnits="userSpaceOnUse"><path d="M1 1L5 7L9 1" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="1.6"/></pattern>' +
+    '<pattern id="ss-knit-l" width="10" height="9" patternUnits="userSpaceOnUse"><path d="M1 1L5 7L9 1" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.6"/></pattern>' +
+    '</defs>');
+  out.push('<rect width="' + W + '" height="' + H + '" style="fill:var(--ss-wall)"/>');
+  // a faint stripe in the wallpaper
+  for (var x = 0; x < W; x += 56) out.push('<rect x="' + x + '" y="0" width="22" height="' + L.floor + '" style="fill:var(--ss-wall-2)"/>');
+  // the window: four panes with frost feathered in from the corners
+  var ww = Math.round(clamp(W * (L.portrait ? 0.5 : 0.34), 150, 420)), wh = Math.round(clamp(L.floor * 0.5, 110, 300));
+  // the window stands behind the animal: upright, at the top right; wide,
+  // at the right, over the animal's head
+  var wx = Math.round(L.portrait ? W - ww - L.pad - 6 : W - L.pad - ww - 16), wy = L.pad + 4;
+  if (L.portrait && L.chart) wx = Math.round(W * 0.42);
+  out.push('<rect x="' + (wx - 8) + '" y="' + (wy - 8) + '" width="' + (ww + 16) + '" height="' + (wh + 16) + '" rx="4" style="fill:var(--ss-frame)"/>');
+  out.push('<rect x="' + wx + '" y="' + wy + '" width="' + ww + '" height="' + wh + '" style="fill:var(--ss-sky)"/>');
+  var pw = (ww - 6) / 2, ph = (wh - 6) / 2, frost = [];
+  out.push('<clipPath id="ss-win"><rect x="' + wx + '" y="' + wy + '" width="' + ww + '" height="' + wh + '"/></clipPath>');
+  for (var i = 0; i < 2; i++) for (var j = 0; j < 2; j++) {
+    var px = wx + i * (pw + 6), py = wy + j * (ph + 6);
+    out.push('<rect x="' + r1(px) + '" y="' + r1(py) + '" width="' + r1(pw) + '" height="' + r1(ph) + '" style="fill:var(--ss-pane)"/>');
+    // frost feathers in from the window's outer corners
+    var fx = i === 0 ? wx : wx + ww, fy = j === 0 ? wy : wy + wh;
+    frost.push('<ellipse cx="' + r1(fx) + '" cy="' + r1(fy) + '" rx="' + r1(pw * 0.9) + '" ry="' + r1(ph * 0.8) + '" fill="url(#ss-frost)"/>');
+  }
+  out.push('<g clip-path="url(#ss-win)">' + frost.join("") + '</g>');
+  out.push('<path d="M' + r1(wx + ww / 2 - 3) + ' ' + wy + 'h6v' + wh + 'h-6zM' + wx + ' ' + r1(wy + wh / 2 - 3) + 'h' + ww + 'v6h-' + ww + 'z" style="fill:var(--ss-frame)"/>');
+  // snow on the sill
+  out.push('<rect x="' + (wx - 10) + '" y="' + (wy + wh + 6) + '" width="' + (ww + 20) + '" height="8" rx="3" style="fill:var(--ss-frame)"/>');
+  // the floor, in boards
+  out.push('<rect x="0" y="' + L.floor + '" width="' + W + '" height="' + (H - L.floor) + '" style="fill:var(--ss-board)"/>');
+  for (var y = L.floor + 18; y < H; y += 22) out.push('<rect x="0" y="' + y + '" width="' + W + '" height="2" style="fill:var(--ss-board-2)"/>');
+  out.push('<ellipse cx="' + r1(W * 0.5) + '" cy="' + L.floor + '" rx="' + r1(W * 0.5) + '" ry="' + r1(Math.max(40, (H - L.floor) * 1.2)) + '" fill="url(#ss-ember)"/>');
+  return out.join("");
+}
+
+// One stripe of knitting: the yarn, the knit texture over it, and the
+// yarn's shape in the middle.
+function stripe(r, y, extra) {
+  var m = Math.min(r.w, r.h) * 0.62, mx = r.x + (r.w - m) / 2, my = r.y + (r.h - m) / 2;
+  var tex = y <= 1 ? "url(#ss-knit-l)" : "url(#ss-knit-d)";
+  return '<g' + (extra || "") + '><rect x="' + r1(r.x) + '" y="' + r1(r.y) + '" width="' + r1(r.w) + '" height="' + r1(r.h) + '" style="fill:' + yc(y) + '"/>' +
+    '<rect x="' + r1(r.x) + '" y="' + r1(r.y) + '" width="' + r1(r.w) + '" height="' + r1(r.h) + '" fill="' + tex + '"/>' +
+    '<use href="#ss-m' + y + '" x="' + r1(mx) + '" y="' + r1(my) + '" width="' + r1(m) + '" height="' + r1(m) + '" style="color:' + mc(y) + '"/></g>';
+}
+
+function drawScarf(L, v, fx) {
+  if (!v.stitches || v.state === "line" || v.state === "title") return "";
+  var out = [], sc = L.scarf, st = v.stitches, n = v.unit.length;
+  var done = v.state === "done";
+  var whole = { x: sc.x, y: sc.y, w: sc.axis === "down" ? sc.t : sc.s * sc.len, h: sc.axis === "down" ? sc.s * sc.len : sc.t };
+  out.push('<g' + (done ? ' opacity=".35"' : "") + '>');
+  // the rest of the scarf, still to knit, as a dashed outline
+  if (st.length < sc.len) {
+    var a = stitchRect(L, st.length), b = stitchRect(L, sc.len - 1);
+    var rx = Math.min(a.x, b.x), ry = Math.min(a.y, b.y), rw = Math.max(a.x + a.w, b.x + b.w) - rx, rh = Math.max(a.y + a.h, b.y + b.h) - ry;
+    out.push('<rect x="' + r1(rx + 2) + '" y="' + r1(ry + 2) + '" width="' + r1(rw - 4) + '" height="' + r1(rh - 4) + '" fill="none" style="stroke:var(--ss-dash)" stroke-width="3" stroke-dasharray="7 6"/>');
+    if (v.kind === "extend" && (v.state === "await" || v.state === "demo")) {
+      out.push('<rect class="ss-pulse" x="' + r1(a.x + 5) + '" y="' + r1(a.y + 5) + '" width="' + r1(a.w - 10) + '" height="' + r1(a.h - 10) + '" rx="4" fill="none" style="stroke:var(--ss-line)" stroke-width="4" stroke-dasharray="9 6"/>');
+    }
+  }
+  for (var i = 0; i < st.length; i++) {
+    var r = stitchRect(L, i), y = st[i].y;
+    if (y < 0) {
+      // a moth hole: the wall shows through, with a ragged edge
+      out.push('<rect x="' + r1(r.x) + '" y="' + r1(r.y) + '" width="' + r1(r.w) + '" height="' + r1(r.h) + '" style="fill:var(--ss-wall)"/>');
+      var zz = [], k, steps = 6;
+      for (k = 0; k <= steps; k++) zz.push(r1(r.x + r.w * k / steps) + "," + r1(r.y + (k % 2 ? 6 : 1)));
+      for (k = steps; k >= 0; k--) zz.push(r1(r.x + r.w * k / steps) + "," + r1(r.y + r.h - (k % 2 ? 6 : 1)));
+      out.push('<polygon points="' + zz.join(" ") + '" fill="none" style="stroke:var(--ss-line)" stroke-width="2" stroke-dasharray="4 3"/>');
+      continue;
+    }
+    out.push(stripe(r, y, ' class="ss-st"'));
+  }
+  // seams between stitches, and the outline of the knitted part
+  if (st.length) {
+    var last = stitchRect(L, st.length - 1);
+    for (var s = 1; s < st.length; s++) {
+      var q = stitchRect(L, s);
+      if (sc.axis === "down") out.push('<line x1="' + r1(q.x) + '" y1="' + r1(q.y) + '" x2="' + r1(q.x + q.w) + '" y2="' + r1(q.y) + '" style="stroke:var(--ss-line)" stroke-width="2"/>');
+      else out.push('<line x1="' + r1(q.x) + '" y1="' + r1(q.y) + '" x2="' + r1(q.x) + '" y2="' + r1(q.y + q.h) + '" style="stroke:var(--ss-line)" stroke-width="2"/>');
+    }
+    var kw = sc.axis === "down" ? sc.t : last.x + last.w - sc.x, kh = sc.axis === "down" ? last.y + last.h - sc.y : sc.t;
+    out.push('<rect x="' + r1(sc.x) + '" y="' + r1(sc.y) + '" width="' + r1(kw) + '" height="' + r1(kh) + '" fill="none" style="stroke:var(--ss-line)" stroke-width="3" rx="3"/>');
+  }
+  // a wrong yarn tried: pale, with a frayed edge, until it unravels
+  if (v.pale) {
+    var pr = stitchRect(L, v.pale.i);
+    out.push('<g opacity=".38">' + stripe(pr, v.pale.y) + '</g>');
+    out.push('<rect x="' + r1(pr.x + 3) + '" y="' + r1(pr.y + 3) + '" width="' + r1(pr.w - 6) + '" height="' + r1(pr.h - 6) + '" fill="none" style="stroke:var(--ss-line)" stroke-width="3" stroke-dasharray="3 5"/>');
+  }
+  // the needles play: a ring round the stitch whose note is sounding
+  if (v.ring >= 0 && v.ring < st.length) {
+    var rr = stitchRect(L, v.ring);
+    out.push('<rect x="' + r1(rr.x - 4) + '" y="' + r1(rr.y - 4) + '" width="' + r1(rr.w + 8) + '" height="' + r1(rr.h + 8) + '" rx="6" fill="none" style="stroke:var(--ss-line)" stroke-width="5"/>');
+  }
+  // the second broken chart: each repeat of the model bracketed
+  if (v.bracket && v.kind === "chart") {
+    for (var b0 = 0; b0 + n <= st.length && b0 < st.length; b0 += n) {
+      var r0 = stitchRect(L, b0), rN = stitchRect(L, b0 + n - 1);
+      if (sc.axis === "down") {
+        var bx = sc.x - 10;
+        out.push('<path d="M' + r1(bx + 6) + ' ' + r1(r0.y + 3) + 'H' + r1(bx) + 'V' + r1(rN.y + rN.h - 3) + 'H' + r1(bx + 6) + '" fill="none" style="stroke:var(--ss-line)" stroke-width="3"/>');
+      } else {
+        var by = sc.y - 10;
+        out.push('<path d="M' + r1(r0.x + 3) + ' ' + r1(by + 6) + 'V' + r1(by) + 'H' + r1(rN.x + rN.w - 3) + 'V' + r1(by + 6) + '" fill="none" style="stroke:var(--ss-line)" stroke-width="3"/>');
+      }
+    }
+  }
+  // where a chart broke the pattern: the seam gapes
+  if (fx.seam !== null && fx.seam < sc.len) {
+    var sr = stitchRect(L, fx.seam), zp = [];
+    if (sc.axis === "down") { for (var z = 0; z <= 8; z++) zp.push(r1(sr.x - 8 + (sr.w + 16) * z / 8) + "," + r1(sr.y + (z % 2 ? 7 : -3))); }
+    else { for (var z2 = 0; z2 <= 8; z2++) zp.push(r1(sr.x + (z2 % 2 ? 7 : -3)) + "," + r1(sr.y - 8 + (sr.h + 16) * z2 / 8)); }
+    out.push('<polyline points="' + zp.join(" ") + '" fill="none" style="stroke:var(--ss-line)" stroke-width="5" stroke-linejoin="round"/>');
+  }
+  // the needles at the end of the knitting (in a chart scarf they are the
+  // button beside the chart instead)
+  if (v.kind !== "chart" && st.length < sc.len && !done) {
+    var tip = stitchRect(L, Math.max(0, st.length - 1)), ns = Math.min(64, Math.max(40, sc.t * 0.7));
+    var nx = sc.axis === "down" ? tip.x + tip.w - ns * 0.3 : tip.x + tip.w - ns * 0.5;
+    var ny = sc.axis === "down" ? tip.y + tip.h - ns * 0.5 : tip.y + tip.h - ns * 0.3;
+    if (!st.length) { nx = sc.x; ny = sc.y; }
+    out.push('<use href="#ss-needles" x="' + r1(nx) + '" y="' + r1(ny) + '" width="' + r1(ns) + '" height="' + r1(ns) + '"/>');
+  }
+  out.push('</g>');
+  return out.join("");
+}
+
+// ------------------------------------------------------------ the animals
+// One hand for all four: flat fills, a 3 px line that flips with the
+// scheme, dot eyes with a catchlight, blush, and every neck at one height
+// so one wrap fits them all.  Drawn in a 200 by 200 box, feet at the bottom.
+var O = ' class="ss-o" style="stroke:var(--ss-line)" stroke-width="3" vector-effect="non-scaling-stroke"';
+function eyes(x1, x2, y, r) {
+  r = r || 5.5;
+  return [x1, x2].map(function (x) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#1E2442"/><circle cx="' + (x + 1.8) + '" cy="' + (y - 1.8) + '" r="1.8" fill="#FFFFFF"/>';
+  }).join("");
+}
+function blush(x1, x2, y) {
+  return '<circle cx="' + x1 + '" cy="' + y + '" r="6" fill="#F08F8F" opacity=".75"/><circle cx="' + x2 + '" cy="' + y + '" r="6" fill="#F08F8F" opacity=".75"/>';
+}
+var ANIMAL = {
+  penguin: { neck: 104, draw: function () {
+    return '<ellipse cx="100" cy="191" rx="34" ry="7" fill="#F2994A"' + O + '/>' +
+      '<ellipse cx="52" cy="128" rx="13" ry="34" transform="rotate(18 52 128)" fill="#4D4A52"' + O + '/>' +
+      '<ellipse cx="148" cy="128" rx="13" ry="34" transform="rotate(-18 148 128)" fill="#4D4A52"' + O + '/>' +
+      '<ellipse cx="100" cy="134" rx="54" ry="58" fill="#4D4A52"' + O + '/>' +
+      '<ellipse cx="100" cy="144" rx="37" ry="44" fill="#F5F1E8"' + O + '/>' +
+      '<circle cx="100" cy="64" r="40" fill="#4D4A52"' + O + '/>' +
+      '<ellipse cx="100" cy="70" rx="29" ry="25" fill="#F5F1E8"' + O + '/>' +
+      eyes(89, 111, 64) + '<path d="M91 76H109L100 89Z" fill="#F2994A"' + O + '/>' + blush(79, 121, 79);
+  } },
+  yak: { neck: 108, draw: function () {
+    return '<rect x="58" y="150" width="20" height="44" rx="6" fill="#4A3122"' + O + '/>' +
+      '<rect x="122" y="150" width="20" height="44" rx="6" fill="#4A3122"' + O + '/>' +
+      '<ellipse cx="100" cy="138" rx="72" ry="46" fill="#5A3C2A"' + O + '/>' +
+      '<path d="M34 150L42 172L52 154L62 176L74 156L86 178L100 158L114 178L126 156L138 176L148 154L158 172L166 150Z" fill="#6E4A33"' + O + '/>' +
+      '<path d="M66 58C46 52 38 34 46 20C54 34 62 40 76 44Z" fill="#F1E6CF"' + O + '/>' +
+      '<path d="M134 58C154 52 162 34 154 20C146 34 138 40 124 44Z" fill="#F1E6CF"' + O + '/>' +
+      '<ellipse cx="100" cy="80" rx="42" ry="36" fill="#4A3122"' + O + '/>' +
+      '<path d="M66 64C80 50 120 50 134 64C122 60 112 66 100 62C88 66 78 60 66 64Z" fill="#6E4A33"/>' +
+      '<ellipse cx="86" cy="76" rx="9" ry="8" fill="#F1E6CF"/><ellipse cx="114" cy="76" rx="9" ry="8" fill="#F1E6CF"/>' +
+      eyes(86, 114, 77, 5) +
+      '<ellipse cx="100" cy="100" rx="25" ry="16" fill="#8A6A55"' + O + '/>' +
+      '<circle cx="92" cy="100" r="3" fill="#2A2238"/><circle cx="108" cy="100" r="3" fill="#2A2238"/>' + blush(70, 130, 92);
+  } },
+  snowman: { neck: 106, draw: function () {
+    return '<line x1="58" y1="126" x2="22" y2="98" stroke="#6F4E37" stroke-width="6" stroke-linecap="round"/>' +
+      '<line x1="142" y1="126" x2="178" y2="98" stroke="#6F4E37" stroke-width="6" stroke-linecap="round"/>' +
+      '<circle cx="100" cy="148" r="48" fill="#F2F4F7"' + O + '/>' +
+      '<circle cx="100" cy="72" r="36" fill="#F2F4F7"' + O + '/>' +
+      '<rect x="70" y="18" width="60" height="12" rx="3" fill="#4D4A52"' + O + '/>' +
+      '<rect x="78" y="-6" width="44" height="28" rx="3" fill="#4D4A52"' + O + '/>' +
+      eyes(88, 112, 66, 5) + '<path d="M100 76L132 84L100 90Z" fill="#F2994A"' + O + '/>' +
+      '<circle cx="100" cy="134" r="4.5" fill="#2A2238"/><circle cx="100" cy="154" r="4.5" fill="#2A2238"/>' + blush(78, 122, 82);
+  } },
+  giraffe: { neck: 112, draw: function () {
+    return '<rect x="96" y="150" width="14" height="46" rx="5" fill="#E6CDA2"' + O + '/>' +
+      '<rect x="150" y="150" width="14" height="46" rx="5" fill="#E6CDA2"' + O + '/>' +
+      '<ellipse cx="132" cy="146" rx="52" ry="30" fill="#E6CDA2"' + O + '/>' +
+      '<path d="M88 136C74 112 66 84 64 56L84 52C88 82 96 106 112 128Z" fill="#E6CDA2"' + O + '/>' +
+      '<line x1="62" y1="30" x2="60" y2="16" style="stroke:var(--ss-line)" stroke-width="4" vector-effect="non-scaling-stroke"/>' +
+      '<line x1="82" y1="30" x2="86" y2="16" style="stroke:var(--ss-line)" stroke-width="4" vector-effect="non-scaling-stroke"/>' +
+      '<circle cx="60" cy="15" r="6" fill="#8A5A33"' + O + '/><circle cx="86" cy="15" r="6" fill="#8A5A33"' + O + '/>' +
+      '<ellipse cx="68" cy="44" rx="30" ry="21" fill="#E6CDA2"' + O + '/>' +
+      '<path d="M120 132l12-6 10 8-6 10-14 0z M150 138l12-4 6 10-10 6z M76 90l8-4 6 8-8 6z M70 64l8-2 4 8-8 4z" fill="#B57B47"/>' +
+      eyes(58, 78, 40, 5) + '<ellipse cx="46" cy="50" rx="5" ry="3.5" fill="#8A5A33"/>' + blush(54, 84, 52);
+  } }
+};
+
+// The finished scarf round the animal's neck: a band and two tails in the
+// scarf's own stripes, with a pompom on each tail if it was knitted clean.
+function wrap(def, stripes, clean) {
+  var y = def.neck, out = [], ys = stripes.slice(0, 6), w = 12;
+  out.push('<rect x="58" y="' + (y - 11) + '" width="84" height="22" rx="10" style="fill:' + yc(ys[0]) + '"' + O + '/>');
+  for (var t = 0; t < 2; t++) {
+    var x = t ? 112 : 74;
+    for (var i = 0; i < ys.length; i++) {
+      out.push('<rect x="' + x + '" y="' + (y + 6 + i * w) + '" width="16" height="' + w + '" style="fill:' + yc(ys[i]) + '"/>');
+    }
+    out.push('<rect x="' + x + '" y="' + (y + 6) + '" width="16" height="' + (ys.length * w) + '" fill="none"' + O + '/>');
+    var end = y + 6 + ys.length * w;
+    if (clean) out.push('<circle cx="' + (x + 8) + '" cy="' + (end + 7) + '" r="9" style="fill:' + yc(ys[ys.length - 1]) + '"' + O + '/>');
+    else out.push('<path d="M' + (x + 2) + ' ' + end + 'v9M' + (x + 8) + ' ' + end + 'v11M' + (x + 14) + ' ' + end + 'v9" style="stroke:var(--ss-line)" stroke-width="3"/>');
+  }
+  return out.join("");
+}
+
+// ------------------------------------------------------------ the buttons
+// Each kind of button lives in a group of its own, and the groups sit in
+// the order a keyboard should meet them: the basket first, then the chart
+// and its needles, the stripes, the animal.  (Buttons are made as they are
+// first needed, so without the groups a basket made late would come last.)
+var btns = { ball: {}, slot: [], stripe: [], needles: null, animal: null, scarf: null, start: null, again: null, line: [] };
+var groups = {};
+["start", "line", "again", "ball", "slot", "needles", "stripe", "animal", "scarf"].forEach(function (g) {
+  var d = doc.createElement("div");
+  d.className = "ss-group";
+  layer.appendChild(d);
+  groups[g] = d;
+});
+function mkBtn(cls, on, label) {
+  var b = doc.createElement("button");
+  b.type = "button";
+  b.className = "ss-btn " + cls;
+  b.setAttribute("data-on", on);
+  if (label) b.setAttribute("aria-label", label);
+  b.hidden = true;
+  groups[on].appendChild(b);
+  return b;
+}
+function place(b, x, y, w, h) {
+  b.hidden = false;
+  b.style.left = r1(x) + "px";
+  b.style.top = r1(y) + "px";
+  b.style.width = r1(w) + "px";
+  b.style.height = r1(h) + "px";
+}
+function ballFace(y, d) {
+  return '<svg class="ss-face" width="' + d + '" height="' + d + '" viewBox="0 0 100 100">' +
+    '<circle cx="50" cy="50" r="46" style="fill:' + yc(y) + ';stroke:var(--ss-line)" stroke-width="4"/>' +
+    '<path d="M12 38Q50 16 88 38M8 56Q50 32 92 56M16 74Q50 52 84 74M30 88Q52 70 72 90" fill="none" style="stroke:' + mc(y) + '" stroke-opacity=".3" stroke-width="3"/>' +
+    '<use href="#ss-m' + y + '" x="25" y="25" width="50" height="50" style="color:' + mc(y) + '"/></svg>';
+}
+function startFace(d, again) {
+  return '<svg class="ss-face" width="' + d + '" height="' + d + '" viewBox="0 0 100 100">' +
+    '<circle cx="50" cy="50" r="46" style="fill:var(--y3);stroke:var(--ss-line)" stroke-width="4"/>' +
+    '<path d="M12 38Q50 16 88 38M8 56Q50 32 92 56M16 74Q50 52 84 74" fill="none" stroke="#2A2238" stroke-opacity=".25" stroke-width="3"/>' +
+    (again ? '<path d="M64 34A22 22 0 1 0 72 56" fill="none" stroke="#2A2238" stroke-width="8" stroke-linecap="round"/><path d="M58 24L74 32L62 44Z" fill="#2A2238"/>'
+           : '<path d="M40 30L72 50L40 70Z" fill="#2A2238" stroke="#2A2238" stroke-width="4" stroke-linejoin="round"/>') + '</svg>';
+}
+function slotFace(c, k, s) {
+  var y = c.slots[k], g = c.ghost ? c.ghost[k] : null, out = ['<svg width="' + s + '" height="' + s + '" viewBox="0 0 100 100">'];
+  out.push('<rect x="3" y="3" width="94" height="94" rx="10" style="fill:var(--ss-paper);stroke:var(--ss-line)" stroke-width="3"/>');
+  out.push('<path d="M3 36H97M3 66H97M36 3V97M66 3V97" style="stroke:var(--ss-grid)" stroke-width="2"/>');
+  if (y !== null && y !== undefined) {
+    out.push('<rect x="10" y="10" width="80" height="80" rx="6" style="fill:' + yc(y) + ';stroke:var(--ss-line)" stroke-width="3"/>');
+    out.push('<use href="#ss-m' + y + '" x="27" y="27" width="46" height="46" style="color:' + mc(y) + '"/>');
+    if (c.fixed[k]) out.push('<circle cx="84" cy="16" r="9" style="fill:var(--ss-paper);stroke:var(--ss-line)" stroke-width="3"/>');
+  } else if (g !== null && g !== undefined) {
+    out.push('<g opacity=".35"><rect x="10" y="10" width="80" height="80" rx="6" style="fill:' + yc(g) + '"/>' +
+      '<use href="#ss-m' + g + '" x="27" y="27" width="46" height="46" style="color:' + mc(g) + '"/></g>');
+    out.push('<rect x="10" y="10" width="80" height="80" rx="6" fill="none" style="stroke:var(--ss-line)" stroke-width="3" stroke-dasharray="8 6"/>');
+  } else {
+    out.push('<rect x="12" y="12" width="76" height="76" rx="6" fill="none" style="stroke:var(--ss-dash)" stroke-width="3" stroke-dasharray="8 6"/>');
+  }
+  out.push('</svg>');
+  return out.join("");
+}
+
+// ------------------------------------------------------------ drawing a view
+var cache = { key: "", L: null, bg: "", animalKey: "", faces: {} };
+var fx = { seam: null, seamUntil: 0, wobble: -1, blink: false, bounce: -1, pop: false };
+var sceneParts = { bg: null, scarf: null, animal: null, moth: null, line: null };
+function ensureScene() {
+  if (sceneParts.bg) return;
+  scene.innerHTML = '<g class="ss-bg"></g><g class="ss-lineg"></g><g class="ss-scarfg"></g>' +
+    '<g class="ss-animalg"><g class="ss-shiver"><g class="ss-move"></g></g></g><g class="ss-mothg"></g>';
+  sceneParts.bg = scene.querySelector(".ss-bg");
+  sceneParts.line = scene.querySelector(".ss-lineg");
+  sceneParts.scarf = scene.querySelector(".ss-scarfg");
+  sceneParts.animalG = scene.querySelector(".ss-animalg");
+  sceneParts.shiver = scene.querySelector(".ss-shiver");
+  sceneParts.animal = scene.querySelector(".ss-move");
+  sceneParts.moth = scene.querySelector(".ss-mothg");
+}
+
+var lastView = null;
+function render(v) {
+  lastView = v;
+  var W = stage.clientWidth, H = stage.clientHeight;
+  if (!W || !H) return;
+  ensureScene();
+  scene.setAttribute("viewBox", "0 0 " + W + " " + H);
+  var key = [W, H, v.state === "title" || v.state === "line" ? v.state : "", v.kind || "", v.length || 0,
+             (v.balls || []).length, v.chart ? v.chart.slots.length : 0].join("|");
+  if (key !== cache.key) {
+    cache.key = key;
+    cache.L = layout(W, H, v);
+    sceneParts.bg.innerHTML = drawBackground(cache.L);
+  }
+  var L = cache.L;
+  stage.setAttribute("data-state", v.state);
+  stage.setAttribute("data-kind", v.kind || "");
+  stage.setAttribute("data-lock", v.lockLeft > 0 ? "1" : "0");
+  if (fx.seam !== null && perfNow() > fx.seamUntil) fx.seam = null;
+  sceneParts.scarf.innerHTML = drawScarf(L, v, fx);
+  drawAnimal(L, v);
+  drawMoth(L, v);
+  drawLine(L, v);
+  syncButtons(L, v);
+  placeHand(L, v);
+}
+function perfNow() { return window.performance && performance.now ? performance.now() : Date.now(); }
+
+function animalBox(L, v) {
+  if (v.state === "title") {
+    var s = Math.round(clamp(Math.min(L.W * 0.42, L.floor * 0.6), 120, 260));
+    return { x: L.portrait ? L.pad + 8 : L.W * 0.12, y: L.floor - s, s: s };
+  }
+  return L.animal;
+}
+function drawAnimal(L, v) {
+  var name = v.state === "title" ? "penguin" : v.animal;
+  var show = name && v.state !== "line";
+  sceneParts.animalG.style.display = show ? "" : "none";
+  if (!show) return;
+  var def = ANIMAL[name], box = animalBox(L, v), sc = box.s / 200;
+  var wrapped = v.state === "done" && v.stitches;
+  var k = name + "|" + (wrapped ? v.stitches.map(function (x) { return x.y; }).join("") + (v.misses === 0 && !v.helped) : "");
+  if (k !== cache.animalKey) {
+    cache.animalKey = k;
+    sceneParts.animal.innerHTML = def.draw() + (wrapped ? wrap(def, v.stitches.map(function (x) { return x.y; }), v.misses === 0 && !v.helped) : "");
+  }
+  sceneParts.animalG.setAttribute("transform", "translate(" + r1(box.x) + " " + r1(box.y) + ") scale(" + r1(sc * 1000) / 1000 + ")");
+  // the shiver eases as the scarf grows, and stops once it is on
+  var prog = v.stitches && v.length ? v.stitches.length / v.length : 0;
+  var shiver = wrapped || v.state === "done" ? 0 : 2.4 * (1 - prog) / sc;
+  sceneParts.shiver.style.setProperty("--shiver", r1(shiver) + "px");
+  sceneParts.shiver.setAttribute("class", shiver > 0.3 ? "ss-shiver" : "");
+}
+function moveAnimal(y) {
+  var el = sceneParts.animal;
+  if (!el) return;
+  el.setAttribute("class", "ss-move");
+  void el.getBoundingClientRect();
+  el.setAttribute("class", "ss-move mv" + y);
+  clearTimeout(moveAnimal.t);
+  moveAnimal.t = setTimeout(function () { if (!calm) el.setAttribute("class", "ss-move"); }, 470);
+}
+function drawMoth(L, v) {
+  var g = sceneParts.moth;
+  if (!(v.kind === "fix" && v.moth >= 0 && v.state !== "done" && v.state !== "line" && v.stitches)) { g.innerHTML = ""; return; }
+  var r = stitchRect(L, v.moth), s = Math.min(46, Math.max(30, L.scarf.t * 0.45));
+  var x = L.scarf.axis === "down" ? r.x + r.w - s * 0.35 : r.x + r.w / 2 - s / 2;
+  var y = L.scarf.axis === "down" ? r.y + r.h / 2 - s / 2 : r.y - s * 0.55;
+  g.innerHTML = '<g transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + r1(s / 40 * 100) / 100 + ')">' +
+    '<g class="ss-flutter"><path d="M20 20L2 6L4 30Z" style="fill:var(--ss-moth);stroke:var(--ss-line)" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M20 20L38 6L36 30Z" style="fill:var(--ss-moth);stroke:var(--ss-line)" stroke-width="2" stroke-linejoin="round"/></g>' +
+    '<ellipse cx="20" cy="21" rx="4" ry="11" style="fill:var(--ss-moth-2);stroke:var(--ss-line)" stroke-width="2"/>' +
+    '<path d="M18 11Q14 3 10 4M22 11Q26 3 30 4" fill="none" style="stroke:var(--ss-line)" stroke-width="2"/></g>';
+}
+// The washing line at the end of a visit: the four scarves pegged out.
+function lineGeom(L, n) {
+  var out = [], left = L.pad + 20, right = L.W - L.pad - 20, span = right - left;
+  var w = Math.round(clamp(span / (n * 1.9), 34, 72)), ropeY = L.pad + Math.max(30, L.H * 0.12);
+  for (var i = 0; i < n; i++) {
+    var cx = left + span * (i + 0.5) / n;
+    out.push({ x: cx - w / 2, y: ropeY + 4, w: w, h: Math.min(L.H * 0.5, w * 4.2) });
+  }
+  return { rope: ropeY, left: left, right: right, items: out };
+}
+function drawLine(L, v) {
+  var g = sceneParts.line;
+  if (v.state !== "line" || !v.line) { g.innerHTML = ""; return; }
+  var geo = lineGeom(L, v.line.length), out = [];
+  out.push('<path d="M' + (geo.left - 10) + ' ' + (geo.rope - 6) + 'Q' + (L.W / 2) + ' ' + (geo.rope + 16) + ' ' + (geo.right + 10) + ' ' + (geo.rope - 6) + '" fill="none" style="stroke:var(--ss-rope)" stroke-width="4"/>');
+  v.line.forEach(function (e, i) {
+    var it = geo.items[i], ys = e.y, sh = it.h / ys.length;
+    for (var k = 0; k < ys.length; k++) out.push(stripe({ x: it.x, y: it.y + k * sh, w: it.w, h: sh }, ys[k]));
+    out.push('<rect x="' + r1(it.x) + '" y="' + r1(it.y) + '" width="' + r1(it.w) + '" height="' + r1(it.h) + '" fill="none" style="stroke:var(--ss-line)" stroke-width="3"/>');
+    out.push('<rect x="' + r1(it.x + it.w / 2 - 5) + '" y="' + r1(it.y - 12) + '" width="10" height="20" rx="2" style="fill:var(--ss-needle);stroke:var(--ss-line)" stroke-width="2"/>');
+    var end = it.y + it.h;
+    if (e.c) out.push('<circle class="ss-pop" cx="' + r1(it.x + it.w / 2) + '" cy="' + r1(end + 11) + '" r="12" style="fill:' + yc(ys[ys.length - 1]) + ';stroke:var(--ss-line)" stroke-width="3"/>');
+    else for (var f = 0; f < 4; f++) out.push('<line x1="' + r1(it.x + 6 + f * (it.w - 12) / 3) + '" y1="' + r1(end) + '" x2="' + r1(it.x + 6 + f * (it.w - 12) / 3) + '" y2="' + r1(end + 12) + '" style="stroke:var(--ss-line)" stroke-width="3"/>');
+  });
+  g.innerHTML = out.join("");
+}
+
+function syncButtons(L, v) {
+  var st = v.state, playing = v.kind && v.stitches && st !== "title" && st !== "line";
+  // start, and again
+  if (!btns.start) { btns.start = mkBtn("ss-start", "start", "Start"); }
+  if (st === "title") {
+    var d = Math.round(clamp(Math.min(L.W, L.H) * 0.34, 120, 180));
+    var sx = L.portrait ? (L.W - d) / 2 : L.W * 0.55 - d / 2;
+    place(btns.start, sx, L.portrait ? L.H * 0.56 - d / 2 : (L.H - d) / 2, d, d);
+    if (btns.start.getAttribute("data-d") !== String(d)) { btns.start.innerHTML = startFace(d, false); btns.start.setAttribute("data-d", d); }
+  } else btns.start.hidden = true;
+  if (!btns.again) { btns.again = mkBtn("ss-start", "again", "Play again"); }
+  if (st === "line") {
+    var d2 = Math.round(clamp(Math.min(L.W, L.H) * 0.26, 110, 150));
+    place(btns.again, (L.W - d2) / 2, L.H - d2 - L.pad - 8, d2, d2);
+    if (btns.again.getAttribute("data-d") !== String(d2)) { btns.again.innerHTML = startFace(d2, true); btns.again.setAttribute("data-d", d2); }
+    var geo = lineGeom(L, v.line.length);
+    v.line.forEach(function (e, i) {
+      var b = btns.line[i] || (btns.line[i] = mkBtn("ss-hang", "line", "Hear scarf " + (i + 1)));
+      b.setAttribute("data-i", i);
+      var it = geo.items[i];
+      place(b, it.x - 10, it.y - 14, it.w + 20, it.h + 34);
+    });
+    for (var j = v.line.length; j < btns.line.length; j++) btns.line[j].hidden = true;
+  } else {
+    btns.again.hidden = true;
+    btns.line.forEach(function (b) { b.hidden = true; });
+  }
+
+  // the animal: a tap plays its scarf again
+  if (!btns.animal) btns.animal = mkBtn("ss-animalhit", "animal", "Hear the scarf again");
+  if (playing && L.animal && st !== "done") place(btns.animal, L.animal.x + L.animal.s * 0.15, L.animal.y + L.animal.s * 0.05, L.animal.s * 0.7, L.animal.s * 0.9);
+  else btns.animal.hidden = true;
+
+  // the yarn balls, each in its tile of the basket row
+  var showBalls = playing && L.basket && st !== "enter" && st !== "intro" && st !== "done";
+  var seen = {};
+  if (showBalls) {
+    var B = L.basket, face = B.face;
+    v.balls.forEach(function (y, k) {
+      seen[y] = 1;
+      var b = btns.ball[y] || (btns.ball[y] = mkBtn("ss-ball", "ball", "Yarn ball, " + YARN[y].name + " " + YARN[y].shape));
+      b.setAttribute("data-y", y);
+      place(b, B.x + k * B.tile, B.y, B.tile, B.h);
+      if (b.getAttribute("data-d") !== String(face)) { b.innerHTML = ballFace(y, face); b.setAttribute("data-d", face); }
+      var f = b.firstChild, wig = v.wiggle && v.wiggle.on === "ball" && v.wiggle.y === y;
+      f.setAttribute("class", "ss-face" + (wig ? " ss-wiggle" : "") + (fx.bounce === y ? " ss-bounce" : ""));
+    });
+    // keyboard order follows the row as the child sees it
+    var focused = doc.activeElement && doc.activeElement.getAttribute && doc.activeElement.getAttribute("data-on") === "ball" ? +doc.activeElement.getAttribute("data-y") : -1;
+    var focusAt = focused >= 0 ? v.balls.indexOf(focused) : -1;
+    var order = v.balls.map(function (y) { return btns.ball[y]; });
+    var inOrder = true, prev = null;
+    order.forEach(function (b) { if (prev && prev.compareDocumentPosition(b) & 2) inOrder = false; prev = b; });
+    if (!inOrder) {
+      order.forEach(function (b) { groups.ball.appendChild(b); });
+      if (focusAt >= 0 && order[focusAt]) order[focusAt].focus();
+    }
+  }
+  Object.keys(btns.ball).forEach(function (y) { if (!seen[y]) btns.ball[y].hidden = true; });
+
+  // the chart's slots and the needles
+  var showChart = playing && v.chart && L.chart && st !== "enter" && st !== "intro" && st !== "done";
+  var nslot = showChart ? v.chart.slots.length : 0;
+  for (var k2 = 0; k2 < Math.max(nslot, btns.slot.length); k2++) {
+    if (k2 >= nslot) { if (btns.slot[k2]) btns.slot[k2].hidden = true; continue; }
+    var sb = btns.slot[k2] || (btns.slot[k2] = mkBtn("ss-slot", "slot"));
+    sb.setAttribute("data-i", k2);
+    var r = slotRect(L, k2), y2 = v.chart.slots[k2];
+    sb.setAttribute("aria-label", "Chart square " + (k2 + 1) + ", " + (y2 === null ? "empty" : YARN[y2].name + " " + YARN[y2].shape + (v.chart.fixed[k2] ? ", pinned" : "")));
+    place(sb, r.x, r.y, r.w, r.h);
+    var fk = JSON.stringify([y2, v.chart.ghost ? v.chart.ghost[k2] : null, v.chart.fixed[k2], r.w]);
+    if (sb.getAttribute("data-f") !== fk) { sb.innerHTML = slotFace(v.chart, k2, Math.round(r.w)); sb.setAttribute("data-f", fk); }
+    var wigS = v.wiggle && v.wiggle.on === "slot" && v.wiggle.i === k2;
+    sb.className = "ss-btn ss-slot" + (wigS ? " ss-wiggle" : "") + (fx.blink && y2 === null ? " ss-blink" : "");
+  }
+  if (!btns.needles) btns.needles = mkBtn("ss-needles", "needles", "Knit the chart");
+  if (showChart && L.needles) {
+    var N = L.needles, full = v.chart.slots.every(function (y) { return y !== null; });
+    place(btns.needles, N.x, N.y, N.w, N.h);
+    var ns = Math.round(Math.min(N.w, N.h));
+    if (btns.needles.getAttribute("data-d") !== String(ns)) {
+      btns.needles.innerHTML = '<svg width="' + ns + '" height="' + ns + '" viewBox="0 0 100 100"><circle class="ss-glow" cx="50" cy="50" r="47" style="fill:var(--y5);stroke:var(--ss-line)" stroke-width="3"/><use href="#ss-needles" x="10" y="10" width="80" height="80"/></svg>';
+      btns.needles.setAttribute("data-d", ns);
+    }
+    btns.needles.setAttribute("data-ready", full ? "1" : "0");
+    var wigN = v.wiggle && v.wiggle.on === "needles";
+    btns.needles.className = "ss-btn ss-needles" + (wigN ? " ss-wiggle" : "") + (full && st === "await" ? " ss-pulse" : "");
+  } else btns.needles.hidden = true;
+
+  // the stripes, for mending: hit areas run past the scarf's edges
+  var nstripe = playing && v.kind === "fix" && st !== "done" ? v.stitches.length : 0;
+  for (var q = 0; q < Math.max(nstripe, btns.stripe.length); q++) {
+    if (q >= nstripe) { if (btns.stripe[q]) btns.stripe[q].hidden = true; continue; }
+    var tb = btns.stripe[q] || (btns.stripe[q] = mkBtn("ss-stripe", "stripe"));
+    tb.setAttribute("data-i", q);
+    var sr = stitchRect(L, q), yq = v.stitches[q].y;
+    tb.setAttribute("aria-label", "Stripe " + (q + 1) + ", " + YARN[yq].name + " " + YARN[yq].shape);
+    if (L.scarf.axis === "down") place(tb, sr.x - 32, sr.y, sr.w + 64, sr.h);
+    else place(tb, sr.x, sr.y - 32, sr.w, sr.h + 64);
+    var wigT = v.wiggle && v.wiggle.on === "stripe" && v.wiggle.i === q;
+    tb.className = "ss-btn ss-stripe" + (wigT ? " ss-wiggle" : "") + (fx.wobble === q ? " ss-wobble" : "");
+  }
+
+  // the scarf itself, outside mending: a tap plays it again
+  // for fingers only: the animal is the keyboard's way to hear it again
+  if (!btns.scarf) {
+    btns.scarf = mkBtn("ss-scarfhit", "scarf", "");
+    btns.scarf.setAttribute("tabindex", "-1");
+    btns.scarf.setAttribute("aria-hidden", "true");
+  }
+  if (playing && v.kind !== "fix" && st !== "done") {
+    var sc = L.scarf, a = stitchRect(L, 0), z = stitchRect(L, Math.max(0, v.stitches.length - 1));
+    if (sc.axis === "down") place(btns.scarf, sc.x, sc.y, sc.t, Math.max(40, z.y + z.h - a.y));
+    else place(btns.scarf, sc.x, sc.y, Math.max(40, z.x + z.w - a.x), sc.t);
+  } else btns.scarf.hidden = true;
+}
+
+// The ghost hand: on the engine's demonstrations, and from the second hint.
+function targetRect(L, v, t) {
+  if (!t) return null;
+  if (t.on === "ball" && L.basket) {
+    var k = v.balls.indexOf(t.y);
+    if (k < 0) return null;
+    var B = L.basket;
+    return { x: B.x + k * B.tile + B.tile / 2, y: B.y + B.h / 2 };
+  }
+  if (t.on === "stripe" && L.scarf) { var r = stitchRect(L, t.i); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; }
+  if (t.on === "slot" && L.chart) { var s = slotRect(L, t.i); return { x: s.x + s.w / 2, y: s.y + s.h / 2 }; }
+  if (t.on === "needles" && L.needles) return { x: L.needles.x + L.needles.w / 2, y: L.needles.y + L.needles.h / 2 };
+  if (t.on === "gap" && L.scarf && v.stitches) { var g = stitchRect(L, Math.min(v.stitches.length, L.scarf.len - 1)); return { x: g.x + g.w / 2, y: g.y + g.h / 2 }; }
+  return null;
+}
+function placeHand(L, v) {
+  var t = null, press = false;
+  if (v.hand && (v.state === "demo" || v.state === "await")) { t = v.hand; press = handPress; }
+  else if (v.state === "await" && v.hint >= 2 && v.expected) {
+    var e = v.expected;
+    t = v.kind === "extend" ? { on: "gap" } : (e.on === "ball" && v.kind === "chart" && e.slot !== undefined ? { on: "slot", i: e.slot } : e);
+    if (v.kind === "fix") t = null;     // the moth does the pointing in a fix
+  }
+  var p = t ? targetRect(L, v, t) : null;
+  if (!p) { handEl.setAttribute("data-on", "0"); return; }
+  handEl.style.left = r1(p.x - 23) + "px";
+  handEl.style.top = r1(p.y - 4) + "px";
+  handEl.setAttribute("data-on", "1");
+  handEl.setAttribute("data-press", press ? "1" : "0");
+}
+var handPress = false;
+
+// ------------------------------------------------------------ events
+var calm = false;
+function say(text) { live.textContent = ""; live.textContent = text; }
+function curAnimal() { return game.s ? game.s.animal : "penguin"; }
+function handle(e) {
+  switch (e.e) {
+    case "play": Snd.bell(YARN[e.y].note, 0, 0.2); moveAnimal(e.y); break;
+    case "step": Snd.bell(YARN[e.y].note, 0, 0.2); moveAnimal(e.y); break;
+    case "right":
+      Snd.clack(0); Snd.bell(YARN[e.y].note, 0.1); Snd.chirp(curAnimal(), "up", 0.4);
+      moveAnimal(e.y); say("Right."); break;
+    case "wrong": Snd.sour(YARN[e.y].note, 0); say("Not that one."); break;
+    case "bounce": fx.bounce = e.y; Snd.bell(YARN[e.y].note, 0.05); later(1100, function () { fx.bounce = -1; }); break;
+    case "fill": Snd.tick(0); Snd.bell(YARN[e.y].note, 0.04, 0.17); break;
+    case "unpick": Snd.tick(0); break;
+    case "ready": Snd.clack(0.05); break;
+    case "blink": fx.blink = true; Snd.tick(0); later(950, function () { fx.blink = false; }); break;
+    case "knit": Snd.clack(0); break;
+    case "stamp": Snd.bell(YARN[e.y].note, 0, 0.16); Snd.tick(0); break;
+    case "seam": fx.seam = e.i; fx.seamUntil = perfNow() + 1300; Snd.slide(YARN[e.want].note, 0); say("The pattern broke there."); break;
+    case "handfix": Snd.clack(0); Snd.bell(YARN[e.y].note, 0.1); break;
+    case "darn": Snd.tune(e.holes.map(function (h) { return game.s ? game.s.task.model[h] : 0; }), 0.12, 0); break;
+    case "mend": Snd.bell(YARN[e.y].note, 0); Snd.chirp(curAnimal(), "up", 0.3); say("Mended."); break;
+    case "wobble": fx.wobble = e.i; Snd.sour(330, 0); say("Not that one."); later(500, function () { fx.wobble = -1; }); break;
+    case "moth": if (e.phase !== "leave") Snd.flutter(0); break;
+    case "scarf": if (e.kind === "chart") Snd.rustle(0.3); if (e.kind === "fix") Snd.flutter(0.4); break;
+    case "turn": Snd.chirp(curAnimal(), "hm", 0); say("Your turn."); break;
+    case "hint": if (e.n === 2) Snd.chirp(curAnimal(), "hm", 0); break;
+    case "hand": handPress = e.phase === "press"; break;
+    case "castoff": Snd.clack(0); Snd.clack(0.18); say("Scarf finished."); break;
+    case "wrap": if (e.clean) Snd.pomf(0.5); break;
+    case "cheer": Snd.arpeggio(0); Snd.chirp(curAnimal(), "up", 0.45); break;
+    case "line": say("All four scarves are on the washing line."); break;
+    case "sing": Snd.tune(e.y, 0.2, 0); break;
+    case "save": save(); break;
+    case "lift": Snd.rustle(0); break;
+  }
+}
+
+function save() {
+  setItem(KEY, JSON.stringify(game.saveState()));
+}
+
+// Cosmetic timers only (an effect switching itself off).  Nothing the game
+// decides waits on one.
+function later(ms, fn) { setTimeout(function () { fn(); if (lastView) render(game.view()); }, ms); }
+
+// ------------------------------------------------------------ the clock
+// One timer, sleeping until the engine next has something due (or an input
+// lock runs out).  A hidden tab wakes it late; advance() then runs whatever
+// fell due in the meantime, in order, so the game lands where it should.
+var last = perfNow(), timer = 0;
+function pump() {
+  var now = perfNow(), dt = now - last;
+  last = now;
+  if (!manual && dt > 0) game.advance(dt);
+  flush();
+}
+function flush() {
+  var evs = game.drain();
+  for (var i = 0; i < evs.length; i++) {
+    try { handle(evs[i]); } catch (err) { if (window.console) console.error(err); }
+  }
+  render(game.view());
+  schedule();
+}
+function schedule() {
+  clearTimeout(timer);
+  if (manual) return;
+  var d = game.nextDue(), l = game.lockUntil - game.t;
+  if (l > 0 && (d < 0 || l < d)) d = l;
+  if (d < 0) return;
+  timer = setTimeout(pump, Math.max(4, Math.ceil(d)));
+}
+
+// ------------------------------------------------------------ input
+// A press marks its button; its release commits to that button, even if
+// the finger slid off on the way (each pointer judged on its own, so a palm
+// resting on the glass never blocks a tap).  Keyboard and scripted clicks
+// arrive as clicks and take the same path.
+var presses = {}, lastCommit = { el: null, at: 0 };
+function btnOf(t) {
+  while (t && t !== layer) { if (t.getAttribute && t.getAttribute("data-on")) return t; t = t.parentNode; }
+  return null;
+}
+function targetOf(b) {
+  var on = b.getAttribute("data-on"), t = { on: on };
+  if (b.hasAttribute("data-y")) t.y = +b.getAttribute("data-y");
+  if (b.hasAttribute("data-i")) t.i = +b.getAttribute("data-i");
+  return t;
+}
+function input(t) {
+  Snd.unlock();
+  pump();
+  game.tap(t);
+  flush();
+}
+function commit(b) {
+  lastCommit = { el: b, at: perfNow() };
+  input(targetOf(b));
+}
+layer.addEventListener("pointerdown", function (e) {
+  var b = btnOf(e.target);
+  if (!b || b.hidden) return;
+  presses[e.pointerId] = b;
+  b.classList.add("ss-down");
+  try { b.setPointerCapture(e.pointerId); } catch (x) {}
+  e.preventDefault();
+});
+layer.addEventListener("pointerup", function (e) {
+  var b = presses[e.pointerId];
+  delete presses[e.pointerId];
+  if (!b) return;
+  b.classList.remove("ss-down");
+  if (!b.hidden) commit(b);
+});
+layer.addEventListener("pointercancel", function (e) {
+  var b = presses[e.pointerId];
+  delete presses[e.pointerId];
+  if (b) b.classList.remove("ss-down");
+});
+layer.addEventListener("click", function (e) {
+  var b = btnOf(e.target);
+  if (!b || b.hidden) return;
+  if (lastCommit.el === b && perfNow() - lastCommit.at < 800) return;
+  commit(b);
+});
+// arrows move along the basket
+layer.addEventListener("keydown", function (e) {
+  var b = btnOf(e.target);
+  if (!b || b.getAttribute("data-on") !== "ball" || !lastView || !lastView.balls) return;
+  var k = lastView.balls.indexOf(+b.getAttribute("data-y"));
+  var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+  if (!d || k < 0) return;
+  var nk = (k + d + lastView.balls.length) % lastView.balls.length;
+  var nb = btns.ball[lastView.balls[nk]];
+  if (nb) { nb.focus(); e.preventDefault(); }
+});
+// a tap on the stage while the needles play the opening: skip ahead
+stage.addEventListener("pointerup", function (e) {
+  if (btnOf(e.target)) return;
+  if (game.state === "enter" || game.state === "intro") input({ on: "stage" });
+});
+doc.addEventListener("keydown", function () { Snd.unlock(); });
+
+doc.addEventListener("visibilitychange", function () {
+  pump();
+  game.setHidden(doc.hidden);
+  flush();
+});
+window.addEventListener("pageshow", function (e) {
+  if (e.persisted) { last = perfNow(); pump(); }
+});
+window.addEventListener("resize", function () { cache.key = ""; if (lastView) render(game.view()); sizeStage(); });
+
+// The stage fills the screen under the header, within reason.
+function sizeStage() {
+  var hh = header ? header.offsetHeight : 56, vh = window.innerHeight || 640;
+  var wide = window.matchMedia && window.matchMedia("(min-width:900px)").matches;
+  var h = Math.round(clamp(vh - hh - (wide ? 32 : 0), 400, wide ? 760 : 900));
+  if (stage.style.height !== h + "px") { stage.style.height = h + "px"; cache.key = ""; }
+}
+
+// ------------------------------------------------------------ the grown-ups' switches
+// The AudioContext is only ever made inside a tap: made earlier, a browser
+// refuses it and says so in the console.
+function setSound(on, byHand) {
+  Snd.on = on;
+  setItem("scarfsong.sound", on ? "1" : "0");
+  soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  soundBtn.textContent = on ? "Sound on" : "Sound off";
+  if (on && byHand) Snd.unlock();
+}
+soundBtn.addEventListener("click", function () { setSound(!Snd.on, true); });
+function setCalm(on, keep) {
+  calm = on;
+  stage.classList.toggle("ss-calm", on);
+  calmBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  if (keep) setItem("scarfsong.calm", on ? "1" : "0");
+}
+calmBtn.addEventListener("click", function () { setCalm(!calm, true); });
+var armed = 0;
+resetBtn.addEventListener("click", function () {
+  if (!armed) {
+    resetBtn.classList.add("ss-armed");
+    resetBtn.textContent = "Tap again to clear progress";
+    armed = setTimeout(function () { armed = 0; resetBtn.classList.remove("ss-armed"); resetBtn.textContent = "Start over"; }, 5000);
+    return;
+  }
+  clearTimeout(armed);
+  armed = 0;
+  resetBtn.classList.remove("ss-armed");
+  resetBtn.textContent = "Start over";
+  // progress goes; the grown-up's own settings stay
+  var keepCalm = getItem("scarfsong.calm");
+  clearOurs();
+  setSound(Snd.on);
+  if (keepCalm !== null) setItem("scarfsong.calm", keepCalm);
+  newGame();
+  cache.key = "";
+  flush();
+  say("Progress cleared.");
+});
+
+// ------------------------------------------------------------ the hooks the tests use
+// They only look: every answer goes through a real tap.
+window.scarfSong = {
+  version: 1,
+  snapshot: function () {
+    var v = JSON.parse(JSON.stringify(game.view()));
+    var rect = function (b) {
+      if (!b || b.hidden) return null;
+      var r = b.getBoundingClientRect();
+      return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };
+    };
+    v.calm = calm;
+    v.sound = Snd.on;
+    v.audio = Snd.ctx ? Snd.ctx.state : "none";
+    v.targets = [];
+    Array.prototype.forEach.call(layer.querySelectorAll(".ss-btn"), function (b) {
+      var r = rect(b);
+      if (r) v.targets.push({ on: b.getAttribute("data-on"), y: b.hasAttribute("data-y") ? +b.getAttribute("data-y") : undefined,
+                              i: b.hasAttribute("data-i") ? +b.getAttribute("data-i") : undefined, rect: r });
+    });
+    v.ballsInOrder = (v.balls || []).map(function (y) { return { y: y, rect: rect(btns.ball[y]) }; });
+    return v;
+  },
+  log: function () { return game.log.slice(); },
+  advance: manual ? function (ms) { game.advance(ms); flush(); return game.state; } : undefined
+};
+
+// ------------------------------------------------------------ go
+// in fast mode the hand jumps rather than glides, keeping up with the game
+if (P.fast) handEl.style.transition = "none";
+setSound(Snd.on);
+var keptCalm = getItem("scarfsong.calm");
+setCalm(keptCalm !== null ? keptCalm === "1" : !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches), false);
+newGame();
+sizeStage();
+flush();
+})();
+</script>
+</body>
+</html>

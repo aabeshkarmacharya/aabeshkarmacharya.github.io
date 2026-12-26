@@ -450,7 +450,7 @@ header.top .book thead th{background:var(--pb-page); color:var(--pb-green); bord
   box-shadow:none}
 header.top .book td{border-bottom:1px solid var(--pb-rule); font-family:var(--t-f-label)}
 header.top .book td.c{color:var(--pb-green); font-weight:700}
-header.top .book::after{content:"BALANCE\A VERIFIED"; position:absolute; right:34px; bottom:22px;
+header.top .book::after{content:"MID-JULY\A 2026"; position:absolute; right:34px; bottom:22px;
   width:94px; height:94px; border-radius:50%; border:3px double var(--pb-stamp); color:var(--pb-stamp);
   display:grid; place-items:center; text-align:center; padding:14px; line-height:1.15;
   font-family:var(--t-f-label); font-weight:700; font-size:11px; letter-spacing:.08em; white-space:pre-wrap;
@@ -521,19 +521,18 @@ header.top .book::after{mix-blend-mode:normal; opacity:.9}
 <header class="top">
 <div class="look-art" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker">Nepal Rastra Bank bulletins &middot; foreign exchange reserves &middot;
-      <span data-n="meta.first_at"></span> to <span data-n="meta.last_at"></span></p>
+    <p class="kicker">Nepal&rsquo;s foreign currency, 2007 to 2026</p>
     <h1>From Seven Months to Twenty, on Reserves Alone</h1>
-    <p class="sub">At mid-July 2022 Nepal&rsquo;s foreign exchange reserves would have
-      paid for <b data-n="rise.ca" data-fmt="1"></b> months of its imports of goods and
-      services. At mid-July 2026 they would pay for <b data-n="rise.cb" data-fmt="1"></b>.
-      In those four years the reserves rose to <span data-n="rise.r_mult" data-fmt="2"></span>
-      times their rupee level. The monthly import bill they are divided by rose
-      <span data-n="rise.b_chg" data-fmt="pct"></span> in rupees, so imports took some of
-      the cover away. Had the bill stayed where it was, the reserves of
-      mid-July 2026 would cover <span data-n="stats.cf_cms" data-fmt="1"></span> months.</p>
+    <p class="sub">Every month Nepal&rsquo;s central bank works out how many months of
+      imports the country&rsquo;s foreign currency would pay for. In mid-July 2022 it was
+      <span data-n="rise.ca" data-fmt="1"></span>, and in mid-July 2026 it was
+      <span data-n="rise.cb" data-fmt="1"></span>. The reserves more than tripled in rupees
+      over those four years. The import bill went up as well, by
+      <span data-n="rise.b_chg" data-fmt="pct"></span>, which on its own would have brought
+      the number down. If imports still cost what they did in 2022, it would be
+      <span data-n="stats.cf_cms" data-fmt="1"></span> months.</p>
     <div class="book">
-      <p class="book-cap" id="bookCap"></p>
+      <p class="book-cap">Each mid-July, with the amounts in billions of rupees</p>
       <div id="heroBook"></div>
     </div>
   </div>
@@ -541,445 +540,420 @@ header.top .book::after{mix-blend-mode:normal; opacity:.9}
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Read this first</p>
-    <h2>What the months of cover count</h2>
-    <p class="lede">Every month Nepal Rastra Bank divides the country&rsquo;s foreign
-      exchange reserves by an import bill and prints the answer in months. It prints
-      the reserves too. It does not print the import bill.</p>
+    <p class="eyebrow">Import cover</p>
+    <h2>Months of what?</h2>
+    <p class="lede">Nepal&rsquo;s reserves are the foreign currency held by the central bank,
+      Nepal Rastra Bank, and by the other banks in the country. Once a month the central bank
+      adds it all up and divides it by an average month&rsquo;s imports so far that fiscal
+      year, which starts in mid-July. The answer is called import cover, and it&rsquo;s how
+      long the country could go on importing like that if no more foreign currency came in.
+      This is from the report for the first seven months of 2021/22:</p>
 
     <blockquote data-src="based-on-seven-months-data-of-2021-22">
       <p>Based on the imports of seven months of 2021/22, the foreign exchange reserves
         of the banking sector is sufficient to cover the prospective merchandise imports
         of 7.4 months, and merchandise and services imports of 6.7 months.</p>
-      <cite>NRB, seven months of 2021/22</cite>
+      <cite>Nepal Rastra Bank, first seven months of 2021/22</cite>
     </blockquote>
 
-    <p>Three things about that sentence decide how far its numbers can be pushed.</p>
-
-    <h3>The import bill is &ldquo;prospective&rdquo;</h3>
-    <p>The word first appears in <span data-n="meta.prosp_from"></span>. Before that the
-      sentence named the months it was based on (&ldquo;the import figures for the first
-      nine months&rdquo;) and called the result the cover of &ldquo;the current level of
-      reserves&rdquo;. Neither wording says what the bill is. Dividing the reserves by the
-      cover recovers it, and <span data-n="checks.q_n" data-fmt="int"></span> issues also
-      state the year&rsquo;s merchandise imports so far in their trade paragraph. In every
-      one of them the implied monthly bill is between
-      <span data-n="checks.q_lo" data-fmt="pct1"></span> and
-      <span data-n="checks.q_hi" data-fmt="pct1"></span> of that total divided by the months
-      elapsed, with a median of <span data-n="checks.q_med" data-fmt="pct1"></span>. So the
-      bill is this fiscal year&rsquo;s imports to date, averaged per month, valued a little
-      below the trade figure. The median was <span data-n="checks.q_old_med" data-fmt="pct1"></span> in the
-      <span data-n="checks.q_old_n" data-fmt="int"></span> issues before the wording changed
-      and <span data-n="checks.q_new_med" data-fmt="pct1"></span> in the
-      <span data-n="checks.q_new_n" data-fmt="int"></span> after it. Whatever
-      &ldquo;prospective&rdquo; changed, it moved the bill by less than one per cent.</p>
-    <p>Because the bill is the year so far, it restarts every Shrawan with a single month,
-      and the cover lurches with it: up in <span data-n="stats.shrawan_up" data-fmt="w"></span>
-      of the <span data-n="stats.shrawan_n" data-fmt="w"></span> Shrawans the archive can
-      compare with the Asar before. So this page compares years at mid-July, where the bill
-      is a whole fiscal year.</p>
-
-    <h3>The reserves are the banking sector&rsquo;s</h3>
-    <p>The cover divides the gross reserves: Nepal Rastra Bank&rsquo;s own, plus the foreign
-      currency held by commercial banks and other financial institutions. Since
-      <span data-n="meta.bank_from"></span> the sentence says so; before, it said &ldquo;the
-      current level of reserves&rdquo;, right after the paragraph giving the same gross
-      figure. In the <span data-n="checks.hold_n" data-fmt="int"></span> bulletins that split
-      the two, the banks&rsquo; share runs from
-      <span data-n="stats.bfi_lo" data-fmt="pct1"></span> (<span data-n="stats.bfi_lo_at"></span>)
-      to <span data-n="stats.bfi_hi" data-fmt="pct1"></span>
-      (<span data-n="stats.bfi_hi_at"></span>); it was
-      <span data-n="stats.bfi_end" data-fmt="pct1"></span> in mid-July 2026. With NRB&rsquo;s
-      reserves alone, the cover then would have been
-      <span data-n="stats.nrb_only_cms" data-fmt="1"></span> months of goods and services,
-      not <span data-n="stats.end_cms" data-fmt="1"></span>.</p>
-
-    <h3>One number a month, and no target</h3>
-    <p>Each issue gives one stock of reserves, counted at the middle of a month, and one
-      cover, rounded to a tenth of a month in all but
-      <span data-n="meta.cov_hundredths" data-fmt="w"></span>, which give hundredths. Nothing
-      inside the month is visible. No bulletin
-      states a target or a floor for the cover. The nearest is a judgment in the
-      six-months issue of 2017/18, after a sentence putting the reserves at
-      <span data-n="stats.cush_cms" data-fmt="1"></span> months of imports of goods and
-      services:</p>
-    <blockquote data-src="based-on-six-months-data-of-2017-18">
-      <p>This level of international reserves is adequate to provide a cushion for external
-        sector stability at least in the near term.</p>
-      <cite>NRB, six months of 2017/18</cite>
-    </blockquote>
-    <p>No bulletin calls a level of reserves or cover a record. None mentions the import
-      restrictions of 2022 either: the word &ldquo;restrict&rdquo; appears in
-      <span data-n="meta.restrict_n" data-fmt="w"></span> of the
-      <span data-n="meta.files" data-fmt="int"></span> bulletins, about an Indian blockade
-      in 1970/71.</p>
-
-    <p class="note warn"><b>Read the cover as NRB&rsquo;s ratio, on NRB&rsquo;s terms.</b> It
-      counts the banks&rsquo; foreign currency as reserves and divides by imports already
-      paid for this year. It is not a forecast of how long the reserves would last.</p>
-
-    <p>The page reads the same <span data-n="meta.files" data-fmt="int"></span> bulletins
-      as the <a href="https://aabeshkarmacharya.github.io/remittances/">remittance</a>,
-      <a href="https://aabeshkarmacharya.github.io/spread/">interest-rate spread</a> and
-      <a href="https://aabeshkarmacharya.github.io/asar/">Asar</a> pages. They cover
-      <span data-n="meta.periods" data-fmt="int"></span> of the
-      <span data-n="meta.span_months" data-fmt="int"></span> months from
-      <span data-n="meta.first_at"></span> to <span data-n="meta.last_at"></span>, and
-      <span data-n="meta.cover" data-fmt="int"></span> of them state the cover in both
-      definitions. The <span data-n="meta.missing_months" data-fmt="int"></span> missing
-      months are almost all in 2016/17, which has one issue, and the first five months of
-      2017/18. So mid-July 2016 and mid-July 2017 have no cover; their reserves are known
-      from later bulletins.</p>
-
-    <div class="stats">
-      <div class="stat"><b data-n="meta.files" data-fmt="int"></b><span>Bulletins read</span></div>
-      <div class="stat"><b data-n="meta.cover" data-fmt="int"></b><span>Months with the cover stated</span></div>
-      <div class="stat"><b data-n="meta.full_years" data-fmt="int"></b><span>Mid-Julys with cover and reserves</span></div>
-      <div class="stat"><b data-n="checks.base_n" data-fmt="int"></b><span>Restated levels checked</span></div>
-    </div>
+    <p>The first number only counts goods. The second counts services as well, like travel,
+      shipping and studying abroad, so it&rsquo;s always the lower one. When I give just one
+      number on this page, it&rsquo;s the second.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The record</p>
-    <h2>Cover since 2007, month by month</h2>
-    <p>The cover of goods and services was lowest at <span data-n="stats.lo_at"></span>,
-      at <span data-n="stats.lo_cms" data-fmt="2"></span> months, and is highest in the
-      latest annual issue, <span data-n="stats.hi_cms" data-fmt="1"></span> months at
-      <span data-n="stats.hi_at"></span>. Counting merchandise alone, the highest is still
-      <span data-n="stats.hi_cm" data-fmt="1"></span> months at
-      <span data-n="stats.hi_cm_at"></span>, against
-      <span data-n="stats.end_cm" data-fmt="1"></span> in mid-July 2026. The two peaks were
-      made in opposite ways, and the rest of this page measures how.</p>
+    <p class="eyebrow">Since 2007</p>
+    <h2>Down to 6.6 months, twice</h2>
+    <p>I&rsquo;ve got the cover for <span data-n="meta.cover" data-fmt="int"></span> months
+      since August 2007. In the spring of 2010 it was 6.6 months three reports in a row, and
+      in 2022 it went down there again. The lowest in any report is
+      <span data-n="stats.lo_cms" data-fmt="2"></span>, for
+      <span data-n="stats.lo_at"></span>, but the 2010 reports only give one decimal place,
+      so I can&rsquo;t tell which year was really lower. For goods on their own it was 2022,
+      with 7.2 months in January against 7.6 in the spring of 2010.</p>
+    <p>The highest is the <span data-n="stats.hi_cms" data-fmt="1"></span> from
+      <span data-n="stats.hi_at"></span>. The latest report, for mid-August, has
+      <span data-n="stats.last_cms" data-fmt="1"></span>. If you only count goods, the
+      highest is still <span data-n="stats.hi_cm" data-fmt="1"></span>, in November and
+      December 2015, when the border with India was blockaded. July 2026 got to
+      <span data-n="stats.end_cm" data-fmt="1"></span>.</p>
+    <p>The line often jumps in mid-August. That&rsquo;s the first report of the fiscal year,
+      so the average month is just the one month. Cover changes by about a month on average
+      between mid-July and mid-August, and by about a third of a month between any other two
+      reports in a row. To compare years I use mid-July, when there&rsquo;s a whole year of
+      imports in it.</p>
   </div>
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Months of imports the reserves would pay for</p>
-        <p class="fig-note">One point per bulletin. The solid line divides by imports of
-          goods and services, the dashed one by merchandise alone. Dots mark the annual
-          issues, at each mid-July. Breaks are months the archive does not have.</p>
+        <p class="fig-title">How many months of imports the reserves would pay for</p>
+        <p class="fig-note">The big dots are mid-July and the months I&rsquo;ve labelled.
+          The small ones are months where I don&rsquo;t have the one before or after, and the
+          line breaks where I don&rsquo;t have a figure.</p>
       </div>
       <div class="legend" style="padding-top:12px">
         <span><i style="background:var(--cov)"></i>Goods and services</span>
-        <span><i class="dash"></i>Merchandise only</span>
+        <span><i class="dash"></i>Goods only</span>
       </div>
       <div class="fig-body">
         <div id="fig-cover"></div>
       </div>
-      <figcaption id="coverNote"></figcaption>
+      <figcaption>The longest gap is around 2017. I only have one report for 2016/17, and
+        none for the first five months of 2017/18.</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The split</p>
-    <h2>Each year&rsquo;s change, in two parts</h2>
-    <p class="lede">Months of cover is reserves divided by a monthly import bill. So its
-      logarithm is the logarithm of the reserves minus the logarithm of the bill, and a
-      year&rsquo;s change in the cover splits exactly into two parts.</p>
-    <p>The reserves&rsquo; part is the change in the log of the reserves. The import
-      bill&rsquo;s part is the change in the log of the bill with its sign turned over, so
-      a shrinking bill raises the cover. The two add up to NRB&rsquo;s own change in the
-      cover, to the rounding of the printed figure. A change of 0.1 in the log is about a
-      tenth. The split is done in rupees, the currency NRB divides in; the section on the
-      rupee below does it again in dollars.</p>
+    <p class="eyebrow">Year by year</p>
+    <h2>What moves it</h2>
+    <p>Cover goes up when the reserves grow, and it goes up when the import bill shrinks.
+      I&rsquo;ve split each year&rsquo;s change into those two parts. I used logarithms for it,
+      because the log of the cover is the log of the reserves minus the log of the import bill,
+      so the two parts add up exactly. On the chart, 0.1 is about a tenth.</p>
   </div>
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">What moved the cover, each year to mid-July</p>
-        <p class="fig-note">Change in the natural log of months of cover, goods and
-          services. Each step is one fiscal year, except 2015/16 to 2017/18, which is one
-          three-year step because the archive has no cover for mid-July 2016 or 2017.</p>
+        <p class="fig-title">Each year&rsquo;s change in cover, split in two</p>
+        <p class="fig-note">From one mid-July to the next. The bar for 2015/16 to 2017/18
+          covers three years, because I don&rsquo;t have the cover for mid-July 2016 or
+          2017.</p>
       </div>
       <div class="legend" style="padding-top:12px">
-        <span><i class="sw" style="background:var(--res)"></i>Reserves&rsquo; part</span>
-        <span><i class="sw" style="background:var(--imp)"></i>Import bill&rsquo;s part</span>
-        <span><i class="disc" style="background:var(--ink)"></i>Net change in cover</span>
+        <span><i class="sw" style="background:var(--res)"></i>Because of the reserves</span>
+        <span><i class="sw" style="background:var(--imp)"></i>Because of the import bill</span>
+        <span><i class="disc" style="background:var(--ink)"></i>Both together</span>
       </div>
       <div class="fig-body">
         <div id="fig-split"></div>
       </div>
-      <figcaption id="splitNote"></figcaption>
+      <figcaption>The years in bold are the fall in 2021/22 and the rise since. A change of
+        +0.1 is a rise of about 10.5%.</figcaption>
     </figure>
   </div>
   <div class="wrap">
-    <p>Across the <span data-n="stats.steps_n" data-fmt="w"></span> steps the reserves
-      rose in all but <span data-n="stats.r_down_n" data-fmt="w"></span>. The import bill
-      shrank in only <span data-n="stats.helped_n" data-fmt="w"></span>:
-      <span data-n="stats.helped.0"></span>, the year of the first COVID-19 lockdown, and
-      <span data-n="stats.helped.1"></span>, the year after the trough. All
-      <span data-n="stats.falls_n" data-fmt="w"></span> falls in the cover were led by the
-      bill: in each, its part pulled the cover down by more than the reserves&rsquo; part
-      did. Over the whole record, from <span data-n="stats.arch_a"></span> to
-      <span data-n="stats.arch_b"></span>, the reserves rose to
-      <span data-n="stats.arch_r_mult" data-fmt="1"></span> times their level and the bill
-      to <span data-n="stats.arch_b_mult" data-fmt="1"></span> times, and the cover went
-      from <span data-n="stats.arch_ca" data-fmt="1"></span> to
-      <span data-n="stats.arch_cb" data-fmt="1"></span> months.</p>
+    <p>The reserves grew in 12 of the <span data-n="stats.steps_n" data-fmt="int"></span> bars.
+      The import bill went down in only <span data-n="stats.helped_n" data-fmt="w"></span>
+      of them, <span data-n="stats.helped.0"></span>, the year of the first Covid lockdown,
+      and <span data-n="stats.helped.1"></span>. Cover fell
+      <span data-n="stats.falls_n" data-fmt="w"></span> times, and each time the import bill
+      did more of it than the reserves. In three of the seven the reserves had actually
+      grown.</p>
+    <p>From mid-July 2008 to mid-July 2026 the reserves grew to
+      <span data-n="stats.arch_r_mult" data-fmt="1"></span> times what they were and the
+      import bill to <span data-n="stats.arch_b_mult" data-fmt="1"></span> times, and cover
+      went from <span data-n="stats.arch_ca" data-fmt="1"></span> months to
+      <span data-n="stats.arch_cb" data-fmt="1"></span>.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The trough</p>
-    <h2>The fall to mid-July 2022</h2>
-    <p class="lede">From mid-July 2021 to mid-July 2022 the cover fell from
-      <span data-n="fall.ca" data-fmt="1"></span> to <span data-n="fall.cb" data-fmt="1"></span>
-      months. The import bill made <span data-n="fall.share_b" data-fmt="pct"></span> of the
-      fall, and the reserves <span data-n="fall.share_r" data-fmt="pct"></span>.</p>
-    <p>The bill NRB divided by rose <span data-n="stats.b_trough_growth" data-fmt="pct1"></span>.
-      Merchandise imports for the year, as the trade paragraph states them, rose
-      <span data-n="stats.imp_trough_growth" data-fmt="pct1"></span>, to
-      Rs <span data-n="stats.imp_trough" data-fmt="c2"></span> billion, while remittance
-      inflows rose <span data-n="stats.rem_trough_growth" data-fmt="pct1"></span>. The
-      reserves fell <span data-n="stats.r_trough_growth" data-fmt="apct1"></span>, to
-      Rs <span data-n="fall.rb" data-fmt="c2"></span> billion. All of the fall was
-      NRB&rsquo;s: its own reserves fell <span data-n="stats.nrb_trough_growth" data-fmt="apct1"></span>,
-      while the banks&rsquo; rose <span data-n="stats.bfi_trough_growth" data-fmt="pct1"></span>.
-      The lowest single month came before the year ended, at
-      <span data-n="stats.lo_at"></span>: <span data-n="stats.lo_cms" data-fmt="2"></span>
-      months of goods and services, <span data-n="stats.lo_cm" data-fmt="2"></span> of
-      merchandise.</p>
-    <p>A fall like it had happened before. In the year to mid-July 2010 the cover fell from
-      <span data-n="fall10.ca" data-fmt="1"></span> to <span data-n="fall10.cb" data-fmt="1"></span>
-      months, the import bill making <span data-n="fall10.share_b" data-fmt="pct"></span> of
-      the fall, and NRB said then what it did not say in 2022:</p>
-    <blockquote data-src="2010-04-text-based-on-first-seven-months-data-of-2009-10">
-      <p>The widening of the current account deficit resulted in the drawdown of foreign
-        exchange reserves in the review period.</p>
-      <cite>NRB, seven months of 2009/10</cite>
-    </blockquote>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="eyebrow">The rise</p>
-    <h2>Since 2022, the reserves made the rise</h2>
-    <p class="lede">From mid-July 2022 to mid-July 2026 the cover rose from
-      <span data-n="rise.ca" data-fmt="1"></span> to <span data-n="rise.cb" data-fmt="1"></span>
-      months. Counted in rupees, the reserves made
-      <span data-n="rise.share_r" data-fmt="pct"></span> of the rise. The import bill&rsquo;s
-      part was minus
-      <span data-n="rise.share_b" data-fmt="apct"></span>: the bill grew, so it took cover
-      away, and the reserves&rsquo; part is larger than the whole.</p>
-    <p>The reserves went from Rs <span data-n="rise.ra" data-fmt="c2"></span> billion to
-      Rs <span data-n="rise.rb" data-fmt="c2"></span> billion. The monthly bill went from
-      Rs <span data-n="rise.ba" data-fmt="1"></span> billion to
-      Rs <span data-n="rise.bb" data-fmt="1"></span> billion. Imports helped once. In
-      2022/23 merchandise imports fell <span data-n="stats.imp_next_fall" data-fmt="pct1"></span>,
-      to Rs <span data-n="stats.imp_next" data-fmt="c2"></span> billion, and the bill made
-      <span data-n="first_up.share_b" data-fmt="pct"></span> of that year&rsquo;s rise from
-      <span data-n="first_up.ca" data-fmt="1"></span> to
-      <span data-n="first_up.cb" data-fmt="1"></span> months. In the three years after, the
-      bill grew <span data-n="after.b_chg" data-fmt="pct"></span> and the reserves rose to
-      <span data-n="after.r_mult" data-fmt="2"></span> times their level.</p>
-  </div>
-  <div class="wide figspace">
-    <figure>
-      <div class="fig-head">
-        <p class="fig-title">Reserves, and the monthly import bill they are divided by</p>
-        <p class="fig-note">Rupees on a logarithmic scale, so the height of the shaded gap
-          between the two lines is the months of cover. One point per bulletin; the bill is
-          the reserves divided by the stated cover of goods and services. Breaks are months
-          the archive does not have, or that do not state the reserves.</p>
-      </div>
-      <div class="legend" style="padding-top:12px">
-        <span><i style="background:var(--res)"></i>Reserves</span>
-        <span><i style="background:var(--imp)"></i>Import bill a month</span>
-        <span><i class="sw" style="background:var(--cov-wash);border:1px solid var(--cov)"></i>Cover, the gap</span>
-      </div>
-      <div class="fig-body">
-        <div id="fig-gap"></div>
-      </div>
-      <figcaption id="gapNote"></figcaption>
-    </figure>
-  </div>
-  <div class="wrap">
-    <p>The blockade of 2015 made the other kind of peak. From mid-July 2015 to
-      <span data-n="blockade.label"></span> the cover of goods and services rose from
-      <span data-n="blockade.ca" data-fmt="1"></span> to
-      <span data-n="blockade.cms" data-fmt="1"></span> months. The import bill fell
-      <span data-n="blockade.b_fall" data-fmt="pct"></span> and made
-      <span data-n="blockade.share_b" data-fmt="pct"></span> of the rise. NRB put the fall in
-      imports down to the border:</p>
+    <p class="eyebrow">The blockade</p>
+    <h2>The jump in 2015</h2>
+    <p>The biggest jump on the first chart isn&rsquo;t on the second, because I don&rsquo;t
+      have the cover for mid-July 2016. In September 2015 the trade routes from India were
+      blocked, and they stayed that way for months. The central bank&rsquo;s report to
+      mid-October says the blockade &ldquo;has made public life miserable&rdquo;.</p>
+    <p>There was less coming in to pay for, so the reserves went further. Cover rose from
+      <span data-n="blockade.ca" data-fmt="1"></span> months in mid-July to
+      <span data-n="blockade.cms" data-fmt="1"></span> in <span data-n="blockade.label"></span>.
+      An average month&rsquo;s imports cost <span data-n="blockade.b_fall" data-fmt="pct"></span>
+      less than in 2014/15, and that&rsquo;s <span data-n="blockade.share_b" data-fmt="pct"></span>
+      of the rise. (I don&rsquo;t have the next report, so it may have gone higher. By
+      mid-February it was down to 17.2.) The report to mid-December says why imports fell:</p>
     <blockquote data-src="2072-10-text-based-on-the-five-months-data-of-2072-73">
       <p>The decrease in imports is attributed mainly to a decrease in imports of goods
         including petroleum products on account of unrest in southern plains along with
         obstruction at customs points.</p>
-      <cite>NRB, five months of 2015/16</cite>
+      <cite>Nepal Rastra Bank, first five months of 2015/16</cite>
     </blockquote>
-    <p>A month earlier it had called the result satisfactory:</p>
+    <p>The first four reports that fiscal year all have the same line about the reserves,
+      including the very first, which is from before the blockade:</p>
     <blockquote data-src="2072-9-text-based-on-the-four-months-data-of-2072-73">
       <p>The reserve adequacy indicators remained satisfactory in the review period.</p>
-      <cite>NRB, four months of 2015/16</cite>
+      <cite>Nepal Rastra Bank, first four months of 2015/16</cite>
     </blockquote>
+    <p>The fifth, the one with <span data-n="blockade.cms" data-fmt="1"></span>, says
+      there&rsquo;d been &ldquo;a significant improvement&rdquo;.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The rupee</p>
-    <h2>What the rupee&rsquo;s fall adds</h2>
-    <p>Every bulletin counts the reserves in rupees, and
-      <span data-n="meta.r_usd" data-fmt="int"></span> of the
-      <span data-n="meta.periods" data-fmt="int"></span> months count them again in dollars;
-      from 2015/16 to 2017/18 only <span data-n="meta.usd_gap_have" data-fmt="w"></span> of
-      <span data-n="meta.usd_gap_n" data-fmt="int"></span> issues do. The two together give
-      the exchange rate each bulletin used: Rs
-      <span data-n="stats.x_first" data-fmt="2"></span> to the dollar at
-      <span data-n="stats.x_first_at"></span>, Rs <span data-n="stats.x_last" data-fmt="2"></span>
-      at <span data-n="stats.x_last_at"></span>. In rupees the reserves rose to
-      <span data-n="stats.r_all_mult" data-fmt="1"></span> times their first figure; in
-      dollars, to <span data-n="stats.u_all_mult" data-fmt="1"></span> times.</p>
-    <p>Since mid-July 2022 the rupee figure rose to <span data-n="rise.r_mult" data-fmt="2"></span>
-      times its level and the dollar figure to <span data-n="stats.u_mult" data-fmt="2"></span>
-      times, from $<span data-n="stats.trough_u" data-fmt="2"></span> billion to
-      $<span data-n="stats.end_u" data-fmt="2"></span> billion, as the rupee went from
-      <span data-n="stats.x_trough" data-fmt="2"></span> to
-      <span data-n="stats.x_end" data-fmt="2"></span> to the dollar. In
-      <span data-n="stats.end_label"></span> alone, valuing the dollars already held at the
-      new rate added Rs <span data-n="stats.reval_last" data-fmt="0"></span> billion:
-      <span data-n="stats.reval_share_last" data-fmt="pct"></span> of that year&rsquo;s rupee
-      gain of Rs <span data-n="stats.gain_last" data-fmt="0"></span> billion.</p>
-    <p>That part of the gain does not carry into the cover. The import bill is counted in
-      the same rupees and is raised by the same fall, so the ratio sheds most of it. In
-      dollars, with no exchange rate in it at all, the reserves still rose to
-      <span data-n="stats.u_mult" data-fmt="2"></span> times their 2022 level.</p>
-    <p>Most of it, not all, because reserves are counted at one day&rsquo;s rate and a
-      year&rsquo;s imports at many. So the split was done again in dollars, with each
-      year&rsquo;s import bill converted at the average of the rates its twelve issues
-      imply. That adds a third part, the mid-July rate against the year&rsquo;s average,
-      and it moves the shares without changing the story. The rise since 2022 was
-      <span data-n="rise.usd.share_r" data-fmt="pct"></span> the reserves and
-      <span data-n="rise.usd.share_b" data-fmt="pct"></span> the import bill, which was
-      <span data-n="rise.usd.b_chg" data-fmt="apct1"></span> lower in dollars in
-      <span data-n="stats.end_label"></span> than in <span data-n="stats.trough_label"></span>.
-      The fall to 2022 was <span data-n="fall.usd.share_b" data-fmt="pct"></span> the bill
-      and <span data-n="fall.usd.share_r" data-fmt="pct"></span> the reserves, with the
-      third part offsetting <span data-n="fall.usd.share_x" data-fmt="apct"></span>. In
-      either currency the reserves made more than nine-tenths of the rise, and the bill
-      the larger part of the fall.</p>
+    <p class="eyebrow">2021/22</p>
+    <h2>How it got down to 6.9</h2>
+    <p>In mid-July 2021 cover was <span data-n="fall.ca" data-fmt="1"></span> months, and a
+      year later it was <span data-n="fall.cb" data-fmt="1"></span>. The import bill had gone
+      up by <span data-n="stats.b_trough_growth" data-fmt="pct1"></span>, and that&rsquo;s
+      <span data-n="fall.share_b" data-fmt="pct"></span> of the fall. The other
+      <span data-n="fall.share_r" data-fmt="pct"></span> is the reserves, which went down
+      <span data-n="stats.r_trough_growth" data-fmt="apct1"></span>, to Rs
+      <span data-n="fall.rb" data-fmt="c2"></span> billion. All of that came out of the
+      central bank&rsquo;s own reserves. They fell
+      <span data-n="stats.nrb_trough_growth" data-fmt="apct1"></span>, while the other
+      banks&rsquo; went up by about <span data-n="stats.bfi_trough_growth" data-fmt="pct"></span>.</p>
+    <p>Goods imports alone came to Rs <span data-n="stats.imp_trough" data-fmt="c2"></span>
+      billion, up <span data-n="stats.imp_trough_growth" data-fmt="pct1"></span> in a year.
+      Remittances only grew <span data-n="stats.rem_trough_growth" data-fmt="pct1"></span>.</p>
+    <p>Eight reports in a row, from mid-December 2021 to mid-July 2022, have cover at under
+      seven months. The central bank was aiming for
+      <a href="https://kathmandupost.com/national/2022/06/27/forex-reserves-down-to-fund-imports-for-just-a-little-over-six-months-raises-alarm">at
+      least seven</a>. That target is in its monetary policy, so you won&rsquo;t find it in
+      these reports. In April 2022 the government
+      <a href="https://kathmandupost.com/money/2022/12/06/nepal-lifts-seven-month-long-import-ban-on-luxury-goods">banned
+      imports of ten kinds of luxury goods</a> because the reserves were going down so fast,
+      and it only lifted the last of the ban that December.</p>
+    <p>None of the reports mentions the ban, and the ones for 2021/22 don&rsquo;t say why the
+      reserves were falling. In 2010, when cover was just as low, they did:</p>
+    <blockquote data-src="2010-04-text-based-on-first-seven-months-data-of-2009-10">
+      <p>The widening of the current account deficit resulted in the drawdown of foreign
+        exchange reserves in the review period.</p>
+      <cite>Nepal Rastra Bank, first seven months of 2009/10</cite>
+    </blockquote>
+    <p>From mid-July 2009 to mid-July 2010 cover went from
+      <span data-n="fall10.ca" data-fmt="1"></span> months to
+      <span data-n="fall10.cb" data-fmt="1"></span>, and the import bill was
+      <span data-n="fall10.share_b" data-fmt="pct"></span> of that.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The flows</p>
-    <h2>Remittances caught up with imports</h2>
-    <p>The bulletins do not say where each rupee of new reserves came from, and this page
-      does not split it. They do give remittance inflows and merchandise imports for every
-      year. In <span data-n="stats.trough_label"></span> remittance inflows were
-      <span data-n="stats.rem_q_trough" data-fmt="pct"></span> of merchandise imports. In
-      <span data-n="stats.end_label"></span> they were
-      <span data-n="stats.rem_q_end" data-fmt="pct"></span>: Rs
-      <span data-n="stats.rem_end" data-fmt="c2"></span> billion against Rs
-      <span data-n="stats.imp_end" data-fmt="c2"></span> billion. That is the first of the
-      <span data-n="meta.flows_n" data-fmt="int"></span> years the archive gives both in
-      which remittances were the larger. From <span data-n="stats.trough_label"></span> to
-      <span data-n="stats.end_label"></span> remittances rose to
-      <span data-n="stats.rem_mult" data-fmt="2"></span> times their level and imports to
-      <span data-n="stats.imp_mult" data-fmt="2"></span> times.
-      <a href="https://aabeshkarmacharya.github.io/remittances/">The remittance essay</a>
-      follows the same inflow month by month against exports.</p>
+    <p class="eyebrow">2022 to 2026</p>
+    <h2>And then up to 19.6</h2>
+    <p>In four years the reserves went from Rs <span data-n="rise.ra" data-fmt="c2"></span>
+      billion to Rs <span data-n="rise.rb" data-fmt="c2"></span> billion, and an average
+      month&rsquo;s imports from Rs <span data-n="rise.ba" data-fmt="1"></span> billion to
+      Rs <span data-n="rise.bb" data-fmt="1"></span> billion. Split the same way as before,
+      the reserves come to <span data-n="rise.share_r" data-fmt="pct"></span> of the rise.
+      That&rsquo;s more than all of it because the import bill was pulling the other way, by
+      <span data-n="rise.share_b" data-fmt="apct"></span>.</p>
+    <p>Imports did help in the first year. In 2022/23 goods imports fell
+      <span data-n="stats.imp_next_fall" data-fmt="pct1"></span> to Rs
+      <span data-n="stats.imp_next" data-fmt="c2"></span> billion, with some of the ban still
+      on for the first five months. Cover went from <span data-n="first_up.ca" data-fmt="1"></span>
+      months to <span data-n="first_up.cb" data-fmt="1"></span>, and
+      <span data-n="first_up.share_b" data-fmt="pct"></span> of that was the smaller import
+      bill. In the three years after that the bill went up
+      <span data-n="after.b_chg" data-fmt="pct"></span>, and the reserves grew to
+      <span data-n="after.r_mult" data-fmt="2"></span> times what they&rsquo;d been.</p>
   </div>
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Remittance inflows and merchandise imports, each fiscal year</p>
-        <p class="fig-note">Rupees, from each year&rsquo;s annual issue: remittance inflows
-          and merchandise imports as its paragraphs on them state. Breaks are years the
-          archive has no annual issue for.</p>
+        <p class="fig-title">The reserves and an average month&rsquo;s imports</p>
+        <p class="fig-note">The scale is logarithmic, so the height of the shaded gap is the
+          number of months. The reports don&rsquo;t give the import bill, so I got it by
+          dividing the reserves by the cover.</p>
       </div>
       <div class="legend" style="padding-top:12px">
-        <span><i style="background:var(--rem)"></i>Remittance inflows</span>
-        <span><i style="background:var(--imp)"></i>Merchandise imports</span>
+        <span><i style="background:var(--res)"></i>Reserves</span>
+        <span><i style="background:var(--imp)"></i>Imports in an average month</span>
+        <span><i class="sw" style="background:var(--cov-wash);border:1px solid var(--cov)"></i>The gap between them</span>
       </div>
       <div class="fig-body">
-        <div id="fig-flows"></div>
+        <div id="fig-gap"></div>
       </div>
-      <figcaption id="flowsNote"></figcaption>
+      <figcaption>The 6.9 and the 19.6 are the months of cover in mid-July 2022 and mid-July
+        2026. The lines break where I don&rsquo;t have both figures.</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Method</p>
-    <h2>How the numbers were checked</h2>
-    <p>The text layer of these PDFs puts spaces inside words and numbers, so every pattern
-      is matched against the text with all whitespace removed. The adequacy sentence is
-      worded many ways across the <span data-n="meta.fys" data-fmt="int"></span> fiscal
-      years, from &ldquo;adequate for financing merchandise imports&rdquo; to
-      &ldquo;sufficient to cover the prospective merchandise imports&rdquo;. Each figure
-      was then held against another statement of the same thing.</p>
-    <ul class="checks">
-      <li>A bulletin restates the reserves at an earlier mid-July
-        <span data-n="checks.base_n" data-fmt="int"></span> times in the archive.
-        <span data-n="checks.base_exact" data-fmt="int"></span> of those match that
-        mid-July&rsquo;s own annual issue to the paisa. The other
-        <span data-n="checks.base_revised" data-fmt="int"></span> are revisions, in the
-        restatements made during <span data-n="checks.revised_fys.0"></span>,
-        <span data-n="checks.revised_fys.1"></span> and
-        <span data-n="checks.revised_fys.2"></span>; the largest is
-        <span data-n="checks.base_worst" data-fmt="pct1"></span>, for mid-July 2009, first
-        printed as Rs <span data-n="checks.base_worst_case.own" data-fmt="2"></span> billion
-        and a year later as Rs <span data-n="checks.base_worst_case.said" data-fmt="2"></span>
-        billion.</li>
-      <li>A bulletin restates the reserves of the same month a year earlier
-        <span data-n="checks.same_n" data-fmt="int"></span> times, and
-        <span data-n="checks.same_exact" data-fmt="int"></span> match that month&rsquo;s own
-        issue exactly. The largest differences are one revision: the
-        <span data-n="checks.same_big_fy"></span> issues restate all
-        <span data-n="checks.same_big_n" data-fmt="w"></span> months of
-        <span data-n="checks.same_big_of"></span> they mention between
-        <span data-n="checks.same_big_lo" data-fmt="pct1"></span> and
-        <span data-n="checks.same_big_hi" data-fmt="pct1"></span> higher than first printed.
-        The page keeps every first print, because the cover in the same issue was computed
-        from it.</li>
-      <li>Each bulletin gives this year&rsquo;s merchandise imports and remittances so far
-        with a growth rate on the same months of last year. Divided out, the rate gives back
-        last year&rsquo;s figure, which a different bulletin printed: for
-        <span data-n="checks.yoy_imp_n" data-fmt="int"></span> import figures the median gap
-        is <span data-n="checks.yoy_imp_med" data-fmt="pct2"></span> and nine in ten are within
-        <span data-n="checks.yoy_imp_p90" data-fmt="pct2"></span>; for
-        <span data-n="checks.yoy_rem_n" data-fmt="int"></span> remittance figures,
-        <span data-n="checks.yoy_rem_med" data-fmt="pct2"></span> and
-        <span data-n="checks.yoy_rem_p90" data-fmt="pct2"></span>.</li>
-      <li>The dollar figure for a mid-July is restated
-        <span data-n="checks.u_n" data-fmt="int"></span> times:
-        <span data-n="checks.u_exact" data-fmt="int"></span> exactly, the rest within
-        <span data-n="checks.u_worst" data-fmt="pct1"></span>.</li>
-      <li>From <span data-n="meta.ratio_from"></span> on,
-        <span data-n="checks.ratio_n" data-fmt="int"></span> bulletins also print reserves as a
-        percentage of a year&rsquo;s imports. Twelve times that ratio is the cover in
-        months, and it matches the printed cover to rounding in
-        <span data-n="checks.ratio_ok" data-fmt="int"></span>. The exception is
-        <span data-n="checks.ratio_bad.0.label"></span>, whose ratio implies
-        <span data-n="checks.ratio_bad.0.ratio" data-fmt="2"></span> months against the
-        <span data-n="checks.ratio_bad.0.said" data-fmt="1"></span> it prints; the issues
-        either side of it agree with their own covers.</li>
-      <li>In all <span data-n="checks.hold_n" data-fmt="int"></span> bulletins that split the
-        reserves between NRB and the banks, the two parts add up to the total.</li>
-      <li>A first-page summary repeats a level from the body
-        <span data-n="checks.summ_n" data-fmt="int"></span> times, and all
-        <span data-n="checks.summ_agree" data-fmt="int"></span> agree.</li>
-      <li>The build reads every cover and every rupee level a second time, with the
-        whitespace kept and each phrase matched loosely, and refuses to write the page
-        unless the two readings agree on every bulletin both can read. Each quotation on
-        the page is found word for word in the bulletin it cites.</li>
-    </ul>
+    <p class="eyebrow">Rupees and dollars</p>
+    <h2>Some of that is the exchange rate</h2>
+    <p>Those amounts are in rupees, and the rupee has been losing value. It was
+      <span data-n="stats.x_trough" data-fmt="2"></span> to the dollar in mid-July 2022 and
+      <span data-n="stats.x_end" data-fmt="2"></span> in mid-July 2026, so the same dollars
+      are worth more rupees now. In dollars the reserves went from
+      $<span data-n="stats.trough_u" data-fmt="2"></span> billion to
+      $<span data-n="stats.end_u" data-fmt="2"></span> billion. That&rsquo;s
+      <span data-n="stats.u_mult" data-fmt="2"></span> times, against
+      <span data-n="rise.r_mult" data-fmt="2"></span> times in rupees.</p>
+    <p>The reports also give the balance of payments, which is how much more money came into
+      the country than went out, with changes in the exchange rate left out. Over the four years
+      that adds up to Rs 2,415 billion, and the reserves grew by Rs
+      <span data-n="stats.r_gain" data-fmt="int"></span> billion. So about nine-tenths of the
+      rise is money coming in, and most of the rest is probably the falling rupee. In
+      2025/26, when the rupee went from <span data-n="stats.prev_x" data-fmt="2"></span> to
+      <span data-n="stats.x_end" data-fmt="2"></span>, it was Rs 1,027 billion out of Rs
+      <span data-n="stats.gain_last" data-fmt="int"></span> billion.</p>
+    <p>A weaker rupee makes a lot of imports dearer too, so some of the effect cancels out in
+      the cover. I did the split again in dollars, with each year&rsquo;s imports converted at
+      the average rate for the year. The reserves come to
+      <span data-n="rise.usd.share_r" data-fmt="pct"></span> of the rise since 2022 and the
+      import bill to <span data-n="rise.usd.share_b" data-fmt="pct"></span>, because in
+      dollars the bill was about <span data-n="rise.usd.b_chg" data-fmt="apct"></span> lower. So
+      in dollars it isn&rsquo;t quite the reserves alone.</p>
+    <p>The fall in 2021/22 is closer to half and half in dollars,
+      <span data-n="fall.usd.share_b" data-fmt="pct"></span> the import bill and
+      <span data-n="fall.usd.share_r" data-fmt="pct"></span> the reserves. (They add up to more
+      than 100% because the reserves are converted at mid-July&rsquo;s rate and the imports at
+      the year&rsquo;s average, and that takes about
+      <span data-n="fall.usd.share_x" data-fmt="apct"></span> back off.)</p>
+    <p>Since mid-August 2007 the reserves have grown to
+      <span data-n="stats.r_all_mult" data-fmt="1"></span> times what they were in rupees and
+      <span data-n="stats.u_all_mult" data-fmt="1"></span> times in dollars. Dividing one by
+      the other gives the exchange rate, Rs <span data-n="stats.x_first" data-fmt="2"></span>
+      to the dollar then and Rs <span data-n="stats.x_last" data-fmt="2"></span> in
+      <span data-n="stats.x_last_at"></span>. Not every report has the dollars. I&rsquo;ve got
+      them for <span data-n="meta.r_usd" data-fmt="int"></span> of the
+      <span data-n="meta.periods" data-fmt="int"></span> months, and for only
+      <span data-n="meta.usd_gap_have" data-fmt="w"></span> of the
+      <span data-n="meta.usd_gap_n" data-fmt="int"></span> I have between 2015/16 and
+      2017/18.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Money from abroad</p>
+    <h2>Remittances overtook imports in 2025/26</h2>
+    <p>In <span data-n="stats.trough_label"></span> the money Nepalis abroad sent home came to
+      <span data-n="stats.rem_q_trough" data-fmt="pct"></span> of what was spent on imported
+      goods. In <span data-n="stats.end_label"></span> it was
+      <span data-n="stats.rem_q_end" data-fmt="pct"></span>, Rs
+      <span data-n="stats.rem_end" data-fmt="c2"></span> billion against Rs
+      <span data-n="stats.imp_end" data-fmt="c2"></span> billion. That hadn&rsquo;t happened in
+      any other year since 2007/08, when these reports start. Over the four years remittances
+      grew to <span data-n="stats.rem_mult" data-fmt="2"></span> times what they were, and
+      imports to <span data-n="stats.imp_mult" data-fmt="2"></span> times.</p>
+    <p>The reports since 2022 don&rsquo;t say how much of the rise in the reserves is down to
+      remittances, so I can&rsquo;t either. I&rsquo;ve got remittances month by month on
+      <a href="../remittances/">another page</a>, next to exports.</p>
+  </div>
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Remittances and imported goods, each fiscal year</p>
+        <p class="fig-note">In billions of rupees, from the report for each full year.
+          Services aren&rsquo;t included.</p>
+      </div>
+      <div class="legend" style="padding-top:12px">
+        <span><i style="background:var(--rem)"></i>Remittances</span>
+        <span><i style="background:var(--imp)"></i>Imports of goods</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-flows"></div>
+      </div>
+      <figcaption>There are <span data-n="meta.flows_n" data-fmt="int"></span> years here. For
+        2007/08, 2008/09, 2015/16 and 2016/17 I don&rsquo;t have a report with both amounts,
+        but I can work them out from growth rates in later ones, and imports were higher in
+        all four.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Reserves and imports</p>
+    <h2>What goes into it</h2>
+    <p>The reserves aren&rsquo;t all the central bank&rsquo;s. The other banks&rsquo; share was
+      as much as 24.0%, in mid-October 2010. It was down to
+      <span data-n="stats.bfi_lo" data-fmt="pct1"></span> in
+      <span data-n="stats.bfi_lo_at"></span>, and
+      <span data-n="stats.bfi_end" data-fmt="pct1"></span> in mid-July 2026. With only the
+      central bank&rsquo;s own reserves, the <span data-n="stats.end_cms" data-fmt="1"></span>
+      months would be <span data-n="stats.nrb_only_cms" data-fmt="1"></span>.</p>
+    <p>For goods, I could compare the import bill I get from the cover with the imports given
+      in the same report. I&rsquo;ve done that
+      <span data-n="checks.q_n" data-fmt="int"></span> times, and it&rsquo;s always between
+      <span data-n="checks.q_lo" data-fmt="pct1"></span> and
+      <span data-n="checks.q_hi" data-fmt="pct1"></span> of an average month so far that year,
+      with a median of <span data-n="checks.q_med" data-fmt="pct1"></span>. The reports have
+      called them &ldquo;prospective&rdquo; imports since the two-month report of 2015/16, but
+      the sum didn&rsquo;t change. The median was
+      <span data-n="checks.q_old_med" data-fmt="pct1"></span> before that and
+      <span data-n="checks.q_new_med" data-fmt="pct1"></span> after. So it goes by
+      what&rsquo;s already been imported, whatever they call it.</p>
+    <p>The reports don&rsquo;t often say if it&rsquo;s enough. This one from early 2018 does,
+      right after giving the cover as <span data-n="stats.cush_cms" data-fmt="1"></span>
+      months:</p>
+    <blockquote data-src="based-on-six-months-data-of-2017-18">
+      <p>This level of international reserves is adequate to provide a cushion for external
+        sector stability at least in the near term.</p>
+      <cite>Nepal Rastra Bank, first six months of 2017/18</cite>
+    </blockquote>
+    <p>None of them calls any level a record, not even the 19.6 months.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The data</p>
+    <h2>The reports I have, and checking them</h2>
+    <p>I&rsquo;ve got <span data-n="meta.files" data-fmt="int"></span> of the central
+      bank&rsquo;s monthly reports, all but one of them in English. They cover
+      <span data-n="meta.periods" data-fmt="int"></span> of the
+      <span data-n="meta.span_months" data-fmt="int"></span> months from
+      <span data-n="meta.first_at"></span> to <span data-n="meta.last_at"></span>, and all but
+      one of those give the cover. Of the
+      <span data-n="meta.missing_months" data-fmt="int"></span> months I&rsquo;m missing, 16 are
+      in 2016/17 and the first half of 2017/18. The bank has Excel tables that go with the
+      reports as well. The latest ones have the reserves and the cover back to August 2016, so
+      they&rsquo;d fill in all 16. I haven&rsquo;t used them here. I do know the
+      reserves for mid-July 2016 and 2017, because later reports repeat them.</p>
+    <p>A lot of figures get repeated like that, so I could check them. The reserves at an
+      earlier mid-July come up <span data-n="checks.base_n" data-fmt="int"></span> times, and
+      <span data-n="checks.base_exact" data-fmt="int"></span> of those are exactly the same.
+      The other <span data-n="checks.base_revised" data-fmt="int"></span> had been revised, the
+      biggest by <span data-n="checks.base_worst" data-fmt="pct1"></span>, for mid-July 2009,
+      which went from Rs <span data-n="checks.base_worst_case.own" data-fmt="2"></span> billion
+      to Rs <span data-n="checks.base_worst_case.said" data-fmt="2"></span> billion. Another
+      <span data-n="checks.same_n" data-fmt="int"></span> times a report gives the figure for
+      the same month a year before, and
+      <span data-n="checks.same_exact" data-fmt="int"></span> of those are the same. The
+      <span data-n="checks.same_big_fy"></span> reports put
+      <span data-n="checks.same_big_n" data-fmt="w"></span> months of
+      <span data-n="checks.same_big_of"></span> up by
+      <span data-n="checks.same_big_lo" data-fmt="pct1"></span> to
+      <span data-n="checks.same_big_hi" data-fmt="pct1"></span>. I&rsquo;ve kept the first
+      figure every time, because that&rsquo;s the one the cover was worked out from.</p>
+    <p>Since the report for 2014/15 there&rsquo;s also been a percentage, the reserves as a
+      share of a year&rsquo;s imports. Twelve times that should be the cover, and in
+      <span data-n="checks.ratio_ok" data-fmt="int"></span> of the
+      <span data-n="checks.ratio_n" data-fmt="int"></span> reports where I could check
+      it&rsquo;s right, give or take rounding. In the eleven-month report of 2020/21 the percentage works out at
+      <span data-n="checks.ratio_bad.0.ratio" data-fmt="2"></span> months and the text says
+      <span data-n="checks.ratio_bad.0.said" data-fmt="1"></span>. I&rsquo;ve gone with the
+      text, because the months before and after are 10.3 and 10.2.</p>
+    <p>For imports and remittances I used the growth rates. If a report says how much a total
+      has grown in a year, I can work out what last year&rsquo;s was and look it up in last
+      year&rsquo;s report. That&rsquo;s <span data-n="checks.yoy_imp_n" data-fmt="int"></span>
+      import figures and <span data-n="checks.yoy_rem_n" data-fmt="int"></span> remittance
+      figures. The median difference is
+      <span data-n="checks.yoy_imp_med" data-fmt="pct2"></span> for both, and nine in ten are
+      within <span data-n="checks.yoy_imp_p90" data-fmt="pct2"></span> for imports and
+      <span data-n="checks.yoy_rem_p90" data-fmt="pct2"></span> for remittances.</p>
+    <p>The dollar reserves at an earlier mid-July are repeated
+      <span data-n="checks.u_n" data-fmt="int"></span> times,
+      <span data-n="checks.u_exact" data-fmt="int"></span> of them exactly and the rest within
+      <span data-n="checks.u_worst" data-fmt="pct1"></span>. The central bank&rsquo;s reserves
+      and the other banks&rsquo; add up to the total in all
+      <span data-n="checks.hold_n" data-fmt="int"></span> reports that give both, and the
+      summary on the first page agrees with the text all
+      <span data-n="checks.summ_n" data-fmt="int"></span> times I could compare them.</p>
+    <p>I also read every report twice, in two different ways. The PDFs are full of stray
+      spaces, so the first time I took all the spaces out and the second time I left them in.
+      Both gave the same cover for all 209 months, and the same reserves in the 202 where I got
+      them both times.</p>
     <details>
-      <summary>Every mid-July in the archive</summary>
+      <summary>Every mid-July since 2008</summary>
+      <p class="small">In billions of rupees, unless it says dollars or months.</p>
       <div class="tablewrap">
         <table>
-          <thead><tr><th>Mid-July of</th><th>Reserves, Rs bn</th><th>$ bn</th><th>Rs per $</th>
-            <th>Bill a month, Rs bn</th><th>Cover, goods and services</th><th>Cover, merchandise</th>
-            <th>Imports, Rs bn</th><th>Remittances, Rs bn</th><th>Reserves from</th></tr></thead>
+          <thead><tr><th>Mid-July</th><th>Reserves</th><th>In dollars, billions</th>
+            <th>Rupees to the dollar</th><th>Average month&rsquo;s imports</th>
+            <th>Cover, goods and services</th><th>Cover, goods only</th>
+            <th>Goods imports in the year</th><th>Remittances in the year</th>
+            <th>Reserves are from</th></tr></thead>
           <tbody id="tblBody"></tbody>
         </table>
       </div>
@@ -990,7 +964,13 @@ header.top .book::after{mix-blend-mode:normal; opacity:.9}
 <footer>
   <div class="wrap">
     <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
-    <p class="srcs" id="srcs"></p>
+    <p class="srcs">The figures are from <a href="https://www.nrb.org.np/">Nepal Rastra
+      Bank</a>&rsquo;s monthly reports in English, <i>Current Macroeconomic and Financial
+      Situation</i>, as they were on its website on 26 September 2026. The target and the import
+      ban are from the Kathmandu Post. I&rsquo;ve used the same reports for
+      <a href="../remittances/">remittances</a>, <a href="../spread/">interest rates</a>,
+      <a href="../asar/">what the government spends in Asar</a> and
+      <a href="../credit/">bank lending</a>.</p>
   </div>
 </footer>
 
@@ -1014,10 +994,10 @@ function fPct1(v){ return (100 * v).toFixed(1) + "%"; }
 function fSigned(v, dp){ return (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(dp); }
 function fBn(v, dp){
   var p = Number(v).toFixed(dp).split(".");
-  return "Rs " + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (p[1] ? "." + p[1] : "") + " bn";
+  return "Rs " + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (p[1] ? "." + p[1] : "") + " billion";
 }
 /* Small counts in the prose are spelled out. */
-var WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+var WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
              "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
              "eighteen", "nineteen", "twenty"];
 function fWord(v){ return v >= 0 && v <= 20 && v === Math.round(v) ? WORDS[v] : fInt(v); }
@@ -1029,8 +1009,6 @@ function esc(s){
 
 var GREG = ["January", "February", "March", "April", "May", "June", "July", "August",
             "September", "October", "November", "December"];
-var NM = ["Shrawan", "Bhadra", "Ashoj", "Kartik", "Mangsir", "Poush",
-          "Magh", "Falgun", "Chaitra", "Baisakh", "Jestha", "Asar"];
 function fyLabel(fy){ return fy + "/" + String((fy + 1) % 100).replace(/^(\d)$/, "0$1"); }
 /* Issue m of fiscal year fy counts its reserves at mid-(July + m). */
 function midOf(fy, m){
@@ -1057,7 +1035,7 @@ function fillNumbers(){
     if (v === undefined || v === null){ missing.push(n.getAttribute("data-n")); continue; }
     n.textContent = f === "int" ? fInt(v)
                   : f === "w" ? fWord(v)
-                  : f === "c2" ? fBn(v, 2).replace(/^Rs /, "").replace(/ bn$/, "")
+                  : f === "c2" ? fBn(v, 2).replace(/^Rs /, "").replace(/ billion$/, "")
                   : f === "pct" ? fPct(v)
                   : f === "pct1" ? fPct1(v)
                   : f === "pct2" ? (100 * v).toFixed(2) + "%"
@@ -1198,10 +1176,9 @@ var book = (function(){
   var rows = Y.filter(function(y){ return y.fy >= tfy - 1 && y.cms !== undefined; });
   function build(w){
     var narrow = w < NARROW;
-    var s = ['<table><thead><tr><th>' + (narrow ? "Mid-July" : "Mid-July of") + '</th><th>' +
-             (narrow ? "Reserves" : "Reserves, Rs bn") + '</th><th>' +
-             (narrow ? "Bill a month" : "Import bill a month, Rs bn") + '</th><th>' +
-             (narrow ? "Cover" : "Months of cover") + '</th></tr></thead><tbody>'];
+    var s = ['<table><thead><tr><th>Mid-July</th><th>Reserves</th><th>' +
+             (narrow ? "A month&rsquo;s imports" : "An average month&rsquo;s imports") + '</th><th>' +
+             (narrow ? "Months" : "Months covered") + '</th></tr></thead><tbody>'];
     rows.forEach(function(y){
       s.push("<tr><td>" + (y.fy + 1) + "</td><td>" + fInt(y.r) + "</td><td>" + y.bms.toFixed(1) +
              '</td><td class="c">' + y.cms.toFixed(1) + "</td></tr>");
@@ -1209,11 +1186,7 @@ var book = (function(){
     s.push("</tbody></table>");
     return s.join("");
   }
-  var f = fig("heroBook", build);
-  return { draw: function(){
-    f.draw();
-    el("bookCap").textContent = "The balance at each mid-July: reserves, the import bill they are divided by, and the months of goods and services they cover";
-  } };
+  return fig("heroBook", build);
 })();
 
 /* ---- 1. months of cover, every bulletin ---------------------------------- */
@@ -1229,7 +1202,7 @@ var cover = (function(){
     var X = function(t){ return L + (t - t0) / (t1 - t0) * iw; };
     var top = 25;
     var Yv = function(v){ return T + ih - v / top * ih; };
-    var s = [svgOpen(w, h, "Months of imports the foreign exchange reserves would pay for, " +
+    var s = [svgOpen(w, h, "Line chart of how many months of imports the reserves would pay for, " +
                      M.first_at + " to " + M.last_at)];
     ticks(0, top, narrow ? 5 : 5).forEach(function(v){
       s.push('<line class="gl" x1="' + L + '" y1="' + Yv(v).toFixed(1) + '" x2="' + (w - R) + '" y2="' + Yv(v).toFixed(1) + '"/>');
@@ -1258,10 +1231,14 @@ var cover = (function(){
     pts.forEach(function(p){
       if (p.m === 12) s.push('<circle class="dot cov" cx="' + X(p.t).toFixed(1) + '" cy="' + Yv(p.cms).toFixed(1) + '" r="4"/>');
     });
-    // Three points the prose names: the low, the blockade's peak, the latest annual issue.
+    // The points the prose names: the two lows, the blockade's peak, the latest annual issue.
     var lo = pts.filter(function(p){ return p.fy === +ST.lo_fy.slice(0, 4) && p.m === ST.lo_m; })[0];
     var pk = pts.filter(function(p){ return p.fy === ST.hi_cm_fy && p.m === ST.hi_cm_m; })[0];
     var hi = pts.filter(function(p){ return p.cms === ST.hi_cms && p.m === 12; })[0];
+    // 2010's low lasted three issues, so the label goes on the middle one.
+    var y10 = pts.filter(function(p){ return p.fy === 2009; });
+    var min10 = Math.min.apply(null, y10.map(function(p){ return p.cms; }));
+    var lows = y10.filter(function(p){ return p.cms === min10; }), lo10 = lows[Math.floor(lows.length / 2)];
     function note(p, v, txt, anchor, dy, lead){
       var x = X(p.t), y = Yv(v);
       if (lead !== undefined){
@@ -1274,8 +1251,9 @@ var cover = (function(){
       s.push('<text class="dlab strong halo" x="' + (x + (anchor === "end" && lead !== undefined ? 4 : 0)).toFixed(1) +
              '" y="' + (y + dy).toFixed(1) + '" text-anchor="' + anchor + '">' + txt + '</text>');
     }
-    if (lo) note(lo, lo.cms, (narrow ? "" : "low, ") + lo.cms.toFixed(2), "middle", 20);
-    if (pk) note(pk, pk.cm, narrow ? pk.cm.toFixed(1) : "blockade, " + pk.cm.toFixed(1) + " (merchandise)",
+    if (lo10) note(lo10, lo10.cms, (narrow ? "" : "spring 2010, ") + lo10.cms.toFixed(1), "middle", 20);
+    if (lo) note(lo, lo.cms, (narrow ? "" : midOf(lo.fy, lo.m) + ", ") + lo.cms.toFixed(2), "middle", 20);
+    if (pk) note(pk, pk.cm, narrow ? pk.cm.toFixed(1) : "the blockade, " + pk.cm.toFixed(1) + " for goods only",
                  X(pk.t) > w * 0.5 ? "end" : "start", -10);
     if (hi) note(hi, hi.cms, (narrow ? "" : "mid-July " + (hi.fy + 1) + ", ") + hi.cms.toFixed(1), "end", 0, T + 2);
     s.push('<line class="cross" id="coverX" x1="0" y1="' + T + '" x2="0" y2="' + (T + ih) + '" style="display:none"/>');
@@ -1299,20 +1277,13 @@ var cover = (function(){
       var x = L + (p.t - t0) / (t1 - t0) * iw;
       line.setAttribute("x1", x); line.setAttribute("x2", x); line.style.display = "";
       showTip(ev, "<b>" + midOf(p.fy, p.m) + "</b>" +
-        '<div class="n" style="margin:0 0 4px">' + fyLabel(p.fy) + ", " + NM[p.m - 1] + " issue</div>" +
         row("Goods and services", fCov(p.cms) + " months", "cov") +
-        row("Merchandise", p.cm !== undefined && p.cm !== null ? fCov(p.cm) + " months" : "&ndash;") +
+        row("Goods only", p.cm !== undefined && p.cm !== null ? fCov(p.cm) + " months" : "&ndash;") +
         (p.r ? row("Reserves", fBn(p.r, 2)) : ""));
     });
     svg.addEventListener("mouseleave", function(){ hideTip(); line.style.display = "none"; });
   }
-  var f = fig("fig-cover", build, wire);
-  return { draw: function(){
-    f.draw();
-    el("coverNote").textContent = "Computed from " + fInt(M.cover) + " bulletins that state the cover, " +
-      M.first_at + " to " + M.last_at + ". Every Shrawan the import bill restarts with a single month, " +
-      "which is why the line lurches at the start of each fiscal year.";
-  } };
+  return fig("fig-cover", build, wire);
 })();
 
 /* ---- 2. each year's change, split ------------------------------------------ */
@@ -1340,16 +1311,16 @@ var split = (function(){
     });
     lo = Math.floor(lo * 10 - 0.5) / 10; hi = Math.ceil(hi * 10 + 0.5) / 10;
     var X = function(v){ return L + (v - lo) / (hi - lo) * iw; };
-    var s = [svgOpen(w, h, "Each year's change in months of cover, split into the reserves' part and the import bill's part")];
+    var s = [svgOpen(w, h, "Bar chart of each year's change in import cover, split between the reserves and the import bill")];
     ticks(lo, hi, narrow ? 4 : 7).forEach(function(v){
       s.push('<line class="gl" x1="' + X(v).toFixed(1) + '" y1="' + T + '" x2="' + X(v).toFixed(1) + '" y2="' + (h - B) + '"/>');
       s.push('<text class="tk" x="' + X(v).toFixed(1) + '" y="' + (h - B + 16) + '" text-anchor="middle">' +
              (v === 0 ? "0" : fSigned(v, 1)) + '</text>');
     });
     s.push('<text class="axlab" x="' + (X(0) - 8).toFixed(1) + '" y="' + (T - 12) + '" text-anchor="end">' +
-           (narrow ? "\u2190 lower" : "\u2190 lowered the cover") + '</text>');
+           (narrow ? "\u2190 down" : "\u2190 cover went down") + '</text>');
     s.push('<text class="axlab" x="' + (X(0) + 8).toFixed(1) + '" y="' + (T - 12) + '">' +
-           (narrow ? "higher \u2192" : "raised the cover \u2192") + '</text>');
+           (narrow ? "up \u2192" : "cover went up \u2192") + '</text>');
     SP.forEach(function(st, i){
       var y = T + i * rh, yb = y + (rh - th) / 2;
       var focus = st.fb >= tfy;
@@ -1380,22 +1351,16 @@ var split = (function(){
       if (!t || !t.getAttribute || t.getAttribute("data-i") === null){ hideTip(); return; }
       var st = SP[+t.getAttribute("data-i")];
       showTip(ev, "<b>Mid-July " + (st.fa + 1) + " to mid-July " + (st.fb + 1) + "</b>" +
-        row("Cover", st.ca.toFixed(1) + " \u2192 " + st.cb.toFixed(1) + " months") +
-        row("Reserves&rsquo; part", fSigned(st.dr, 3), "res") +
-        row("Import bill&rsquo;s part", fSigned(st.db, 3), "imp") +
-        row("Net change", fSigned(st.dc, 3)) +
-        '<div class="n">Reserves ' + fBn(st.ra, 0) + " \u2192 " + fBn(st.rb, 0) + "; bill " +
-        fBn(st.ba, 1) + " \u2192 " + fBn(st.bb, 1) + " a month</div>");
+        row("Cover", st.ca.toFixed(1) + " to " + st.cb.toFixed(1) + " months") +
+        row("Reserves", fBn(st.ra, 0).replace(/ billion$/, "") + " to " + fBn(st.rb, 0).slice(3)) +
+        row("A month&rsquo;s imports", fBn(st.ba, 0).replace(/ billion$/, "") + " to " + fBn(st.bb, 0).slice(3)) +
+        row("Because of the reserves", fSigned(st.dr, 2), "res") +
+        row("Because of the import bill", fSigned(st.db, 2), "imp") +
+        row("Both together", fSigned(st.dc, 2)));
     });
     svg.addEventListener("mouseleave", hideTip);
   }
-  var f = fig("fig-split", build, wire);
-  return { draw: function(){
-    f.draw();
-    el("splitNote").textContent = "The parts are exact: log(cover) = log(reserves) \u2212 log(import bill), " +
-      "with the bill recovered as reserves divided by the printed cover. A change of " +
-      fSigned(0.1, 1) + " is a rise of about 10.5%. Bold years are the trough and the rise after it.";
-  } };
+  return fig("fig-split", build, wire);
 })();
 
 /* ---- 3. reserves against the monthly bill, log scale ---------------------- */
@@ -1413,12 +1378,12 @@ var gap = (function(){
     var X = function(t){ return L + (t - t0) / (t1 - t0) * iw; };
     var lmin = Math.log(10), lmax = Math.log(5000);
     var Yv = function(v){ return T + ih - (Math.log(v) - lmin) / (lmax - lmin) * ih; };
-    var s = [svgOpen(w, h, "Foreign exchange reserves and the monthly import bill, rupees on a log scale")];
+    var s = [svgOpen(w, h, "Line chart of the reserves and an average month's imports, in rupees on a logarithmic scale")];
     (narrow ? [10, 100, 1000] : [10, 20, 50, 100, 200, 500, 1000, 2000, 5000]).forEach(function(v){
       s.push('<line class="gl" x1="' + L + '" y1="' + Yv(v).toFixed(1) + '" x2="' + (w - R) + '" y2="' + Yv(v).toFixed(1) + '"/>');
       s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Yv(v) + 4).toFixed(1) + '" text-anchor="end">' + fInt(v) + '</text>');
     });
-    s.push('<text class="axlab" x="' + L + '" y="' + (T - 12) + '">Rs billion, log scale</text>');
+    s.push('<text class="axlab" x="' + L + '" y="' + (T - 12) + '">Billions of rupees</text>');
     s.push('<line class="ax" x1="' + L + '" y1="' + (T + ih) + '" x2="' + (w - R) + '" y2="' + (T + ih) + '"/>');
     timeAxis(s, X, t0, t1, T + ih, narrow);
     runs(pts, "r").forEach(function(seg){
@@ -1436,7 +1401,7 @@ var gap = (function(){
       s.push('<path class="ln imp" d="' + pathOf(seg, X, function(p){ return Yv(p.b); }) + '"/>');
       s.push('<path class="ln res" d="' + pathOf(seg, X, function(p){ return Yv(p.r); }) + '"/>');
     });
-    // The two mid-Julys the essay compares, with the gap labelled in months.
+    // The two mid-Julys the page compares, with the gap labelled in months.
     var tfy = +ST.trough_label.slice(0, 4), efy = +ST.end_label.slice(0, 4);
     [tfy, efy].forEach(function(fy, k){
       var p = pts.filter(function(q){ return q.fy === fy && q.m === 12; })[0];
@@ -1448,14 +1413,14 @@ var gap = (function(){
       var anchor = k === 0 ? "end" : (narrow ? "end" : "start");
       var dx = k === 0 ? -7 : (narrow ? -7 : 7);
       s.push('<text class="dlab strong halo" x="' + (x + dx).toFixed(1) + '" y="' + (ym + 4).toFixed(1) +
-             '" text-anchor="' + anchor + '">' + p.cms.toFixed(1) + (narrow ? " mo" : " months") + '</text>');
+             '" text-anchor="' + anchor + '">' + p.cms.toFixed(1) + (narrow ? "" : " months") + '</text>');
       s.push('<circle class="dot res" cx="' + x.toFixed(1) + '" cy="' + Yv(p.r).toFixed(1) + '" r="4"/>');
       s.push('<circle class="dot imp" cx="' + x.toFixed(1) + '" cy="' + Yv(p.b).toFixed(1) + '" r="4"/>');
     });
     var last = pts[pts.length - 1];
     if (!narrow){
       s.push('<text class="dlab" x="' + (X(last.t) + 8).toFixed(1) + '" y="' + (Yv(last.r) + 4).toFixed(1) + '">Reserves</text>');
-      s.push('<text class="dlab" x="' + (X(last.t) + 8).toFixed(1) + '" y="' + (Yv(last.b) + 4).toFixed(1) + '">Bill a month</text>');
+      s.push('<text class="dlab" x="' + (X(last.t) + 8).toFixed(1) + '" y="' + (Yv(last.b) + 4).toFixed(1) + '">A month&rsquo;s imports</text>');
     }
     s.push('<line class="cross" id="gapX" x1="0" y1="' + T + '" x2="0" y2="' + (T + ih) + '" style="display:none"/>');
     s.push('<rect class="hit" x="' + L + '" y="' + T + '" width="' + iw + '" height="' + ih + '"/>');
@@ -1478,19 +1443,12 @@ var gap = (function(){
       line.setAttribute("x1", x); line.setAttribute("x2", x); line.style.display = "";
       showTip(ev, "<b>" + midOf(p.fy, p.m) + "</b>" +
         row("Reserves", fBn(p.r, 2), "res") +
-        row("Import bill a month", fBn(p.b, 1), "imp") +
+        row("An average month&rsquo;s imports", fBn(p.b, 1), "imp") +
         row("Cover", fCov(p.cms) + " months", "cov"));
     });
     svg.addEventListener("mouseleave", function(){ hideTip(); line.style.display = "none"; });
   }
-  var f = fig("fig-gap", build, wire);
-  return { draw: function(){
-    f.draw();
-    el("gapNote").textContent = "Reserves as each bulletin states them; the bill is those reserves divided by the " +
-      "cover the same bulletin prints. From mid-July " + (+ST.trough_label.slice(0, 4) + 1) + " to mid-July " +
-      (+ST.end_label.slice(0, 4) + 1) + " the reserves rose " + fPct(D.rise.r_chg) + " and the bill " +
-      fPct(D.rise.b_chg) + ".";
-  } };
+  return fig("fig-gap", build, wire);
 })();
 
 /* ---- 4. remittances and imports, each fiscal year ------------------------- */
@@ -1507,12 +1465,12 @@ var flows = (function(){
     FL.forEach(function(f){ top = Math.max(top, f.rem, f.imp); });
     top = Math.ceil(top / 500) * 500;
     var Yv = function(v){ return T + ih - v / top * ih; };
-    var s = [svgOpen(w, h, "Remittance inflows and merchandise imports by fiscal year, rupees")];
+    var s = [svgOpen(w, h, "Line chart of remittances and imports of goods in each fiscal year, in rupees")];
     ticks(0, top, 5).forEach(function(v){
       s.push('<line class="gl" x1="' + L + '" y1="' + Yv(v).toFixed(1) + '" x2="' + (w - R) + '" y2="' + Yv(v).toFixed(1) + '"/>');
       s.push('<text class="tk" x="' + (L - 6) + '" y="' + (Yv(v) + 4).toFixed(1) + '" text-anchor="end">' + fInt(v) + '</text>');
     });
-    s.push('<text class="axlab" x="' + L + '" y="' + (T - 12) + '">Rs billion a year</text>');
+    s.push('<text class="axlab" x="' + L + '" y="' + (T - 12) + '">Billions of rupees</text>');
     s.push('<line class="ax" x1="' + L + '" y1="' + (T + ih) + '" x2="' + (w - R) + '" y2="' + (T + ih) + '"/>');
     FL.forEach(function(f){
       if ((f.fy - f0) % (narrow ? 4 : 2) === 0 || f.fy === f1){
@@ -1563,19 +1521,13 @@ var flows = (function(){
       if (!t || !t.getAttribute || t.getAttribute("data-i") === null){ hideTip(); return; }
       var f = FL[+t.getAttribute("data-i")];
       showTip(ev, "<b>" + f.label + "</b>" +
-        row("Remittance inflows", fBn(f.rem, 2), "rem") +
-        row("Merchandise imports", fBn(f.imp, 2), "imp") +
-        row("Remittances / imports", fPct(f.q)));
+        row("Remittances", fBn(f.rem, 2), "rem") +
+        row("Imports of goods", fBn(f.imp, 2), "imp") +
+        row("Remittances as a share of imports", fPct(f.q)));
     });
     svg.addEventListener("mouseleave", hideTip);
   }
-  var f = fig("fig-flows", build, wire);
-  return { draw: function(){
-    f.draw();
-    el("flowsNote").textContent = "Annual issues only: " + fInt(M.flows_n) + " fiscal years from " +
-      ST.flows_first + " to " + ST.end_label + " state both. Remittances overtook merchandise imports in " +
-      ST.rem_over_label + ".";
-  } };
+  return fig("fig-flows", build, wire);
 })();
 
 /* ------------------------------------------------------------------ table */
@@ -1584,14 +1536,14 @@ function buildTable(){
   var body = el("tblBody");
   if (!body) return;
   var out = [], i;
-  var cell = function(v, dp){ return v === undefined || v === null ? "&ndash;" : (dp === 0 ? fInt(v) : v.toFixed(dp)); };
+  var cell = function(v, dp){ return v === undefined || v === null ? "&ndash;" : fBn(v, dp).slice(3).replace(/ billion$/, ""); };
   for (i = Y.length - 1; i >= 0; i--){
     var y = Y[i];
     if (y.r === undefined) continue;
     out.push("<tr><td>" + (y.fy + 1) + "</td><td>" + cell(y.r, 2) + "</td><td>" + cell(y.u, 2) +
       "</td><td>" + cell(y.x, 2) + "</td><td>" + cell(y.bms, 1) + "</td><td>" + cell(y.cms, 1) +
       "</td><td>" + cell(y.cm, 1) + "</td><td>" + cell(y.imp, 2) + "</td><td>" + cell(y.rem, 2) +
-      '</td><td class="p">' + (y.rp === 1 ? "annual issue" : "a later issue") + "</td></tr>");
+      '</td><td class="p">' + (y.rp === 1 ? "that year&rsquo;s report" : "a later report") + "</td></tr>");
   }
   body.innerHTML = out.join("");
 }
@@ -1600,16 +1552,6 @@ function buildTable(){
 
 fillNumbers();
 buildTable();
-
-el("srcs").innerHTML = "Every figure computed from Nepal Rastra Bank&rsquo;s monthly bulletin, " +
-  "&ldquo;Current Macroeconomic and Financial Situation&rdquo;, read out of the PDFs themselves: " +
-  fInt(M.files) + " English issues, " + fInt(M.periods) + " months from " + esc(M.first_at) + " to " +
-  esc(M.last_at) + ", " + fInt(M.cover) + " with the cover stated. The bulletins were downloaded for " +
-  "<a href=\"https://aabeshkarmacharya.github.io/remittances/\">the remittance essay</a> and are also read by " +
-  "<a href=\"https://aabeshkarmacharya.github.io/spread/\">the interest-rate spread page</a> and " +
-  "<a href=\"https://aabeshkarmacharya.github.io/asar/\">the Asar page</a>; this page fetches nothing of its own. " +
-  "Imports are merchandise imports as the bulletins&rsquo; trade paragraphs state them; remittances are the bulletins&rsquo; " +
-  "remittance inflows. Parser, checks and figures are in <code>reserves/</code>. Built " + esc(M.retrieved) + ".";
 
 var t = null;
 window.addEventListener("resize", function(){

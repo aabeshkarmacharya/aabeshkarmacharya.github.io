@@ -510,18 +510,16 @@ section .wrap{border-left:3px double var(--rb-margin); padding-left:max(28px,env
 <header class="top">
 <div class="look-art" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker">Nepal Rastra Bank bulletins &middot; government capital spending &middot;
-      <span data-n="stats.first"></span>&ndash;<span data-n="stats.last"></span></p>
+    <p class="kicker">Nepal, 2007 to 2026</p>
     <h1>One Rupee in Three, Spent in Asar</h1>
-    <p class="sub">In the median year, Nepal&rsquo;s government makes
-      <b data-n="stats.asar_med" data-fmt="pct"></b> of its capital payments in
-      Asar, the last month of the fiscal year. That is about
-      <span data-n="stats.mult_med" data-fmt="0"></span> ordinary months of
-      spending in one. Since 2016 the budget has been due seven weeks before
-      the year opens. Spending in the first half of the year has risen since
-      then. The share left for Asar has barely moved.</p>
+    <p class="sub">Asar is the last month of Nepal&rsquo;s fiscal year. In a
+      typical year the government pays out
+      <span data-n="stats.asar_med" data-fmt="pct"></span> of its capital
+      spending in that one month. Capital spending is the money for roads,
+      buildings and other things that are meant to last.</p>
     <div class="hero-year">
-      <p class="hero-cap" id="heroCap"></p>
+      <p class="hero-cap">Capital spending by month in
+        <span data-n="stats.last"></span> (2082/83 BS), the latest full year</p>
       <div id="fig-hero"></div>
     </div>
   </div>
@@ -529,155 +527,35 @@ section .wrap{border-left:3px double var(--rb-margin); padding-left:max(28px,env
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Read this first</p>
-    <h2>Asar is a subtraction</h2>
-    <p class="lede">Nepal Rastra Bank&rsquo;s monthly bulletin states what the
-      government has spent so far in the fiscal year. The issue for eleven
-      months and the annual issue come out a month apart. Subtract one from the
-      other and what is left is Asar, mid-June to mid-July. Nothing else in the
-      archive measures that month on its own.</p>
+    <p class="eyebrow">Month by month</p>
+    <h2>How the year usually goes</h2>
+    <p class="lede">The central bank publishes a report every month that says how
+      much the government has spent since the fiscal year began in mid-July. If
+      you take the eleven-month figure away from the one for the full year,
+      you&rsquo;re left with Asar, which runs from mid-June to mid-July.</p>
 
-    <p>This page reads the same <span data-n="meta.listed" data-fmt="int"></span>
-      bulletins as the <a href="https://aabeshkarmacharya.github.io/remittances/">remittance</a> and
-      <a href="https://aabeshkarmacharya.github.io/spread/">interest-rate</a> pages.
-      <span data-n="meta.extracts" data-fmt="int"></span> of them are real PDFs
-      with a text layer, and they cover
-      <span data-n="meta.slots" data-fmt="int"></span> months of
-      <span data-n="meta.n_fy" data-fmt="int"></span> fiscal years. <b data-n="meta.stated" data-fmt="int"></b> of those months state
-      the government&rsquo;s capital spending in a form this page could read.
-      The other <span data-n="meta.silent" data-fmt="int"></span> print only
-      total spending, or a percentage change with no level, or nothing on the
-      budget at all. <span data-n="meta.relabelled" data-fmt="int"></span>
-      issues filed under the wrong month were moved to the month their own
-      pages name.</p>
-
-    <p>NRB rewrote the sentence many times. In 2008 it was &ldquo;the capital
-      expenditure went up by 35.8 percent to Rs 28.2 billion&rdquo;. In 2012 it
-      was &ldquo;stood at 40.83 billion&rdquo;, with no currency at all. Since
-      2020 it has been one sentence that lists recurrent, capital and financial
-      spending and then gives three numbers in that order. From 2015 to 2018
-      some issues also print a budget box whose columns the text layer runs
-      together, as <code>capital335176.060084.317.93</code>: a budget, an
-      outturn, and the outturn as a share of the budget. The parser tries every
-      way of cutting such a string and keeps the one whose arithmetic works.</p>
-
-    <p class="note"><b>Later bulletins fill some of the holes.</b> Every issue
-      restates the same months of the year before, as a level or as a percentage
-      change, and since 2021 a small table sets the last three years side by
-      side. A figure is drawn solid when its own bulletin states it, outlined
-      when a later bulletin prints it, and dotted when only a later percentage
-      change implies it. Only solid figures go into the headline numbers.</p>
-
-    <div class="stats">
-      <div class="stat c"><b data-n="meta.stated" data-fmt="int"></b><span>Months with capital spending stated</span></div>
-      <div class="stat c"><b data-n="stats.n_own" data-fmt="int"></b><span>Years with an Asar figure of their own</span></div>
-      <div class="stat"><b data-n="stats.n_hollow" data-fmt="int"></b><span>More recovered from later bulletins</span></div>
-      <div class="stat"><b data-n="checks.levels" data-fmt="int"></b><span>Figures checked against a later issue</span></div>
-    </div>
-  </div>
-
-  <div class="wide figspace">
-    <figure>
-      <div class="fig-head">
-        <p class="fig-title">Which months the archive yields</p>
-        <p class="fig-note">One row per fiscal year and one column per month,
-          Shrawan to Asar. Solid where the month&rsquo;s own bulletin states
-          capital spending, outlined where a later bulletin prints it, dotted
-          where only a later percentage change implies it, and faint where the
-          archive has nothing.</p>
-      </div>
-      <div class="legend" style="padding-top:12px">
-        <span><i class="box" style="background:var(--have)"></i>Its own bulletin</span>
-        <span><i class="box" style="background:var(--surface);border:1.5px solid var(--have)"></i>A later bulletin</span>
-        <span><i class="box" style="background:var(--surface);border:1.5px dashed var(--have)"></i>A later percentage change</span>
-        <span><i class="box" style="background:var(--miss)"></i>Nothing</span>
-      </div>
-      <div class="fig-body">
-        <div id="fig-cover"></div>
-      </div>
-      <figcaption id="coverNote"></figcaption>
-    </figure>
-  </div>
-
-  <div class="wrap">
-    <p>The figures can be tested against each other.
-      <span data-n="checks.levels" data-fmt="int"></span> of them are printed
-      again by a later bulletin. The worst disagreement is
-      <span data-n="checks.levels_worst" data-fmt="pct1"></span>, and it is
-      rounding: Rs <span data-n="checks.levels_worst_case.own" data-fmt="2"></span>
-      billion for <span data-n="checks.levels_worst_case.month"></span>
-      <span data-n="checks.levels_worst_case.fy"></span>, printed a year later
-      as <span data-n="checks.levels_worst_case.later" data-fmt="2"></span>.
-      Inside the year, <span data-n="checks.within" data-fmt="int"></span>
-      running totals are implied by a later percentage change. They land a
-      median <span data-n="checks.within_med" data-fmt="pct1"></span> from the
-      printed figure, and at worst
-      <span data-n="checks.within_worst" data-fmt="pct1"></span>. The build
-      refuses to write this page if any of them is out by more than three per
-      cent. The one figure that does move is the year&rsquo;s total, and it
-      gets its own section below, because it changes the answer.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="eyebrow">The limitation that matters</p>
-    <h2>The bulletins count payments, not work</h2>
-    <p class="lede">Every figure here is on a cash basis. Spending is counted
-      when the treasury pays it, so a road finished in Falgun and paid for in
-      Asar is Asar spending.</p>
-
-    <p>So the Asar figure measures when money left the government. It cannot
-      say when the work was done, or how well. Some of what is paid in Asar is
-      work finished earlier and billed late. Some is work hurried to completion
-      before the year&rsquo;s budget lapses. The bulletins cannot tell the two
-      apart, and this page does not try.</p>
-
-    <p>Two other things change underneath the series. From 2017/18, the first
-      year of Nepal&rsquo;s elected provincial and local governments, the
-      bulletins report the federal government alone. What the provinces and
-      municipalities spend, and when, is not in them. And the total a bulletin
-      first prints for a year is not the last word on it, which the section
-      after next takes up.</p>
-
-    <p class="note warn"><b>Read every number below as a statement about
-      payments by the central government.</b> That is a real quantity, and it
-      is the one the budget controls. It is not a measure of construction, and
-      the archive holds nothing that would turn it into one.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="eyebrow">The finding</p>
-    <h2>A third of the year&rsquo;s capital spending, in one month</h2>
-    <p class="lede">Take the <span data-n="stats.n_own" data-fmt="int"></span>
-      years whose own bulletins give both figures. In the median one,
-      <b data-n="stats.asar_med" data-fmt="pct1"></b> of the year&rsquo;s
-      capital spending is paid in Asar. A year spent at an even pace would pay
-      <span data-n="stats.even" data-fmt="pct1"></span> in each month, so Asar
-      carries <b data-n="stats.asar_x_even" data-fmt="1"></b> times its even
-      share.</p>
-
-    <p>The lowest share is <span data-n="stats.asar_lo" data-fmt="pct1"></span>,
-      in <span data-n="stats.asar_lo_at"></span>, and the highest
+    <p>I have both figures, from the year&rsquo;s own reports, for
+      <span data-n="stats.n_own" data-fmt="int"></span> years. In the median one,
+      <span data-n="stats.asar_med" data-fmt="pct1"></span> of the capital
+      spending was in Asar. Spread evenly over the year it would have been
+      <span data-n="stats.even" data-fmt="pct1"></span>. The most was
       <span data-n="stats.asar_hi" data-fmt="pct1"></span>, in
-      <span data-n="stats.asar_hi_at"></span>. In
+      <span data-n="stats.asar_hi_at"></span>, and the least
+      <span data-n="stats.asar_lo" data-fmt="pct1"></span>, in
+      <span data-n="stats.asar_lo_at"></span>. It was over a third in
       <span data-n="stats.n_third" data-fmt="int"></span> of the
-      <span data-n="stats.n_own" data-fmt="int"></span> years it is more than a
-      third. Measured in months, the median Asar pays out as much as
-      <b data-n="stats.mult_med" data-fmt="1"></b> average months of the rest of
-      the year.</p>
+      <span data-n="stats.n_own" data-fmt="int"></span>. The government usually
+      spends about as much in Asar as in six of the other months.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">How much of the year&rsquo;s capital spending has been paid, month by month</p>
-        <p class="fig-note">Cumulative share of each year&rsquo;s total, at the
-          end of each Nepali month. Thin lines are single years, drawn only
-          through months their own bulletins state. The thick line is the median
-          year. Hover a line for its year.</p>
+        <p class="fig-title">How the year&rsquo;s capital spending adds up</p>
+        <p class="fig-note">The share of the year&rsquo;s total that&rsquo;s been
+          spent by the end of each month. The thin lines are single years and the
+          thick one is the median. Point at a thin line to see which year it
+          is.</p>
       </div>
       <div class="ctl">
         <button class="chip" id="c-rec" aria-pressed="true">Show recurrent spending</button>
@@ -686,207 +564,211 @@ section .wrap{border-left:3px double var(--rb-margin); padding-left:max(28px,env
       <div class="legend" style="padding-top:12px">
         <span><i style="background:var(--cap)"></i>Capital spending, median year</span>
         <span><i style="background:var(--rec)"></i>Recurrent spending, median year</span>
-        <span><i class="dash"></i>An even pace</span>
+        <span><i class="dash"></i>If it were spread evenly</span>
       </div>
       <div class="fig-body">
         <div id="fig-curve"></div>
       </div>
-      <figcaption id="curveNote"></figcaption>
+      <figcaption>The medians are worked out a month at a time. From Poush on they
+        use all <span data-n="stats.n_own" data-fmt="int"></span> years. Some years
+        are missing the earlier months, and for Shrawan and Bhadra I only have
+        five.</figcaption>
     </figure>
   </div>
 
   <div class="wrap">
-    <p>The curve shows where the year goes. By the end of Poush, half-way
-      through, the median year has paid out
-      <b data-n="profile.5.med" data-fmt="pct"></b> of its capital spending. By
-      the end of Jestha, with one month left, it has paid
-      <b data-n="profile.10.med" data-fmt="pct"></b>. The rest is Asar. In 2009
-      NRB listed the pattern itself among the reasons capital spending had
-      grown:</p>
+    <p>By the end of Poush, in mid-January, the year is half over and
+      <span data-n="profile.5.med" data-fmt="pct"></span> of the money has been
+      spent. By the end of Jestha, with a month to go, it&rsquo;s
+      <span data-n="profile.10.med" data-fmt="pct"></span>.</p>
+
+    <p>Day-to-day spending like salaries, which the reports call recurrent, goes
+      out more evenly. In the median year
+      <span data-n="rprofile.5.med" data-fmt="pct"></span> of it is spent by the
+      end of Poush. Asar is a big month for that too, with
+      <span data-n="stats.rec_med" data-fmt="pct"></span> of the year&rsquo;s
+      total, but that&rsquo;s less than half of what it has for capital
+      spending.</p>
+
+    <p>The rush at the end of the year has a name in Nepali,
+      <span class="np">asare bikas</span>, or &ldquo;Asar development&rdquo;. Asar is
+      also when the monsoon comes. The normal date for it to reach eastern Nepal is
+      13 June, and the month starts on the 15th or 16th.</p>
+
+    <p>The central bank has written about it as well. Its report for 2008/09 gives
+      it as one of the reasons capital spending had gone up:</p>
 
     <blockquote data-src="2009-09-text-based-on-annual-data-of-2008-09">
       <p>The trend of increasing capital expenditure in the later months of the
         year, payment for the contracts, smoothness in public procurement
         processes &hellip; contributed to such a growth in the capital
         expenditure in the review year.</p>
-      <cite>NRB, annual bulletin for 2008/09</cite>
+      <cite>Nepal Rastra Bank, report for 2008/09</cite>
     </blockquote>
-
-    <p>Recurrent spending is the control. It is salaries, running costs and
-      grants, paid on schedules that do not wait for a contract to be finished.
-      It is not spread evenly either:
-      <span data-n="stats.rec_med" data-fmt="pct"></span> of it lands in Asar in
-      the median year, about <span data-n="stats.rec_x_even" data-fmt="1"></span>
-      times an even share. Capital spending is
-      <b data-n="stats.cap_vs_rec" data-fmt="1"></b> times as concentrated. By the
-      end of Poush the median year has paid
-      <span data-n="rprofile.5.med" data-fmt="pct"></span> of its recurrent bill
-      and <span data-n="profile.5.med" data-fmt="pct"></span> of its capital
-      one.</p>
-
-    <p>Nepali has a phrase for the pattern: <span class="np">asare bikas</span>,
-      Asar development. Asar is also the month the monsoon arrives. The
-      Department of Hydrology and Meteorology puts the normal onset in eastern
-      Nepal at 13 June, within days of the month&rsquo;s first day.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Year by year</p>
-    <h2>The rule moved the start of the year, not the end</h2>
-    <p class="lede">Article 119 of the 2015 constitution requires the finance
-      minister to present the budget on Jestha 15, about seven weeks before the
-      fiscal year opens. The first budget presented that way was for
-      <span data-n="meta.jestha15_from"></span>. Before it, budgets could arrive
-      months late, and the bulletins said so.</p>
+    <p class="eyebrow">Before and after 2016</p>
+    <h2>The budget comes earlier now</h2>
+    <p class="lede">The 2015 constitution says the finance minister has to present
+      the budget on Jestha 15, in late May, which is about seven weeks before the
+      fiscal year starts. The first one on that date was in May 2016, for
+      <span data-n="meta.jestha15_from"></span>. Budgets used to be a lot later,
+      and the central bank&rsquo;s reports mention it:</p>
 
     <blockquote data-src="2011-09-text-based-on-first-four-month-data-of-2011-12">
       <p>The implementation of budget was delayed last year as it was only
         announced in the fifth month of the fiscal year.</p>
-      <cite>NRB, four months of 2011/12, on 2010/11</cite>
+      <cite>Nepal Rastra Bank, first four months of 2011/12</cite>
     </blockquote>
     <blockquote data-src="2070-05-text-based-on-annual-data-of-2069-70">
       <p>Delay in the tender process including other procedural processes due
         to the announcement of full budget only in the ninth month of the fiscal
         year was responsible for the slower growth of capital expenditure.</p>
-      <cite>NRB, annual bulletin for 2012/13</cite>
+      <cite>Nepal Rastra Bank, report for 2012/13</cite>
     </blockquote>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Share of the year&rsquo;s spending paid in Asar</p>
-        <p class="fig-note">One point per fiscal year. Solid points come from
-          the year&rsquo;s own bulletins; hollow ones from later bulletins. The
-          dashed line is the share an even pace would give the month. Hover a
-          point for the figures behind it.</p>
+        <p class="fig-title">Asar&rsquo;s share of the year&rsquo;s spending</p>
+        <p class="fig-note">One dot for each fiscal year. For the hollow ones I
+          needed a later report for at least one of the two figures.</p>
       </div>
       <div class="legend" style="padding-top:12px">
         <span><i class="disc" style="background:var(--cap)"></i>Capital spending</span>
-        <span><i class="ring"></i>Capital, from a later bulletin</span>
+        <span><i class="ring"></i>Capital spending, using a later report</span>
         <span><i class="disc" style="background:var(--rec)"></i>Recurrent spending</span>
-        <span><i class="dash"></i>An even pace</span>
+        <span><i class="dash"></i>If it were spread evenly</span>
       </div>
       <div class="fig-body">
         <div id="fig-years"></div>
       </div>
-      <figcaption id="yearsNote"></figcaption>
+      <figcaption>The thin lines are the medians of the solid dots:
+        <span data-n="stats.asar_before" data-fmt="pct"></span> for the seven years
+        before the new date and
+        <span data-n="stats.asar_after" data-fmt="pct"></span> for the seven after
+        it.</figcaption>
     </figure>
   </div>
 
   <div class="wrap">
-    <p>Compare the <span data-n="stats.n_before" data-fmt="int"></span> years
-      before the rule whose own bulletins give an Asar figure with the
-      <span data-n="stats.n_after" data-fmt="int"></span> after it. The share of
-      capital spending paid by the end of Poush rose from a median of
-      <b data-n="stats.half_before" data-fmt="pct"></b> to
-      <b data-n="stats.half_after" data-fmt="pct"></b>. Asar&rsquo;s share fell
-      from <b data-n="stats.asar_before" data-fmt="pct"></b> to
-      <b data-n="stats.asar_after" data-fmt="pct"></b>. The earlier budget
-      brought spending into the first half of the year, and Asar gave up only a
-      little of it. The years after the rule are also the years of federalism,
-      so the archive cannot say which change did the work.</p>
+    <p>The money does go out a bit earlier than it used to. In the median year
+      before the change, <span data-n="stats.half_before" data-fmt="pct"></span> of
+      the capital spending had been done by the end of Poush. In the median year
+      after it, that&rsquo;s <span data-n="stats.half_after" data-fmt="pct"></span>.
+      But it didn&rsquo;t start with the new date. In 2016/17 and 2017/18, the first
+      two years that had it, the figure was 16% and 18%, about the same as the 15%
+      and 18% of 2013/14 and 2014/15. It&rsquo;s been above 22% in every year I
+      have since then.</p>
 
-    <p>The hollow points are years a later bulletin had to fill in, and they
-      include the strangest years in the record. In 2012/13, the year the full
-      budget came in its ninth month, Asar took
-      <b data-n="by.2012_13.asar" data-fmt="pct"></b>. In 2015/16, the year
-      after the April 2015 earthquake, when the border with India was blockaded
-      from September to February, it took
-      <b data-n="by.2015_16.asar" data-fmt="pct"></b>: Rs
-      <span data-n="by.2015_16.asar_rs" data-fmt="1"></span> billion in one
-      month, more than the eleven before it together. In 2016/17, the first year
-      under the Jestha 15 rule, it took
-      <b data-n="by.2016_17.asar" data-fmt="pct"></b>. In 2019/20, whose last
-      four months fell under the Covid lockdown that began in March 2020, it
-      took <b data-n="by.2019_20.asar" data-fmt="pct"></b>. The one year the
-      archive cannot measure at all is
-      <span data-n="stats.missing.0"></span>.</p>
+    <p>Asar&rsquo;s share has come down as well. It was at least 40% every year from
+      2012/13 to 2016/17, and it&rsquo;s been between 30% and 37% since. Recurrent
+      spending has shifted too. In the median year before the new date 19% of it was
+      in Asar, and in the median year after it 13%. But 2017/18 was also the first
+      year of Nepal&rsquo;s elected provincial and local governments, which took over
+      some of the spending, so I can&rsquo;t say how much of this is down to the
+      earlier budget.</p>
+
+    <p>The two highest years on the chart are both hollow dots. In 2015/16 Asar had
+      <span data-n="by.2015_16.asar" data-fmt="pct"></span> of the capital spending.
+      That was Rs <span data-n="by.2015_16.asar_rs" data-fmt="2"></span> billion,
+      more than the eleven months before it put together. It was the year after the
+      April 2015 earthquake, and the trade routes from India were blocked for
+      several months of it. The next year it was
+      <span data-n="by.2016_17.asar" data-fmt="pct"></span>. In 2012/13, when the
+      full budget came so late, it was
+      <span data-n="by.2012_13.asar" data-fmt="pct"></span>. The other hollow dot is
+      2019/20, at <span data-n="by.2019_20.asar" data-fmt="pct"></span>. The Covid
+      lockdown began that March and was partly lifted on 15 June, the day Asar
+      started.</p>
+
+    <p>Late budgets weren&rsquo;t the only problem. In 2010 the bank listed some
+      others:</p>
 
     <blockquote data-src="2010-07-text-based-on-first-eleven-months-data-of-2009-10">
       <p>Delay in the budget approval, lingering in the contract process,
         absence of representatives in local bodies as well as weak law and order
         situation in the country are mainly attributed for the lower performance
         of capital expenditure in the review period.</p>
-      <cite>NRB, eleven months of 2009/10</cite>
+      <cite>Nepal Rastra Bank, first eleven months of 2009/10</cite>
     </blockquote>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The figure that keeps growing</p>
-    <h2>The year&rsquo;s total rises after the year is over</h2>
-    <p class="lede">The annual figure a bulletin prints is a first count. A
-      later bulletin either prints that total again or gives this year&rsquo;s
-      growth against it, which implies what the total had become. In all
-      <b data-n="checks.annual_n" data-fmt="int"></b> years where the archive
-      allows the check, the total had gone up.</p>
+    <p class="eyebrow">Later corrections</p>
+    <h2>The total goes up after the year&rsquo;s over</h2>
+    <p class="lede">The first total the bank gives for a year isn&rsquo;t the final
+      one. A later report either prints it again or says how much spending has grown
+      since, and from that you can tell what the total had become. I can do that for
+      eight years, and it had gone up in all of them.</p>
 
-    <p>Usually by little. But the total for 2008/09 rose by
-      <b data-n="checks.rev.2008_09.rel" data-fmt="pct1"></b>, from Rs
-      <span data-n="checks.rev.2008_09.first" data-fmt="2"></span> billion to
-      <span data-n="checks.rev.2008_09.later" data-fmt="2"></span>, and the total
-      for 2011/12 by <b data-n="checks.rev.2011_12.rel" data-fmt="pct1"></b>,
-      from <span data-n="checks.rev.2011_12.first" data-fmt="2"></span> to
-      <span data-n="checks.rev.2011_12.later" data-fmt="2"></span>. In
-      <span data-n="checks.both_n" data-fmt="int"></span> of these years the
-      eleven-month figure can be restated the same way, and it never moved by
-      more than <span data-n="checks.both_11_worst" data-fmt="pct1"></span>.
-      If the first eleven months hold still while the year&rsquo;s total grows,
-      the money that was counted late was Asar&rsquo;s.</p>
+    <p>For five of them it was by about 1% or less. The other three moved a lot more.
+      2008/09 went up by <span data-n="checks.rev.2008_09.rel" data-fmt="pct1"></span>,
+      from Rs <span data-n="checks.rev.2008_09.first" data-fmt="2"></span> billion to
+      <span data-n="checks.rev.2008_09.later" data-fmt="2"></span>. 2012/13 went up by
+      8.6%, from 47.15 to 51.22, and 2011/12 by
+      about <span data-n="checks.rev.2011_12.rel" data-fmt="pct"></span>, from
+      <span data-n="checks.rev.2011_12.first" data-fmt="2"></span> to
+      <span data-n="checks.rev.2011_12.later" data-fmt="2"></span>.</p>
 
-    <p>The early bulletins say where their figures came from:</p>
+    <p>For six of the eight I can check the eleven-month figure too, and it never
+      moved by more than <span data-n="checks.both_11_worst" data-fmt="pct1"></span>.
+      2008/09 is one of those, so nearly all of the extra that year was spent in Asar,
+      and that takes Asar&rsquo;s share from
+      <span data-n="checks.rev.2008_09.asar_first" data-fmt="pct1"></span> to
+      <span data-n="checks.rev.2008_09.asar_restated" data-fmt="pct1"></span>. If
+      2011/12 worked the same way, it goes from
+      <span data-n="checks.rev.2011_12.asar_first" data-fmt="pct1"></span> to
+      <span data-n="checks.rev.2011_12.asar_restated" data-fmt="pct1"></span>.
+      Everywhere else on this page I&rsquo;ve used the first total if I have it, so my
+      figures for Asar are probably a little low.</p>
+
+    <p>I don&rsquo;t know why it happens. Some of it could be late paperwork. The old
+      reports were put together from what bank branches had sent in, and not every
+      branch had:</p>
 
     <blockquote data-src="2068-11-text-based-on-six-month-data-of-2068-69">
       <p>Based on the figures reported by 8 NRB offices, 63 RBBL branches (out
         of 65 branches conducting govt. transaction), 38 NBL branches (out of 43
         branches conducting govt. transaction) &hellip;</p>
-      <cite>NRB, six months of 2011/12</cite>
+      <cite>Nepal Rastra Bank, first six months of 2011/12</cite>
     </blockquote>
 
-    <p>A count compiled from the branches that had reported is a count that
-      grows when the rest report. So where the first-print figures on this page
-      are wrong, they understate Asar. Replace each first-print total with its
-      restatement and Asar&rsquo;s share rises in every one of these years, by
-      up to <b data-n="checks.shift_max" data-fmt="pp1"></b> points: 2011/12
-      goes from <span data-n="checks.rev.2011_12.asar_first" data-fmt="pct1"></span>
-      to <span data-n="checks.rev.2011_12.asar_restated" data-fmt="pct1"></span>,
-      and 2008/09 from
-      <span data-n="checks.rev.2008_09.asar_first" data-fmt="pct1"></span> to
-      <span data-n="checks.rev.2008_09.asar_restated" data-fmt="pct1"></span>.
-      The headline keeps the first print, because it is the only figure every
-      year has.</p>
+    <p>NBL is Nepal Bank and RBBL is Rastriya Banijya Bank. In the report for the
+      whole of 2011/12, nine of those 43 Nepal Bank branches were still missing, and
+      that&rsquo;s the total that went up by 11%. But for 2012/13 all the branches of
+      both banks had reported, and that total still went up by nearly 9%.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">What was budgeted</p>
-    <h2>A third of the capital budget is never spent</h2>
-    <p class="lede">For <span data-n="stats.bud_n" data-fmt="int"></span> years
+    <p class="eyebrow">Planned and spent</p>
+    <h2>How much of the budget gets spent</h2>
+    <p class="lede">For <span data-n="stats.bud_n" data-fmt="int"></span> of the years
       between <span data-n="stats.bud_from"></span> and
-      <span data-n="stats.bud_to"></span> the bulletins also state the capital
-      budget each year began with. Against it, the median year had spent
-      <b data-n="stats.by11_med" data-fmt="pct"></b> by the end of Jestha, spent
-      another <b data-n="stats.in12_med" data-fmt="pct"></b> in Asar, and left
-      <b data-n="stats.unspent_med" data-fmt="pct"></b> unspent.</p>
-
-    <p>Each of those three is the median of its own column, so they need not
-      add to a hundred. Each year&rsquo;s bar in the figure does. The median year
-      spent <span data-n="stats.exec_med" data-fmt="pct"></span> of its capital
-      budget in all. After <span data-n="stats.bud_to"></span> the bulletins
-      stop stating the budget, so the figure stops too.</p>
+      <span data-n="stats.bud_to"></span>, the reports also give the capital budget,
+      or the percentage of it that&rsquo;s been spent, which gets me to the same
+      number. In the median year
+      <span data-n="stats.by11_med" data-fmt="pct"></span> of the budget was spent by
+      the end of Jestha, another
+      <span data-n="stats.in12_med" data-fmt="pct"></span> went in Asar, and
+      <span data-n="stats.unspent_med" data-fmt="pct"></span> was never spent. (Those
+      are three separate medians, so they don&rsquo;t add up to exactly 100%.)</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Each year&rsquo;s capital budget, and when it was spent</p>
-        <p class="fig-note">The whole bar is the budget estimate the year began
-          with. Years marked &#8727; take a figure from a later bulletin.</p>
+        <p class="fig-title">What happened to each year&rsquo;s capital budget</p>
+        <p class="fig-note">The whole bar is the budget the year started with. A star
+          means at least one of the figures is from a later report.</p>
       </div>
       <div class="legend" style="padding-top:12px">
         <span><i class="sw" style="background:var(--cap-2)"></i>Spent by the end of Jestha</span>
@@ -896,55 +778,140 @@ section .wrap{border-left:3px double var(--rb-margin); padding-left:max(28px,env
       <div class="fig-body">
         <div id="fig-budget"></div>
       </div>
-      <figcaption id="budgetNote"></figcaption>
+      <figcaption>2018/19 and 2019/20 aren&rsquo;t here because the reports don&rsquo;t
+        give me enough to work them out.</figcaption>
     </figure>
   </div>
 
   <div class="wrap">
-    <p>NRB sees the result in its own books. Money the government raises
-      and does not spend sits in its account at the central bank:</p>
+    <p>The reports stopped giving the budget after
+      <span data-n="stats.bud_to"></span>. The Kathmandu Post
+      <a href="https://kathmandupost.com/money/2026/07/17/nepal-s-development-spending-short-of-even-half-of-annual-allocation">has
+      the one for 2025/26</a> at Rs 407.89 billion, and the government spent Rs
+      <span data-n="stats.last_c12" data-fmt="2"></span> billion that year.
+      That&rsquo;s 47%, a smaller share than in any year on the chart.</p>
+
+    <p>When the government raises more money than it spends, the rest sits in its
+      account at the central bank. The bank&rsquo;s report for 2014/15 had this to say
+      about that:</p>
+
     <blockquote data-src="2072-5-text-based-on-annual-data-of-2071-72">
       <p>The accumulation of cash balance of the government at NRB due to low
         expenditure relative to resource mobilization implies the existence of
         entrenched structural problems in the public spending system.</p>
-      <cite>NRB, annual bulletin for 2014/15</cite>
+      <cite>Nepal Rastra Bank, report for 2014/15</cite>
     </blockquote>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">What is not here</p>
-    <h2>Five things the archive will not support</h2>
+    <p class="eyebrow">What&rsquo;s in the figures</p>
+    <h2>What counts as spent in Asar</h2>
+    <p>Money counts when it&rsquo;s paid out. If a road is finished in Falgun, around
+      the end of February, and the bill is paid in Asar, that&rsquo;s Asar spending. It
+      could be for work that was rushed before the year ended, or for work that was done
+      months before and billed late. The reports don&rsquo;t say which, or if the work was
+      any good.</p>
 
-    <p><b>What was built.</b> Stated once already, and it is the limit that
-      matters most. These are payments. Nothing in the bulletins measures a road,
-      a bridge or a school, or whether one finished in Asar was any good.</p>
+    <p>It&rsquo;s only the central government&rsquo;s money. Since 2020 the reports have
+      had a figure for the provinces as well, but it&rsquo;s one total for everything,
+      with nothing separate for capital. The provinces leave a lot for Asar too. In
+      2025/26 it was 41% of everything they spent that year, against 15% for the
+      federal government. Over the seven years I can work out, it&rsquo;s been between
+      33% and 47%. The reports don&rsquo;t have what the municipalities spend.</p>
 
-    <p><b>The provinces and municipalities.</b> Since 2017/18 they spend part
-      of the country&rsquo;s budget, much of it received as grants from the
-      federal government. When they spend it is not in these bulletins.</p>
+    <p>Until 2012/13 there was also a separate line for &ldquo;freeze accounts&rdquo;,
+      which as far as I can tell was money left over from the year before. I
+      haven&rsquo;t counted it. In the first five months of 2012/13 it had Rs 3.04 billion
+      of capital spending in it, on top of the Rs 5.32 billion in my figures, so the
+      <span data-n="stats.half_before" data-fmt="pct"></span> I gave for the years before
+      the new budget date is probably too low.</p>
 
-    <p><b>The last week.</b> The Financial Comptroller General Office reports
-      spending day by day, and that would show how much of Asar lands in its
-      final days. The bulletins are monthly, so this page stops at the month.</p>
+    <p>What counts as capital seems to have changed as well, in 2011/12. Capital spending
+      fell by more than half that year while total spending went up by 12%, and the reports
+      don&rsquo;t say why. So I wouldn&rsquo;t compare amounts in rupees from before that
+      with the ones after it.</p>
 
-    <p><b>Freeze accounts.</b> Until 2012/13 the bulletins print a separate
-      line, &ldquo;expenditure from freeze accounts&rdquo;, for money from the
-      previous year&rsquo;s budget spent early in the new one. It is not in the
-      capital figures here, and most issues do not say how much of it was
-      capital.</p>
+    <p>The Financial Comptroller General Office, which keeps the government&rsquo;s
+      accounts, puts out daily figures too. I haven&rsquo;t used those, so I can&rsquo;t
+      say how much of Asar&rsquo;s spending comes in its last week.</p>
+  </div>
+</section>
 
-    <p><b><span data-n="stats.missing.0"></span>.</b> From its sixth month on,
-      that year&rsquo;s bulletins report only total spending &ldquo;based on
-      banking transactions&rdquo;, and no later bulletin restates its capital
-      figures.</p>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The reports</p>
+    <h2>Getting one month out of a running total</h2>
+    <p>Nepal Rastra Bank, the central bank, has
+      <span data-n="meta.listed" data-fmt="int"></span> links to its monthly reports in
+      English, and <span data-n="meta.extracts" data-fmt="int"></span> of them open a
+      PDF I could read. Those cover
+      <span data-n="meta.slots" data-fmt="int"></span> months, and
+      <span data-n="meta.stated" data-fmt="int"></span> of them say how much capital
+      spending there&rsquo;s been in the year so far. Most of the others only give the
+      total for all spending.</p>
+
+    <p>Later reports fill in some of the gaps. Most of them compare the year so far
+      with the same months of the year before, and since late 2021 there&rsquo;s usually
+      been a small table with two or three years side by side. That gets me another 17
+      months as they were printed, and 18 more that I worked out from a percentage
+      change. <span data-n="stats.missing.0"></span> is the only full year with no figure
+      for Asar. From its sixth month on the reports just give total spending, and no
+      later report goes back and splits it up.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Where each month&rsquo;s figure comes from</p>
+        <p class="fig-note">Each row is a fiscal year, and each box is what had been
+          spent by the end of that month.</p>
+      </div>
+      <div class="legend" style="padding-top:12px">
+        <span><i class="box" style="background:var(--have)"></i>That month&rsquo;s own report</span>
+        <span><i class="box" style="background:var(--surface);border:1.5px solid var(--have)"></i>Printed in a later report</span>
+        <span><i class="box" style="background:var(--surface);border:1.5px dashed var(--have)"></i>Worked out from a later report</span>
+        <span><i class="box" style="background:var(--miss)"></i>No figure</span>
+      </div>
+      <div class="fig-body">
+        <div id="fig-cover"></div>
+      </div>
+      <figcaption>I have nothing for 40 of the 229 months.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>The wording changes a lot over the nineteen years. In 2008 it&rsquo;s &ldquo;the
+      capital expenditure went up by 35.8 percent to Rs 28.2 billion&rdquo;, and in 2012
+      it&rsquo;s just &ldquo;stood at 40.83 billion&rdquo;. The text is full of stray
+      spaces too, so I took all the spaces out before I read any of it. A row of the budget
+      table then looks like <code>capital335176.060084.317.93</code>. That&rsquo;s a budget
+      of Rs 335.18 billion, Rs 60.08 billion of it spent, and 17.93%. I tried every way of
+      cutting it up and kept the one where the percentage works out.</p>
+
+    <p>I could check a lot of the figures against later reports. They print one again
+      <span data-n="checks.levels" data-fmt="int"></span> times, and it&rsquo;s never more
+      than <span data-n="checks.levels_worst" data-fmt="pct1"></span> different. Another
+      <span data-n="checks.within" data-fmt="int"></span> times I could work an old figure
+      back from a percentage change. Half of those are within
+      <span data-n="checks.within_med" data-fmt="pct2"></span>, and the furthest out is
+      <span data-n="checks.within_worst" data-fmt="pct1"></span>. For 2019/20 I can check
+      Asar itself. That year&rsquo;s report has a table of the first months of Covid, and it
+      puts capital spending from mid-June to mid-July at Rs 65.2 billion. Taking one total
+      away from the other gives me
+      <span data-n="by.2019_20.asar_rs" data-fmt="2"></span>.</p>
+
+    <p>The bank has Excel tables that go with the reports as well. The latest ones have
+      government spending by month back to August 2019, with capital spending in them. I
+      haven&rsquo;t compared those with my figures.</p>
 
     <details>
-      <summary>Every year in the record</summary>
+      <summary>All the figures, year by year</summary>
+      <p class="small">The amounts are in billions of rupees.</p>
       <div class="tablewrap">
         <table id="tbl">
-          <thead><tr><th>Fiscal year</th><th>11 months, Rs bn</th><th>Year, Rs bn</th><th>Asar, Rs bn</th><th>Asar share</th><th>Recurrent share</th><th>Average months</th><th>Budget, Rs bn</th><th>Spent</th><th>Source</th></tr></thead>
+          <thead><tr><th>Fiscal year</th><th>First 11 months</th><th>Whole year</th><th>Asar</th><th>Asar&rsquo;s share</th><th>Recurrent in Asar</th><th>Against an average month</th><th>Budget</th><th>Budget spent</th><th>Where it&rsquo;s from</th></tr></thead>
           <tbody id="tblBody"></tbody>
         </table>
       </div>
@@ -955,7 +922,14 @@ section .wrap{border-left:3px double var(--rb-margin); padding-left:max(28px,env
 <footer>
   <div class="wrap">
     <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
-    <p class="srcs" id="srcs"></p>
+    <p class="srcs">The spending figures are from
+      <a href="https://www.nrb.org.np/">Nepal Rastra Bank</a>&rsquo;s monthly reports in
+      English, <i>Current Macroeconomic and Financial Situation</i>, as they were on its
+      website on <span data-n="meta.retrieved" data-fmt="date"></span>. I used the same
+      reports for the pages on <a href="../remittances/">remittances</a> and
+      <a href="../spread/">interest rates</a>. The budget date is in Article 119 of the
+      constitution, and the date for the monsoon is the Department of Hydrology and
+      Meteorology&rsquo;s normal.</p>
   </div>
 </footer>
 
@@ -977,18 +951,19 @@ function fFix(v, dp){ return Number(v).toFixed(dp); }
 function fInt(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 function fPct(v){ return (100 * v).toFixed(0) + "%"; }
 function fPct1(v){ return (100 * v).toFixed(1) + "%"; }
+function fPct2(v){ return (100 * v).toFixed(2) + "%"; }
 function esc(s){
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 var NM = ["Shrawan", "Bhadra", "Ashoj", "Kartik", "Mangsir", "Poush",
           "Magh", "Falgun", "Chaitra", "Baisakh", "Jestha", "Asar"];
-var NM3 = ["Shr", "Bha", "Ash", "Kar", "Man", "Pou", "Mag", "Fal", "Cha", "Bai", "Jes", "Asa"];
-var SPAN = ["mid-Jul to mid-Aug", "mid-Aug to mid-Sep", "mid-Sep to mid-Oct",
-            "mid-Oct to mid-Nov", "mid-Nov to mid-Dec", "mid-Dec to mid-Jan",
-            "mid-Jan to mid-Feb", "mid-Feb to mid-Mar", "mid-Mar to mid-Apr",
-            "mid-Apr to mid-May", "mid-May to mid-Jun", "mid-Jun to mid-Jul"];
-var PROV = {1: "its own bulletin", 2: "a later bulletin", 3: "a later percentage change"};
+var NM3 = ["Shr", "Bha", "Ash", "Kar", "Man", "Pou", "Mag", "Fal", "Cha", "Bai", "Jes", "Asar"];
+var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+              "September", "October", "November", "December"];
+function fDate(s){ var p = s.split("-"); return (+p[2]) + " " + MONTHS[p[1] - 1] + " " + p[0]; }
+var PROV = {1: "From that month&rsquo;s own report", 2: "Printed in a later report",
+            3: "Worked out from a percentage change in a later report"};
 
 /* A fiscal year opens in mid-July; the Bikram Sambat year it opens in is 57
    ahead of the Gregorian one. */
@@ -997,9 +972,10 @@ function bs(y){ return (y.fy + 57) + "/" + String((y.fy + 58) % 100).replace(/^(
    the tenth month of the fiscal year, and the Gregorian one in Poush. */
 function monthName(y, m){ return NM[m] + " " + (y.fy + 57 + (m >= 9 ? 1 : 0)); }
 function spanOf(y, m){
-  return SPAN[m] + " " + (m < 5 ? y.fy : m === 5 ? y.fy + "/" + String(y.fy + 1).slice(2) : y.fy + 1);
+  return "Mid-" + MONTHS[(m + 6) % 12] + (m === 5 ? " " + y.fy : "") + " to mid-" + MONTHS[(m + 7) % 12] +
+         " " + (m < 5 ? y.fy : y.fy + 1);
 }
-function rs(v){ return v === null || v === undefined ? "&ndash;" : "Rs " + v.toFixed(2) + " bn"; }
+function rs(v){ return v === null || v === undefined ? "&ndash;" : "Rs " + v.toFixed(2) + " billion"; }
 
 /* Every number in the prose is written as a path into the payload rather than
    as a literal, so re-running build_data.py updates the sentences and a
@@ -1024,6 +1000,8 @@ function fillNumbers(){
     n.textContent = f === "int" ? fInt(v)
                   : f === "pct" ? fPct(v)
                   : f === "pct1" ? fPct1(v)
+                  : f === "pct2" ? fPct2(v)
+                  : f === "date" ? fDate(v)
                   : f === "pp1" ? (100 * v).toFixed(1)
                   : (f && /^\d$/.test(f)) ? fFix(v, +f)
                   : String(v);
@@ -1110,6 +1088,15 @@ function barPath(x0, top, bw, bh, r){
          "V" + (top + bh).toFixed(1) + "Z";
 }
 
+/* Which reports a year's two figures came from. */
+function whence(y){
+  var a = y.cp[10], b = y.cp[11];
+  if (a === 1 && b === 1) return "Both figures are from that year&rsquo;s own reports";
+  if (a === 1) return "The total is worked out from a later report";
+  if (b === 1) return "The 11-month figure is worked out from a later report";
+  return "Both figures are from later reports";
+}
+
 function yearOf(label){
   for (var i = 0; i < Y.length; i++) if (Y[i].label === label) return Y[i];
   return null;
@@ -1161,13 +1148,13 @@ var hero = (function(){
     s.push('<line class="ln even" x1="' + L + '" y1="' + ev.toFixed(1) + '" x2="' +
            (L + 11 * slot).toFixed(1) + '" y2="' + ev.toFixed(1) + '"/>');
     s.push('<text class="dlab sunk-halo" x="' + (L + 4) + '" y="' + (ev - 6).toFixed(1) + '">' +
-           (narrow ? "even pace" : "an even month: Rs " + (total / 12).toFixed(1) + " bn") + '</text>');
+           (narrow ? "spread evenly" : "spread evenly: Rs " + (total / 12).toFixed(1) + " billion a month") + '</text>');
     // Asar's bar is the tallest, so its label sits above it, right-aligned to
     // the bar's own edge so it never runs past the end of the axis.
     var ax = L + 11 * slot + (slot - bw) / 2 + bw;
     s.push('<text class="dlab strong sunk-halo" x="' + Math.min(ax, w - R).toFixed(1) + '" y="' +
            (Yv(inc[11]) - 7).toFixed(1) + '" text-anchor="end">Asar: Rs ' + inc[11].toFixed(1) +
-           ' bn, ' + fPct(inc[11] / total) + '</text>');
+           ' billion, ' + fPct(inc[11] / total) + '</text>');
     s.push('</svg>');
     return s.join("");
   }
@@ -1181,26 +1168,18 @@ var hero = (function(){
       var i = +t.getAttribute("data-i");
       showTip(ev, "<b>" + monthName(yr, i) + "</b>" +
         '<div class="n" style="margin:0 0 4px">' + spanOf(yr, i) + "</div>" +
-        (inc[i] === null ? row("Spent", "not stated") :
-          row("Spent", "Rs " + inc[i].toFixed(2) + " bn") +
+        (inc[i] === null ? row("Spent", "not known") :
+          row("Spent", rs(inc[i])) +
           row("Share of the year", fPct1(inc[i] / total))));
     });
     svg.addEventListener("mouseleave", hideTip);
   }
 
-  var f = fig("fig-hero", build, wire);
-  return { draw: function(){
-    f.draw();
-    var cap = el("heroCap");
-    if (cap){
-      cap.textContent = yr.label + " (" + bs(yr) + " BS), the latest full year: capital spending by month";
-    }
-  } };
+  return fig("fig-hero", build, wire);
 })();
 
-/* ---- 1. what the archive yields -------------------------------------------
-   The limitation drawn rather than asserted, and first on purpose.  One cell
-   per fiscal month, coded by where its figure comes from. */
+/* ---- 1. where each month's figure comes from ------------------------------
+   One cell per fiscal month, coded by where its figure comes from. */
 
 var cover = (function(){
   var rows = Y;
@@ -1210,7 +1189,7 @@ var cover = (function(){
     var lab = narrow ? 56 : 64, top = 18, ch = narrow ? 13 : 15, gap = 3;
     var cw = (w - lab) / 12;
     var h = top + rows.length * (ch + gap);
-    var s = [svgOpen(w, h, "Which fiscal months state capital spending")];
+    var s = [svgOpen(w, h, "Where the capital spending figure for each month comes from")];
     var i, m;
     for (m = 0; m < 12; m++){
       s.push('<text class="tk" x="' + (lab + m * cw + cw / 2).toFixed(1) + '" y="11" text-anchor="middle"' +
@@ -1221,6 +1200,7 @@ var cover = (function(){
       s.push('<text class="tk" x="' + (lab - 8) + '" y="' + (y + ch - 3) + '" text-anchor="end">' +
              yr.label + '</text>');
       for (m = 0; m < 12; m++){
+        if (yr.label === ST.final && m > 0) break;   // the reports stop here
         var p = yr.cp[m];
         var cls = p === 1 ? "own" : p === 2 ? "later" : p === 3 ? "implied" : "none";
         var x = lab + m * cw + 1.5, cwi = cw - 3;
@@ -1244,31 +1224,14 @@ var cover = (function(){
       var yr = rows[+t.getAttribute("data-i")], m = +t.getAttribute("data-m");
       var v = yr.c[m], p = yr.cp[m];
       showTip(ev, "<b>" + NM[m] + " " + yr.label + "</b>" +
-        (p ? row(m === 11 ? "Whole year" : "Year to date", rs(v)) +
-             '<div class="n">From ' + PROV[p] + "</div>"
-           : '<div class="n">No capital figure in the archive</div>'));
+        (p ? row(m === 11 ? "Whole year" : "Year so far", rs(v)) +
+             '<div class="n">' + PROV[p] + "</div>"
+           : '<div class="n">I don&rsquo;t have a figure for this month</div>'));
     });
     svg.addEventListener("mouseleave", hideTip);
   }
 
-  var f = fig("fig-cover", build, wire);
-  return { draw: function(){
-    f.draw();
-    var n = [0, 0, 0, 0], total = 0;
-    Y.forEach(function(yr){
-      yr.cp.forEach(function(p, m){
-        if (yr.label === ST.final && m > 0) return;
-        n[p]++; total++;
-      });
-    });
-    var note = el("coverNote");
-    if (note){
-      note.textContent = n[1] + " of the " + total + " fiscal months from " + ST.first +
-        " to the first month of " + ST.final + " state capital spending in their own bulletin; " +
-        "later bulletins print " + n[2] + " more and imply " + n[3] + ". " + ST.missing[0] +
-        " is the one year with no Asar figure at all.";
-    }
-  } };
+  return fig("fig-cover", build, wire);
 })();
 
 /* ---- 2. the year's curve ----------------------------------------------------
@@ -1309,7 +1272,7 @@ var curve = (function(){
     var L = narrow ? 34 : 44, R = narrow ? 52 : 92, T = 14, B = 30;
     var X = function(m){ return L + m / 12 * (w - L - R); };
     var Yv = function(v){ return T + (1 - v) * (h - T - B); };
-    var s = [svgOpen(w, h, "Cumulative share of the year's capital spending by month")];
+    var s = [svgOpen(w, h, "Share of the year's capital spending done by the end of each month")];
     var i;
     [0, 0.25, 0.5, 0.75, 1].forEach(function(v){
       s.push('<line class="gl" x1="' + L + '" y1="' + Yv(v).toFixed(1) + '" x2="' + X(12).toFixed(1) +
@@ -1318,6 +1281,7 @@ var curve = (function(){
              '" text-anchor="end">' + (100 * v) + '%</text>');
     });
     for (i = 0; i < 12; i++){
+      if (narrow && i % 2 === 0) continue;   // no room for all twelve names
       var xm = (X(i) + X(i + 1)) / 2;
       s.push('<text class="tk" x="' + xm.toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle"' +
              (i === 11 ? ' style="fill:var(--ink)"' : '') + '>' + (narrow ? NM3[i] : NM[i]) + '</text>');
@@ -1330,7 +1294,7 @@ var curve = (function(){
     if (!narrow){
       var ex = X(4.2), ey = Yv(4.2 / 12);
       s.push('<text class="dlab halo" x="' + (ex - 8).toFixed(1) + '" y="' + (ey - 8).toFixed(1) +
-             '" text-anchor="end">an even pace</text>');
+             '" text-anchor="end">spread evenly</text>');
     }
 
     if (showYears){
@@ -1374,8 +1338,8 @@ var curve = (function(){
     if (showRec && !narrow){
       var at = 5.2, lo = RP[4].med, hiR = RP[5].med;
       var ry = lo + (hiR - lo) * (at - 5) + 0.04;
-      s.push('<text class="dlab halo" x="' + X(at).toFixed(1) + '" y="' + (Yv(ry) + 22).toFixed(1) +
-             '" style="fill:var(--rec)">recurrent</text>');
+      s.push('<text class="dlab halo" x="' + (X(at) + 6).toFixed(1) + '" y="' + (Yv(ry) + 28).toFixed(1) +
+             '" style="fill:var(--rec)">recurrent spending</text>');
     }
     s.push('</svg>');
     last = {X: X, Yv: Yv};
@@ -1398,10 +1362,10 @@ var curve = (function(){
         }).join("");
       }
       showTip(ev, "<b>" + y.label + " &middot; " + bs(y) + " BS</b>" +
-        row("By end of Poush", y.cp[5] === 1 ? fPct(y.share[5]) : "not stated") +
-        row("By end of Jestha", fPct(y.share[10])) +
+        row("Spent by the end of Poush", y.cp[5] === 1 ? fPct(y.share[5]) : "not known") +
+        row("By the end of Jestha", fPct(y.share[10])) +
         row("In Asar", fPct(y.asar)) +
-        row("Year&rsquo;s total", rs(y.c[11])));
+        row("Whole year", rs(y.c[11])));
     });
     svg.addEventListener("mouseleave", function(){ hideTip(); if (hi) hi.innerHTML = ""; });
   }
@@ -1410,16 +1374,7 @@ var curve = (function(){
   chip("c-rec", function(on){ showRec = on; f.draw(); }, true);
   chip("c-years", function(on){ showYears = on; f.draw(); }, true);
 
-  return { draw: function(){
-    f.draw();
-    var note = el("curveNote");
-    if (note){
-      note.textContent = "The median line is taken month by month over the years whose own " +
-        "bulletins state that month: all " + PR[5].n + " from Poush on, fewer before (" +
-        PR[0].n + " for Shrawan). An even pace pays a twelfth of the year each month. " +
-        "Recurrent spending is the median of " + ST.rec_n + " years.";
-    }
-  } };
+  return f;
 })();
 
 /* ---- 3. every year --------------------------------------------------------
@@ -1438,7 +1393,7 @@ var years = (function(){
     var X = function(i){ return L + (i + 0.5) / n * (w - L - R); };
     var hiV = 0.6;
     var Yv = function(v){ return T + (hiV - v) / hiV * (h - T - B); };
-    var s = [svgOpen(w, h, "Share of each year's spending paid in Asar")];
+    var s = [svgOpen(w, h, "Share of each year's spending that was in Asar")];
     var i;
     [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6].forEach(function(v){
       if (narrow && Math.round(v * 100) % 20) return;
@@ -1452,8 +1407,8 @@ var years = (function(){
     var ev = Yv(ST.even);
     s.push('<line class="ln even" x1="' + L + '" y1="' + ev.toFixed(1) + '" x2="' + (w - R) +
            '" y2="' + ev.toFixed(1) + '"/>');
-    s.push('<text class="dlab halo" x="' + (w - R - 2) + '" y="' + (ev - 6).toFixed(1) +
-           '" text-anchor="end">even pace, ' + fPct1(ST.even) + '</text>');
+    s.push('<text class="dlab halo" x="' + (w - R - 2) + '" y="' + (ev + 14).toFixed(1) +
+           '" text-anchor="end">spread evenly, ' + fPct1(ST.even) + '</text>');
 
     // The rule: Jestha 15 budgets from 2016/17.
     var k = -1;
@@ -1463,21 +1418,24 @@ var years = (function(){
       s.push('<line class="rule-v" x1="' + xr.toFixed(1) + '" y1="' + T + '" x2="' + xr.toFixed(1) +
              '" y2="' + (h - B) + '"/>');
       s.push('<text class="dlab halo" x="' + (xr + 6).toFixed(1) + '" y="' + (T + 10) + '">' +
-             (narrow ? "Jestha 15 budget" : "Budget due on Jestha 15 from here") + '</text>');
+             (narrow ? "budget on Jestha 15" : "budget on Jestha 15 from here on") + '</text>');
     }
-    // The median of each side, drawn as a short rule over its own years.
-    function medRule(a, b, v, lab){
+    // The median of each side, drawn as a short rule over its own years, with
+    // its label over a year that has no dot near the line.
+    function medRule(a, b, v, lab, at){
       if (a < 0 || b < a) return;
       var x1 = X(a) - 6, x2 = X(b) + 6;
       s.push('<line x1="' + x1.toFixed(1) + '" y1="' + Yv(v).toFixed(1) + '" x2="' + x2.toFixed(1) +
              '" y2="' + Yv(v).toFixed(1) + '" style="stroke:var(--cap);stroke-width:1.2;opacity:.45"/>');
       if (!narrow){
-        s.push('<text class="dlab halo" x="' + x1.toFixed(1) + '" y="' + (Yv(v) - 6).toFixed(1) + '">' +
+        s.push('<text class="dlab halo" x="' + (at === undefined ? x1 : X(at)).toFixed(1) + '" y="' +
+               (Yv(v) - 6).toFixed(1) + '"' + (at === undefined ? '' : ' text-anchor="middle"') + '>' +
                lab + '</text>');
       }
     }
-    var firstOwn = -1, lastBefore = -1, firstAfter = -1, lastOwn = -1;
+    var firstOwn = -1, lastBefore = -1, firstAfter = -1, lastOwn = -1, empty;
     for (i = 0; i < n; i++){
+      if (rows[i].asar === undefined && rows[i].after) empty = i;
       if (rows[i].asar_p !== 1) continue;
       if (firstOwn < 0) firstOwn = i;
       if (!rows[i].after) lastBefore = i;
@@ -1485,7 +1443,7 @@ var years = (function(){
       lastOwn = i;
     }
     medRule(firstOwn, lastBefore, ST.asar_before, "median " + fPct(ST.asar_before));
-    medRule(firstAfter, lastOwn, ST.asar_after, "median " + fPct(ST.asar_after));
+    medRule(firstAfter, lastOwn, ST.asar_after, "median " + fPct(ST.asar_after), empty);
 
     for (i = 0; i < n; i++){
       var y = rows[i], x = X(i);
@@ -1518,8 +1476,9 @@ var years = (function(){
       var top = null;
       rows.forEach(function(y, j){ if (y.asar !== undefined && (!top || y.asar > top.y.asar)) top = {y: y, j: j}; });
       if (top){
-        s.push('<text class="dlab halo" x="' + (X(top.j) + 10).toFixed(1) + '" y="' +
-               (Yv(top.y.asar) + 4).toFixed(1) + '">' + top.y.label + ', ' + fPct(top.y.asar) + '</text>');
+        s.push('<text class="dlab halo" x="' + (X(top.j) - 10).toFixed(1) + '" y="' +
+               (Yv(top.y.asar) + 4).toFixed(1) + '" text-anchor="end">' + top.y.label + ', ' +
+               fPct(top.y.asar) + '</text>');
       }
     }
     s.push('</svg>');
@@ -1535,32 +1494,21 @@ var years = (function(){
       var y = rows[+t.getAttribute("data-i")];
       if (y.asar === undefined){
         showTip(ev, "<b>" + y.label + "</b>" +
-          '<div class="n">No capital figure for Jestha or Asar anywhere in the archive</div>');
+          '<div class="n">I don&rsquo;t have the figures for this year</div>');
         return;
       }
       showTip(ev, "<b>" + y.label + " &middot; " + bs(y) + " BS</b>" +
-        row("Paid in Asar", fPct1(y.asar)) +
-        row("Rupees in Asar", rs(y.asar_rs)) +
+        row("Asar&rsquo;s share", fPct1(y.asar)) +
+        row("Spent in Asar", rs(y.asar_rs)) +
         row("First 11 months", rs(y.c[10])) +
         row("Whole year", rs(y.c[11])) +
-        (y.rec_asar !== undefined ? row("Recurrent in Asar", fPct1(y.rec_asar)) : "") +
-        '<div class="n">' + (y.asar_p === 1 ? "Both figures from the year&rsquo;s own bulletins" :
-          "11 months from " + PROV[y.cp[10]] + "; the year from " + PROV[y.cp[11]]) + "</div>");
+        (y.rec_asar !== undefined ? row("Recurrent spending in Asar", fPct1(y.rec_asar)) : "") +
+        '<div class="n">' + whence(y) + "</div>");
     });
     svg.addEventListener("mouseleave", hideTip);
   }
 
-  var f = fig("fig-years", build, wire);
-  return { draw: function(){
-    f.draw();
-    var note = el("yearsNote");
-    if (note){
-      note.textContent = "Asar's share is one minus the eleven-month figure over the year's " +
-        "total, both as first printed. The faint rules are the medians of the solid points on " +
-        "each side of the rule: " + fPct(ST.asar_before) + " over " + ST.n_before + " years before, " +
-        fPct(ST.asar_after) + " over " + ST.n_after + " after.";
-    }
-  } };
+  return fig("fig-years", build, wire);
 })();
 
 /* ---- 4. the budget --------------------------------------------------------
@@ -1579,7 +1527,7 @@ var budget = (function(){
     var iw = w - lab - R;
     var h = T + rows.length * (rh + gap) + B;
     var X = function(v){ return lab + v * iw; };
-    var s = [svgOpen(w, h, "Each year's capital budget split by when it was spent")];
+    var s = [svgOpen(w, h, "What share of each year's capital budget was spent, and when")];
     [0, 0.25, 0.5, 0.75, 1].forEach(function(v){
       s.push('<line class="gl" x1="' + X(v).toFixed(1) + '" y1="' + T + '" x2="' + X(v).toFixed(1) +
              '" y2="' + (h - B + 4) + '"/>');
@@ -1622,25 +1570,16 @@ var budget = (function(){
       var y = rows[+t.getAttribute("data-i")];
       showTip(ev, "<b>" + y.label + " &middot; " + bs(y) + " BS</b>" +
         row("Budget", rs(y.be)) +
-        row("Spent by end of Jestha", fPct(y.by11)) +
+        row("Spent by the end of Jestha", fPct(y.by11)) +
         row("Spent in Asar", fPct(y.in12)) +
         row("Not spent", fPct(1 - y.exec)) +
-        '<div class="n">' + (y.be_how === "stated" ? "Budget as the bulletins print it" :
-          "Budget implied by the percentage the bulletins print") + "</div>");
+        '<div class="n">' + (y.be_how === "stated" ? "The reports give this budget figure" :
+          "I worked the budget out from the percentage spent") + "</div>");
     });
     svg.addEventListener("mouseleave", hideTip);
   }
 
-  var f = fig("fig-budget", build, wire);
-  return { draw: function(){
-    f.draw();
-    var note = el("budgetNote");
-    if (note){
-      note.textContent = "Budget estimates as the bulletins state them, or as a percentage they " +
-        "state implies. Spending is first print. Medians: " + fPct(ST.by11_med) + " by Jestha, " +
-        fPct(ST.in12_med) + " in Asar, " + fPct(ST.unspent_med) + " unspent.";
-    }
-  } };
+  return fig("fig-budget", build, wire);
 })();
 
 /* ------------------------------------------------------------------ table */
@@ -1653,13 +1592,14 @@ function buildTable(){
     var y = Y[i];
     if (y.label > ST.last) continue;
     var cell = function(v, dp){ return v === null || v === undefined ? "&ndash;" : v.toFixed(dp); };
-    var src = y.asar === undefined ? "none" :
-      y.asar_p === 1 ? "own" : (y.cp[10] === 1 ? "own" : PROV[y.cp[10]].replace("a later ", "later ")) +
-      " / " + (y.cp[11] === 1 ? "own" : PROV[y.cp[11]].replace("a later ", "later "));
+    var src = y.asar === undefined ? "No figures" :
+      y.asar_p === 1 ? "Its own reports" :
+      y.cp[10] === 1 ? "Total from a later one" :
+      y.cp[11] === 1 ? "11 months from a later one" : "Later reports";
     out.push("<tr><td>" + y.label + "</td><td>" + cell(y.c[10], 2) + "</td><td>" + cell(y.c[11], 2) +
       "</td><td>" + cell(y.asar_rs, 2) + "</td><td>" + (y.asar === undefined ? "&ndash;" : fPct1(y.asar)) +
       "</td><td>" + (y.rec_asar === undefined ? "&ndash;" : fPct1(y.rec_asar)) +
-      "</td><td>" + cell(y.mult, 1) + "</td><td>" + cell(y.be, 2) +
+      "</td><td>" + cell(y.mult, 1) + (y.mult ? " times" : "") + "</td><td>" + cell(y.be, 2) +
       "</td><td>" + (y.exec === undefined ? "&ndash;" : fPct(y.exec)) +
       '</td><td class="p">' + src + "</td></tr>");
   }
@@ -1670,17 +1610,6 @@ function buildTable(){
 
 fillNumbers();
 buildTable();
-
-el("srcs").innerHTML = "Every spending figure computed from " + esc(M.source) +
-  ", read out of the bulletin PDFs themselves: " + fInt(M.listed) + " bulletins listed, " +
-  fInt(M.extracts) + " with a usable text layer, " + fInt(M.stated) +
-  " fiscal months with capital spending stated; archive last refreshed " + esc(M.retrieved) +
-  ". The bulletins were downloaded for <a href=\"https://aabeshkarmacharya.github.io/remittances/\">the remittance essay</a> " +
-  "and are also read by <a href=\"https://aabeshkarmacharya.github.io/spread/\">the interest-rate page</a>; this page fetches " +
-  "nothing of its own. The Jestha 15 budget date is Article 119 of the Constitution of Nepal " +
-  "(2015); the first budget presented on it was for 2073/74, on 28 May 2016. The monsoon onset " +
-  "date is the Department of Hydrology and Meteorology&rsquo;s normal for eastern Nepal. Parser, " +
-  "checks and figures are in <code>asar/</code>.";
 
 var t = null;
 window.addEventListener("resize", function(){

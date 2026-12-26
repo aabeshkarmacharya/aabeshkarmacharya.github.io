@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="en" data-look="answersheet" data-page="reaction">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131315">
+<meta name="description" content="How Fast Do You React?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%23F5C11A%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23121212%27%3ERT%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>How Fast Do You React?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --ground:#FFFFFF; --surface:#FFFFFF; --surface-2:#FCEEF1; --sunk:#FCEEF1;
+  --ink:#16161A; --ink-2:#3F3F46; --ink-3:#65656E; --rule:#F2B9C6; --rule-2:#D9567A;
+  --accent:#BE1E55;
+  --wide:1040px; --gutter:20px;
+  --mq-pen:#16161A; --mq-pen-ink:#FFFFFF;
+  --mq-good:#1D6B3A; --mq-bad:#B3261E;
+  --mq-f0:#77777E; --mq-f1:#A3A3A9; --mq-f2:#C9C9CD; --mq-f3:#E6E6E8; --mq-f4:#FFFFFF; --mq-edge:#16161A;
+  --mq-label:var(--t-f-label,"Archivo Narrow"),"Arial Narrow",Arial,sans-serif;
+  --mq-text:var(--t-f-body,"Tinos"),"Times New Roman",Times,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --ground:#131315; --surface:#1B1B1F; --surface-2:#261C20; --sunk:#261C20;
+    --ink:#F1EEEA; --ink-2:#CFCAC4; --ink-3:#A49F99; --rule:#4A2F37; --rule-2:#B4577A;
+    --accent:#FF8FB0;
+    --mq-pen:#F1EEEA; --mq-pen-ink:#16161A;
+    --mq-good:#7FD39B; --mq-bad:#FF9A8F;
+    --mq-f0:#2A2A2F; --mq-f1:#414148; --mq-f2:#5B5B63; --mq-f3:#7A7A83; --mq-f4:#9C9CA5; --mq-edge:#F1EEEA;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--ground); color:var(--ink); font-family:var(--mq-text); font-size:19px; line-height:1.55}
+.wrap{max-width:calc(var(--wide) + 2 * var(--gutter)); margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+h1,h2,h3{margin:0; font-family:var(--t-f-display,"Archivo Narrow"),"Arial Narrow",Arial,sans-serif; font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+button{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+header.top{padding-block:22px 18px}
+header.top .kicker{margin:0 0 8px; font-family:var(--mq-label); font-size:13px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--accent)}
+header.top h1{font-size:clamp(30px,5.2vw,56px); line-height:1.02; text-transform:uppercase; letter-spacing:.01em}
+header.top .sub{margin:12px 0 0; max-width:74ch; color:var(--ink-2)}
+main > section{padding-block:clamp(26px,4.5vw,48px)}
+main > section + section{border-top:1px solid var(--rule)}
+.mq-sheet{position:relative; border:2px solid var(--rule-2); background:var(--surface); max-width:920px; margin-inline:auto;
+  scroll-margin-top:8px}
+.mq-strip{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 16px;
+  background:var(--surface-2); border-bottom:2px solid var(--rule-2); font-family:var(--mq-label); font-size:15px;
+  font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); min-height:44px}
+.mq-strip b{color:var(--ink); font-weight:700}
+.mq-clock{font-variant-numeric:tabular-nums; white-space:nowrap}
+.mq-clock[data-low="1"]{color:var(--mq-bad)}
+.mq-track{height:6px; background:var(--rule)}
+.mq-track i{display:block; height:100%; width:100%; background:var(--mq-pen); transform-origin:left center}
+.mq-body{padding:20px 16px 22px}
+@media (min-width:700px){ .mq-body{padding:26px 30px 30px} }
+.mq-body > h2{font-size:clamp(23px,2.8vw,30px); text-transform:uppercase; letter-spacing:.03em; line-height:1.15; margin:0 0 12px}
+.mq-body > h3{font-size:20px; margin:20px 0 8px}
+.mq-body p,.mq-body li{max-width:68ch}
+.mq-body ul,.mq-body ol{margin:0 0 1em; padding-left:1.25em}
+.mq-body li{margin:0 0 .35em}
+.mq-prompt{font-size:20px; margin:0 0 14px; max-width:60ch}
+.mq-small{font-family:var(--mq-label); font-size:15px; color:var(--ink-3); letter-spacing:.02em}
+.mq-live{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.mq-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:18px}
+.mq-go,.mq-alt{font-family:var(--mq-label); font-size:17px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+  min-height:48px; padding:11px 24px; cursor:pointer; border:2px solid var(--mq-pen); border-radius:0;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation}
+.mq-go{background:var(--mq-pen); color:var(--mq-pen-ink)}
+.mq-alt{background:transparent; color:var(--ink)}
+.mq-go:disabled{opacity:.38; cursor:default}
+.mq-go:focus-visible,.mq-alt:focus-visible{outline-offset:3px}
+.mq-hint{font-family:var(--mq-label); font-size:15px; color:var(--ink-3)}
+.mq-keys{display:none}
+@media (hover:hover) and (pointer:fine){ .mq-keys{display:inline} p.mq-keys{display:block} }
+.mq-opts{display:grid; gap:10px; margin:0; padding:0; border:0; min-width:0}
+.mq-opts.mq-pics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mq-opts.mq-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:560px){ .mq-opts.mq-four{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.mq-opts.mq-words{grid-template-columns:1fr}
+.mq-opts.mq-short{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:560px){ .mq-opts.mq-short{grid-template-columns:repeat(6,minmax(0,1fr))} .mq-opts.mq-days{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.mq-opts.mq-days{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:560px){ .mq-opts.mq-days{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.mq-opt{position:relative; display:flex; align-items:center; gap:10px; min-height:50px; padding:8px 10px; margin:0;
+  background:var(--surface); border:2px solid var(--rule-2); border-radius:0; cursor:pointer; text-align:left;
+  font-family:var(--mq-text); font-size:19px; line-height:1.25; color:var(--ink);
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation}
+@media (hover:hover){ .mq-opt:hover{border-color:var(--ink-2)} }
+.mq-bub{flex:none; width:30px; height:30px; border-radius:50%; border:2px solid var(--rule-2); display:flex; align-items:center;
+  justify-content:center; font-family:var(--mq-label); font-size:15px; font-weight:700; color:var(--accent); line-height:1}
+.mq-opt[aria-checked="true"]{border-color:var(--mq-pen); box-shadow:inset 0 0 0 1px var(--mq-pen)}
+.mq-opt[aria-checked="true"] .mq-bub{background:var(--mq-pen); border-color:var(--mq-pen); color:var(--mq-pen-ink)}
+.mq-pics .mq-opt,.mq-four .mq-opt{flex-direction:column; align-items:stretch; gap:4px; padding:6px}
+.mq-pics .mq-bub,.mq-four .mq-bub{width:26px; height:26px; font-size:14px}
+.mq-opt svg{display:block; width:100%; height:auto}
+.mq-short .mq-opt{justify-content:flex-start; font-family:var(--mq-label); font-size:22px; font-weight:700}
+.mq-opt[data-mark="right"]{border-color:var(--mq-good); box-shadow:inset 0 0 0 1px var(--mq-good)}
+.mq-opt[data-mark="wrong"]{border-color:var(--mq-bad); box-shadow:inset 0 0 0 1px var(--mq-bad)}
+.mq-opt:disabled{cursor:default; color:var(--ink)}
+.mq-two-col{display:grid; gap:18px; align-items:start}
+@media (min-width:760px){ .mq-two-col{grid-template-columns:minmax(0,360px) minmax(0,1fr); gap:30px} }
+.mq-matrix{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; width:100%; max-width:360px; margin-inline:auto;
+  border:2px solid var(--ink)}
+.mq-matrix > div{aspect-ratio:1; border:1px solid var(--ink-3); display:flex; align-items:center; justify-content:center; color:var(--ink)}
+.mq-matrix svg{display:block; width:100%; height:100%}
+.mq-matrix .mq-gap{background:var(--surface-2); font-family:var(--mq-label); font-weight:700; font-size:44px; color:var(--accent)}
+.mq-series{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 20px}
+.mq-series span{min-width:52px; height:56px; padding:0 8px; border:2px solid var(--rule-2); display:flex; align-items:center;
+  justify-content:center; font-family:var(--mq-label); font-size:28px; font-weight:700; font-variant-numeric:tabular-nums}
+.mq-series .mq-gap{background:var(--surface-2); color:var(--accent)}
+.mq-lines{margin:0 0 14px; padding:0; list-style:none; font-size:21px; line-height:1.4}
+.mq-lines li{margin:0 0 .3em; max-width:none}
+.mq-ask{font-size:21px; font-weight:700; margin:0 0 14px}
+.mq-target{max-width:230px; margin:0 auto 4px; border:2px solid var(--ink); background:var(--surface)}
+.mq-target svg{display:block; width:100%; height:auto}
+.mq-blocks polygon{stroke:var(--mq-edge); stroke-width:1.1; stroke-linejoin:round}
+.mq-f0{fill:var(--mq-f0)} .mq-f1{fill:var(--mq-f1)} .mq-f2{fill:var(--mq-f2)} .mq-f3{fill:var(--mq-f3)} .mq-f4{fill:var(--mq-f4)}
+.mq-digit{height:150px; display:flex; align-items:center; justify-content:center; font-family:var(--mq-label); font-weight:700;
+  font-size:110px; line-height:1; font-variant-numeric:tabular-nums; border:2px solid var(--rule-2); background:var(--surface-2); margin:0 0 16px}
+.mq-typed{min-height:58px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 14px}
+.mq-typed span{width:40px; height:50px; border:2px solid var(--rule-2); display:flex; align-items:center; justify-content:center;
+  font-family:var(--mq-label); font-size:28px; font-weight:700}
+.mq-typed .mq-empty{border-style:dashed; color:var(--ink-3); width:auto; padding:0 12px; font-size:16px; font-weight:400; letter-spacing:.02em}
+.mq-pad{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; max-width:330px}
+.mq-pad button{min-height:54px; font-family:var(--mq-label); font-size:24px; font-weight:700; background:var(--surface);
+  border:2px solid var(--rule-2); border-radius:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+.mq-pad button:active{background:var(--surface-2)}
+.mq-pad .mq-wide{grid-column:span 2; font-size:17px; letter-spacing:.05em; text-transform:uppercase}
+.mq-pad .mq-ok{background:var(--mq-pen); color:var(--mq-pen-ink); border-color:var(--mq-pen); font-size:17px; letter-spacing:.05em; text-transform:uppercase}
+.mq-figure{margin:18px 0; padding:0; border:0; background:transparent}
+.mq-figure svg{display:block; width:100%; height:auto; overflow:visible}
+.mq-figure text{font-family:var(--t-f-chart,"Archivo Narrow"),"Arial Narrow",Arial,sans-serif; fill:var(--ink-2)}
+.mq-key{display:flex; flex-wrap:wrap; gap:6px 20px; font-family:var(--mq-label); font-size:15px; color:var(--ink-2); margin:4px 0 12px; max-width:none}
+.mq-key i{display:inline-block; width:22px; height:0; border-top:3px solid var(--mq-pen); vertical-align:middle; margin-right:6px}
+.mq-key i.mq-theirs{border-top:3px dashed var(--accent)}
+.mq-cap{font-family:var(--mq-label); font-size:15px; color:var(--ink-3); margin:6px 0 0; max-width:74ch; background:transparent; border:0; padding:0}
+.mq-answer{font-size:clamp(22px,3vw,28px); line-height:1.3; margin:0 0 12px; max-width:32ch; font-weight:700}
+.mq-parts{display:grid; gap:10px; margin:14px 0; max-width:640px}
+.mq-part{display:grid; grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto; gap:10px; align-items:center; font-family:var(--mq-label); font-size:17px}
+.mq-part .mq-meter{position:relative; height:16px; border:2px solid var(--rule-2); background:var(--surface)}
+.mq-part .mq-meter i{position:absolute; left:0; top:0; bottom:0; background:var(--mq-pen)}
+.mq-part .mq-meter b{position:absolute; top:-5px; bottom:-5px; width:3px; margin-left:-1.5px; background:var(--accent)}
+.mq-part .mq-num{font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700; min-width:4.6em}
+@media (max-width:560px){
+  .mq-part{grid-template-columns:minmax(0,1fr) auto; gap:4px 10px}
+  .mq-part .mq-meter{grid-column:1 / -1; grid-row:2}
+  .mq-part .mq-num{min-width:0; text-align:right}
+}
+.mq-table{border-collapse:collapse; margin:10px 0 16px; font-size:17px; width:100%; max-width:640px}
+.mq-table th,.mq-table td{text-align:left; padding:6px 10px 6px 0; border-bottom:1px solid var(--rule); vertical-align:top;
+  font-variant-numeric:tabular-nums}
+.mq-table th{font-family:var(--mq-label); font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); font-weight:700;
+  position:static; box-shadow:none; background:transparent}
+.mq-table td.mq-n,.mq-table th.mq-n{text-align:right; padding-right:0; padding-left:10px}
+.mq-table td.mq-digits{font-family:var(--mq-label); font-size:19px; letter-spacing:.12em; white-space:nowrap}
+.mq-scroll{overflow-x:auto; max-width:100%}
+details.mq-more{border:2px solid var(--rule); background:var(--surface); margin:16px 0; padding:0}
+details.mq-more > summary{cursor:pointer; padding:12px 14px; font-family:var(--mq-label); font-size:17px; font-weight:700;
+  letter-spacing:.04em; text-transform:uppercase}
+details.mq-more > div{padding:4px 14px 14px}
+.mq-review{display:grid; gap:18px; margin:0; padding:0; list-style:none}
+.mq-review > li{border-top:1px solid var(--rule); padding-top:14px; max-width:none}
+.mq-review .mq-matrix{max-width:210px; margin:0}
+.mq-review .mq-target{max-width:150px; margin:0}
+.mq-review .mq-thumbs{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin:8px 0}
+.mq-review .mq-thumb{width:84px; border:2px solid var(--rule); padding:3px; font-family:var(--mq-label); font-size:13px; text-align:center; color:var(--ink-3)}
+.mq-review .mq-thumb svg{display:block; width:100%; height:auto; color:var(--ink)}
+.mq-review .mq-thumb[data-mark="right"]{border-color:var(--mq-good); color:var(--mq-good)}
+.mq-review .mq-thumb[data-mark="wrong"]{border-color:var(--mq-bad); color:var(--mq-bad)}
+.mq-tick{color:var(--mq-good); font-weight:700} .mq-cross{color:var(--mq-bad); font-weight:700}
+.mq-form{display:flex; flex-wrap:wrap; gap:14px 18px; align-items:flex-end; margin:12px 0 14px}
+.mq-form label{display:grid; gap:4px; font-family:var(--mq-label); font-size:14px; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3)}
+.mq-form .mq-in{font-family:var(--mq-label); font-size:22px; font-weight:700; color:var(--ink); background-color:var(--surface);
+  border:2px solid var(--rule-2); border-radius:0; padding:8px 10px; min-height:48px; width:8.5em; max-width:100%}
+.mq-form select.mq-in{width:auto; font-size:18px; font-weight:400}
+.mq-notes h2{font-size:clamp(23px,2.8vw,30px); text-transform:uppercase; letter-spacing:.03em; line-height:1.15; margin:0 0 14px}
+.mq-notes h3{font-size:21px; margin:24px 0 8px}
+.mq-notes p,.mq-notes li{max-width:74ch}
+.mq-notes ul,.mq-notes ol{margin:0 0 1em; padding-left:1.25em}
+.mq-notes li{margin:0 0 .4em}
+.mq-links{display:flex; flex-wrap:wrap; gap:8px 22px; margin:0; padding:0; list-style:none; font-family:var(--mq-label); font-size:18px}
+.mq-links li{margin:0}
+footer{padding-block:26px 40px; background:var(--surface-2)}
+footer p{max-width:86ch; font-size:16.5px; line-height:1.5}
+footer .srcs{color:var(--ink-2)}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
+@media print{ .mq-row,.mq-pad,.mq-strip,.mq-track{display:none !important} }
+.mq-signal{display:flex; align-items:center; justify-content:center; width:100%; min-height:min(46vh,340px); margin:0 0 14px;
+  border:2px solid var(--rule-2); background:var(--surface-2); color:var(--ink-2); cursor:pointer; padding:16px; border-radius:0;
+  font-family:var(--mq-label); font-size:clamp(22px,4vw,30px); font-weight:700; letter-spacing:.04em; text-transform:uppercase; text-align:center;
+  touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent}
+.mq-signal[data-on="1"]{background:var(--mq-pen); border-color:var(--mq-pen); color:var(--mq-pen-ink)}
+.mq-signal[data-on="note"]{background:var(--surface); color:var(--ink)}
+.mq-signal b{display:block; font-size:clamp(40px,9vw,72px); letter-spacing:0; font-variant-numeric:tabular-nums}
+.mq-device{border:2px solid var(--rule); background:var(--surface); padding:12px 14px; max-width:74ch; margin:0 0 1em}
+.mq-device p{margin:0 0 .5em}
+.mq-device p:last-child{margin:0}
+.mq-key i.mq-k-hump{width:16px; height:12px; border:1.5px solid var(--rule-2); background:var(--surface-2)}
+.mq-key i.mq-k-band{width:16px; height:12px; border:0; background:var(--accent); opacity:.28}
+.mq-key i.mq-k-site{border-top:3px dashed var(--accent)}
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#FCEEF1;
+  --t-ink:#16161A; --t-ink-2:#3F3F46; --t-ink-3:#65656E;
+  --t-line:#F2B9C6; --t-line-2:#D9567A; --t-grid:rgba(190,30,85,.12);
+  --t-accent:#BE1E55; --t-accent-2:#16161A; --t-accent-ink:#FFFFFF;
+  --t-head-bg:#FFFFFF; --t-head-ink:#16161A; --t-head-ink-2:#3F3F46; --t-head-kick:#BE1E55;
+  --t-head-rule:0 solid transparent; --t-hero-bg:#FFFFFF;
+  --t-foot-bg:#FCEEF1; --t-foot-ink:#3F3F46; --t-foot-ink-2:#65656E;
+  --t-f-display:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --t-f-body:"Tinos","Times New Roman",Times,serif;
+  --t-f-label:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --t-f-num:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --t-f-chart:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --t-body-size:19px; --t-body-lh:1.55;
+  --t-h1-size:clamp(30px,5.2vw,56px); --t-h1-weight:700; --t-h1-case:uppercase; --t-h1-track:.01em; --t-h1-lh:1.02;
+  --t-h2-size:clamp(23px,2.8vw,30px); --t-h2-weight:700; --t-h2-case:uppercase; --t-h2-track:.03em; --t-h2-lh:1.15;
+  --t-h3-weight:700;
+  --t-label-size:13px; --t-label-track:.08em; --t-label-weight:700; --t-label-ink:#BE1E55;
+  --t-radius:0;
+  --as-mark:#16161A;
+}
+
+header.top{position:relative; padding-bottom:30px; border-bottom:2px solid var(--t-line-2);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Crect width='15' height='8' fill='%2316161A'/%3E%3C/svg%3E");
+  background-repeat:repeat-x; background-position:left 20px bottom 9px; background-size:30px 8px}
+header.top .kicker{font-family:var(--t-f-label); font-weight:700; font-size:13px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--t-head-kick)}
+header.top .sub{color:var(--t-ink-2)}
+
+header.top .look-art{display:none}
+@media (min-width:1000px){
+  header.top .look-art{display:block; position:absolute; right:max(24px, calc((100% - 1040px) / 2)); top:26px;
+    width:188px; height:44px; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 44'%3E%3Cg fill='none' stroke='%23D9567A' stroke-width='2.4'%3E%3Ccircle cx='22' cy='22' r='17'/%3E%3Ccircle cx='70' cy='22' r='17'/%3E%3Ccircle cx='166' cy='22' r='17'/%3E%3C/g%3E%3Ccircle cx='118' cy='22' r='18' fill='%2316161A'/%3E%3Cg font-family='Arial Narrow,Arial,sans-serif' font-size='17' font-weight='700' fill='%23BE1E55' text-anchor='middle'%3E%3Ctext x='22' y='28'%3EA%3C/text%3E%3Ctext x='70' y='28'%3EB%3C/text%3E%3Ctext x='166' y='28'%3ED%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-size:contain}
+  header.top .sub{max-width:min(74ch, calc(100% - 230px))}
+}
+
+.mq-notes{counter-reset:asq}
+.mq-notes h2{position:relative; padding-left:1.75em}
+.mq-notes h2::before{counter-increment:asq; content:counter(asq); position:absolute; left:0; top:.02em;
+  width:1.32em; height:1.32em; border:2px solid var(--t-line-2); border-radius:50%; box-sizing:border-box;
+  display:flex; align-items:center; justify-content:center; font-size:.78em; letter-spacing:0; color:var(--t-accent)}
+a{color:var(--t-ink); text-decoration-color:var(--t-accent); text-underline-offset:3px}
+
+footer{position:relative; border-top:2px solid var(--t-line-2); padding-top:34px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Crect width='15' height='8' fill='%2316161A'/%3E%3C/svg%3E");
+  background-repeat:repeat-x; background-position:left 20px top 11px; background-size:30px 8px}
+footer a{color:var(--t-foot-ink)}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#131315; --t-paper:#1B1B1F; --t-paper-2:#261C20;
+  --t-ink:#F1EEEA; --t-ink-2:#CFCAC4; --t-ink-3:#A49F99;
+  --t-line:#4A2F37; --t-line-2:#B4577A; --t-grid:rgba(255,143,176,.14);
+  --t-accent:#FF8FB0; --t-accent-2:#F1EEEA; --t-accent-ink:#1B1B1F;
+  --t-head-bg:#131315; --t-head-ink:#F1EEEA; --t-head-ink-2:#CFCAC4; --t-head-kick:#FF8FB0;
+  --t-hero-bg:#131315;
+  --t-foot-bg:#1B1B1F; --t-foot-ink:#CFCAC4; --t-foot-ink-2:#A49F99;
+  --t-label-ink:#FF8FB0;
+  --as-mark:#F1EEEA;
+}
+
+header.top{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Crect width='15' height='8' fill='%23F1EEEA'/%3E%3C/svg%3E")}
+footer{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Crect width='15' height='8' fill='%23F1EEEA'/%3E%3C/svg%3E")}
+@media (min-width:1000px){
+  header.top .look-art{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 44'%3E%3Cg fill='none' stroke='%23B4577A' stroke-width='2.4'%3E%3Ccircle cx='22' cy='22' r='17'/%3E%3Ccircle cx='70' cy='22' r='17'/%3E%3Ccircle cx='166' cy='22' r='17'/%3E%3C/g%3E%3Ccircle cx='118' cy='22' r='18' fill='%23F1EEEA'/%3E%3Cg font-family='Arial Narrow,Arial,sans-serif' font-size='17' font-weight='700' fill='%23FF8FB0' text-anchor='middle'%3E%3Ctext x='22' y='28'%3EA%3C/text%3E%3Ctext x='70' y='28'%3EB%3C/text%3E%3Ctext x='166' y='28'%3ED%3C/text%3E%3C/g%3E%3C/svg%3E")}
+}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">About two minutes</p>
+    <h1>How fast do you react?</h1>
+    <p class="sub">A box fills in and you press a key. The hard part is the timing: a browser
+      can&rsquo;t see when the light left your screen or when your finger landed. I time you as
+      closely as a browser allows, and say how far off that can be.</p>
+  </div>
+</header>
+
+<main>
+  <section aria-label="The test">
+    <div class="wrap">
+      <div class="mq-sheet" id="sheet">
+        <div class="mq-body"><p>The test is drawn by a script, and scripts are switched off in this browser.</p></div>
+      </div>
+      <p class="mq-live" id="live" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="mq-notes" id="what">
+    <div class="wrap">
+      <h2>What it measures</h2>
+      <p>Simple reaction time is how long you take to do one thing in answer to one signal, with
+        nothing to choose between. In the laboratory study this page leans on, 1,469 adults aged
+        18 to 65 averaged 231 milliseconds, with a standard deviation of 27. Age cost them about
+        half a millisecond a year, and neither sex nor schooling made a difference.</p>
+      <p>On each try the box waits somewhere between one and a half and four seconds before it
+        fills in, so you can&rsquo;t get into a rhythm. A press within 110 ms of the signal is
+        thrown out as a guess that was already on its way, and one that takes over a second as a
+        lapse. That is the window the laboratory study used. Your result is the middle one of
+        twenty counted tries, so one slow press doesn&rsquo;t move it.</p>
+    </div>
+  </section>
+
+  <section class="mq-notes" id="lag">
+    <div class="wrap">
+      <h2>How far to trust the clock</h2>
+      <p>The browser&rsquo;s own timer is good to a millisecond or better. The trouble is at
+        the two ends of what it&rsquo;s timing.</p>
+      <p id="dev-frame" hidden></p>
+      <p>After the browser hands the new picture over, the screen takes a little longer to show
+        it. At the other end, a keyboard or a touchscreen takes time to notice a press and
+        report it. The page sees neither delay, and both make your time look longer than it
+        was.</p>
+      <p>People have measured the total with a robot: a sensor watches the screen, and a
+        mechanical finger presses the key a set time after the signal appears. On four laptops
+        and desktops, browsers reported the robot as 74 to 85 ms slower than it was, on average.
+        Another group found 62 to 133 ms on two laptops, depending on the browser, and 58 to 70
+        ms on two phones. That is where this page gets its 60 to 130 for keyboards and its 55 to
+        70 for touchscreens.</p>
+      <p>The laboratory study had the same problem and dealt with it properly. They measured
+        their monitor&rsquo;s delay at 11 ms and their mouse&rsquo;s at 7, and took the 18 off,
+        which brought their average down from 231 to 213. Nobody can do that for your device from
+        inside a web page.</p>
+      <p>So the number here is an upper limit. Your real time is shorter, by an amount that
+        depends on your screen and keyboard, and comparing it with a friend&rsquo;s is only fair
+        on the same device. Human Benchmark gives the same warning about its own median of 273 ms,
+        though it puts the delay lower: &ldquo;your computer could be adding 10-50ms on
+        top&rdquo;.</p>
+    </div>
+  </section>
+
+  <section class="mq-notes" id="more">
+    <div class="wrap">
+      <h2>The other tests</h2>
+      <ul class="mq-links">
+        <li><a href="../iq/">A rough IQ test</a></li>
+        <li><a href="../span/">How many digits can you hold?</a></li>
+        <li><a href="../stroop/">The Stroop test</a></li>
+        <li><a href="../rotation/">Turning shapes in your head</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs" id="srcs">Where the figures come from. The laboratory study: David Woods and
+      others, <a href="https://doi.org/10.3389/fnhum.2015.00131">&ldquo;Factors influencing the
+      latency of simple reaction time&rdquo;</a>, <em>Frontiers in Human Neuroscience</em> 9
+      (2015). The site&rsquo;s median and its remark about delay:
+      <a href="https://humanbenchmark.com/tests/reactiontime">Human Benchmark</a>, as it stood in
+      December 2026. The robot on laptops and desktops: Alexander Anwyl-Irvine and others,
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8367876/">&ldquo;Realistic precision and
+      accuracy of online experiment platforms, web browsers, and devices&rdquo;</a>,
+      <em>Behavior Research Methods</em> 53 (2021), table 2. Laptops and phones: Thomas Pronk and
+      others, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7280355/">&ldquo;Mental
+      chronometry in the pocket? Timing accuracy of web applications on touchscreen and keyboard
+      devices&rdquo;</a>, <em>Behavior Research Methods</em> 52 (2020), table 4. The timer&rsquo;s
+      steps: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Performance/now">MDN on
+      performance.now()</a>.</p>
+  </div>
+</footer>
+
+<script>
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  function mix(a, b) {
+    var h = (a ^ 0x9E3779B9) >>> 0;
+    h = Math.imul(h ^ (b >>> 0), 0x85EBCA6B) >>> 0;
+    h ^= h >>> 13;
+    h = Math.imul(h, 0xC2B2AE35) >>> 0;
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+  MQ.mix = mix;
+  MQ.rng = function (seed) {
+    var a = seed >>> 0;
+    function next() {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    next.seed = seed >>> 0;
+    next.int = function (n) { return Math.floor(next() * n); };
+    next.range = function (lo, hi) { return lo + Math.floor(next() * (hi - lo + 1)); };
+    next.pick = function (arr) { return arr[Math.floor(next() * arr.length)]; };
+    next.chance = function (p) { return next() < p; };
+    next.shuffle = function (arr) {
+      var out = arr.slice(), i, j, t;
+      for (i = out.length - 1; i > 0; i--) {
+        j = Math.floor(next() * (i + 1));
+        t = out[i]; out[i] = out[j]; out[j] = t;
+      }
+      return out;
+    };
+    next.sample = function (arr, k) { return next.shuffle(arr).slice(0, k); };
+    next.fork = function (k) { return MQ.rng(mix(seed >>> 0, k)); };
+    return next;
+  };
+  function erfc(x) {
+    if (x < 0) return 2 - erfc(-x);
+    if (x < 2.5) {
+      var sum = x, term = x, n = 0;
+      while (Math.abs(term) > 1e-17 * Math.abs(sum) && n < 200) {
+        n++;
+        term = -term * x * x / n;
+        sum += term / (2 * n + 1);
+      }
+      return 1 - 2 / Math.sqrt(Math.PI) * sum;
+    }
+    if (x > 27) return 0;
+    var tiny = 1e-300, f = x, C = x, D = 0, k, an, delta;
+    for (k = 1; k < 400; k++) {
+      an = k / 2;
+      D = x + an * D; if (D === 0) D = tiny;
+      C = x + an / C; if (C === 0) C = tiny;
+      D = 1 / D;
+      delta = C * D;
+      f *= delta;
+      if (Math.abs(delta - 1) < 1e-16) break;
+    }
+    return Math.exp(-x * x) / Math.sqrt(Math.PI) / f;
+  }
+  MQ.erfc = erfc;
+  MQ.phi = function (z) { return 0.5 * erfc(-z / Math.SQRT2); };
+  MQ.upper = function (z) { return 0.5 * erfc(z / Math.SQRT2); };
+  MQ.density = function (z) { return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI); };
+  MQ.phiInv = function (p) {
+    if (!(p > 0 && p < 1)) return p <= 0 ? -Infinity : Infinity;
+    var q = p < 0.5 ? p : 1 - p;
+    var t = Math.sqrt(-2 * Math.log(q));
+    var z = t - (2.515517 + 0.802853 * t + 0.010328 * t * t) /
+                (1 + 1.432788 * t + 0.189269 * t * t + 0.001308 * t * t * t);
+    z = p < 0.5 ? -z : z;
+    for (var i = 0; i < 60; i++) {
+      var err = (z < 0 ? MQ.phi(z) - p : (1 - p) - MQ.upper(z));
+      var step = err / MQ.density(z);
+      z -= step;
+      if (Math.abs(step) < 1e-13) break;
+    }
+    return z;
+  };
+  MQ.sum = function (a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; };
+  MQ.mean = function (a) { return a.length ? MQ.sum(a) / a.length : NaN; };
+  MQ.sd = function (a) {
+    if (a.length < 2) return NaN;
+    var m = MQ.mean(a), s = 0;
+    for (var i = 0; i < a.length; i++) s += (a[i] - m) * (a[i] - m);
+    return Math.sqrt(s / (a.length - 1));
+  };
+  MQ.sorted = function (a) { return a.slice().sort(function (x, y) { return x - y; }); };
+  MQ.quantile = function (a, q) {
+    if (!a.length) return NaN;
+    var s = MQ.sorted(a), pos = (s.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return s[lo] + (s[hi] - s[lo]) * (pos - lo);
+  };
+  MQ.median = function (a) { return MQ.quantile(a, 0.5); };
+  MQ.linreg = function (xs, ys) {
+    var n = xs.length, mx = MQ.mean(xs), my = MQ.mean(ys), sxx = 0, sxy = 0, i;
+    for (i = 0; i < n; i++) { sxx += (xs[i] - mx) * (xs[i] - mx); sxy += (xs[i] - mx) * (ys[i] - my); }
+    if (n < 3 || sxx === 0) return { n: n, slope: NaN, intercept: NaN, se: NaN, r2: NaN };
+    var slope = sxy / sxx, intercept = my - slope * mx, sse = 0, sst = 0, e;
+    for (i = 0; i < n; i++) {
+      e = ys[i] - (intercept + slope * xs[i]);
+      sse += e * e;
+      sst += (ys[i] - my) * (ys[i] - my);
+    }
+    return { n: n, slope: slope, intercept: intercept,
+             se: Math.sqrt(sse / (n - 2) / sxx), r2: sst > 0 ? 1 - sse / sst : NaN };
+  };
+  MQ.digits = function (r, n) {
+    for (var tries = 0; tries < 500; tries++) {
+      var out = [], ok = true, i, d, k, pool;
+      for (i = 0; i < n && ok; i++) {
+        pool = [];
+        for (d = 1; d <= 9; d++) {
+          var clash = false;
+          for (k = Math.max(0, i - 4); k < i; k++) if (out[k] === d) clash = true;
+          if (i >= 2 && out[i - 1] - out[i - 2] === 1 && d - out[i - 1] === 1) clash = true;
+          if (i >= 2 && out[i - 1] - out[i - 2] === -1 && d - out[i - 1] === -1) clash = true;
+          if (!clash) pool.push(d);
+        }
+        if (!pool.length) ok = false; else out.push(r.pick(pool));
+      }
+      if (ok) return out;
+    }
+    throw new Error("no digit string of length " + n);
+  };
+  MQ.digitPair = function (r, n) {
+    var a = MQ.digits(r, n), b = MQ.digits(r, n), tries = 0;
+    while (a.join("") === b.join("") && tries++ < 100) b = MQ.digits(r, n);
+    return [a, b];
+  };
+  MQ.digitsOk = function (seq) {
+    for (var i = 0; i < seq.length; i++) {
+      if (!(seq[i] >= 1 && seq[i] <= 9) || seq[i] !== Math.floor(seq[i])) return false;
+      for (var k = Math.max(0, i - 4); k < i; k++) if (seq[k] === seq[i]) return false;
+      if (i >= 2 && seq[i - 1] - seq[i - 2] === 1 && seq[i] - seq[i - 1] === 1) return false;
+      if (i >= 2 && seq[i - 1] - seq[i - 2] === -1 && seq[i] - seq[i - 1] === -1) return false;
+    }
+    return true;
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = MQ;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  var RT = MQ.rt = {};
+  RT.PRACTICE = 3;
+  RT.TRIALS = 20;
+  RT.MAX_TRIES = 45;
+  RT.WAIT = [1500, 4000];
+  RT.EARLY = 110;
+  RT.LATE = 1000;
+  RT.waits = function (seed) {
+    var r = MQ.rng(seed);
+    return function () { return Math.round(RT.WAIT[0] + (RT.WAIT[1] - RT.WAIT[0]) * r()); };
+  };
+  RT.kind = function (ms) {
+    if (!(ms >= RT.EARLY)) return "early";
+    if (ms > RT.LATE) return "late";
+    return "ok";
+  };
+  RT.summary = function (times) {
+    var s = MQ.sorted(times);
+    return { n: s.length, median: MQ.median(s), mean: MQ.mean(s), sd: MQ.sd(s), fastest: s[0], slowest: s[s.length - 1],
+             q1: MQ.quantile(s, 0.25), q3: MQ.quantile(s, 0.75) };
+  };
+  RT.place = function (ms, norm) {
+    var z = (ms - norm.mean) / norm.sd;
+    return { z: z, slower: MQ.upper(z), faster: MQ.phi(z) };
+  };
+  RT.NORMS = {
+    lab: { mean: 231, sd: 27, n: 1469, corrected: 213, hardware: 17.8, url: "https://doi.org/10.3389/fnhum.2015.00131" },
+    site: { median: 273, url: "https://humanbenchmark.com/tests/reactiontime" },
+    lag: { key: [60, 130], mouse: [60, 130], touch: [55, 70], pen: [55, 70] }
+  };
+  RT.less = function (ms, how) {
+    var lag = RT.NORMS.lag[how] || RT.NORMS.lag.key;
+    return { lo: ms - lag[1], hi: ms - lag[0] };
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = MQ;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  var U = MQ.ui = {};
+  U.esc = function (s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  };
+  U.params = function () {
+    var out = {}, q = (root.location && root.location.search || "").replace(/^\?/, "").split("&"), i, kv;
+    for (i = 0; i < q.length; i++) {
+      if (!q[i]) continue;
+      kv = q[i].split("=");
+      out[decodeURIComponent(kv[0])] = kv.length > 1 ? decodeURIComponent(kv[1]) : "1";
+    }
+    return out;
+  };
+  U.store = function (key) {
+    return {
+      get: function () {
+        try { var v = root.localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+      },
+      set: function (value) {
+        try { root.localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+      },
+      clear: function () { try { root.localStorage.removeItem(key); } catch (e) { return; } }
+    };
+  };
+  U.seed = function () {
+    var p = U.params();
+    if (p.seed && /^\d+$/.test(p.seed)) return Number(p.seed) >>> 0;
+    try {
+      var a = new Uint32Array(1);
+      root.crypto.getRandomValues(a);
+      return a[0] >>> 0;
+    } catch (e) {
+      return (Math.floor(Math.random() * 4294967296) ^ new Date().getTime()) >>> 0;
+    }
+  };
+  U.now = function () { return root.performance && root.performance.now ? root.performance.now() : new Date().getTime(); };
+  U.today = function () {
+    var d = new Date(), m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    return d.getDate() + " " + m[d.getMonth()] + " " + d.getFullYear();
+  };
+  U.round = function (x, places) { var k = Math.pow(10, places || 0); return Math.round(x * k) / k; };
+  U.commas = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+  U.clockText = function (seconds) {
+    var s = Math.max(0, Math.ceil(seconds));
+    return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+  };
+  U.plural = function (n, word, many) { return n + " " + (n === 1 ? word : (many || word + "s")); };
+  var SMALL = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  U.count = function (n) { return n >= 0 && n < SMALL.length ? SMALL[n] : String(n); };
+  U.widthOf = function (el, fallback) {
+    var w = el && el.getBoundingClientRect ? el.getBoundingClientRect().width : 0;
+    return Math.max(260, Math.round(w || fallback || 600));
+  };
+  U.onResize = function (fn) {
+    var last = root.innerWidth, timer = null;
+    root.addEventListener("resize", function () {
+      if (root.innerWidth === last) return;
+      last = root.innerWidth;
+      if (timer) root.clearTimeout(timer);
+      timer = root.setTimeout(fn, 150);
+    });
+  };
+  U.strip = function (o) {
+    var w = o.w, padL = 14, padR = 14, top = 40, humpH = 74, base = top + humpH, h = base + 48;
+    var x = function (v) { return padL + (v - o.min) / (o.max - o.min) * (w - padL - padR); };
+    var fmt = o.fmt || function (v) { return String(v); }, out = [], i, v;
+    out.push('<svg viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + U.esc(o.alt || "") + '">');
+    if (typeof o.mean === "number" && o.sd > 0) {
+      var d = [], steps = 80, peak = 1 / (o.sd * Math.sqrt(2 * Math.PI));
+      for (i = 0; i <= steps; i++) {
+        v = o.min + (o.max - o.min) * i / steps;
+        var dens = Math.exp(-0.5 * Math.pow((v - o.mean) / o.sd, 2)) / (o.sd * Math.sqrt(2 * Math.PI));
+        d.push((i ? "L" : "M") + U.round(x(v), 1) + " " + U.round(base - dens / peak * (humpH - 6), 1));
+      }
+      out.push('<path d="' + d.join(" ") + " L" + U.round(x(o.max), 1) + " " + base + " L" + U.round(x(o.min), 1) + " " + base + ' Z" fill="var(--surface-2)" stroke="var(--rule-2)" stroke-width="1.5"/>');
+    }
+    out.push('<line x1="' + x(o.min) + '" y1="' + base + '" x2="' + x(o.max) + '" y2="' + base + '" stroke="var(--ink)" stroke-width="2"/>');
+    for (i = 0; i < o.ticks.length; i++) {
+      v = o.ticks[i];
+      out.push('<line x1="' + U.round(x(v), 1) + '" y1="' + base + '" x2="' + U.round(x(v), 1) + '" y2="' + (base + 7) + '" stroke="var(--ink)" stroke-width="2"/>');
+      out.push('<text x="' + U.round(x(v), 1) + '" y="' + (base + 23) + '" text-anchor="middle" font-size="14">' + U.esc(fmt(v)) + "</text>");
+    }
+    if (o.axisLabel) out.push('<text x="' + (w / 2) + '" y="' + (base + 42) + '" text-anchor="middle" font-size="13" style="fill:var(--ink-3)">' + U.esc(o.axisLabel) + "</text>");
+    var clamp = function (val) { return Math.max(o.min, Math.min(o.max, val)); };
+    if (o.band) {
+      var b0 = x(clamp(o.band.lo)), b1 = x(clamp(o.band.hi));
+      out.push('<rect x="' + U.round(b0, 1) + '" y="' + (base - 22) + '" width="' + U.round(Math.max(3, b1 - b0), 1) + '" height="22" fill="var(--accent)" fill-opacity=".28"/>');
+    }
+    if (o.mark) {
+      var mx = x(clamp(o.mark.at));
+      out.push('<line x1="' + U.round(mx, 1) + '" y1="' + (base - 30) + '" x2="' + U.round(mx, 1) + '" y2="' + base + '" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 4"/>');
+    }
+    if (o.dots) {
+      for (i = 0; i < o.dots.length; i++) {
+        out.push('<circle cx="' + U.round(x(clamp(o.dots[i])), 1) + '" cy="' + (base - 9) + '" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-opacity=".7"/>');
+      }
+    }
+    if (typeof o.lo === "number" && typeof o.hi === "number") {
+      var x0 = x(clamp(o.lo)), x1 = x(clamp(o.hi)), mid = (x0 + x1) / 2;
+      out.push('<rect x="' + U.round(x0, 1) + '" y="' + (top - 16) + '" width="' + U.round(Math.max(4, x1 - x0), 1) + '" height="' + (base - top + 16) + '" fill="var(--mq-pen)" fill-opacity=".13"/>');
+      out.push('<rect x="' + U.round(x0, 1) + '" y="' + (top - 16) + '" width="' + U.round(Math.max(4, x1 - x0), 1) + '" height="7" fill="var(--mq-pen)"/>');
+      if (o.openLo) out.push('<path d="M' + U.round(x0, 1) + " " + (top - 21) + " l-11 8.5 l11 8.5 z" + '" fill="var(--mq-pen)"/>');
+      if (o.openHi) out.push('<path d="M' + U.round(x1, 1) + " " + (top - 21) + " l11 8.5 l-11 8.5 z" + '" fill="var(--mq-pen)"/>');
+      var tx = Math.max(60, Math.min(w - 60, mid));
+      out.push('<text x="' + U.round(tx, 1) + '" y="' + (top - 24) + '" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--ink)">' + U.esc(o.youLabel || "") + "</text>");
+    } else if (typeof o.you === "number") {
+      var xy = x(clamp(o.you)), tx2 = Math.max(70, Math.min(w - 70, xy));
+      out.push('<line x1="' + U.round(xy, 1) + '" y1="' + (top - 14) + '" x2="' + U.round(xy, 1) + '" y2="' + base + '" stroke="var(--mq-pen)" stroke-width="3"/>');
+      out.push('<circle cx="' + U.round(xy, 1) + '" cy="' + (top - 14) + '" r="6" fill="var(--mq-pen)"/>');
+      out.push('<text x="' + U.round(tx2, 1) + '" y="' + (top - 26) + '" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--ink)">' + U.esc(o.youLabel || "") + "</text>");
+    }
+    out.push("</svg>");
+    return out.join("");
+  };
+  U.onset = function (change, then) {
+    var changed = false, done = false, guard = null;
+    function finish(t) {
+      if (done) return;
+      done = true;
+      if (guard) root.clearTimeout(guard);
+      if (!changed) { changed = true; change(); }
+      then(t);
+    }
+    root.requestAnimationFrame(function () {
+      if (done) return;
+      changed = true;
+      change();
+      root.requestAnimationFrame(function (t) { finish(t); });
+    });
+    guard = root.setTimeout(function () { finish(U.now()); }, 500);
+  };
+  U.stamp = function (e) {
+    var now = U.now(), ts = e && e.timeStamp;
+    return (typeof ts === "number" && ts > 0 && ts <= now + 1 && now - ts < 250) ? ts : now;
+  };
+  U.frame = function (done) {
+    var stamps = [], want = 41;
+    function tick(t) {
+      stamps.push(t);
+      if (stamps.length < want) { root.requestAnimationFrame(tick); return; }
+      var gaps = [], i;
+      for (i = 1; i < stamps.length; i++) gaps.push(stamps[i] - stamps[i - 1]);
+      done(MQ.median(gaps));
+    }
+    root.requestAnimationFrame(tick);
+  };
+  U.sheet = function (el, live) {
+    var acts = {}, onKey = null, sheet = {};
+    sheet.strip = function (left, right) {
+      return '<div class="mq-strip"><span>' + left + '</span><span class="mq-clock" id="clock">' + (right || "") + "</span></div>";
+    };
+    sheet.show = function (html, newActs, keyFn) {
+      el.innerHTML = html;
+      acts = newActs || {};
+      onKey = keyFn || null;
+      var r = el.getBoundingClientRect();
+      if (r.top < 0 || r.top > root.innerHeight * 0.5) el.scrollIntoView();
+    };
+    sheet.acts = function (newActs, keyFn) { acts = newActs || {}; onKey = keyFn || null; };
+    sheet.say = function (text) { if (!live) return; live.textContent = ""; root.setTimeout(function () { live.textContent = text; }, 60); };
+    sheet.focus = function (sel) { var n = el.querySelector(sel); if (n) n.focus(); };
+    el.addEventListener("click", function (e) {
+      var t = e.target;
+      while (t && t !== el && !(t.getAttribute && t.getAttribute("data-act"))) t = t.parentNode;
+      if (!t || t === el || t.disabled) return;
+      var name = t.getAttribute("data-act");
+      if (acts[name]) acts[name](t.getAttribute("data-arg"), e);
+    });
+    root.document.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || !onKey) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      var active = root.document.activeElement;
+      if (active === root.document.body || active === null || el.contains(active)) onKey(e);
+    });
+    return sheet;
+  };
+  U.digitTrial = function (o, then) {
+    var sheet = o.sheet, seq = o.seq, typed = [], i = 0, on = o.fast ? 120 : 750, off = o.fast ? 40 : 250, t0, spoiled = false, showing = true;
+    function hidden() { if (showing && root.document.hidden) spoiled = true; }
+    root.document.addEventListener("visibilitychange", hidden);
+    sheet.show(sheet.strip(o.head, "") + '<div class="mq-body"><p class="mq-prompt">Watch the digits.</p>' +
+               '<div class="mq-digit" id="digit" aria-live="assertive" aria-atomic="true"></div></div>', {}, null);
+    var box = root.document.getElementById("digit");
+    t0 = U.now() + 700;
+    function step() {
+      if (i >= seq.length) {
+        showing = false;
+        root.document.removeEventListener("visibilitychange", hidden);
+        if (spoiled) then(null, true); else recall();
+        return;
+      }
+      box.textContent = String(seq[i]);
+      root.setTimeout(function () {
+        box.textContent = "";
+        i++;
+        root.setTimeout(step, Math.max(0, t0 + i * (on + off) - U.now()));
+      }, Math.max(0, t0 + i * (on + off) + on - U.now()));
+    }
+    root.setTimeout(step, 700);
+    function recall() {
+      function finish() { if (typed.length) { sheet.acts({}, null); then(typed.slice(), false); } }
+      function draw() {
+        var boxes = typed.length ? typed.map(function (d) { return "<span>" + d + "</span>"; }).join("") : '<span class="mq-empty">nothing typed yet</span>';
+        var pad = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button type="button" data-act="digit" data-arg="' + d + '">' + d + "</button>"; }).join("");
+        sheet.show(sheet.strip(o.head, "") + '<div class="mq-body"><p class="mq-prompt">' + o.ask + "</p>" +
+                   '<div class="mq-typed" aria-live="polite" aria-label="Typed so far">' + boxes + "</div>" +
+                   '<div class="mq-pad">' + pad + '<button type="button" class="mq-wide" data-act="back">Delete</button>' +
+                   '<button type="button" class="mq-ok" data-act="ok"' + (typed.length ? "" : " disabled") + ">Done</button></div>" +
+                   '<p class="mq-hint mq-keys" style="margin-top:12px">Keys: the digits, Backspace, Enter.</p></div>',
+                   { digit: function (d) { if (typed.length < seq.length + 3) { typed.push(Number(d)); draw(); } },
+                     back: function () { typed.pop(); draw(); }, ok: finish },
+                   function (e) {
+                     if (e.key && e.key.length === 1 && e.key >= "1" && e.key <= "9") { e.preventDefault(); if (typed.length < seq.length + 3) { typed.push(Number(e.key)); draw(); } }
+                     else if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); typed.pop(); draw(); }
+                     else if (e.key === "Enter") { e.preventDefault(); finish(); }
+                   });
+      }
+      draw();
+    }
+  };
+  U.standing = function (z) {
+    var a = Math.abs(z);
+    if (a < 0.5) return "about average";
+    if (a < 1.25) return z > 0 ? "above average" : "below average";
+    return z > 0 ? "well above average" : "well below average";
+  };
+  U.share = function (p) {
+    var pc = p * 100;
+    if (pc >= 99.95) return "more than 99.9%";
+    if (pc < 0.05) return "less than 0.1%";
+    if (pc >= 99 || pc < 1) return U.round(pc, 1) + "%";
+    return Math.round(pc) + "%";
+  };
+  U.oneIn = function (n) {
+    if (n < 10) return "about 1 in " + U.round(n, 1);
+    if (n < 1000) return "about 1 in " + Math.round(n);
+    if (n < 1e6) return "about 1 in " + U.commas(Math.round(n / Math.pow(10, Math.floor(Math.log(n) / Math.LN10) - 1)) * Math.pow(10, Math.floor(Math.log(n) / Math.LN10) - 1));
+    return "fewer than 1 in a million";
+  };
+})(typeof window !== "undefined" ? window : this);
+</script>
+<script>
+(function(){
+"use strict";
+var MQ = window.MQ, RT = MQ.rt, U = MQ.ui, esc = U.esc;
+var box = document.getElementById("sheet"), sheet = U.sheet(box, document.getElementById("live"));
+var P = U.params(), store = U.store("mq.reaction"), VERSION = 1;
+var run = null, redraw = null, frameMs = null;
+var pending = null, state = "idle", onsetAt = 0;
+function showFrame() {
+  var el = document.getElementById("dev-frame");
+  if (el) { el.textContent = frameText(); el.hidden = false; }
+}
+U.frame(function (ms) { frameMs = ms; showFrame(); });
+function frameText() {
+  if (!frameMs) return "This page is still measuring how often your screen redraws.";
+  return "This screen redraws every " + U.round(frameMs, 1) + " ms, which is " + Math.round(1000 / frameMs) + " times a second. " +
+         "The signal can only appear on a redraw, so the clock starts at the first redraw after the signal is drawn.";
+}
+function enter(fn) { return function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } }; }
+function intro() {
+  var saved = store.get(), runs = saved && saved.runs ? saved.runs.filter(function (r) { return r.ver === VERSION; }) : [];
+  state = "idle"; redraw = null;
+  sheet.show(sheet.strip("Reaction time", "") + '<div class="mq-body"><h2>Before you start</h2>' +
+    "<p>A box will sit empty for a few seconds and then fill in, all at once. The moment it does, press the space bar, or tap or click the box.</p>" +
+    "<p>There are " + U.count(RT.PRACTICE) + " practice tries and then " + U.count(RT.TRIALS) + " that count. It takes about two minutes. A press before the box fills in doesn&rsquo;t count. Neither does one within about a tenth of a second after, which is too soon to be a reaction, or one that takes over a second. Those tries are run again.</p>" +
+    '<div class="mq-row"><button type="button" class="mq-go" data-act="start">Start</button>' +
+    (runs.length ? '<button type="button" class="mq-alt" data-act="last">See my last result, from ' + esc(runs[runs.length - 1].when) + "</button>" : "") + "</div></div>",
+    { start: begin, last: function () { result(runs[runs.length - 1], runs, true); } },
+    function (e) { if (e.key === "Enter" && document.activeElement.tagName !== "BUTTON") { e.preventDefault(); begin(); } });
+}
+function begin() {
+  run = { ver: VERSION, seed: U.seed(), when: U.today(), times: [], practice: [], early: 0, late: 0, tries: 0, how: {} };
+  run.next = RT.waits(run.seed);
+  stage();
+  arm();
+}
+function head() {
+  var done = run.practice.length < RT.PRACTICE ? "Practice <b>" + (run.practice.length + 1) + " of " + RT.PRACTICE + "</b>"
+                                              : "Try <b>" + (run.times.length + 1) + " of " + RT.TRIALS + "</b>";
+  return sheet.strip(done, "");
+}
+function stage() {
+  sheet.show('<div id="rt-head">' + head() + '</div><div class="mq-body">' +
+    '<button type="button" class="mq-signal" id="signal" data-on="0" aria-live="assertive">Wait</button>' +
+    '<p class="mq-hint">Space bar, tap or click, as soon as the box fills in.</p></div>', {}, onKey);
+  var sig = document.getElementById("signal");
+  sig.addEventListener("pointerdown", function (e) { e.preventDefault(); press(e, e.pointerType || "mouse"); });
+  sig.addEventListener("click", function (e) { e.preventDefault(); });
+  sig.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") e.preventDefault(); });
+}
+function onKey(e) {
+  if (e.repeat) return;
+  if (e.key === " " || e.key === "Enter" || (e.key && e.key.length === 1)) { e.preventDefault(); press(e, "key"); }
+}
+function set(on, html) {
+  var sig = document.getElementById("signal");
+  if (!sig) return;
+  sig.setAttribute("data-on", on);
+  if (html !== null) sig.innerHTML = html;
+}
+function arm() {
+  var wait = run.next();
+  state = "wait";
+  document.getElementById("rt-head").innerHTML = head();
+  set("0", "Wait");
+  pending = window.setTimeout(function () {
+    pending = null;
+    if (state !== "wait") return;
+    U.onset(function () { set("1", "Now"); }, function (t) { if (state === "wait") { onsetAt = t; state = "go"; } });
+  }, wait);
+}
+function rest(on, html, ms) {
+  state = "rest";
+  set(on, html);
+  window.setTimeout(function () { if (state === "rest") after(); }, ms);
+}
+function after() {
+  if (run.times.length >= RT.TRIALS || run.tries >= RT.MAX_TRIES) finish(); else arm();
+}
+function press(e, how) {
+  if (state === "wait") {
+    if (pending) { window.clearTimeout(pending); pending = null; }
+    run.early++; run.tries++;
+    rest("note", "Too soon<br>wait for the box to fill in", 1300);
+    return;
+  }
+  if (state !== "go") return;
+  var ms = U.stamp(e) - onsetAt, kind = RT.kind(ms);
+  run.tries++;
+  if (kind === "early") { run.early++; rest("note", "Too soon<br>not counted", 1300); return; }
+  if (kind === "late") { run.late++; rest("note", "Over a second<br>not counted", 1300); return; }
+  run.how[how] = (run.how[how] || 0) + 1;
+  if (run.practice.length < RT.PRACTICE) run.practice.push(Math.round(ms)); else run.times.push(Math.round(ms));
+  rest("note", "<b>" + Math.round(ms) + "</b>milliseconds", 900);
+}
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden && (state === "wait" || state === "go")) {
+    if (pending) { window.clearTimeout(pending); pending = null; }
+    state = "rest";
+    window.setTimeout(function () { if (state === "rest" && !document.hidden) arm(); }, 400);
+  } else if (!document.hidden && state === "rest" && run && run.times.length < RT.TRIALS && document.getElementById("signal")) {
+    window.setTimeout(function () { if (state === "rest") arm(); }, 600);
+  }
+});
+function finish() {
+  state = "idle";
+  var saved = store.get() || {}, main = "key", k;
+  for (k in run.how) if (run.how.hasOwnProperty(k) && (run.how[k] > (run.how[main] || 0))) main = k;
+  var keep = { ver: VERSION, when: run.when, times: run.times, early: run.early, late: run.late, how: main, frame: frameMs ? U.round(frameMs, 2) : null };
+  var runs = (saved.runs || []).filter(function (r) { return r.ver === VERSION; });
+  runs.push(keep);
+  if (runs.length > 20) runs = runs.slice(runs.length - 20);
+  result(keep, runs, store.set({ runs: runs }));
+}
+var HOW = { key: "the keyboard", mouse: "a mouse", touch: "the touchscreen", pen: "a pen" };
+function ms(x) { return Math.round(x) + " ms"; }
+function result(r, runs, kept) {
+  var html = [], L = RT.NORMS.lab, SITE = RT.NORMS.site, s = null, less = null;
+  var device = r.how === "touch" || r.how === "pen" ? "phones and tablets" : "laptops and desktops";
+  html.push(sheet.strip("Your result", esc(r.when)) + '<div class="mq-body">');
+  if (r.times.length < 10) {
+    html.push('<p class="mq-answer">Not enough clean tries to give a time.</p><p>Only ' + r.times.length + " of your presses could be counted. The rest came before the signal, or more than a second after it.</p>");
+  } else {
+    s = RT.summary(r.times); less = RT.less(s.median, r.how);
+    html.push('<p class="mq-answer">Your typical reaction took ' + Math.round(s.median) + " milliseconds.</p>");
+    html.push("<p>That is the middle one of your " + r.times.length + " counted tries, which ran from " + s.fastest + " to " + s.slowest + " ms" +
+              (r.early + r.late ? ". " + U.count(r.early + r.late).charAt(0).toUpperCase() + U.count(r.early + r.late).slice(1) + (r.early + r.late === 1 ? " try was" : " tries were") + " thrown out and run again" : "") +
+              ". You were using " + (HOW[r.how] || "the keyboard") + ".</p>");
+    var gap = Math.round(s.median - SITE.median);
+    html.push("<p>The fairest comparison is with a figure from other browsers. Human Benchmark runs a test like this one, and the median of the results it has collected is " + SITE.median + " ms. Yours is " +
+              (Math.abs(gap) <= 10 ? "about the same" : Math.abs(gap) + " ms " + (gap < 0 ? "quicker" : "slower")) + ".</p>");
+    html.push('<div class="mq-figure" id="fig"></div>');
+    html.push('<p class="mq-key"><span><i class="mq-k-hump"></i>1,469 adults in a laboratory, its equipment&rsquo;s delay taken off</span><span><i class="mq-k-band"></i>Your time with the browser&rsquo;s likely delay taken off</span>' +
+              '<span><i class="mq-k-site"></i>Human Benchmark&rsquo;s median</span></p>');
+    html.push("<p>The hump is a laboratory&rsquo;s figure: " + U.commas(L.n) + " adults aged 18 to 65 averaged " + L.mean + " ms, with a standard deviation of " + L.sd +
+              ", on equipment whose own delay had been measured at 18 ms. Take that delay off and they averaged " + L.corrected + ", which is where the hump is drawn. A browser adds a good deal more than 18 ms. On " + device +
+              " it has been measured at about " + RT.NORMS.lag[r.how === "touch" || r.how === "pen" ? "touch" : "key"][0] + " to " + RT.NORMS.lag[r.how === "touch" || r.how === "pen" ? "touch" : "key"][1] +
+              " ms, so without it your " + Math.round(s.median) + " would be somewhere from " + Math.round(less.lo) + " to " + Math.round(less.hi) + ". " +
+              (less.hi < L.corrected - L.sd ? "Even the slow end of that is quicker than most of the laboratory group."
+               : less.lo > L.corrected + L.sd ? "Even the quick end of that is slower than most of the laboratory group."
+               : less.lo > L.corrected ? (less.hi <= L.corrected + L.sd ? "All of that is a little slower than the laboratory average of " + L.corrected + ", and no further from it than plenty of that group were."
+                                          : "All of that is slower than the laboratory average of " + L.corrected + ". How much slower hangs on a delay this page can&rsquo;t measure.")
+               : less.hi < L.corrected ? (less.lo >= L.corrected - L.sd ? "All of that is a little quicker than the laboratory average of " + L.corrected + ", and no further from it than plenty of that group were."
+                                          : "All of that is quicker than the laboratory average of " + L.corrected + ". How much quicker hangs on a delay this page can&rsquo;t measure.")
+               : "That stretch takes in the laboratory average of " + L.corrected + ", so the most that can be said is that you are about average.") + "</p>");
+  }
+  html.push('<div class="mq-device"><p><b>What the clock here could and couldn&rsquo;t see.</b> ' + (r.frame ? "This screen redraws every " + r.frame + " ms. " : "") +
+            "The time runs from the first redraw after the signal was drawn to the moment the browser says your press arrived. " +
+            "It can&rsquo;t see how long the screen took to light up after that redraw, or how long your " + (r.how === "touch" ? "touchscreen" : r.how === "mouse" ? "mouse" : "keyboard") +
+            ' took to report the press. Both make the number bigger than the truth. <a href="#lag">How far to trust the clock</a> has the measurements.</p></div>');
+  if (runs.length > 1) {
+    html.push('<h3>Your results on this browser</h3><div class="mq-scroll"><table class="mq-table"><thead><tr><th>When</th><th>With</th><th class="mq-n">Typical time</th></tr></thead><tbody>' +
+      runs.map(function (x) { return "<tr><td>" + esc(x.when) + "</td><td>" + (HOW[x.how] || "") + '</td><td class="mq-n">' + (x.times.length >= 10 ? ms(RT.summary(x.times).median) : "too few") + "</td></tr>"; }).join("") +
+      "</tbody></table></div>");
+  }
+  if (!kept) html.push('<p class="mq-small">Your browser wouldn&rsquo;t let this page save anything, so this result is gone when you leave.</p>');
+  html.push('<div class="mq-row"><button type="button" class="mq-go" data-act="again">Do it again</button>' +
+            '<button type="button" class="mq-alt" data-act="forget">Forget my results</button></div></div>');
+  sheet.show(html.join(""), { again: begin, forget: function () { store.clear(); intro(); } }, null);
+  redraw = function () {
+    var el = document.getElementById("fig");
+    if (!el || !s) return;
+    el.innerHTML = U.strip({ w: U.widthOf(el, 600), min: 100, max: 500, ticks: [100, 200, 300, 400, 500], mean: L.corrected, sd: L.sd,
+                             you: s.median, youLabel: "You: " + ms(s.median), dots: r.times, band: less, mark: { at: SITE.median },
+                             axisLabel: "Milliseconds. The rings are your single tries.",
+                             alt: "Your typical time, " + ms(s.median) + ", next to a laboratory average of " + L.corrected + " with its equipment\u2019s delay taken off, and Human Benchmark\u2019s median of " + SITE.median + "." });
+  };
+  redraw();
+  sheet.say("Your result. " + (s ? Math.round(s.median) + " milliseconds." : "Not enough clean tries."));
+}
+U.onResize(function () { if (redraw) redraw(); });
+if (P.test === "1") {
+  window.mqTest = { run: function () { return run; }, state: function () { return state; }, frame: function () { return frameMs; } };
+}
+showFrame();
+intro();
+})();
+</script>
+</body>
+</html>

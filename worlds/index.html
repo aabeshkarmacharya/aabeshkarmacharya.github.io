@@ -452,450 +452,334 @@ a{color:#F4EBDD}
 <header class="top">
 <div class="look-art" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker">NASA Exoplanet Archive &middot; <span data-n="meta.n_planets" data-fmt="int"></span> confirmed planets</p>
+    <p class="kicker">Planets around other stars</p>
     <h1>The Gap at Twice the Earth</h1>
-    <p class="sub">The catalogue of known planets has a hole in it. Almost nothing
-      is about 1.8 times the size of Earth. The hole is not a gap in what our
-      telescopes can see. It is a gap in what is out there, and it was
-      probably burned open by starlight.</p>
+    <p class="sub">Planets close to other stars tend to come in two sizes. Some are about one and a half times as wide as
+      the Earth, and more of them are about two and a half times as wide. There are a lot fewer in between, and it looks
+      like that&rsquo;s because some of the small ones used to be bigger and lost their gas.</p>
   </div>
 </header>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The catalogue</p>
-    <h2>Six thousand planets, unevenly found</h2>
-    <p class="lede">The archive lists <span data-n="meta.n_planets" data-fmt="int"></span>
-      confirmed planets around <span data-n="meta.n_systems" data-fmt="int"></span>
-      stars. Plotted against their orbital periods and sizes, they do not fill
-      the plane. They cluster into islands.</p>
+    <p class="eyebrow">The list</p>
+    <h2>What&rsquo;s been found so far</h2>
+    <p class="lede">NASA&rsquo;s Exoplanet Archive had <span data-n="meta.n_planets" data-fmt="int"></span> confirmed planets
+      in it when I downloaded it on <span data-n="meta.retrieved"></span>, going round
+      <span data-n="meta.n_systems" data-fmt="int"></span> stars. New ones are added most weeks.</p>
 
-    <p>Most of those islands are us, not them. Two methods have found almost
-      everything: a planet crossing its star dims it by a part in ten thousand,
-      and a planet tugging its star shifts the starlight&rsquo;s colour by a few
-      metres per second. Both work best on big planets in tight orbits, so that
-      is what the catalogue is mostly made of. The empty bottom-right of the
-      plot (small planets on wide orbits) is not a statement about
-      the universe. It is the shape of our instruments, printed onto the sky.</p>
+    <p>93% of them were found in one of two ways. Some planets pass in front of their star as seen from here, and each time
+      they do, the star gets slightly dimmer. That&rsquo;s called a transit. Others are found because they pull on their star
+      as they go round it, and the wobble changes the colour of its light a little. Both ways work best for big planets close
+      to their stars. So the bottom right of the chart is empty mostly because small planets on long orbits are so hard to
+      find. There are only four on it that are less than twice as wide as the Earth and take over a year to go round.</p>
 
-    <p>There is a subtler trap in the same picture, and it is worth getting out
-      of the way first, because the rest of this essay depends on avoiding it.
-      The archive&rsquo;s composite table fills its own gaps. A planet found by
-      the wobble method has a mass but no measured size, so the archive
-      <em>predicts</em> a size from the mass and files it in the same column as
-      the measured ones. Of the <span data-n="census.n_total" data-fmt="int"></span>
-      planets with both a period and a radius here, only
-      <span data-n="census.n_measured" data-fmt="int"></span> have a radius that
-      was actually observed. The other
-      <span data-n="census.n_predicted" data-fmt="int"></span> are the output of
-      a formula. Drawn together without comment, they would put a crowd of
-      planets on the plot at sizes nobody ever measured.</p>
+    <p>You can only measure how wide a planet is if you see it cross its star. For the others the archive usually has a mass,
+      and it uses that to work out how big the planet probably is. So out of the
+      <span data-n="census.n_total" data-fmt="int"></span> planets on the chart,
+      <span data-n="census.n_predicted" data-fmt="int"></span> have a size that didn&rsquo;t come from a transit, and nearly
+      all of those are only estimates. They&rsquo;re the hollow dots, and I haven&rsquo;t used the estimates for anything else
+      on this page.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Every confirmed planet, by orbital period and size</p>
-        <p class="fig-note">Logarithmic on both axes. The solar system is marked
-          for scale. Hollow points are planets whose radius was predicted from
-          their mass rather than measured. They are shown so you can see
-          how many there are, and the toggle hides them.</p>
+        <p class="fig-title">The planets by size, and how long they take to go round</p>
+        <p class="fig-note">Both scales are logarithmic. The open circles with names are the planets of our solar system. Point
+          at a dot to see which planet it is.</p>
       </div>
       <div class="ctl">
-        <button class="chip" id="c-transit" aria-pressed="true"><i class="swatch" style="background:var(--m-transit)"></i>Transit</button>
-        <button class="chip" id="c-rv" aria-pressed="true"><i class="swatch" style="background:var(--m-rv)"></i>Radial velocity</button>
-        <button class="chip" id="c-micro" aria-pressed="true"><i class="swatch" style="background:var(--m-micro)"></i>Microlensing</button>
-        <button class="chip" id="c-other" aria-pressed="true"><i class="swatch" style="background:var(--m-other)"></i>Other</button>
-        <button class="chip" id="c-pred" aria-pressed="true">Include predicted radii</button>
-        <button class="chip" id="c-gap" aria-pressed="true">Mark the gap</button>
+        <button class="chip" id="c-transit" aria-pressed="true"><i class="swatch" style="background:var(--m-transit)"></i>Found by transit</button>
+        <button class="chip" id="c-rv" aria-pressed="true"><i class="swatch" style="background:var(--m-rv)"></i>By the star&rsquo;s wobble</button>
+        <button class="chip" id="c-micro" aria-pressed="true"><i class="swatch" style="background:var(--m-micro)"></i>By microlensing</button>
+        <button class="chip" id="c-other" aria-pressed="true"><i class="swatch" style="background:var(--m-other)"></i>Other ways</button>
+        <button class="chip" id="c-pred" aria-pressed="true">Show the hollow dots</button>
+        <button class="chip" id="c-gap" aria-pressed="true">Show the gap</button>
       </div>
       <div class="fig-body">
-        <div class="canwrap"><canvas id="cv-census" width="1120" height="620"></canvas></div>
+        <div class="canwrap"><canvas id="cv-census" width="1120" height="620" role="img"
+          aria-label="Every confirmed planet, by how wide it is and how long it takes to go round its star"></canvas></div>
       </div>
-      <figcaption>Source: NASA Exoplanet Archive, <code>pscomppars</code>, retrieved
-        <span data-n="meta.retrieved"></span>. A radius counts as measured when the
-        planet is seen in transit; predicted radii come from the archive&rsquo;s
-        mass&ndash;radius relation. Hover any point for its name.</figcaption>
+      <figcaption>Six planets are too far off the scale to fit.</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The measurement</p>
-    <h2>A hole at 1.8 Earth radii</h2>
-    <p class="lede">Ignore the wide orbits, where we are blind, and look only at
-      the close ones, where we are not. Count planets by size. The count does
-      not fall away smoothly from small to large. It has two humps and a notch
-      between them.</p>
+    <p class="eyebrow">Counting them</p>
+    <h2>Two humps and a dip</h2>
+    <p class="lede">Planets close to their stars are the easiest to find, so those are the ones I counted. If you sort them by
+      size you get two humps, one at about 1.5 times the Earth&rsquo;s radius and one at about 2.5. In the dip between them, at
+      <span data-n="valley.structure.mid_r" data-fmt="2"></span>, planets are
+      <span data-n="valley.structure.depth" data-fmt="pct"></span> less common than they are at the humps, on average.</p>
 
-    <p>A planet&rsquo;s radius is a ratio. A transit gives the size of the planet
-      relative to its star, so a planet&rsquo;s size is only as good as the
-      star&rsquo;s, and for much of the catalogue the star is a stranger. An
-      uncertainty of twenty per cent will smear a thirty per cent notch into
-      nothing at all. So the sample is cut on <em>precision</em> rather than on
-      size: transiting planets whose radius is known to better than eight per
-      cent, orbiting closer than <span data-n="meta.defaults.pmax" data-fmt="int"></span>
-      days, around unevolved stars between 3,900 and 6,500 kelvin. That leaves
-      <span data-n="meta.n_clean" data-fmt="int"></span> planets.</p>
+    <p>Astronomers call the smaller ones super-Earths and the bigger ones sub-Neptunes. The dip is known as the Fulton gap,
+      after Benjamin Fulton, whose team got the first clear picture of it in 2017 from 2,025 planets found by the Kepler
+      telescope. It isn&rsquo;t empty. Of the planets I counted, 55 are between 1.7 and 1.9 times the Earth&rsquo;s radius.</p>
 
-    <p>The notch sits at <b data-n="valley.structure.mid_r" data-fmt="2"></b> Earth
-      radii, between a super-Earth peak at
-      <span data-n="valley.structure.lo_r" data-fmt="2"></span> and a sub-Neptune
-      peak at <span data-n="valley.structure.hi_r" data-fmt="2"></span>. At the
-      bottom of it, planets are
-      <b data-n="valley.structure.depth" data-fmt="pct"></b> less common than the
-      two peaks either side. Resampling the catalogue a thousand times moves the
-      notch only between <span data-n="valley.mid_ci.0" data-fmt="2"></span> and
-      <span data-n="valley.mid_ci.1" data-fmt="2"></span> Earth radii, and in
-      <span data-n="valley.resolved_draws" data-fmt="int"></span> of those
-      thousand draws it is still there. This feature has a name: the Fulton gap,
-      after the survey that pinned it down in 2017.</p>
+    <p>You have to be picky to see it. A transit only tells you how wide a planet is compared with its star, so if the
+      star&rsquo;s size is a bit out, the planet&rsquo;s is too, and errors of 20% are enough to blur a dip like this one. I kept
+      the planets between 0.6 and 8 Earth radii whose size is known to within 8%, and that take less than
+      <span data-n="meta.defaults.pmax" data-fmt="int"></span> days to go round. Their stars also had to be between 3,900 and
+      6,500 kelvin (the sun is about 5,800) and not old enough to have swollen up. That leaves
+      <span data-n="meta.n_clean" data-fmt="int"></span>.</p>
 
-    <p>The controls below are not decoration. A result that exists at one setting
-      of four knobs is not a result, so all four move. Loosen the precision cut
-      to twenty per cent and the sample doubles while the gap shallows from
-      <span data-n="valley.structure.depth" data-fmt="pct"></span> to about a
-      quarter. That is measurement error filling it in, not planets
-      appearing. Widen the smoothing and the same thing happens more gently,
-      until at about 0.055 the two peaks merge into one bump and the finder
-      gives up and says so, which is the honest failure mode of asking a blurry
-      picture a sharp question. Tighten the precision cut too far instead and
-      it fails the other way, for the opposite reason: barely two hundred
-      planets survive, and two hundred planets cannot resolve anything.</p>
+    <p>To see how solid the dip is, I made 1,000 new lists by picking planets from that one at random, so that some came up
+      twice and some not at all. It was there in <span data-n="valley.resolved_draws" data-fmt="int"></span> of them, and in
+      95% it was somewhere between <span data-n="valley.mid_ci95.0" data-fmt="2"></span> and
+      <span data-n="valley.mid_ci95.1" data-fmt="2"></span> times the Earth&rsquo;s radius.</p>
+
+    <p>You can change my limits with the sliders. If you let in sizes that are only known to within 20% you get twice as many
+      planets, but the dip is 28% deep instead of 38%, because the extra ones are blurrier. If you go the other way, down to 3%,
+      there are only 214 planets left and you can&rsquo;t find a dip at all. The smoothing matters as well. Above 0.055 the two
+      humps run together.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">How common each planet size is</p>
-        <p class="fig-note">A kernel density estimate over log radius, recomputed
-          in the browser every time you move a control. The shaded band is the
-          95% range from 1,000 bootstrap resamples of the sample itself; the bars
-          behind it are the raw counts, which owe nothing to any smoothing.</p>
+        <p class="fig-title">How common each size is</p>
+        <p class="fig-note">The bars are the actual counts and the line is a smoothed version of them. The shaded band is where
+          the line falls in 95% of 200 random lists like the ones above, worked out again each time you move something.</p>
       </div>
       <div class="ctl">
-        <label>Radius precision better than
+        <label>Radius known to within
           <input type="range" id="sl-frac" min="3" max="30" step="1" value="8">
           <span class="val" id="v-frac">8%</span></label>
-        <label>Period under
+        <label>Goes round in under
           <input type="range" id="sl-pmax" min="5" max="400" step="5" value="100">
-          <span class="val" id="v-pmax">100 d</span></label>
+          <span class="val" id="v-pmax">100 days</span></label>
         <label>Smoothing
           <input type="range" id="sl-bw" min="15" max="60" step="1" value="30">
           <span class="val" id="v-bw">0.030</span></label>
-        <button class="chip" id="c-stars">K &amp; G dwarfs</button>
+        <button class="chip" id="c-stars">Only stars like the sun</button>
       </div>
       <div class="fig-body">
         <svg id="svg-valley" viewBox="0 0 1120 470" role="img"
-             aria-label="Density of planet radii showing a gap near 1.8 Earth radii"></svg>
+             aria-label="How common each size of planet is, with two humps and a dip between them at about 1.8 times the Earth's radius"></svg>
       </div>
       <div class="readout">
-        <div><b id="ro-valley">&ndash;</b><span>Gap centre, R<sub>&oplus;</sub></span></div>
-        <div><b id="ro-depth">&ndash;</b><span>Depth below the peaks</span></div>
-        <div><b id="ro-peaks">&ndash;</b><span>Peaks either side</span></div>
-        <div><b id="ro-n">&ndash;</b><span>Planets in the cut</span></div>
+        <div><b id="ro-valley">&ndash;</b><span>Where the dip is</span></div>
+        <div><b id="ro-depth">&ndash;</b><span>How deep it is</span></div>
+        <div><b id="ro-peaks">&ndash;</b><span>Where the humps are</span></div>
+        <div><b id="ro-n">&ndash;</b><span>Planets counted</span></div>
       </div>
       <div class="warnbox" id="valley-warn"></div>
-      <figcaption>Bars are counts in 60 equal bins of log radius, drawn as a density on
-        the same vertical scale as the curve, which is a Gaussian kernel density
-        estimate of the same numbers; the bootstrap band is recomputed live
-        from 200 resamples, and the figures quoted in the text come from 1,000
-        run offline.</figcaption>
+      <figcaption>Sizes are in Earth radii. The number for the smoothing is the width of the kernel, in log radius.</figcaption>
     </figure>
+  </div>
+
+  <div class="wrap">
+    <p>The published dip is deeper than mine. Fulton&rsquo;s team found that at least half the planets you&rsquo;d expect at
+      that size are missing. They had one survey measure all of their stars in the same way, and they allowed for the planets
+      Kepler would have missed. The sizes I&rsquo;ve used come from lots of different papers, and I haven&rsquo;t corrected for
+      anything, so don&rsquo;t read too much into one hump being taller than the other.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The objection</p>
-    <h2>Could we just be missing them?</h2>
-    <p class="lede">A transit survey finds big planets more easily than small
-      ones. If sensitivity fell off a cliff at 1.8 Earth radii, a gap would
-      appear there whether or not the planets did. This is the objection the
-      measurement has to survive, and it can be answered with the survey&rsquo;s
-      own numbers rather than a model of it.</p>
+    <p class="eyebrow">The telescope</p>
+    <h2>Could Kepler just be missing them?</h2>
+    <p class="lede">Nearly half of the planets I counted are from Kepler&rsquo;s main mission, and big planets are easier to see
+      than small ones. If it suddenly got worse at spotting them somewhere near 1.8 Earth radii, that could look like a gap.</p>
 
-    <p>Kepler&rsquo;s pipeline recorded, for every candidate it flagged, the
-      signal-to-noise of the dimming it found. Read that off as a function of
-      planet size and the answer is unambiguous: detectability climbs smoothly
-      and monotonically straight through the gap. The transit depth roughly
-      trebles across the range shown, in even steps, with no feature of any kind
-      at 1.8 Earth radii. Nothing about the telescope, the pipeline or the noise
-      changes there.</p>
+    <p>I can&rsquo;t see any sign of that. For everything it flagged as a possible planet, Kepler&rsquo;s software recorded how
+      strong the signal was compared with the noise. Bigger planets give a stronger signal, and the median goes from about 11
+      for the smallest ones to about 52 for the biggest. It isn&rsquo;t a perfectly smooth climb, but nothing special happens at
+      the gap. In the three steps around it the median is 17.7, 17.4 and 19.7. How much the star dims goes up as well, from
+      about 70 parts in a million to about 1,300.</p>
 
-    <p>That is the whole argument, and it is a strong one, because a smooth
-      sensitivity curve cannot carve a local minimum into a smooth underlying
-      distribution. Sensitivity that falls with size can suppress the small end.
-      It does, and that is why the count drops away below one Earth
-      radius. It cannot dig a pit in the middle and leave both sides standing.</p>
+    <p>So Kepler misses more planets the smaller they are, and that&rsquo;s probably a lot of the reason the count drops away
+      below the size of the Earth. It shouldn&rsquo;t take planets out of the middle and leave plenty on both sides.</p>
 
-    <p>There is a second check sitting in the same table, and it is worth
-      being precise about what it does and does not show. Rebuild the size
-      distribution from Kepler&rsquo;s own pipeline (its stellar
-      parameters, its radii, its
-      <span data-n="snr.counts.candidate" data-fmt="int"></span> candidates
-      alongside the confirmed planets) and the notch is still there, at
-      <span data-n="snr.koi_density.structure.mid_r" data-fmt="2"></span> Earth
-      radii and
-      <span data-n="snr.koi_density.structure.depth" data-fmt="pct"></span>
-      deep. Most of those objects are the same planets as before, so this is not
-      an independent sample. It is an independent <em>measurement chain</em>:
-      different stellar radii, chosen by a pipeline rather than by the
-      archive&rsquo;s editors picking between published papers. The gap does not
-      care which of them you trust.</p>
+    <p>I also counted again using the sizes Kepler&rsquo;s own software came up with, where the archive picks its sizes from
+      published papers. With the same 8% limit there are <span data-n="snr.koi_density.n" data-fmt="int"></span> planets and
+      possible planets, 310 of them also on my first list. The dip is still there, at
+      <span data-n="snr.koi_density.structure.mid_r" data-fmt="2"></span> times the Earth&rsquo;s radius and
+      <span data-n="snr.koi_density.structure.depth" data-fmt="pct"></span> deep.</p>
 
-    <p>The candidates that were never confirmed would make a genuinely
-      independent sample, and it is tempting to use them. There are too few:
-      after the same precision cut, barely a hundred survive, and the gap-finder
-      run on them returns a different answer every time it is resampled. That is
-      a sample too small to say anything with, which is a more useful result
-      than a number would have been.</p>
+    <p>It would be better to try it on planets that aren&rsquo;t on my list at all, and Kepler has
+      <span data-n="snr.counts.candidate" data-fmt="int"></span> possible ones that nobody&rsquo;s confirmed yet. But only 127 of
+      them are between 0.6 and 8 Earth radii with a size that&rsquo;s known to within 8%, and that isn&rsquo;t enough. If I pick from those at random, the dip comes
+      out anywhere from about 1.3 to 2.5.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">What Kepler could see, against what Kepler found</p>
-        <p class="fig-note">Above: the median signal-to-noise and transit depth
-          the pipeline measured, by planet size. Below: the size distribution of
-          the Kepler candidate list on its own. The shaded column marks the gap.</p>
+        <p class="fig-title">What Kepler could see, and what it found</p>
+        <p class="fig-note">The top two are medians for each size of planet. The bottom one is how common each size is, going by
+          Kepler&rsquo;s own measurements. The shaded column is the gap.</p>
       </div>
       <div class="fig-body">
         <svg id="svg-bias" viewBox="0 0 1120 620" role="img"
-             aria-label="Detection signal-to-noise rises smoothly through the radius gap"></svg>
+             aria-label="Three charts by planet size. The strength of the signal and the dimming of the star go up with size and carry on straight through the gap. The number of planets dips there."></svg>
       </div>
-      <figcaption>Source: NASA Exoplanet Archive, Kepler Objects of Interest
-        (<code>cumulative</code>). Confirmed planets and unretired candidates;
-        the <span data-n="snr.counts.false_positive" data-fmt="int"></span>
-        dispositioned false positives are excluded throughout. The bottom panel
-        applies the same radius-precision cut as the main sample, leaving
-        <span data-n="snr.koi_density.n" data-fmt="int"></span> objects;
-        without it the notch is only a twentieth deep, which is imprecision
-        filling it in rather than planets. Interquartile range shaded.</figcaption>
+      <figcaption>This is NASA&rsquo;s list of Kepler Objects of Interest, without the
+        <span data-n="snr.counts.false_positive" data-fmt="int"></span> that turned out to be false alarms. The band on the top
+        chart is the middle half of the planets. The bottom chart only has the
+        <span data-n="snr.koi_density.n" data-fmt="int"></span> with a radius known to within 8%. If you put the rest in, the dip
+        is only 5% deep.</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">What they are made of</p>
-    <h2>Rock on one side, sky on the other</h2>
-    <p class="lede">Size alone would only be a curiosity. What makes the gap
-      mean something is that the planets on either side of it are made of
-      different stuff, and you can tell by weighing them.</p>
+    <p class="eyebrow">Weighing them</p>
+    <h2>What they&rsquo;re made of</h2>
+    <p class="lede">If you know a planet&rsquo;s mass as well as its size you can work out its density, and that gives you some
+      idea of what it&rsquo;s made of.</p>
 
-    <p>This is where the archive&rsquo;s helpfulness has to be refused outright.
-      Of its planetary masses, <span data-n="meta.predicted_mass" data-fmt="int"></span>
-      (nearly half) were not measured but computed from the radius
-      through a mass&ndash;radius relation. Plot those against radius and you
-      recover the relation you put in, a perfect curve with no scatter, and it
-      means precisely nothing. Keeping only genuinely weighed planets, with a
-      mass good to 25% and a radius good to 16%, leaves
-      <span data-n="mr.n" data-fmt="int"></span> of them.</p>
+    <p>The archive fills in missing masses too. Nearly half of them, <span data-n="meta.predicted_mass" data-fmt="int"></span>,
+      are estimated from the planet&rsquo;s size, so all you&rsquo;d learn from those is what the formula says. I kept the ones
+      with a mass that&rsquo;s been measured to within 25% and a radius known to within 16%. Up to six Earth radii, there are
+      <span data-n="mr.n" data-fmt="int"></span>.</p>
 
-    <p>The split is stark. Below the gap, the median density is
-      <b data-n="mr.dens_small" data-fmt="2"></b> grams per cubic centimetre,
-      denser than Earth&rsquo;s 5.51 and consistent with bare rock and
-      iron. Above the gap it is <b data-n="mr.dens_big" data-fmt="2"></b>, far too
-      light for rock at any composition: <span data-n="mr.frac_big_above" data-fmt="pct"></span>
-      of them sit above the pure-rock line, meaning they are too large for their
-      mass unless they are wrapped in something very light indeed.</p>
+    <p>The ones smaller than the gap have a median density of <span data-n="mr.dens_small" data-fmt="2"></span> grams per cubic
+      centimetre. The Earth&rsquo;s is 5.51, so that fits rock and iron. From the gap up to four Earth radii it&rsquo;s
+      <span data-n="mr.dens_big" data-fmt="2"></span>, and <span data-n="mr.frac_big_above" data-fmt="pct"></span> of those are
+      too wide for their mass to be nothing but rock.</p>
 
-    <p>How light can be pinned down further. Water ice is the lightest thing a
-      planet can be built from in bulk, and an ocean world of a given mass is
-      about a third larger than a rocky one. Yet
-      <span data-n="mr.above_water" data-fmt="int"></span> of these planets are
-      larger still: too big for their mass even if they were made of
-      nothing but water. Whatever is holding them up cannot be rock, iron or
-      ice. It has to be gas. A hydrogen envelope of one or two per cent by mass
-      is enough, because hydrogen at those temperatures is enormously puffy.
-      The sub-Neptunes are not bigger rocks. They are the same rocks wearing an
-      atmosphere.</p>
+    <p>Some of them must have gas. The lightest thing you could make a whole planet from, apart from gas, is water, and even a
+      ball of pure ice would only be about 45% wider than a rock with the same mass.
+      <span data-n="mr.above_water" data-fmt="int"></span> of the <span data-n="mr.n" data-fmt="int"></span> are wider than that,
+      including all 42 of the ones over four Earth radii. It doesn&rsquo;t have to be a lot of gas. Owen and Wu worked out in
+      2017 that a few percent of the planet&rsquo;s mass in hydrogen and helium is enough to roughly double its width.</p>
+
+    <p>Mass and size can&rsquo;t settle it for the others, because a rocky planet with a bit of hydrogen can come out the same as
+      one with a lot of water. The gap is a better clue. Where it falls depends on what the cores are like, and Owen and Wu found
+      that it fits rock and iron, and rules out cores that are mostly ice.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Mass against radius, for planets that were actually weighed</p>
-        <p class="fig-note">Grey curves are compositions from Fortney, Marley
-          &amp; Barnes (2007): a planet of pure iron, an Earth-like mix, pure
-          rock, and pure water ice. A planet plotting above a curve cannot be
-          made of that material or anything denser.</p>
+        <p class="fig-title">The planets that have been weighed</p>
+        <p class="fig-note">The grey lines are how wide a planet would be if it was all iron, a mix like the Earth, all rock or all
+          ice. If it&rsquo;s above a line, it has to have something lighter in it.</p>
       </div>
       <div class="ctl">
-        <button class="chip" id="c-curves" aria-pressed="true">Composition curves</button>
-        <button class="chip" id="c-errs" aria-pressed="false">Error bars</button>
-        <button class="chip" id="c-gapline" aria-pressed="true">Mark the gap</button>
+        <button class="chip" id="c-curves" aria-pressed="true">Show the lines</button>
+        <button class="chip" id="c-errs" aria-pressed="false">Show the margins of error</button>
+        <button class="chip" id="c-gapline" aria-pressed="true">Show the gap</button>
       </div>
       <div class="fig-body">
         <svg id="svg-density" viewBox="0 0 1120 600" role="img"
-             aria-label="Mass against radius, with composition curves"></svg>
+             aria-label="Mass against radius for planets with a measured mass, with lines for iron, an Earth-like mix, rock and ice"></svg>
       </div>
-      <figcaption>Only planets whose mass came from a radial-velocity or
-        transit-timing measurement (<code>pl_bmassprov = "Mass"</code>). The
-        solar system&rsquo;s terrestrial planets and ice giants are marked.</figcaption>
+      <figcaption>The open circles with names are from our solar system. The lines are from Fortney, Marley and Barnes
+        (2007).</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The explanation</p>
-    <h2>Starlight takes the atmosphere</h2>
-    <p class="lede">If the sub-Neptunes are rocky cores in hydrogen coats, the
-      gap is the place where the coat comes off. A young star floods its close
-      planets with X-rays and ultraviolet; the light heats the top of a thin
-      hydrogen envelope past escape velocity, and the atmosphere boils away. A
-      planet that keeps its envelope stays large. One that loses it collapses to
-      its bare core and turns up on the other side of the gap. Very few are
-      caught mid-undress, so the middle stays empty.</p>
+    <p class="eyebrow">Why it&rsquo;s there</p>
+    <h2>How a planet loses its gas</h2>
+    <p class="lede">The usual explanation is that they all started out as rocky cores with a layer of hydrogen and helium. A
+      young star gives off a lot of X-rays and ultraviolet light, which heat up the top of that layer until it escapes into
+      space. Some planets hold on to theirs and stay big, and some lose the lot and end up as a bare core. Owen and Wu predicted
+      a gap from this in 2013, four years before there was a clear picture of one.</p>
 
-    <p>That story makes a prediction sharp enough to fail. Stripping is easier
-      closer in, so the largest planet that can be stripped should be larger
-      close to the star than far from it. The gap should therefore
-      <em>tilt</em>: down with orbital period, up with the starlight received.
-      A rival account holds that these planets simply formed late, in gas-poor
-      disks, and never had much atmosphere to lose. It predicts the tilt in
-      the opposite direction.</p>
+    <p>It&rsquo;s easier to strip a planet that&rsquo;s close to its star. So if that&rsquo;s what happened, the biggest of the
+      bare cores should be the ones closest in, and the gap should be at a larger size there than it is further out. The other
+      main idea is that the small planets formed late, when most of the gas had already gone, and never had a thick layer to
+      lose. Then it would be the other way round.</p>
 
-    <p>Fitting a straight line to the emptiest path through the plane, using all
-      <span data-n="slope.period_line.n" data-fmt="int"></span> planets at once
-      rather than a handful of binned minima, the gap runs as
-      <b>R &prop; P<sup data-n="slope.period_line.slope_med" data-fmt="sgn3"></sup></b>
-      against orbital period and
-      <b>R &prop; S<sup data-n="slope.insol_line.slope_med" data-fmt="sgn3"></sup></b>
-      against starlight received. Photoevaporation predicts &minus;0.15 and
-      +0.11; gas-poor formation predicts +0.11 and a downward tilt in
-      starlight. The measurement has the signs the mass-loss picture requires,
-      in both variables, and
-      <span data-n="slope.period_line.frac_negative" data-fmt="pct0"></span> of a
-      thousand bootstrap fits keep the period slope negative.</p>
+    <p>I looked for the straight line with the fewest planets on it, using the
+      <span data-n="slope.period_line.n" data-fmt="int"></span> on my list that are between 1 and 3.5 Earth radii. The longer the
+      orbit, the smaller the size the gap is at. It goes with the period to the power of
+      <span data-n="slope.period_line.slope_med" data-fmt="s2"></span>, and with the amount of starlight a planet gets to the
+      power of <span data-n="slope.insol_line.slope_med" data-fmt="s2"></span>.</p>
 
-    <p class="note">This distinguishes mass loss from late formation. It does not
-      separate the two mass-loss mechanisms from each other: photoevaporation by
-      the young star and cooling-driven escape powered by the planet&rsquo;s own
-      formation heat predict tilts too similar to tell apart with a thousand
-      planets. The honest statement is that something strips these atmospheres,
-      and the catalogue cannot yet say what heats them.</p>
+    <p>The predictions for the period are about &minus;0.15 if starlight does the stripping and +0.11 if the planets formed late.
+      My line isn&rsquo;t very exact, and in 95% of the random lists I tried, it&rsquo;s between
+      <span data-n="slope.period_line.slope_lo95" data-fmt="s2"></span> and
+      <span data-n="slope.period_line.slope_hi95" data-fmt="s2"></span>. But in 598 of the 600 it went down, so it doesn&rsquo;t
+      look like they formed late. Van Eylen and others got &minus;0.09 in 2018, from only 117 planets but with much better
+      sizes.</p>
+
+    <p>A planet can also lose its gas because of its own heat, left over from when it formed. The prediction for that is
+      &minus;0.11, too close to &minus;0.15 for me to tell which it is. So I can say these planets have probably lost their gas,
+      but not what took it.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Where the gap sits, against period and against starlight</p>
-        <p class="fig-note">Points are the gap located independently inside each
-          bin, with bootstrap error bars; hollow points failed their reliability
-          test and are excluded from the fit. The line is fitted to every planet
-          at once, not to the points. Predicted slopes are drawn through the
-          fitted line&rsquo;s own midpoint, so only their tilt is being
-          compared, never their height.</p>
+        <p class="fig-title">Where the gap is, closer in and further out</p>
+        <p class="fig-note">Each dot is the gap in one group of planets. The hollow ones are too uncertain to go by. The thick line
+          is fitted to all the planets at once and not to the dots. The dashed lines are the predictions, all drawn through the
+          middle of my line, so it&rsquo;s only their slopes that mean anything.</p>
       </div>
       <div class="ctl">
-        <button class="chip" id="c-per" aria-pressed="true">Orbital period</button>
-        <button class="chip" id="c-ins" aria-pressed="false">Starlight received</button>
-        <button class="chip" id="c-theory" aria-pressed="true">Predicted slopes</button>
+        <button class="chip" id="c-per" aria-pressed="true">By time to go round</button>
+        <button class="chip" id="c-ins" aria-pressed="false">By starlight</button>
+        <button class="chip" id="c-theory" aria-pressed="true">Show the predictions</button>
       </div>
       <div class="fig-body">
         <svg id="svg-slope" viewBox="0 0 1120 520" role="img"
-             aria-label="Gap radius against orbital period and insolation"></svg>
+             aria-label="The size of the gap against how long planets take to go round, or how much starlight they get"></svg>
       </div>
-      <figcaption>Bins are excluded when the bootstrap interval fails to
-        straddle the point estimate, exceeds 0.10 dex, or dissolves in more than
-        a fifth of draws. <span data-n="slope.n_bad" data-fmt="int"></span> of <span data-n="slope.n_bins" data-fmt="int"></span> bins fail; they are drawn anyway.</figcaption>
+      <figcaption>A dot is hollow if the gap moves around too much when I resample that group. That&rsquo;s five of the
+        <span data-n="slope.n_bins" data-fmt="int"></span>, counting both views. There isn&rsquo;t a dot for planets that take 50 to 100 days, because
+        there are only 49 of them.</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">How we got here</p>
-    <h2>Thirty-four years</h2>
-    <p class="lede">None of this was visible before about 2014. The gap is a
-      statistical feature of a large, uniformly measured sample, and there was
-      no such sample until one telescope stared at one patch of sky for four
-      years.</p>
-    <p>The first confirmed planets arrived in
-      <span data-n="meta.year_min"></span>, around a pulsar, and the first
-      around a normal star in <span data-n="meta.year_first_rv"></span>, one
-      at a time, by the wobble method. Kepler changed the units: its
-      <span data-n="meta.by_facility.Kepler" data-fmt="int"></span> planets came
-      in validated batches of hundreds, which is why the chart below has spikes
-      rather than a trend. TESS now supplies the steady flow, and because it
-      surveys the whole sky rather than one field, its planets orbit brighter,
-      nearer stars whose radii are known well. That is what a sharper
-      version of this measurement will need.</p>
+    <p class="eyebrow">1992 to 2026</p>
+    <h2>How the list got this long</h2>
+    <p class="lede">The first two planets were found in <span data-n="meta.year_min"></span>, going round a pulsar, and the first
+      one around a star like the sun in <span data-n="meta.year_first_rv"></span>. There were never more than 36 in a year until
+      2007.</p>
+    <p>Then came Kepler, which stared at one patch of sky for four years. It found
+      <span data-n="meta.by_facility.Kepler" data-fmt="int"></span> of the planets on the list. They were confirmed in big batches,
+      and that&rsquo;s why 2014 and 2016 stick out. Before that there weren&rsquo;t enough planets with well-measured sizes for
+      anyone to see the gap.</p>
+    <p>Most of the new ones now come from TESS, which looks at nearly the whole sky. Its planets go round nearer, brighter stars,
+      so their sizes are better known. The typical error is 4.5%, against 12.8% for Kepler&rsquo;s. As more of those come in, the
+      gap should get easier to measure.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Confirmed planets by year of discovery</p>
-        <p class="fig-note">Stacked by detection method. The final year is
-          incomplete.</p>
+        <p class="fig-title">Planets found each year</p>
+        <p class="fig-note">The year is when a planet was announced, and not when it was first seen.</p>
       </div>
       <div class="fig-body">
         <svg id="svg-timeline" viewBox="0 0 1120 420" role="img"
-             aria-label="Confirmed exoplanet discoveries per year by method"></svg>
+             aria-label="The number of confirmed planets found each year since 1992, by how they were found"></svg>
       </div>
       <div class="legend" id="tl-legend"></div>
-      <figcaption>Year of discovery as recorded by the archive, which is the year
-        of announcement rather than of observation.</figcaption>
     </figure>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="eyebrow">What this does not show</p>
-    <h2>Four limits</h2>
-    <p><b>The sample is not complete.</b> Nothing here is corrected for detection
-      efficiency. The gap survives that omission because the argument turns on
-      the <em>shape</em> of the sensitivity curve rather than its height, but the
-      relative size of the two peaks is not a measurement of how common the two
-      kinds of planet are.</p>
-    <p><b>The stars are strangers.</b> Radii here come from many surveys with
-      many methods of characterising the host. The published sharpest versions of
-      this measurement use one spectroscopic survey of one sample; this one buys
-      breadth at the cost of a blurrier gap. That the gap survives the blur is a
-      point in its favour, not a claim to have measured it best.</p>
-    <p><b>The gap is not empty.</b> It is a deficit of about
-      <span data-n="valley.structure.depth" data-fmt="pct"></span>, not a void.
-      Planets do live there.</p>
-    <p><b>One archive, one day.</b> Every number on this page comes from the
-      NASA Exoplanet Archive as it stood on
-      <span data-n="meta.retrieved"></span>, and the archive changes weekly.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
-    <p class="srcs">
-      <b>Sources.</b> NASA Exoplanet Archive,
-      <a href="https://exoplanetarchive.ipac.caltech.edu/">Planetary Systems
-      Composite Parameters</a> and
-      <a href="https://exoplanetarchive.ipac.caltech.edu/">Kepler Objects of
-      Interest (cumulative)</a>, both retrieved via the archive&rsquo;s TAP
-      service on <span data-n="meta.retrieved"></span>. The archive is operated
-      by Caltech under contract with NASA.
-      Composition curves from Fortney, Marley &amp; Barnes (2007),
-      <em>ApJ</em> 659, 1661. The gap was first characterised by Fulton et al.
-      (2017) and its tilt by Van Eylen et al. (2018); the competing predictions
-      quoted are from Owen &amp; Wu (2017), Gupta &amp; Schlichting (2019) and
-      Lopez &amp; Rice (2018).
-    </p>
-    <p class="srcs" style="margin-top:1em">
-      <b>Method.</b> Radii are cut on fractional uncertainty, never on value.
-      Densities use only masses the archive marks as measured. The gap is
-      located as the minimum between the two tallest local maxima of a kernel
-      density estimate, and its tilt by finding the straight line through the
-      period&ndash;radius plane with the fewest planets on it relative to its own
-      surroundings. Uncertainties are bootstrap percentiles over the sample.
-      Everything is computed from the raw tables by
-      <code>fetch.py</code> and <code>analyze.py</code>; nothing is quoted from a
-      secondary source.
-    </p>
+    <p class="srcs">The planets are from the
+      <a href="https://exoplanetarchive.ipac.caltech.edu/">NASA Exoplanet Archive</a>, which Caltech runs for NASA. I used its
+      Planetary Systems Composite Parameters table and its list of Kepler Objects of Interest, both downloaded on
+      <span data-n="meta.retrieved"></span>.</p>
+    <p class="srcs">The papers are <a href="https://arxiv.org/abs/1703.10375">Fulton and others (2017)</a> on the gap itself,
+      <a href="https://arxiv.org/abs/1710.05398">Van Eylen and others (2018)</a> on how it slopes, and
+      <a href="https://arxiv.org/abs/1705.10810">Owen and Wu (2017)</a> on what the cores are made of. The predictions are from
+      <a href="https://arxiv.org/abs/1610.09390">Lopez and Rice (2018)</a>, for starlight and for planets that formed late, and
+      <a href="https://arxiv.org/abs/1811.03202">Gupta and Schlichting (2019)</a>, for a planet&rsquo;s own heat. The lines for
+      rock, ice and iron are from <a href="https://arxiv.org/abs/astro-ph/0612671">Fortney, Marley and Barnes (2007)</a>.</p>
+    <p class="srcs">The smoothed line is a kernel density estimate on the logarithm of the radius, and the gap is its lowest point
+      between the two highest peaks. The sloping line is the one with the fewest planets close to it, compared with the strips on
+      either side.</p>
   </div>
 </footer>
 
@@ -963,6 +847,7 @@ function fillProse(){
     else if (f === "pct") s = fPct(v);
     else if (f === "pct0") s = fPct(v);
     else if (f === "sgn3") s = fSgn(v, 3);
+    else if (f === "s2") s = fSgn(v, 2);
     else if (f && /^\d$/.test(f)) s = fFix(v, +f);
     else s = String(v);
     n.textContent = s;
@@ -1015,7 +900,8 @@ function logTicks(lo, hi){
    1400-pixel column is visibly soft, and these plots are mostly small dots. */
 function fitCanvas(cv, wCss){
   var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-  var h = Math.round(wCss * (cv.getAttribute("height") / cv.getAttribute("width")));
+  /* on a phone the desktop shape would leave it about 150 pixels tall */
+  var h = Math.round(wCss * (wCss < 640 ? 1 : 620 / 1120));
   cv.style.width = "100%";
   cv.style.height = h + "px";
   cv.width = Math.round(wCss * dpr);
@@ -1058,6 +944,8 @@ var census = (function(){
           : (m === "Microlensing") ? 2 : 3;
   });
   var KEYS = ["transit", "rv", "micro", "other"];
+  var HOW = { "Transit": "by transit", "Radial Velocity": "by its star\u2019s wobble", "Imaging": "in a picture",
+              "Transit Timing Variations": "from the timing of another planet\u2019s transits" };
   var chips = {}, showPred = true, showGap = true;
 
   var XLO = 0.15, XHI = 3e6, YLO = 0.25, YHI = 32;
@@ -1192,13 +1080,15 @@ var census = (function(){
     g.fillStyle = css("--ink-3");
     g.font = '10.5px "Jost", monospace';
     g.textAlign = "center";
-    var DAYLAB = { 0.1:"", 1:"1 d", 10:"10 d", 100:"100 d", 1000:"3 yr",
-                   10000:"27 yr", 100000:"270 yr", 1000000:"2,700 yr" };
+    var DAYLAB = { 0.1:"", 1:"1 day", 10:"10 days", 100:"100 days", 1000:"3 years",
+                   10000:"27 years", 100000:"270 years", 1000000:"2,700 years" };
+    /* a phone only has room for every other one */
+    if (narrow) DAYLAB[10] = DAYLAB[1000] = DAYLAB[100000] = "";
     logTicks(XLO, XHI).forEach(function(t){
       if (!t.major) return;
       var lab = DAYLAB[t.v];
       if (lab === undefined) lab = fNice(t.v);
-      if (lab) g.fillText(lab, X(t.v), M.t + ph + 18);
+      if (lab) g.fillText(lab, Math.min(X(t.v), W - 3 - g.measureText(lab).width / 2), M.t + ph + 18);
     });
     g.textAlign = "right";
     [0.3, 1, 3, 10, 30].forEach(function(v){
@@ -1206,19 +1096,19 @@ var census = (function(){
       g.fillText(fNice(v), M.l - 9, Y(v) + 4);
     });
     g.save();
-    g.translate(15, M.t + ph / 2); g.rotate(-Math.PI / 2);
+    g.translate(narrow ? 7 : 15, M.t + ph / 2); g.rotate(-Math.PI / 2);
     g.textAlign = "center";
     g.font = '10px "Jost", monospace';
-    g.fillText("PLANET RADIUS  /  EARTH = 1", 0, 0);
+    g.fillText("RADIUS (EARTH = 1)", 0, 0);
     g.restore();
     g.textAlign = "center";
-    g.fillText("ORBITAL PERIOD", M.l + pw / 2, H - 6);
+    g.fillText("TIME TO GO ROUND ITS STAR", M.l + pw / 2, H - 6);
 
     /* a count, so a filtered view says how much it is hiding */
     g.textAlign = "right";
     g.fillStyle = css("--ink-3");
     g.font = '11px "Jost", monospace';
-    g.fillText(fInt(nShown) + " shown", M.l + pw, M.t + 12);
+    g.fillText(fInt(nShown) + " planets", M.l + pw - 4, M.t + ph - 10);
   }
 
   /* hover: nearest point within 9 css pixels */
@@ -1231,15 +1121,19 @@ var census = (function(){
       if (d < bd){ bd = d; best = pts[i]; }
     }
     if (!best){ hideTip(); return; }
-    var r = rows[best[2]];
+    var r = rows[best[2]], how = C.methods[r[ci.method]], days = fNice(r[ci.per]);
     var bits = ['<span class="nm">' + r[ci.name] + "</span>"];
-    bits.push('<span class="v">' + fNice(r[ci.rade]) + " R\u2295"
-      + (r[ci.rmeas] === 1 ? "" : " (predicted)") + "</span>");
-    bits.push('<span class="v">' + (r[ci.per] >= 1000
-      ? fInt(r[ci.per] / 365.25) + " yr" : fNice(r[ci.per]) + " d") + " period</span>");
-    if (r[ci.masse]) bits.push('<span class="v">' + fNice(r[ci.masse]) + " M\u2295</span>");
-    if (r[ci.dist]) bits.push('<span class="v">' + fInt(r[ci.dist] * 3.26156) + " light years</span>");
-    bits.push("<b>" + C.methods[r[ci.method]] + ", " + r[ci.year] + "</b>");
+    bits.push('<span class="v">' + (r[ci.rmeas] === 1 ? "" : "Probably about ")
+      + fNice(r[ci.rade]) + " times as wide as the Earth</span>");
+    /* a mass that wasn't measured is worked out from the size if the planet
+       crosses its star, and a lower limit if it was found by the wobble */
+    if (r[ci.masse]) bits.push('<span class="v">' + (r[ci.mmeas] === 1 ? ""
+      : how === "Transit" ? "Probably about " : "At least ")
+      + (r[ci.masse] >= 1000 ? fInt(r[ci.masse]) : fNice(r[ci.masse])) + " times the Earth\u2019s mass</span>");
+    bits.push('<span class="v">Goes round in ' + (r[ci.per] >= 1000
+      ? fInt(r[ci.per] / 365.25) + " years" : days + (days === "1" ? " day" : " days")) + "</span>");
+    if (r[ci.dist]) bits.push('<span class="v">' + fInt(r[ci.dist] * 3.26156) + " light years away</span>");
+    bits.push('<span class="v">Found in ' + r[ci.year] + " " + (HOW[how] || "by " + how.toLowerCase()) + "</span>");
     showTip(ev, bits.join("<br>"));
   });
   cv.addEventListener("mouseleave", hideTip);
@@ -1367,7 +1261,7 @@ var valley = (function(){
   function draw(){
     var h = +el("sl-bw").value / 1000;
     el("v-frac").textContent = el("sl-frac").value + "%";
-    el("v-pmax").textContent = el("sl-pmax").value + " d";
+    el("v-pmax").textContent = el("sl-pmax").value + " days";
     el("v-bw").textContent = h.toFixed(3);
 
     var vals = cut(), n = vals.length;
@@ -1380,8 +1274,8 @@ var valley = (function(){
 
     if (n < 40){
       warn.className = "warnbox on";
-      warn.textContent = "Only " + n + " planets pass this cut, too few to "
-        + "estimate a distribution from. Loosen the precision or period limit.";
+      warn.textContent = (n === 0 ? "There are no planets left" : n === 1 ? "There\u2019s only one planet left"
+        : "There are only " + n + " planets left") + ", so there\u2019s nothing to draw. Try a looser limit.";
       ["ro-valley","ro-depth","ro-peaks","ro-n"].forEach(function(id){
         el(id).textContent = id === "ro-n" ? fInt(n) : "\u2013"; });
       return;
@@ -1431,13 +1325,13 @@ var valley = (function(){
       txt(ga, X(v), M.t + ph + 20, fNice(v), "tk");
     });
     mk("line", { x1: M.l, x2: M.l + pw, y1: M.t + ph, y2: M.t + ph, "class": "ax" }, ga);
-    txt(ga, M.l + pw / 2, H - 8, "PLANET RADIUS  /  EARTH = 1", "axlab");
+    txt(ga, M.l + pw / 2, H - 8, "Radius (Earth = 1)", "axlab");
     if (F.narrow){
-      txt(ga, M.l + 4, M.t + 12, "MORE", "axlab", "start");
-      txt(ga, M.l + 4, M.t + ph - 2, "FEWER", "axlab", "start");
+      txt(ga, M.l + 4, M.t + 12, "More", "axlab", "start");
+      txt(ga, M.l + 4, M.t + ph - 2, "Fewer", "axlab", "start");
     } else {
-      txt(ga, M.l - 8, M.t + 12, "MORE", "axlab", "end");
-      txt(ga, M.l - 8, M.t + ph - 2, "FEWER", "axlab", "end");
+      txt(ga, M.l - 8, M.t + 12, "More", "axlab", "end");
+      txt(ga, M.l - 8, M.t + ph - 2, "Fewer", "axlab", "end");
     }
 
     /* the gap, marked before the curve so the curve sits on top */
@@ -1448,7 +1342,7 @@ var valley = (function(){
       mk("line", { x1: X(rj), x2: X(rj), y1: M.t, y2: M.t + ph,
                    stroke: "var(--gap-line)", "stroke-width": 1,
                    "stroke-dasharray": "3 4" }, svg);
-      txt(svg, X(rj), M.t + 12, fFix(rj, 2) + " R\u2295", "dlab halo");
+      txt(svg, X(rj), M.t + 12, fFix(rj, 2), "dlab halo");
     }
 
     /* bootstrap band */
@@ -1485,7 +1379,7 @@ var valley = (function(){
       });
       el("ro-valley").textContent = fFix(Math.pow(10, GX[st.j]), 2);
       el("ro-depth").textContent = fPct(st.depth);
-      el("ro-peaks").textContent = fFix(Math.pow(10, GX[st.a]), 2) + " \u00b7 "
+      el("ro-peaks").textContent = fFix(Math.pow(10, GX[st.a]), 2) + " and "
         + fFix(Math.pow(10, GX[st.b]), 2);
       warn.className = "warnbox";
     } else {
@@ -1493,10 +1387,8 @@ var valley = (function(){
       el("ro-depth").textContent = "\u2013";
       el("ro-peaks").textContent = "\u2013";
       warn.className = "warnbox on";
-      warn.textContent = "At this setting the distribution has no two separate "
-        + "peaks, so there is no gap to measure. That is the expected outcome "
-        + "when the smoothing is wider than the feature or the radii are too "
-        + "imprecise to resolve it. It is not a bug.";
+      warn.textContent = "With these settings there\u2019s only one hump, so there isn\u2019t a dip to measure. "
+        + "That happens when there\u2019s too much smoothing or the sizes are too blurry.";
     }
     el("ro-n").textContent = fInt(n);
   }
@@ -1566,7 +1458,7 @@ var bias = (function(){
         var c = mk("circle", { cx: X(d.x), cy: Y(d.y), r: 3.2, fill: "var(--data)",
                                stroke: "var(--surface)", "stroke-width": 1.5 }, g);
         c.addEventListener("mouseenter", function(ev){
-          showTip(ev, "<b>" + fFix(d.x, 2) + " R\u2295</b>" + opts.tip(d)); });
+          showTip(ev, "<b>" + fFix(d.x, 2) + " times as wide as the Earth</b>" + opts.tip(d)); });
         c.addEventListener("mouseleave", hideTip);
       });
       return { top: top, Y: Y, g: g };
@@ -1574,22 +1466,22 @@ var bias = (function(){
 
     var snr = B.map(function(b){ return { x: b.centre, y: b.snr_med,
       lo: b.snr_lo, hi: b.snr_hi, n: b.n }; });
-    panel(0, F.narrow ? "MEDIAN SIGNAL-TO-NOISE"
-          : "MEDIAN SIGNAL-TO-NOISE OF THE DETECTION", snr, {
+    panel(0, F.narrow ? "Signal (noise = 1)"
+          : "How strong the signal is (noise = 1)", snr, {
       log: true, lo: 8, hi: 400, ticks: [10, 30, 100, 300],
       bandLo: function(d){ return Math.max(8, d.lo); }, bandHi: function(d){ return Math.min(400, d.hi); },
       dots: true,
-      tip: function(d){ return '<span class="v">SNR ' + fNice(d.y) + "<br>"
-        + fInt(d.n) + " objects</span>"; }
+      tip: function(d){ return '<span class="v">The signal is ' + fNice(d.y) + " times the noise<br>"
+        + fInt(d.n) + " planets and possible planets</span>"; }
     });
 
     var dep = B.filter(function(b){ return b.depth_med; })
                .map(function(b){ return { x: b.centre, y: b.depth_med }; });
-    panel(1, F.narrow ? "MEDIAN TRANSIT DEPTH / PPM"
-          : "MEDIAN TRANSIT DEPTH  /  PARTS PER MILLION", dep, {
-      log: true, lo: 100, hi: 3000, ticks: [100, 300, 1000, 3000],
+    panel(1, F.narrow ? "Dimming (parts per million)"
+          : "How much the star dims (parts per million)", dep, {
+      log: true, lo: 50, hi: 3000, ticks: [100, 300, 1000, 3000],
       dots: true, fmt: fInt,
-      tip: function(d){ return '<span class="v">' + fInt(d.y) + " ppm</span>"; }
+      tip: function(d){ return '<span class="v">The star dims by ' + fInt(d.y) + " parts per million</span>"; }
     });
 
     /* the candidate list's own size distribution, on the same x */
@@ -1600,14 +1492,13 @@ var bias = (function(){
       dd.push({ x: r, y: KD.density[i] });
       if (KD.density[i] > dmax) dmax = KD.density[i];
     }
-    var p3 = panel(2, F.narrow ? "KEPLER CANDIDATES BY SIZE"
-          : "HOW MANY KEPLER CANDIDATES ARE THAT SIZE", dd, {
+    var p3 = panel(2, "How common each size is", dd, {
       log: false, lo: 0, hi: dmax * 1.1, ticks: [], dots: false,
       tip: function(){ return ""; }
     });
     if (KD.structure){
       txt(p3.g, X(KD.structure.mid_r), p3.top + 16,
-          fFix(KD.structure.mid_r, 2) + " R\u2295", "dlab halo");
+          fFix(KD.structure.mid_r, 2), "dlab halo");
     }
 
     /* shared x axis */
@@ -1615,7 +1506,7 @@ var bias = (function(){
     (F.narrow ? [1, 2, 3, 6] : [0.7, 1, 1.5, 2, 3, 4, 6]).forEach(function(v){
       txt(gx, X(v), H - M.b + 24, fNice(v), "tk");
     });
-    txt(gx, M.l + pw / 2, H - 8, "PLANET RADIUS  /  EARTH = 1", "axlab");
+    txt(gx, M.l + pw / 2, H - 8, "Radius (Earth = 1)", "axlab");
     return true;
   }
   return { draw: draw };
@@ -1666,16 +1557,16 @@ var density = (function(){
     });
     mk("line", { x1: M.l, x2: M.l + pw, y1: M.t + ph, y2: M.t + ph, "class": "ax" }, g);
     mk("line", { x1: M.l, x2: M.l, y1: M.t, y2: M.t + ph, "class": "ax" }, g);
-    txt(g, M.l + pw / 2, H - 8, "PLANET MASS  /  EARTH = 1", "axlab");
-    var yl = txt(g, 0, 0, "PLANET RADIUS  /  EARTH = 1", "axlab");
-    yl.setAttribute("transform", "translate(16," + (M.t + ph / 2) + ") rotate(-90)");
+    txt(g, M.l + pw / 2, H - 8, "Mass (Earth = 1)", "axlab");
+    var yl = txt(g, 0, 0, "Radius (Earth = 1)", "axlab");
+    yl.setAttribute("transform", "translate(" + (F.narrow ? 6 : 16) + "," + (M.t + ph / 2) + ") rotate(-90)");
 
     if (showGap){
       var vr = D.valley.structure.mid_r;
       mk("line", { x1: M.l, x2: M.l + pw, y1: Y(vr), y2: Y(vr),
                    stroke: "var(--gap-line)", "stroke-width": 1,
                    "stroke-dasharray": "3 4" }, g);
-      txt(g, M.l + 6, Y(vr) - 6, "the gap, " + fFix(vr, 2) + " R\u2295",
+      txt(g, M.l + 6, Y(vr) - 6, "the gap, at " + fFix(vr, 2),
           "dlab halo", "start");
     }
 
@@ -1686,6 +1577,7 @@ var density = (function(){
       /* On a phone only the two curves the argument actually leans on are
          labelled; four labels in 300 pixels is four labels nobody reads. */
       var keep = F.narrow ? { "Pure rock": 1, "Pure water": 1 } : null;
+      var MIX = { "Pure iron": "All iron", "Earth-like": "Like the Earth", "Pure rock": "All rock", "Pure water": "All ice" };
       var ends = [];
       MR.curves.forEach(function(cv, ci2){
         var p = [], lastX = 0, lastY = 0;
@@ -1698,7 +1590,7 @@ var density = (function(){
         if (!p.length) return;
         mk("path", { d: p.join(" "), fill: "none", stroke: "var(--curve)",
                      "stroke-width": 1.4, "stroke-dasharray": dashes[ci2] }, g);
-        if (!keep || keep[cv.name]) ends.push({ y: lastY, x: lastX, name: cv.name });
+        if (!keep || keep[cv.name]) ends.push({ y: lastY, x: lastX, name: MIX[cv.name] || cv.name });
       });
       /* the curves converge, so their end labels do too -- spread them */
       ends.sort(function(a, b){ return a.y - b.y; });
@@ -1738,9 +1630,9 @@ var density = (function(){
       (function(row){
         c.addEventListener("mouseenter", function(ev){
           showTip(ev, '<span class="nm">' + row[mi.name] + "</span><br>"
-            + '<span class="v">' + fNice(row[mi.rade]) + " R\u2295 \u00b7 "
-            + fNice(row[mi.masse]) + " M\u2295</span><br>"
-            + '<span class="v">' + (row[mi.dens] ? fNice(row[mi.dens]) + " g/cm\u00b3" : "")
+            + '<span class="v">' + fNice(row[mi.rade]) + " times as wide as the Earth<br>"
+            + fNice(row[mi.masse]) + " times its mass"
+            + (row[mi.dens] ? "<br>" + fNice(row[mi.dens]) + " grams per cubic centimetre" : "")
             + "</span>");
         });
       })(rows[i]);
@@ -1763,7 +1655,8 @@ var density = (function(){
     marks.forEach(function(m){
       var name = m[0], x = m[1], y = m[2], w = name.length * 6.4, h = 11;
       var cands = [[x, y - 11, "middle"], [x, y + 18, "middle"],
-                   [x - 9 - w / 2, y + 4, "middle"], [x + 9 + w / 2, y + 4, "middle"]];
+                   [x - 9 - w / 2, y + 4, "middle"], [x + 9 + w / 2, y + 4, "middle"],
+                   [x, y + 31, "middle"], [x, y - 24, "middle"]];
       for (var i = 0; i < cands.length; i++){
         var cx = cands[i][0], cy = cands[i][1];
         var box = [cx - w / 2 - 2, cy - h, cx + w / 2 + 2, cy + 3];
@@ -1788,6 +1681,8 @@ var slope = (function(){
   var SL = D.slope;
   var W, H, M;
   var mode = "period", showTheory = true;
+  var WHY = { "Photoevaporation": "Stripped by starlight", "Core-powered mass loss": "Lost to its own heat",
+              "Gas-poor formation": "Formed late" };
   var bPer, bIns;
 
   function draw(){
@@ -1817,10 +1712,10 @@ var slope = (function(){
     });
     mk("line", { x1: M.l, x2: M.l + pw, y1: M.t + ph, y2: M.t + ph, "class": "ax" }, g);
     mk("line", { x1: M.l, x2: M.l, y1: M.t, y2: M.t + ph, "class": "ax" }, g);
-    txt(g, M.l + pw / 2, H - 10, isP ? "ORBITAL PERIOD  /  DAYS"
-        : "STARLIGHT RECEIVED  /  EARTH = 1", "axlab");
-    var yl = txt(g, 0, 0, "GAP RADIUS  /  EARTH = 1", "axlab");
-    yl.setAttribute("transform", "translate(16," + (M.t + ph / 2) + ") rotate(-90)");
+    txt(g, M.l + pw / 2, H - 10, isP ? "Days to go round its star"
+        : "Starlight (Earth = 1)", "axlab");
+    var yl = txt(g, 0, 0, "Where the gap is (Earth = 1)", "axlab");
+    yl.setAttribute("transform", "translate(" + (F.narrow ? 6 : 16) + "," + (M.t + ph / 2) + ") rotate(-90)");
 
     /* predicted tilts, anchored to the fitted line's own midpoint so that only
        the slopes are being compared, never the absolute heights */
@@ -1856,7 +1751,7 @@ var slope = (function(){
         mk("line", { x1: X(XLO), y1: Y(y1), x2: X(XHI), y2: Y(y2),
                      stroke: "var(--curve)", "stroke-width": 1.2,
                      "stroke-dasharray": "5 4" }, g);
-        tag(Y(y2), pr.name, null);
+        tag(Y(y2), WHY[pr.name] || pr.name, null);
       });
     }
 
@@ -1864,7 +1759,7 @@ var slope = (function(){
     var f1 = py * Math.pow(XLO / px, fit.slope_med), f2 = py * Math.pow(XHI / px, fit.slope_med);
     mk("line", { x1: X(XLO), y1: Y(f1), x2: X(XHI), y2: Y(f2),
                  stroke: "var(--data)", "stroke-width": 2.5 }, g);
-    tag(Y(f2), "measured " + fSgn(fit.slope_med, 3), "var(--data)");
+    tag(Y(f2), "My line, " + fSgn(fit.slope_med, 2), "var(--data)");
     flushTags();
 
     /* binned estimates: filled when they passed their reliability test */
@@ -1879,11 +1774,11 @@ var slope = (function(){
                    stroke: b.ok ? "var(--surface)" : "var(--ink-3)",
                    "stroke-width": b.ok ? 2 : 1.6 }, g);
       c.addEventListener("mouseenter", function(ev){
-        showTip(ev, "<b>" + fNice(b.lo) + "\u2013" + fNice(b.hi)
-          + (isP ? " days" : " S\u2295") + "</b>"
-          + '<span class="v">gap at ' + fFix(b.r, 2) + " R\u2295<br>"
+        showTip(ev, "<b>" + (isP ? fInt(b.lo) + " to " + fInt(b.hi) + " days"
+            : fInt(b.lo) + " to " + fInt(b.hi) + " times the Earth\u2019s sunlight") + "</b>"
+          + '<span class="v">The gap is at ' + fFix(b.r, 2) + " times the Earth\u2019s radius<br>"
           + fInt(b.n) + " planets</span>"
-          + (b.ok ? "" : '<br><span class="v">excluded: ' + b.why + "</span>"));
+          + (b.ok ? "" : '<br><span class="v">Too uncertain to go by</span>'));
       });
       c.addEventListener("mouseleave", hideTip);
     });
@@ -1906,6 +1801,8 @@ var timeline = (function(){
   var T = D.timeline;
   var W, H, M;
   var COLS = ["--m-transit", "--m-rv", "--m-micro", "--m-other"];
+  var BY = { "Transit": "By transit", "Radial Velocity": "By the star\u2019s wobble", "Microlensing": "By microlensing",
+             "Other": "Other ways" };
 
   function draw(){
     clear(svg); clear(leg);
@@ -1939,10 +1836,10 @@ var timeline = (function(){
         var rect = mk("rect", { x: X(i) + 1.2, y: y0, width: Math.max(1, bw - 2.4),
                      height: hgt, fill: "var(" + COLS[si2] + ")" }, g);
         rect.addEventListener("mouseenter", function(ev){
-          showTip(ev, "<b>" + yr + (yr === T.partial_year ? " (partial)" : "") + "</b>"
-            + '<span class="nm">' + s.name + "</span><br>"
-            + '<span class="v">' + fInt(c) + " planets</span><br>"
-            + '<span class="v">' + fInt(tot[i]) + " that year, all methods</span>");
+          showTip(ev, "<b>" + yr + (yr === T.partial_year ? ", up to September" : "") + "</b>"
+            + '<span class="nm">' + (BY[s.name] || s.name) + "</span><br>"
+            + '<span class="v">' + fInt(c) + (c === 1 ? " planet" : " planets") + "<br>"
+            + fInt(tot[i]) + " in all</span>");
         });
         rect.addEventListener("mouseleave", hideTip);
         acc += c;
@@ -1957,7 +1854,7 @@ var timeline = (function(){
       if (!isLast && last - yr < 3) return;   /* the final label wins */
       txt(g, X(i) + bw / 2, M.t + ph + 20, String(yr), "tk");
     });
-    txt(g, M.l + pw / 2, H - 8, "YEAR OF DISCOVERY", "axlab");
+    txt(g, M.l + pw / 2, H - 8, "Year", "axlab");
 
     /* the spikes need saying out loud, or they read as real growth */
     var peak = tot.indexOf(Math.max.apply(null, tot));
@@ -1966,12 +1863,12 @@ var timeline = (function(){
 
     T.series.forEach(function(s, i){
       var sp = document.createElement("span");
-      sp.innerHTML = '<i style="background:var(' + COLS[i] + ')"></i>' + s.name;
+      sp.innerHTML = '<i style="background:var(' + COLS[i] + ')"></i>' + (BY[s.name] || s.name);
       leg.appendChild(sp);
     });
     var note = document.createElement("span");
     note.style.color = "var(--ink-3)";
-    note.textContent = T.partial_year + " is incomplete";
+    note.textContent = T.partial_year + " only goes up to September";
     leg.appendChild(note);
   }
   return { draw: draw };

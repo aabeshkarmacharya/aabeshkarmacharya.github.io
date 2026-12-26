@@ -159,7 +159,7 @@ input:focus,select:focus{border-color:var(--accent); outline:none;
 .row .v{font-family:var(--t-f-label); font-size:15px; white-space:nowrap;
   font-variant-numeric:tabular-nums}
 .row.tot{background:var(--surface-2); font-weight:600}
-.flag{margin:0 24px 20px; padding:11px 13px; border-radius:9px; font-size:14.5px;
+.flag{margin:14px 24px 20px; padding:11px 13px; border-radius:9px; font-size:14.5px;
   line-height:1.48; background:var(--surface-2); border:1px solid var(--rule);
   color:var(--ink-2)}
 .flag b{color:var(--ink)}
@@ -214,6 +214,7 @@ th:first-child{text-align:left}
 td{padding:8px 0; border-bottom:1px solid var(--rule); text-align:right;
   font-family:var(--t-f-label); font-variant-numeric:tabular-nums; font-size:14.5px}
 td:first-child{text-align:left; font-family:var(--t-f-body); font-size:15.5px}
+th+th,td+td{padding-left:12px}      /* or the last two columns touch on a phone */
 tr:last-child td{border-bottom:0}
 tr.you td{background:color-mix(in oklab,var(--accent) 11%,var(--surface));
   font-weight:600; color:var(--ink)}
@@ -540,18 +541,16 @@ footer a{color:#FFFFFF}
 </style>
 </head>
 <body>
-<script>window.STAND_DATA={"meta":{"survey":"LSS-IV","survey_priced_in":2022,"welfare":"consumption","pop":29705025,"hh_size":3.999,"gini":0.3002,"median_npr":9172,"mean_npr":10810,"poverty_month":6075.7,"poverty_rate":20.27,"min_wage":19550,"remit_gdp":26.0,"wage_share":21.4,"cpi_latest_year":"2025","deflator":0.899615,"ktm_pc_month":21943.2,"madhesh_pc_month":5985.7,"source":"World Bank PIP and the Nepal Living Standards Survey"},"curve":[{"p":0.5,"npr":2741},{"p":1.0,"npr":2929},{"p":2.0,"npr":3313},{"p":3.0,"npr":3588},{"p":4.0,"npr":3903},{"p":5.0,"npr":4088},{"p":6.0,"npr":4279},{"p":7.0,"npr":4442},{"p":8.0,"npr":4618},{"p":9.0,"npr":4791},{"p":10.0,"npr":4905},{"p":11.0,"npr":4991},{"p":12.0,"npr":5088},{"p":13.0,"npr":5193},{"p":14.0,"npr":5312},{"p":15.0,"npr":5431},{"p":16.0,"npr":5548},{"p":17.0,"npr":5662},{"p":18.0,"npr":5797},{"p":19.0,"npr":5922},{"p":20.0,"npr":6036},{"p":21.0,"npr":6171},{"p":22.0,"npr":6280},{"p":23.0,"npr":6366},{"p":24.0,"npr":6455},{"p":25.0,"npr":6551},{"p":26.0,"npr":6648},{"p":27.0,"npr":6753},{"p":28.0,"npr":6857},{"p":29.0,"npr":6961},{"p":30.0,"npr":7065},{"p":31.0,"npr":7164},{"p":32.0,"npr":7262},{"p":33.0,"npr":7360},{"p":34.0,"npr":7456},{"p":35.0,"npr":7557},{"p":36.0,"npr":7660},{"p":37.0,"npr":7765},{"p":38.0,"npr":7873},{"p":39.0,"npr":7981},{"p":40.0,"npr":8070},{"p":41.0,"npr":8159},{"p":42.0,"npr":8250},{"p":43.0,"npr":8361},{"p":44.0,"npr":8472},{"p":45.0,"npr":8595},{"p":46.0,"npr":8721},{"p":47.0,"npr":8838},{"p":48.0,"npr":8951},{"p":49.0,"npr":9064},{"p":50.0,"npr":9175},{"p":51.0,"npr":9286},{"p":52.0,"npr":9398},{"p":53.0,"npr":9510},{"p":54.0,"npr":9623},{"p":55.0,"npr":9734},{"p":56.0,"npr":9846},{"p":57.0,"npr":9966},{"p":58.0,"npr":10103},{"p":59.0,"npr":10238},{"p":60.0,"npr":10366},{"p":61.0,"npr":10493},{"p":62.0,"npr":10636},{"p":63.0,"npr":10789},{"p":64.0,"npr":10948},{"p":65.0,"npr":11113},{"p":66.0,"npr":11268},{"p":67.0,"npr":11402},{"p":68.0,"npr":11536},{"p":69.0,"npr":11696},{"p":70.0,"npr":11867},{"p":71.0,"npr":12040},{"p":72.0,"npr":12215},{"p":73.0,"npr":12414},{"p":74.0,"npr":12648},{"p":75.0,"npr":12913},{"p":76.0,"npr":13166},{"p":77.0,"npr":13368},{"p":78.0,"npr":13588},{"p":79.0,"npr":13857},{"p":80.0,"npr":14139},{"p":81.0,"npr":14444},{"p":82.0,"npr":14849},{"p":83.0,"npr":15192},{"p":84.0,"npr":15553},{"p":85.0,"npr":15932},{"p":86.0,"npr":16338},{"p":87.0,"npr":16852},{"p":88.0,"npr":17348},{"p":89.0,"npr":17910},{"p":90.0,"npr":18629},{"p":91.0,"npr":19324},{"p":92.0,"npr":19900},{"p":93.0,"npr":20542},{"p":94.0,"npr":21426},{"p":95.0,"npr":22742},{"p":96.0,"npr":24301},{"p":97.0,"npr":26713},{"p":98.0,"npr":29650},{"p":99.0,"npr":35300},{"p":99.5,"npr":45509}],"density":{"band":1000,"top":40000,"bars":[{"lo":0,"hi":1000,"mid":500.0,"share":3.4e-05,"people":1000},{"lo":1000,"hi":2000,"mid":1500.0,"share":0.000526,"people":15636},{"lo":2000,"hi":3000,"mid":2500.0,"share":0.011211,"people":333010},{"lo":3000,"hi":4000,"mid":3500.0,"share":0.033538,"people":996240},{"lo":4000,"hi":5000,"mid":4500.0,"share":0.065727,"people":1952419},{"lo":5000,"hi":6000,"mid":5500.0,"share":0.085817,"people":2549208},{"lo":6000,"hi":7000,"mid":6500.0,"share":0.096845,"people":2876769},{"lo":7000,"hi":8000,"mid":7500.0,"share":0.098373,"people":2922166},{"lo":8000,"hi":9000,"mid":8500.0,"share":0.09223,"people":2739703},{"lo":9000,"hi":10000,"mid":9500.0,"share":0.088161,"people":2618815},{"lo":10000,"hi":11000,"mid":10500.0,"share":0.070708,"people":2100368},{"lo":11000,"hi":12000,"mid":11500.0,"share":0.064516,"people":1916439},{"lo":12000,"hi":13000,"mid":12500.0,"share":0.045462,"people":1350452},{"lo":13000,"hi":14000,"mid":13500.0,"share":0.04202,"people":1248213},{"lo":14000,"hi":15000,"mid":14500.0,"share":0.029245,"people":868711},{"lo":15000,"hi":16000,"mid":15500.0,"share":0.027339,"people":812116},{"lo":16000,"hi":17000,"mid":16500.0,"share":0.021258,"people":631455},{"lo":17000,"hi":18000,"mid":17500.0,"share":0.018235,"people":541672},{"lo":18000,"hi":19000,"mid":18500.0,"share":0.01394,"people":414074},{"lo":19000,"hi":20000,"mid":19500.0,"share":0.01679,"people":498734},{"lo":20000,"hi":21000,"mid":20500.0,"share":0.013284,"people":394599},{"lo":21000,"hi":22000,"mid":21500.0,"share":0.009069,"people":269385},{"lo":22000,"hi":23000,"mid":22500.0,"share":0.007699,"people":228687},{"lo":23000,"hi":24000,"mid":23500.0,"share":0.006558,"people":194809},{"lo":24000,"hi":25000,"mid":24500.0,"share":0.004706,"people":139790},{"lo":25000,"hi":26000,"mid":25500.0,"share":0.003735,"people":110953},{"lo":26000,"hi":27000,"mid":26500.0,"share":0.00383,"people":113777},{"lo":27000,"hi":28000,"mid":27500.0,"share":0.003759,"people":111656},{"lo":28000,"hi":29000,"mid":28500.0,"share":0.003675,"people":109152},{"lo":29000,"hi":30000,"mid":29500.0,"share":0.00255,"people":75751},{"lo":30000,"hi":31000,"mid":30500.0,"share":0.002812,"people":83543},{"lo":31000,"hi":32000,"mid":31500.0,"share":0.001297,"people":38530},{"lo":32000,"hi":33000,"mid":32500.0,"share":0.001223,"people":36329},{"lo":33000,"hi":34000,"mid":33500.0,"share":0.001567,"people":46549},{"lo":34000,"hi":35000,"mid":34500.0,"share":0.001734,"people":51523},{"lo":35000,"hi":36000,"mid":35500.0,"share":0.000971,"people":28846},{"lo":36000,"hi":37000,"mid":36500.0,"share":0.000516,"people":15333},{"lo":37000,"hi":38000,"mid":37500.0,"share":0.000393,"people":11676},{"lo":38000,"hi":39000,"mid":38500.0,"share":0.000509,"people":15108},{"lo":39000,"hi":40000,"mid":39500.0,"share":0.000966,"people":28688}],"above":0.007175,"above_people":213139},"ladder":[{"nominal":19550,"real":17588,"per_person":4398,"label":"Minimum wage","src":"Nepal Gazette, Jul 2025","p":6.73,"below":1999148},{"nominal":17809,"real":23426,"per_person":5858,"label":"Mean employee earnings","src":"NLFS III, 2017/18","p":18.49,"below":5492459},{"nominal":30000,"real":30000,"per_person":7502,"label":"Rs 30,000 a month","src":null,"p":34.45,"below":10233381},{"nominal":73711,"real":66314,"per_person":16583,"label":"Joint secretary","src":"Civil service, FY 2083/84","p":86.48,"below":25688906},{"nominal":98425,"real":88548,"per_person":22142,"label":"Chief secretary","src":"Civil service, FY 2083/84","p":94.54,"below":28083131},{"nominal":100000,"real":100000,"per_person":25006,"label":"Rs 1 lakh a month","src":null,"p":96.29,"below":28602969},{"nominal":200000,"real":200000,"per_person":50013,"label":"Rs 2 lakh a month","src":null,"p":99.5,"below":29556500}],"rounds":[{"year":"1995","survey":"LSS-I","median":2494,"mean":3209,"gini":0.3521},{"year":"2003","survey":"LSS-II","median":3112,"mean":4660,"gini":0.4377},{"year":"2010","survey":"LSS-III","median":5172,"mean":6396,"gini":0.3284},{"year":"2022","survey":"LSS-IV","median":9172,"mean":10810,"gini":0.3002}],"land":{"median_npr_per_aana":4300000,"aana_sqft":342.25,"reference_aana":4.0}};</script>
+<script>window.STAND_DATA={"meta":{"survey":"LSS-IV","survey_priced_in":2022,"welfare":"consumption","pop":29705025,"hh_size":3.999,"gini":0.3002,"median_npr":9172,"mean_npr":10810,"poverty_month":6075.7,"poverty_rate":20.27,"min_wage":19550,"remit_gdp":26.0,"wage_share":21.4,"cpi_latest_year":"2025","deflator":0.899615,"ktm_pc_month":21943.2,"madhesh_pc_month":5985.7,"source":"World Bank PIP and the Nepal Living Standards Survey"},"curve":[{"p":0.5,"npr":2741},{"p":1.0,"npr":2929},{"p":2.0,"npr":3313},{"p":3.0,"npr":3588},{"p":4.0,"npr":3903},{"p":5.0,"npr":4088},{"p":6.0,"npr":4279},{"p":7.0,"npr":4442},{"p":8.0,"npr":4618},{"p":9.0,"npr":4791},{"p":10.0,"npr":4905},{"p":11.0,"npr":4991},{"p":12.0,"npr":5088},{"p":13.0,"npr":5193},{"p":14.0,"npr":5312},{"p":15.0,"npr":5431},{"p":16.0,"npr":5548},{"p":17.0,"npr":5662},{"p":18.0,"npr":5797},{"p":19.0,"npr":5922},{"p":20.0,"npr":6036},{"p":21.0,"npr":6171},{"p":22.0,"npr":6280},{"p":23.0,"npr":6366},{"p":24.0,"npr":6455},{"p":25.0,"npr":6551},{"p":26.0,"npr":6648},{"p":27.0,"npr":6753},{"p":28.0,"npr":6857},{"p":29.0,"npr":6961},{"p":30.0,"npr":7065},{"p":31.0,"npr":7164},{"p":32.0,"npr":7262},{"p":33.0,"npr":7360},{"p":34.0,"npr":7456},{"p":35.0,"npr":7557},{"p":36.0,"npr":7660},{"p":37.0,"npr":7765},{"p":38.0,"npr":7873},{"p":39.0,"npr":7981},{"p":40.0,"npr":8070},{"p":41.0,"npr":8159},{"p":42.0,"npr":8250},{"p":43.0,"npr":8361},{"p":44.0,"npr":8472},{"p":45.0,"npr":8595},{"p":46.0,"npr":8721},{"p":47.0,"npr":8838},{"p":48.0,"npr":8951},{"p":49.0,"npr":9064},{"p":50.0,"npr":9175},{"p":51.0,"npr":9286},{"p":52.0,"npr":9398},{"p":53.0,"npr":9510},{"p":54.0,"npr":9623},{"p":55.0,"npr":9734},{"p":56.0,"npr":9846},{"p":57.0,"npr":9966},{"p":58.0,"npr":10103},{"p":59.0,"npr":10238},{"p":60.0,"npr":10366},{"p":61.0,"npr":10493},{"p":62.0,"npr":10636},{"p":63.0,"npr":10789},{"p":64.0,"npr":10948},{"p":65.0,"npr":11113},{"p":66.0,"npr":11268},{"p":67.0,"npr":11402},{"p":68.0,"npr":11536},{"p":69.0,"npr":11696},{"p":70.0,"npr":11867},{"p":71.0,"npr":12040},{"p":72.0,"npr":12215},{"p":73.0,"npr":12414},{"p":74.0,"npr":12648},{"p":75.0,"npr":12913},{"p":76.0,"npr":13166},{"p":77.0,"npr":13368},{"p":78.0,"npr":13588},{"p":79.0,"npr":13857},{"p":80.0,"npr":14139},{"p":81.0,"npr":14444},{"p":82.0,"npr":14849},{"p":83.0,"npr":15192},{"p":84.0,"npr":15553},{"p":85.0,"npr":15932},{"p":86.0,"npr":16338},{"p":87.0,"npr":16852},{"p":88.0,"npr":17348},{"p":89.0,"npr":17910},{"p":90.0,"npr":18629},{"p":91.0,"npr":19324},{"p":92.0,"npr":19900},{"p":93.0,"npr":20542},{"p":94.0,"npr":21426},{"p":95.0,"npr":22742},{"p":96.0,"npr":24301},{"p":97.0,"npr":26713},{"p":98.0,"npr":29650},{"p":99.0,"npr":35300},{"p":99.5,"npr":45509}],"density":{"band":1000,"top":40000,"bars":[{"lo":0,"hi":1000,"mid":500.0,"share":3.4e-05,"people":1000},{"lo":1000,"hi":2000,"mid":1500.0,"share":0.000526,"people":15636},{"lo":2000,"hi":3000,"mid":2500.0,"share":0.011211,"people":333010},{"lo":3000,"hi":4000,"mid":3500.0,"share":0.033538,"people":996240},{"lo":4000,"hi":5000,"mid":4500.0,"share":0.065727,"people":1952419},{"lo":5000,"hi":6000,"mid":5500.0,"share":0.085817,"people":2549208},{"lo":6000,"hi":7000,"mid":6500.0,"share":0.096845,"people":2876769},{"lo":7000,"hi":8000,"mid":7500.0,"share":0.098373,"people":2922166},{"lo":8000,"hi":9000,"mid":8500.0,"share":0.09223,"people":2739703},{"lo":9000,"hi":10000,"mid":9500.0,"share":0.088161,"people":2618815},{"lo":10000,"hi":11000,"mid":10500.0,"share":0.070708,"people":2100368},{"lo":11000,"hi":12000,"mid":11500.0,"share":0.064516,"people":1916439},{"lo":12000,"hi":13000,"mid":12500.0,"share":0.045462,"people":1350452},{"lo":13000,"hi":14000,"mid":13500.0,"share":0.04202,"people":1248213},{"lo":14000,"hi":15000,"mid":14500.0,"share":0.029245,"people":868711},{"lo":15000,"hi":16000,"mid":15500.0,"share":0.027339,"people":812116},{"lo":16000,"hi":17000,"mid":16500.0,"share":0.021258,"people":631455},{"lo":17000,"hi":18000,"mid":17500.0,"share":0.018235,"people":541672},{"lo":18000,"hi":19000,"mid":18500.0,"share":0.01394,"people":414074},{"lo":19000,"hi":20000,"mid":19500.0,"share":0.01679,"people":498734},{"lo":20000,"hi":21000,"mid":20500.0,"share":0.013284,"people":394599},{"lo":21000,"hi":22000,"mid":21500.0,"share":0.009069,"people":269385},{"lo":22000,"hi":23000,"mid":22500.0,"share":0.007699,"people":228687},{"lo":23000,"hi":24000,"mid":23500.0,"share":0.006558,"people":194809},{"lo":24000,"hi":25000,"mid":24500.0,"share":0.004706,"people":139790},{"lo":25000,"hi":26000,"mid":25500.0,"share":0.003735,"people":110953},{"lo":26000,"hi":27000,"mid":26500.0,"share":0.00383,"people":113777},{"lo":27000,"hi":28000,"mid":27500.0,"share":0.003759,"people":111656},{"lo":28000,"hi":29000,"mid":28500.0,"share":0.003675,"people":109152},{"lo":29000,"hi":30000,"mid":29500.0,"share":0.00255,"people":75751},{"lo":30000,"hi":31000,"mid":30500.0,"share":0.002812,"people":83543},{"lo":31000,"hi":32000,"mid":31500.0,"share":0.001297,"people":38530},{"lo":32000,"hi":33000,"mid":32500.0,"share":0.001223,"people":36329},{"lo":33000,"hi":34000,"mid":33500.0,"share":0.001567,"people":46549},{"lo":34000,"hi":35000,"mid":34500.0,"share":0.001734,"people":51523},{"lo":35000,"hi":36000,"mid":35500.0,"share":0.000971,"people":28846},{"lo":36000,"hi":37000,"mid":36500.0,"share":0.000516,"people":15333},{"lo":37000,"hi":38000,"mid":37500.0,"share":0.000393,"people":11676},{"lo":38000,"hi":39000,"mid":38500.0,"share":0.000509,"people":15108},{"lo":39000,"hi":40000,"mid":39500.0,"share":0.000966,"people":28688}],"above":0.007175,"above_people":213139},"ladder":[{"nominal":19550,"real":17588,"per_person":4398,"label":"Minimum wage","src":"Nepal Gazette, July 2025","p":6.73,"below":1999148},{"nominal":17809,"real":23426,"per_person":5858,"label":"Average pay, 2017/18","src":"Labour Force Survey","p":18.49,"below":5492459},{"nominal":30000,"real":30000,"per_person":7502,"label":"Rs 30,000","src":null,"p":34.45,"below":10233381},{"nominal":73711,"real":66314,"per_person":16583,"label":"Joint secretary","src":"pay scale from July 2026","p":86.48,"below":25688906},{"nominal":98425,"real":88548,"per_person":22142,"label":"Chief secretary","src":"pay scale from July 2026","p":94.54,"below":28083131},{"nominal":100000,"real":100000,"per_person":25006,"label":"Rs 1 lakh","src":null,"p":96.29,"below":28602969},{"nominal":200000,"real":200000,"per_person":50013,"label":"Rs 2 lakh","src":null,"p":99.5,"below":29556500}],"rounds":[{"year":"1995","survey":"LSS-I","median":2494,"mean":3209,"gini":0.3521},{"year":"2003","survey":"LSS-II","median":3112,"mean":4660,"gini":0.4377},{"year":"2010","survey":"LSS-III","median":5172,"mean":6396,"gini":0.3284},{"year":"2022","survey":"LSS-IV","median":9172,"mean":10810,"gini":0.3002}],"land":{"median_npr_per_aana":4300000,"aana_sqft":342.25,"reference_aana":4.0}};</script>
 
 <header class="top">
 <div class="look-art" aria-hidden="true"></div>
   <div class="wide">
-    <p class="kicker">Nepal Living Standards Survey &middot; 29.7 million people</p>
+    <p class="kicker">From the Nepal Living Standards Survey</p>
     <h1>Where does my salary put me?</h1>
-    <p class="sub">Nepal knows exactly how its money is distributed (four
-      household surveys, the last of them covering the whole country) and
-      almost nobody ever sees themselves on that curve. Put in what a household
-      lives on and this finds the place, after the two corrections that decide
-      the answer and that most calculators skip.</p>
+    <p class="sub">Put in what your household has to live on each month and how many
+      people that&rsquo;s for. You&rsquo;ll get the share of Nepal that lives on less.
+      It goes by what people spend, because that&rsquo;s what the survey measures.</p>
   </div>
 </header>
 
@@ -564,37 +563,37 @@ footer a{color:#FFFFFF}
           <h3>Your household</h3>
 
           <div class="field">
-            <label class="lab" for="incomeNum">Money it lives on, each month</label>
+            <label class="lab" for="incomeNum">Money coming in each month</label>
             <input type="text" id="incomeNum" inputmode="numeric" autocomplete="off"
-                   placeholder="50,000" aria-label="Monthly amount in rupees">
+                   placeholder="50,000" aria-label="Money coming in each month, in rupees">
             <div class="seg" id="scopeSeg" style="margin-top:9px" role="group"
-                 aria-label="Whose money that is">
+                 aria-label="Who that's for">
               <button type="button" data-scope="household" aria-pressed="true">For the whole household</button>
-              <button type="button" data-scope="person" aria-pressed="false">Per person</button>
+              <button type="button" data-scope="person" aria-pressed="false">For each person</button>
             </div>
-            <p class="tiny" style="margin:8px 0 0">Everything that comes in:
-              salaries, a shop, farm sales, rent, remittance from abroad.</p>
+            <p class="tiny" style="margin:8px 0 0">Count everything: salaries, a shop,
+              what you sell from a farm, rent, money sent from abroad.</p>
           </div>
 
           <div class="field">
-            <label class="lab" for="size">People it supports</label>
+            <label class="lab" for="size">How many people live on it</label>
             <div class="sizerow">
               <input type="range" id="sizeRange" min="1" max="12" step="1" value="4"
                      aria-label="People in the household">
               <input type="number" class="num" id="size" min="1" max="20" step="1"
                      value="4" aria-label="People in the household">
             </div>
-            <p class="tiny" style="margin:7px 0 0">The average Nepali household is
-              <span id="hhAvg">4.0</span>. This is the correction that moves the
-              answer most: the same money across seven people is a different life
-              from the same money across two.</p>
+            <p class="tiny" style="margin:7px 0 0">The average in the survey is
+              <span id="hhAvg">4.0</span>. This makes a big difference. Rs&nbsp;50,000 a
+              month puts two people above 95% of the country, and seven people above
+              24%.</p>
           </div>
 
           <div class="field">
-            <label class="lab">Rupees of which year</label>
-            <div class="seg" id="yearSeg" role="group" aria-label="Which year's rupees">
-              <button type="button" data-year="now" aria-pressed="true">Today's</button>
-              <button type="button" data-year="2022" aria-pressed="false">2022 survey</button>
+            <label class="lab">Which prices is that in?</label>
+            <div class="seg" id="yearSeg" role="group" aria-label="Which prices">
+              <button type="button" data-year="now" aria-pressed="true">Today&rsquo;s</button>
+              <button type="button" data-year="2022" aria-pressed="false">2022/23</button>
             </div>
             <p class="tiny" style="margin:8px 0 0" id="cpiNote"></p>
           </div>
@@ -631,20 +630,21 @@ footer a{color:#FFFFFF}
 
 <section>
   <div class="wide">
-    <p class="eyebrow">The whole country, in one picture</p>
-    <h2>Everyone, and where you are among them</h2>
+    <p class="eyebrow">You and everyone else</p>
+    <h2>How many people are on each amount</h2>
     <div class="split">
       <div class="fig" id="figDist">
-        <h3>How Nepal's money is spread</h3>
-        <p class="note">Each bar is a thousand-rupee band of monthly spending per
-          person. The dark line is your household. The dashed line is the
-          official poverty line.</p>
+        <h3>Spending per person in Nepal</h3>
+        <p class="note">Each bar covers Rs&nbsp;1,000 a month, in 2022/23 prices. The solid
+          line is your household and the dashed one is the poverty line.</p>
         <div id="distChart"></div>
         <div class="tip" id="distTip"></div>
       </div>
       <div>
-        <div class="stats pair" id="distStats"></div>
-        <p class="small" style="margin-top:18px" id="distNote"></p>
+        <p class="small" id="distNote"></p>
+        <p class="small" style="margin-top:14px">The middle 60% of the country is between
+          Rs&nbsp;6,036 and Rs&nbsp;14,139 a month each. If you were right in the middle,
+          another Rs&nbsp;1,000 each would move you past 8.5% of the country.</p>
       </div>
     </div>
   </div>
@@ -652,15 +652,14 @@ footer a{color:#FFFFFF}
 
 <section>
   <div class="wide">
-    <p class="eyebrow">Against the salaries everyone quotes</p>
-    <h2>The ladder, with you on it</h2>
-    <p class="lede" style="margin-bottom:26px">These are the reference wages
-      Nepali arguments about money are usually conducted in. Each is converted
-      the same way yours was, deflated and then divided across a household of
-      <span id="ladderHh">4</span>, so the comparison is like for like.</p>
+    <p class="eyebrow">Some salaries</p>
+    <h2>Next to the minimum wage and the Chief Secretary</h2>
+    <p class="lede" style="margin-bottom:26px">I&rsquo;ve worked these out the same way as
+      yours, but with each one split between <span id="ladderHh">4</span> people, the size
+      of the average household.</p>
     <div class="card">
       <table>
-        <thead><tr><th>A month</th><th>Per person</th><th>Percentile</th><th>People below</th></tr></thead>
+        <thead><tr><th>A month</th><th>Each</th><th>Better off than</th><th>People below</th></tr></thead>
         <tbody id="ladderBody"></tbody>
       </table>
       <p class="tiny" id="ladderNote" style="margin:14px 0 0"></p>
@@ -670,8 +669,8 @@ footer a{color:#FFFFFF}
 
 <section>
   <div class="wide">
-    <p class="eyebrow">What that income buys of the ground</p>
-    <h2>The number that explains the argument</h2>
+    <p class="eyebrow">Land</p>
+    <h2>How long a plot in Kathmandu would take you</h2>
     <div class="split">
       <div>
         <div class="stats pair" id="landStats"></div>
@@ -679,15 +678,14 @@ footer a{color:#FFFFFF}
       </div>
       <div class="next">
         <a class="nextcard" href="../worth/">
-          <h3>Value a specific plot</h3>
-          <p>The same land data, fitted to a tole, an area and a road width, with
-            the band around it and every nearby listing it was drawn from.</p>
-          <span class="go">What is my land worth &rarr;</span>
+          <h3>Land price estimator</h3>
+          <p>Pick an area of the valley, a size and a road, and see what sellers are
+            asking for a plot like that.</p>
+          <span class="go">What is my land worth? &rarr;</span>
         </a>
         <a class="nextcard" href="../income/">
-          <h3>The essay behind this page</h3>
-          <p>What money looks like across 29.7 million Nepalis, percentile by
-            percentile, and how the four surveys since 1995 moved.</p>
+          <h3>What Nepali households spend</h3>
+          <p>More about the survey this uses, and the three before it.</p>
           <span class="go">Nine thousand rupees a month &rarr;</span>
         </a>
       </div>
@@ -748,8 +746,13 @@ footer a{color:#FFFFFF}
         <div class="done" id="leadDone" style="margin-top:16px"></div>
       </div>
       <div>
-        <div class="stats pair" id="ctxStats"></div>
-        <p class="small" style="margin-top:18px" id="ctxNote"></p>
+        <p class="small">The minimum wage in Nepal has been Rs&nbsp;19,550 a month since
+          July 2025. If that has to do for four people and there&rsquo;s nothing else coming
+          in, they&rsquo;re under the poverty line, and only 7% of the country is worse
+          off.</p>
+        <p class="small" style="margin-top:14px">Somebody you&rsquo;re hiring might well have
+          other money at home, though. In 2024, what people sent home from abroad came to 26%
+          of GDP.</p>
       </div>
     </div>
   </div>
@@ -757,28 +760,21 @@ footer a{color:#FFFFFF}
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Read this part</p>
-    <h2>Four things that bound every number above</h2>
-    <p><b>The survey measures spending, not earning.</b> Nepal's living standards
-      survey records what households consume, because in an economy where much of
-      the income is a farm, a shop and money sent from the Gulf, consumption is
-      the thing that can actually be measured. Your salary has been treated as if
-      all of it were spent. A household that saves heavily will show up lower on
-      this curve than its income alone would suggest.</p>
-    <p><b>It is priced in <span id="limYear">2022</span> rupees.</b> A wage quoted
-      today buys less, so today's figure is deflated by
-      <span id="limDefl">&ndash;</span> before the lookup. Skip that step, as most
-      calculators do, and everyone is flattered by several percentile points.</p>
-    <p><b>The country is not one place.</b> Per-person consumption in the
-      Kathmandu Valley runs about <span id="limKtm">&ndash;</span> a month against
-      about <span id="limMad">&ndash;</span> in Madhesh. A single national curve
-      puts a modest Kathmandu household high and a comfortable Madhesh household
-      higher still, and neither would recognise the description.</p>
-    <p><b>The tail is thin and the top is missing.</b> Household surveys
-      systematically fail to reach the very rich, who decline them and whose
-      income is hardest to measure. Everything above about the 99th percentile
-      here should be read as "very high" and not as a number.</p>
-    <p class="small" id="limStats"></p>
+    <p class="eyebrow">Before you quote it</p>
+    <h2>What this can&rsquo;t tell you</h2>
+    <p>The survey adds up what households spend, including the food they grow for
+      themselves. I only know what you&rsquo;ve told me is coming in, so this treats it as if
+      you spent all of it. If you save a lot, your real place is lower than the one
+      you&rsquo;ve got here.</p>
+    <p>It compares you with the whole country. On average people spend about
+      <span id="limKtm">&ndash;</span> a month each in the Kathmandu Valley and about
+      <span id="limMad">&ndash;</span> in rural Madhesh. So a household that&rsquo;s ordinary
+      for Kathmandu will come out a long way up.</p>
+    <p>Prices matter too. Rs&nbsp;50,000 a month for four people comes out at 66%. If I
+      didn&rsquo;t adjust it for the rise in prices since the survey, that would be 73%.</p>
+    <p>And surveys like this miss a lot of the richest people, who are harder to get an
+      interview with. If you&rsquo;re over about 99%, take it as &ldquo;near the top&rdquo; and
+      don&rsquo;t worry about the decimals.</p>
   </div>
 </section>
 
@@ -827,7 +823,8 @@ function words(n){
   return group(n);
 }
 
-function npr(n){ return "NPR " + words(n); }
+function npr(n){ return "NPR " + words(n); }     // only the request text uses this one now
+function rs(n){ return "Rs " + words(n); }
 function esc(s){
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
@@ -885,9 +882,13 @@ function atPercentile(p){
 function pctText(p){
   // "Better off than 96.4% of Nepal" is a different claim from "than 96%",
   // and at the top of this curve the decimal is the only thing moving.
-  if (p >= 99) return p.toFixed(1) + "%";
-  return p.toFixed(0) + "%";
+  // The line starts at 0.5% and stops at 99.5%, so past either end it's only a limit.
+  if (p <= CURVE[0].p) return "less than 1%";
+  if (p >= CURVE[CURVE.length - 1].p) return "over " + p.toFixed(1) + "%";
+  return p.toFixed(p >= 99 ? 1 : 0) + "%";
 }
+
+function people(n){ return n === 1 ? "one person" : n + " people"; }
 
 /* ================================================================ answer */
 
@@ -899,16 +900,15 @@ var answer = (function(){
 
     // The space matters: without it a screen reader says "66%of Nepal".
     el("outPct").innerHTML = pctText(p) + ' <span class="unit">of Nepal</span>';
-    el("outPeople").textContent = group(below) + " of " + group(M.pop) +
-      " people live on less per head than this household does.";
+    el("outPeople").textContent = (p <= CURVE[0].p ? "Fewer than " : p >= CURVE[CURVE.length - 1].p ?
+      "More than " : "About ") + words(below) + " of the " + words(M.pop) +
+      " people in Nepal live on less than this each.";
     el("outMark").style.left = Math.min(99, Math.max(1, p)) + "%";
-    el("outBandNote").textContent = "Per person, " + npr(pp) + " a month in " +
-      M.survey_priced_in + " rupees" +
-      (state.year === "now" ? ", after deflating today's figure." : ".");
-    el("printPlan").textContent = npr(state.amount) + " a month, " +
-      (state.scope === "person" ? "per person" : "for " + state.size + " people") +
-      ", " + (state.year === "now" ? "today's rupees" : "2022 rupees") +
-      "  /  " + pctText(p) + " of Nepal below";
+    el("outBandNote").textContent = "That\u2019s going by " + rs(pp) + " a month each, in 2022/23 prices.";
+    el("printPlan").textContent = rs(state.amount) + " a month " +
+      (state.scope === "person" ? "for each person" : "for " + people(state.size)) +
+      ", in " + (state.year === "now" ? "today\u2019s" : "2022/23") + " prices: better off than " +
+      pctText(p) + " of Nepal";
 
     rows(pp, p);
     flag(pp, p);
@@ -920,48 +920,44 @@ var answer = (function(){
       r.push('<div class="row' + (cls ? " " + cls : "") + '"><span class="k">' + k +
              (sub ? '<em>' + sub + '</em>' : '') + '</span><span class="v">' + v + '</span></div>');
     }
-    row("Entered", state.scope === "person" ? "per person, per month"
-        : "for the whole household, per month", npr(state.amount));
+    row("What you put in", state.scope === "person" ? "a month for each person"
+        : "a month for the whole household", rs(state.amount));
     if (state.scope !== "person")
-      row("Divided by " + state.size, "what one person in it lives on",
-          npr(state.amount / Math.max(1, state.size)));
+      row("Split between " + people(state.size), "a month each",
+          rs(state.amount / Math.max(1, state.size)));
     if (state.year === "now")
-      row("Deflated to " + M.survey_priced_in, "a rupee today is " +
-          (100 * M.deflator).toFixed(0) + " paisa of " + M.survey_priced_in,
-          npr(pp));
-    row("The national median", "half of Nepal lives on less than this",
-        npr(M.median_npr) + " / person");
+      row("In 2022/23 prices", "a rupee now buys what " +
+          (100 * M.deflator).toFixed(0) + " paisa did then", rs(pp));
+    row("The middle of the country", "half of Nepal lives on less than this each",
+        rs(M.median_npr));
     row("The poverty line", M.poverty_rate + "% of the country is under it",
-        npr(M.poverty_month) + " / person");
-    row("Multiple of the poverty line", null,
-        (pp / M.poverty_month).toFixed(1) + "x", "tot");
+        rs(M.poverty_month));
+    row("You against the poverty line", null,
+        (pp / M.poverty_month).toFixed(1) + " times", "tot");
     el("outRows").innerHTML = r.join("");
   }
 
   function flag(pp, p){
     var msgs = [], warn = false;
     if (pp < M.poverty_month) {
-      msgs.push("<b>This household is under the official poverty line.</b> " +
-        "It is one of the " + M.poverty_rate + "% of Nepal that is, which is " +
-        "about " + words(Math.round(M.pop * M.poverty_rate / 100)) + " people.");
+      msgs.push("That\u2019s under the official poverty line. About " +
+        words(Math.round(M.pop * M.poverty_rate / 100)) + " people in Nepal are.");
       warn = true;
     }
     if (p >= 99) {
-      msgs.push("<b>Above the 99th percentile the survey stops being able to " +
-        "see.</b> Household surveys miss the very rich systematically, so read " +
-        "this as <em>very high</em> rather than as a number. The curve's own " +
-        "top point is " + npr(CURVE[CURVE.length - 1].npr) + " per person.");
+      msgs.push("Surveys like this miss a lot of the richest people, so up here the " +
+        "exact number doesn\u2019t mean much. The line I\u2019m reading it off stops at " +
+        rs(CURVE[CURVE.length - 1].npr) + " a month each.");
       warn = true;
     }
-    if (state.size >= 8) {
-      msgs.push("<b>Large households are a small part of the survey.</b> The " +
-        "division by " + state.size + " is arithmetic, not a measured group.");
+    if (state.scope !== "person" && state.size >= 8) {
+      msgs.push("I\u2019ve just divided by " + state.size + ". Money goes further in a big " +
+        "household, because things like rent get shared, so this is probably a bit low.");
     }
     if (!msgs.length) {
       el("outFlag").className = "flag";
-      el("outFlag").innerHTML = "This is a position in a national consumption " +
-        "distribution, not a judgement about a standard of living. Kathmandu " +
-        "and Madhesh sit on the same curve and do not resemble each other.";
+      el("outFlag").innerHTML = "That\u2019s against the whole country. In the Kathmandu Valley " +
+        "people spend about twice the national average, so you\u2019d come out a lot lower there.";
     } else {
       el("outFlag").className = "flag" + (warn ? " warn" : "");
       el("outFlag").innerHTML = msgs.join("<br><br>");
@@ -999,7 +995,7 @@ var dist = (function(){
     var Y = function(v){ return T + ih - v / top * ih; };
 
     var s = ['<svg viewBox="0 0 ' + w + ' ' + h +
-             '" role="img" aria-label="Distribution of monthly spending per person across Nepal">'];
+             '" role="img" aria-label="Bar chart of how many people in Nepal spend each amount a month">'];
     var pp = perPerson();
     for (i = 0; i < bars.length; i++) {
       var b = bars[i];
@@ -1014,30 +1010,31 @@ var dist = (function(){
     [0, 10000, 20000, 30000, 40000].forEach(function(v){
       if (v > hi) return;
       s.push('<text class="axistext" x="' + X(v).toFixed(1) + '" y="' + (T + ih + 15) +
-             '" text-anchor="middle">' + (v ? (v / 1000) + "k" : "0") + '</text>');
+             '" text-anchor="middle">' + (w < 420 && v % 20000 ? "" : group(v)) + '</text>');
     });
     s.push('<text class="axistitle" x="' + (L + iw / 2) + '" y="' + (h - 4) +
-           '" text-anchor="middle">rupees a month, per person</text>');
+           '" text-anchor="middle">Rs a month per person</text>');
 
     // The poverty line, then the household, so the household sits on top.
     // Both annotations live in the top margin on their own lines. Inside the
     // plot they would sit across the tallest bars, which is exactly where the
-    // poverty line falls.
-    var px = X(M.poverty_month);
-    s.push('<line class="povline" x1="' + px.toFixed(1) + '" y1="' + (T - 12) +
+    // poverty line falls. The household's label is the higher one, unless its
+    // line would run through the words "poverty line". Then they swap.
+    var over = pp > hi;
+    var px = X(M.poverty_month), yx = X(Math.min(pp, hi));
+    var up = yx > px && yx < px + 80 ? 16 : 0;
+    s.push('<line class="povline" x1="' + px.toFixed(1) + '" y1="' + (T - 12 - up) +
            '" x2="' + px.toFixed(1) + '" y2="' + (T + ih) + '"/>');
     var pAnchor = px > L + iw - 80 ? "end" : "start";
     s.push('<text class="figlab pov" x="' + (px + (pAnchor === "end" ? -5 : 5)).toFixed(1) +
-           '" y="' + (T - 16) + '" text-anchor="' + pAnchor + '">poverty line</text>');
+           '" y="' + (T - 16 - up) + '" text-anchor="' + pAnchor + '">poverty line</text>');
 
-    var over = pp > hi;
-    var yx = X(Math.min(pp, hi));
-    s.push('<line class="youline" x1="' + yx.toFixed(1) + '" y1="' + (T - 28) +
+    s.push('<line class="youline" x1="' + yx.toFixed(1) + '" y1="' + (T - 28 + up) +
            '" x2="' + yx.toFixed(1) + '" y2="' + (T + ih) + '"/>');
     var anchor = yx > L + iw - 110 ? "end" : "start";
     s.push('<text class="figlab you" x="' + (yx + (anchor === "end" ? -5 : 5)).toFixed(1) +
-           '" y="' + (T - 32) + '" text-anchor="' + anchor + '">' +
-           (over ? "your household, off the chart at " + words(pp) : "your household") +
+           '" y="' + (T - 32 + up) + '" text-anchor="' + anchor + '">' +
+           (over ? "your household, off the chart at " + rs(pp) : "your household") +
            '</text>');
 
     for (i = 0; i < bars.length; i++) {
@@ -1049,25 +1046,13 @@ var dist = (function(){
     return s.join("");
   }
 
-  function stats(){
-    var pp = perPerson(), p = percentile(pp);
-    var tiles = [
-      [pctText(p), "of Nepal lives on less per head"],
-      [words(M.median_npr), "is the national median, per person"],
-      [M.gini.toFixed(2), "Gini, down from " + D.rounds[0].gini.toFixed(2) + " in " + D.rounds[0].year],
-      [(pp / M.median_npr).toFixed(1) + "x", "the median, for this household"]
-    ];
-    el("distStats").innerHTML = tiles.map(function(t){
-      return '<div class="stat"><div class="n">' + t[0] + '</div>' +
-             '<div class="l">' + t[1] + '</div></div>';
-    }).join("");
-    el("distNote").innerHTML = "The shape is the finding. Nepal's distribution is " +
-      "not a pyramid with a wide base of destitution; it is a single crowded " +
-      "hump between about " + words(atPercentile(20)) + " and " +
-      words(atPercentile(80)) + " per person per month, with a long thin tail " +
-      "to the right. Sixty per cent of the country lives inside that band, which " +
-      "is why a few thousand rupees either way moves a household so many " +
-      "percentile points, and why arguments about money in Nepal are so sharp.";
+  function note(){
+    var pp = perPerson(), times = pp / M.median_npr;
+    el("distNote").textContent = "You\u2019re on " + rs(pp) + " a month each. The person in the middle " +
+      "of the country is on " + rs(M.median_npr) + ", so " +
+      (Math.abs(times - 1) < 0.05 ? "that\u2019s about the same."
+       : times > 1 ? "that\u2019s " + times.toFixed(1) + " times as much."
+       : "that\u2019s " + (100 * times).toFixed(0) + "% of it.");
   }
 
   function wire(){
@@ -1075,8 +1060,8 @@ var dist = (function(){
       var t = ev.target.closest(".hit");
       if (!t) { tip.classList.remove("on"); return; }
       var b = bars[+t.dataset.i];
-      tip.innerHTML = "<b>" + group(b.lo) + " to " + group(b.hi) + "</b>" +
-        group(b.people) + " people, " + (100 * b.share).toFixed(1) + "% of Nepal";
+      tip.innerHTML = "<b>Rs " + group(b.lo) + " to " + group(b.hi) + " a month</b>" +
+        words(b.people) + " people, " + (100 * b.share).toFixed(1) + "% of Nepal";
       tip.classList.add("on");
       var box = host.getBoundingClientRect();
       var x = ev.clientX - box.left + 14, y = ev.clientY - box.top - 10;
@@ -1090,7 +1075,7 @@ var dist = (function(){
   function draw(){
     if (!go) { host = el("distChart"); tip = el("distTip"); go = fig(host, build); wire(); }
     go();
-    stats();
+    note();
   }
 
   return {draw: draw};
@@ -1113,14 +1098,12 @@ var ladder = (function(){
     rows.sort(function(a, b){ return a.per - b.per; });
     el("ladderBody").innerHTML = rows.map(function(r){
       return '<tr' + (r.you ? ' class="you"' : '') + '><td>' + esc(r.label) +
-        '</td><td>' + group(r.per) + '</td><td>' + r.p.toFixed(1) + '</td><td>' +
+        '</td><td>' + group(r.per) + '</td><td>' + r.p.toFixed(1) + (r.p >= 99.5 ? '%+' : '%') + '</td><td>' +
         words(r.below) + '</td></tr>';
     }).join("");
-    el("ladderNote").textContent = "Each row is a monthly figure divided across " +
-      M.hh_size.toFixed(1) + " people, the national average household, except " +
-      "yours which uses the " + state.size + " you entered. The civil service " +
-      "rows are basic pay for FY 2083/84; the two round numbers are there because " +
-      "they are the ones people actually argue about.";
+    el("ladderNote").textContent = "All in 2022/23 prices. Civil service pay is the scale from " +
+      "July 2026: the basic salary, the 10% incentive and the Rs 5,000 dearness allowance. The " +
+      "average pay is from the Labour Force Survey. A lakh is 100,000 and a crore is 10 million.";
   }
 
   return {draw: draw};
@@ -1135,30 +1118,22 @@ var land = (function(){
     var yearly = (state.scope === "person" ? state.amount * state.size : state.amount) * 12;
     var plot = D.land.median_npr_per_aana * D.land.reference_aana;
     var years = plot / yearly;
+    var y = years >= 100 ? "over 100" : years < 1 ? "under one" : years.toFixed(0);
+    var tenth = years * 10;
     var tiles = [
-      [npr(D.land.median_npr_per_aana), "the median aana in the valley"],
-      [npr(plot), D.land.reference_aana + " aana, about " +
-        group(D.land.reference_aana * D.land.aana_sqft) + " sq ft"],
-      [years >= 100 ? "100+" : years.toFixed(0),
-       (Math.round(years) === 1 && years < 100 ? "year" : "years") +
-       " of this household's entire income"],
-      [group(Math.round(yearly)), "NPR it earns in a year"]
+      [rs(plot), "for " + D.land.reference_aana + " aana, about " +
+        group(D.land.reference_aana * D.land.aana_sqft) + " square feet"],
+      [y, (Math.round(years) === 1 || years < 1 ? "year" : "years") + " of everything coming in"]
     ];
     el("landStats").innerHTML = tiles.map(function(t){
       return '<div class="stat"><div class="n">' + t[0] + '</div>' +
              '<div class="l">' + t[1] + '</div></div>';
     }).join("");
-    el("landNote").innerHTML = "That third figure is the one worth sitting with. " +
-      "It assumes the household spends nothing at all (no food, no rent, " +
-      "no school fees) and puts every rupee it earns toward " +
-      D.land.reference_aana + " aana of ground at the valley's median asking " +
-      "price. On those terms it takes <b>" +
-      (years >= 100 ? "over a century" : years.toFixed(0) + " years") + "</b>. " +
-      "A household saving a tenth of its income would need " +
-      (years * 10 >= 1000 ? "more than a thousand" : Math.round(years * 10)) +
-      " years. This is the arithmetic underneath every conversation about " +
-      "housing in Kathmandu, and it is why so much of the valley is bought with " +
-      "money earned abroad: remittance is " + M.remit_gdp + "% of national income.";
+    el("landNote").textContent = "The middle asking price for land in the Kathmandu Valley is " +
+      rs(D.land.median_npr_per_aana) + " an aana, going by the listings I\u2019ve collected. The years " +
+      "are for if you spent nothing at all on food, rent or school fees. If you saved a tenth of " +
+      "what comes in, it\u2019d take " + (tenth >= 1000 ? "over a thousand years." :
+        Math.round(tenth) + (Math.round(tenth) === 1 ? " year." : " years."));
   }
 
   return {draw: draw};
@@ -1197,7 +1172,7 @@ var share = (function(){
       setTimeout(function(){ btn.textContent = was; }, 2200);
     }
     function fallback(){
-      box.value = text; box.style.display = ""; box.select(); say("Copy it below");
+      box.value = text; box.style.display = ""; box.select(); say("Copy it from below");
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function(){
@@ -1407,40 +1382,17 @@ function render(){
   reflect();
 
   el("hhAvg").textContent = M.hh_size.toFixed(1);
-  el("ladderHh").textContent = M.hh_size.toFixed(1);
-  el("cpiNote").textContent = "The survey is priced in " + M.survey_priced_in +
-    " rupees. A figure entered as today's is deflated by " +
-    (100 * M.deflator).toFixed(0) + "% before it is looked up, using CPI to " +
-    M.cpi_latest_year + ".";
-  el("limYear").textContent = M.survey_priced_in;
-  el("limDefl").textContent = (100 * (1 - M.deflator)).toFixed(0) + "%";
-  el("limKtm").textContent = npr(M.ktm_pc_month);
-  el("limMad").textContent = npr(M.madhesh_pc_month);
-  el("limStats").textContent = "The curve is " + M.survey + ", the latest of " +
-    D.rounds.length + " rounds, covering " + group(M.pop) + " people. Median " +
-    "per-person consumption was " + npr(M.median_npr) + " a month and the mean " +
-    npr(M.mean_npr) + "; the gap between those two is what inequality looks " +
-    "like in one line. Only " + M.wage_share + "% of Nepali workers hold a wage " +
-    "job at all.";
-  el("ctxStats").innerHTML = [
-    [M.wage_share + "%", "of workers hold a wage job at all"],
-    [M.remit_gdp + "%", "of national income arrives as remittance"],
-    [words(M.min_wage), "NPR is the monthly minimum wage"],
-    [M.poverty_rate + "%", "of the country is under the poverty line"]
-  ].map(function(t2){
-    return '<div class="stat"><div class="n">' + t2[0] + '</div>' +
-           '<div class="l">' + t2[1] + '</div></div>';
-  }).join("");
-  el("ctxNote").textContent = "Those four numbers are the context any Nepali " +
-    "pay decision sits inside. A salaried job is already unusual; the money " +
-    "that competes with yours for land and rent is often not a salary at all.";
-  el("srcs").innerHTML = "Distribution from the World Bank's Poverty and " +
-    "Inequality Platform and the Nepal Living Standards Survey; the reference " +
-    "wages from the Nepal Gazette, the Labour Force Survey and the civil " +
-    "service pay scale; land from the " +
-    '<a href="../land/">valley price surface</a>. The essay this page is ' +
-    'built on is <a href="../income/">Nine Thousand Rupees a Month</a>. ' +
-    "Everything runs in your browser; nothing you type leaves it.";
+  el("ladderHh").textContent = M.hh_size.toFixed(0);
+  el("cpiNote").textContent = "Prices went up " + (100 * (1 / M.deflator - 1)).toFixed(0) +
+    "% between the survey and " + M.cpi_latest_year + ", which is as far as the index I\u2019ve got goes. " +
+    "So today\u2019s money counts for " + (100 * (1 - M.deflator)).toFixed(0) + "% less here.";
+  el("limKtm").textContent = rs(M.ktm_pc_month);
+  el("limMad").textContent = rs(M.madhesh_pc_month);
+  el("srcs").innerHTML = "The survey is the Nepal Living Standards Survey 2022/23, through the World " +
+    "Bank\u2019s Poverty and Inequality Platform. The minimum wage is from the Nepal Gazette, average pay " +
+    "is from the Labour Force Survey 2017/18, and civil service pay is the scale for 2083/84. " +
+    'The land prices are from <a href="../land/">my land pages</a>. ' +
+    "It all runs in your browser, and nothing you type is sent anywhere.";
 
   render();
 })();

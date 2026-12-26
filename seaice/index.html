@@ -507,21 +507,13 @@ figure{border-color:#C9D6E2}
 <header class="top">
 <div class="look-art" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker">NSIDC Sea Ice Index &middot; daily extent at both poles &middot;
-      <span data-n="meta.first"></span> to <span data-n="meta.last"></span></p>
+    <p class="kicker">Sea ice around both poles, 1978 to 2026</p>
     <h1>Ten Years Below Normal at Both Poles</h1>
-    <p class="sub">For the first thirty-seven years of the satellite record the
-      poles went opposite ways. The Arctic lost ice in every month; the
-      Antarctic gained a little in every month, and its good years tended to
-      be the Arctic&rsquo;s bad ones. In <span data-n="brk.month"></span>
-      <span data-n="brk.month_y"></span> the Antarctic stepped down, and every
-      year since, <span data-n="agree.post_from"></span> to
-      <span data-n="agree.post_to"></span>, both poles have averaged less ice
-      than their 1981 to 2010 normal: the Antarctic only just in 2020 and
-      2021, and by a record <span data-n="ann_low.S.a" data-fmt="a2"></span>
-      million km&sup2; in <span data-n="ann_low.S.y"></span>. The years since
-      have climbed back from that record, but not into the range of any year
-      before 2016.</p>
+    <p class="sub">The Arctic has had less sea ice than normal every year since
+      <span data-n="n_below_since.N"></span>. The Antarctic was different. It was slowly gaining ice until 2016,
+      and then it lost a lot of it at once. So from <span data-n="agree.post_from"></span> to
+      <span data-n="agree.post_to"></span> there was less than normal at both of them every year. Normal here is the
+      average for 1981 to 2010.</p>
     <div class="hero-rec">
       <p class="hero-cap" id="heroCap"></p>
       <div id="fig-hero"></div>
@@ -531,98 +523,45 @@ figure{border-color:#C9D6E2}
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Read this first</p>
-    <h2>One record, many instruments</h2>
-    <p class="lede">Sea ice extent is the area of ocean where satellites see at
-      least 15% ice cover. The record begins on
-      <span data-n="meta.first"></span>, when the first instrument that could
-      see the ice through cloud and polar night started work. There is no
-      daily series like it from before that, so &ldquo;normal&rdquo; on this
-      page means the 1981 to 2010 average, NSIDC&rsquo;s own baseline, and
-      nothing older.</p>
-
-    <p><b>Every other day, then a gap.</b> The first instrument, SMMR, took a
-      reading every other day until <span data-n="meta.smmr_end"></span>.
-      Like NSIDC&rsquo;s own climatology, this page fills each missing day
-      with the mean of the days either side. From
-      <span data-n="meta.gap_from"></span> to <span data-n="meta.gap_to"></span>
-      there is no data at all, so December 1987 and January 1988 are left out,
-      and so are the two calendar years they cut. NSIDC flags one day,
-      14 September 1984, as bad, and it is dropped.</p>
-
-    <p><b>A new sensor since <span id="amsrFrom"></span>.</b> The index has
-      been read from one instrument after another, and the latest change is
-      recent. Since <span id="amsrFrom2"></span> it comes
-      from AMSR2, a Japanese radiometer, because the American military
-      satellites that carried the SSMIS sensors are near their end. AMSR2 sees
-      finer detail, so NSIDC blurs its readings to look like SSMIS&rsquo;s
-      before computing extent, and chose 1 January to avoid switching in the
-      middle of an Arctic melt season. Its own comparison over the first half
-      of 2025 found the two differing by
-      <span data-n="meta.short_n" data-fmt="2"></span> million km&sup2; on
-      average in the Arctic, where AMSR2 read lower on about four days in
-      five, and by <span data-n="meta.short_s" data-fmt="2"></span> in the
-      Antarctic, where it read higher on about four days in five; from January
-      2024 on it read lower on most Antarctic days. NSIDC&rsquo;s summary is
-      that AMSR2 extents run slightly low, that the match &ldquo;is not
-      perfect&rdquo;, and that it will affect trends. This page reads 2025 and
-      2026 through AMSR2, and where it matters it says what shifting them up
-      by that average difference, the direction that favours a recovery,
-      would change. It changes no conclusion.</p>
-
-    <p><b>Revisions.</b> NSIDC fills holes in a day&rsquo;s AMSR2 map from
-      the days either side, so the last day or two can move after they are
-      published. This page read the files on
-      <span data-n="meta.fetched"></span>. The last southern day in them was
-      still missing part of the ice and is dropped, so both poles run to
-      <span data-n="meta.last"></span>.</p>
-  </div>
-
-  <div class="wide figspace">
-    <figure>
-      <div class="fig-head">
-        <p class="fig-title">Which instrument stood behind each day</p>
-        <p class="fig-note">Read from the file&rsquo;s own source column, which
-          names the input file for every day. From 2022 to 2024 the files do not
-          name the satellite.</p>
-      </div>
-      <div class="fig-body">
-        <div id="fig-sensors"></div>
-      </div>
-    </figure>
+    <p class="eyebrow">Both poles</p>
+    <h2>They used to go opposite ways</h2>
+    <p>I&rsquo;ve got <span data-n="agree.n_pre"></span> full years from <span data-n="agree.pre_from"></span> to
+      <span data-n="agree.pre_to"></span>. The Antarctic had more ice than normal in
+      <span data-n="agree.s_above_pre"></span> of them, and both poles were low in only three, 2002, 2006 and 2011.
+      Since then they&rsquo;ve both been low every year, and <span data-n="meta.last_year"></span> is going the same
+      way.</p>
+    <p>The Antarctic only just counts in 2020 and 2021, when it was <span data-n="annby.S.2020" data-fmt="a2"></span> and
+      <span data-n="annby.S.2021" data-fmt="a2"></span> million km&sup2; below. Its lowest year was
+      <span data-n="ann_low.S.y"></span>, at <span data-n="ann_low.S.a" data-fmt="a2"></span> below. The Arctic&rsquo;s
+      two lowest were <span data-n="ann_low.N.y"></span> and <span data-n="ann_low2.N.y"></span>, at
+      <span data-n="ann_low.N.a" data-fmt="a2"></span> and <span data-n="ann_low2.N.a" data-fmt="a2"></span>, which is
+      too close to say which was lower.</p>
+    <p>It isn&rsquo;t that a good year at one pole means a bad one at the other. The two lines do move against each other
+      up to 2015 (the correlation is <span data-n="agree.corr_pre" data-fmt="s2"></span>), but that&rsquo;s because one
+      was going down and the other was going up. If I take those trends out, there&rsquo;s hardly any link left.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <p class="eyebrow">Month by month</p>
-    <h2>The Arctic lost ice in every month; the Antarctic gained, until it did not</h2>
-    <p>For each month of the year, a straight line through that month&rsquo;s
-      mean extent from <span data-n="agree.pre_from"></span> to
-      <span data-n="meta.last_full"></span>, as a share of the 1981 to 2010
-      mean, per decade. The 95% ranges are widened for the way one year
-      follows the last.</p>
-    <p>The Arctic&rsquo;s September, its yearly low, has lost
-      <b><span data-n="trends.N.8.pct" data-fmt="a1"></span>% a decade</b>
-      (&plusmn;<span data-n="trends.N.8.pct_ci" data-fmt="1"></span>); its
-      March, the yearly high, <span data-n="trends.N.2.pct" data-fmt="a1"></span>%
-      (&plusmn;<span data-n="trends.N.2.pct_ci" data-fmt="1"></span>). Every
-      month is down, and every range excludes zero.</p>
-    <p>The Antarctic, fitted only to 2015, gained in all twelve months, from
-      <span id="ant15lo"></span>% a decade to <span id="ant15hi"></span>%, and
-      every one of those ranges excludes zero too. Fitted to
-      <span data-n="meta.last_full"></span>, all twelve trends have turned
-      negative, from <span id="ant25lo"></span>% to <span id="ant25hi"></span>%,
-      and none can be told from zero. Ten years undid thirty-seven.</p>
+    <h2>The Arctic has lost ice in every month</h2>
+    <p>It&rsquo;s worst in September, which is when there&rsquo;s the least of it anyway. September is losing
+      <span data-n="trends.N.8.pct" data-fmt="a1"></span>% every ten years, give or take
+      <span data-n="trends.N.8.pct_ci" data-fmt="1"></span>. March, when there&rsquo;s the most, is losing
+      <span data-n="trends.N.2.pct" data-fmt="a1"></span>%, give or take
+      <span data-n="trends.N.2.pct_ci" data-fmt="1"></span>.</p>
+    <p>In the Antarctic every month was gaining up to 2015, by between 1.0% and 5.7% every ten years. If I carry the same
+      lines on to <span data-n="meta.last_full"></span> they all go slightly down instead, by between 0.2% and 2.5%. None
+      of those is big enough to be sure about, so what the last ten years have really done is cancel out the gain.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Trend in extent, by month, per decade</p>
-        <p class="fig-note">Percent of the month&rsquo;s 1981 to 2010 mean, with
-          95% ranges. The Antarctic is shown twice: fitted to 2015 (open) and
-          to <span data-n="meta.last_full"></span> (filled).</p>
+        <p class="fig-title">How much each month has changed every ten years</p>
+        <p class="fig-note">As a percentage of what&rsquo;s normal for that month, with 95% ranges. The Antarctic is there
+          twice, up to 2015 (open circles) and up to <span data-n="meta.last_full"></span> (filled).</p>
       </div>
       <div class="legend">
         <span><i class="disc" style="background:var(--arc)"></i>Arctic, 1979 to <span data-n="meta.last_full"></span></span>
@@ -632,111 +571,79 @@ figure{border-color:#C9D6E2}
       <div class="fig-body">
         <div id="fig-trends"></div>
       </div>
-      <figcaption id="trendsNote"></figcaption>
+      <figcaption>I left out any month with measurements for less than 80% of its days. The ranges allow for one year
+        being a bit like the one before it.</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Melt-out and freeze-up</p>
-    <h2>The Arctic&rsquo;s low season is <span data-n="cross.N.stats.low.b" data-fmt="0"></span> days longer every decade</h2>
-    <p>A season&rsquo;s turning points can be read as threshold crossings.
-      Take, for each pole, the level half-way between its 1981 to 2010
-      average low and average high:
-      <span data-n="cross.N.thr" data-fmt="2"></span> million km&sup2; for the
-      Arctic, <span data-n="cross.S.thr" data-fmt="2"></span> for the
-      Antarctic. Melt-out is the day after the yearly high that the extent
-      (smoothed over five days) drops below it; freeze-up is the day after the
-      low that it climbs back above.</p>
-    <p>In the Arctic, melt-out has come
-      <b><span data-n="cross.N.stats.melt.b" data-fmt="a1"></span> days earlier
-      a decade</b> (&plusmn;<span data-n="cross.N.stats.melt.ci" data-fmt="1"></span>)
-      and freeze-up <b><span data-n="cross.N.stats.freeze.b" data-fmt="a1"></span>
-      days later</b> (&plusmn;<span data-n="cross.N.stats.freeze.ci" data-fmt="1"></span>).
-      The days spent below the line went from
-      <span data-n="cross.N.stats.low.first10" data-fmt="0"></span> a year in
-      the first ten years to <span data-n="cross.N.stats.low.last10" data-fmt="0"></span>
-      in the last ten.</p>
-    <p>The Antarctic has no trend in either date over the whole record. Its
-      dates moved the other way until 2015, the ice season lengthening, and
-      then jumped: since 2016, freeze-up has come
-      <span data-n="cross.S.stats.freeze.shift" data-fmt="a1"></span> days
-      later than the 1979 to 2015 average and melt-out
-      <span data-n="cross.S.stats.melt.shift" data-fmt="a1"></span> days
-      earlier.</p>
+    <p class="eyebrow">When it melts and comes back</p>
+    <h2>The Arctic summer gets <span data-n="cross.N.stats.low.b" data-fmt="0"></span> days longer every ten years</h2>
+    <p>By summer I mean the part of the year with less ice than the level halfway between the usual high and the usual low.
+      That&rsquo;s <span data-n="cross.N.thr" data-fmt="2"></span> million km&sup2; in the Arctic and
+      <span data-n="cross.S.thr" data-fmt="2"></span> in the Antarctic. I looked for the day each year when the ice dropped
+      below it, and the day it came back.</p>
+    <p>In the Arctic it&rsquo;s been dropping below <span data-n="cross.N.stats.melt.b" data-fmt="a1"></span> days earlier
+      every ten years (give or take <span data-n="cross.N.stats.melt.ci" data-fmt="1"></span>) and coming back
+      <span data-n="cross.N.stats.freeze.b" data-fmt="a1"></span> days later (give or take
+      <span data-n="cross.N.stats.freeze.ci" data-fmt="1"></span>). In the first ten years it was below for
+      <span data-n="cross.N.stats.low.first10" data-fmt="0"></span> days a year. In the last ten it was
+      <span data-n="cross.N.stats.low.last10" data-fmt="0"></span>, so nearly half the year.</p>
+    <p>The Antarctic&rsquo;s dates haven&rsquo;t gone either way over the whole time. Its summers were getting shorter up to
+      2015. Since 2016 the ice has come back <span data-n="cross.S.stats.freeze.shift" data-fmt="a1"></span> days later than
+      it used to, and gone <span data-n="cross.S.stats.melt.shift" data-fmt="a1"></span> days earlier.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">When each pole crossed its half-way line</p>
-        <p class="fig-note">Days later (above zero) or earlier than each
-          event&rsquo;s 1979 to 2015 average. Filled: melt-out, the drop below
-          the line after the yearly high. Open: freeze-up, the climb back above
-          it after the low. Lines are straight-line fits over the whole record,
-          dashed for freeze-up.</p>
+        <p class="fig-title">How early or late the ice went and came back</p>
+        <p class="fig-note">In days, against the average date for 1979 to 2015. Above zero is later.</p>
       </div>
       <div class="legend">
         <span><i class="disc" style="background:var(--arc)"></i>Arctic</span>
         <span><i class="disc" style="background:var(--ant)"></i>Antarctic</span>
-        <span><i class="disc" style="background:var(--ink-2)"></i>Melt-out</span>
-        <span><i class="ring" style="border-color:var(--ink-2)"></i>Freeze-up</span>
+        <span><i class="disc" style="background:var(--ink-2)"></i>Dropped below halfway</span>
+        <span><i class="ring" style="border-color:var(--ink-2)"></i>Came back (dashed line)</span>
       </div>
       <div class="fig-body">
         <div id="fig-dates-n"></div>
         <div id="fig-dates-s" style="margin-top:12px"></div>
       </div>
-      <figcaption id="datesNote"></figcaption>
+      <figcaption>The Arctic has the most ice in March and the least in September. The Antarctic has the most in September
+        and the least in February. Two dates are missing, the Arctic&rsquo;s return in 1984 and the Antarctic&rsquo;s drop in
+        1987, because there are gaps in the measurements around them.</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The Antarctic break</p>
-    <h2>A step in <span data-n="brk.month"></span> <span data-n="brk.month_y"></span></h2>
-    <p>The Antarctic&rsquo;s yearly mean anomaly can be fitted four ways: one
-      straight line through all of it; a line with a step down at some year; a
-      line that bends at some year; and a step with a new slope after it. The
-      break year is searched from 2005 to 2020, and the four are compared by
-      BIC, which charges each model for every number it is allowed to fit,
-      the break year included.</p>
-    <p>One straight line is the worst by far, <span data-n="brk.dbic.line" data-fmt="0"></span>
-      BIC units behind. The best is a step with a new slope after it, at
-      <b><span data-n="brk.T"></span></b>; a plain step at the same year is
-      <span data-n="brk.dbic.step" data-fmt="1"></span> units behind, and a
-      bend, best at <span data-n="brk.best.bend.T"></span>,
-      <span data-n="brk.dbic.bend" data-fmt="1"></span>. Fitted month by
-      month, the step lands in <b><span data-n="brk.month"></span>
-      <span data-n="brk.month_y"></span></b>, the southern spring, when the
-      ice should have been near its yearly high.</p>
-    <p>The step is large. Before it, the yearly anomaly averaged
-      <span data-n="brk.pre_mean" data-fmt="s2"></span> million km&sup2; and
-      scattered by <span data-n="brk.pre_sd" data-fmt="2"></span> around its
-      slight rise; since, it has averaged
-      <span data-n="brk.post_mean" data-fmt="s2"></span>, a drop of
-      <span data-n="brk.drop" data-fmt="a2"></span>, three times that
-      scatter. Whether it is still falling is not settled. The ten years since
-      lean down, by <span data-n="brk.post_b" data-fmt="a2"></span> million
-      km&sup2; a decade, but the 95% range runs from
-      <span data-n="brk.post_lo" data-fmt="s2"></span> to
-      <span data-n="brk.post_hi" data-fmt="s2"></span>: a new trend and no
-      trend at all both fit.</p>
+    <p class="eyebrow">The Antarctic</p>
+    <h2>The drop started around <span data-n="brk.month"></span> <span data-n="brk.month_y"></span></h2>
+    <p>I tried starting it in every month from 2013 to 2018, and September 2016 fits best, with October a bit behind. That&rsquo;s
+      when the Antarctic normally has the most ice.</p>
+    <p>Before 2016 it averaged <span data-n="brk.pre_mean" data-fmt="a2"></span> million km&sup2; above normal, and since then
+      it&rsquo;s averaged <span data-n="brk.post_mean" data-fmt="a2"></span> below. That&rsquo;s a drop of
+      <span data-n="brk.drop" data-fmt="a2"></span>, about three times what it used to go up and down by from its trend
+      (<span data-n="brk.pre_sd" data-fmt="2"></span>).</p>
+    <p>I can&rsquo;t tell if it&rsquo;s still going down. A line through the ten years since 2016 falls by
+      <span data-n="brk.post_b" data-fmt="a2"></span> every ten years, but with so few years it could be anything from a fall
+      of <span data-n="brk.post_lo" data-fmt="a2"></span> to a rise of <span data-n="brk.post_hi" data-fmt="a2"></span>.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">The Antarctic&rsquo;s yearly anomaly, and two ways to fit it</p>
-        <p class="fig-note">Annual mean extent minus the 1981 to 2010 mean,
-          million km&sup2;. Dashed: one straight line. Solid: the best model, a
-          step with a new slope. Below, how likely each month is as the start
-          of the step, relative to the best.</p>
+        <p class="fig-title">The Antarctic, with a straight line and with a drop</p>
+        <p class="fig-note">Each year against normal, in million km&sup2;. The bars underneath show how well a drop starting in
+          each month fits, compared with the best one.</p>
       </div>
       <div class="legend">
-        <span><i class="disc" style="background:var(--ant)"></i>Antarctic, yearly anomaly</span>
-        <span><i style="background:var(--fit)"></i>Step and new slope</span>
+        <span><i class="disc" style="background:var(--ant)"></i>Antarctic</span>
+        <span><i style="background:var(--fit)"></i>With a drop in 2016</span>
         <span><i class="dash"></i>One straight line</span>
       </div>
       <div class="fig-body">
@@ -750,43 +657,30 @@ figure{border-color:#C9D6E2}
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">2024 to 2026</p>
-    <h2>Back from the record, not back to normal</h2>
-    <p>Compare years on the same days: 1 January to
-      <span data-n="meta.ytd_to"></span>, the last day of this download.
-      Over those days the Antarctic averaged
-      <b><span data-n="ytdby.S.2023" data-fmt="s2"></span></b> million
-      km&sup2; against normal in 2023,
-      <span data-n="ytdby.S.2024" data-fmt="s2"></span> in 2024,
-      <span data-n="ytdby.S.2025" data-fmt="s2"></span> in 2025 and
-      <span data-n="ytdby.S.2026" data-fmt="s2"></span> in 2026. Every year
-      from 1979 to 2015 fell between <span data-n="rec.ytd_pre_lo" data-fmt="s2"></span>
-      and <span data-n="rec.ytd_pre_hi" data-fmt="s2"></span>. So each year
-      since 2023 has recovered some of the loss, and none has come back inside
-      the old range.</p>
-    <p>Counted in days, 2023 spent <span data-n="rec.below.2023.n"></span>
-      days below the lowest value any year from 1979 to 2015 had on the same
-      date, 2024 <span data-n="rec.below.2024.n"></span>, 2025
-      <span data-n="rec.below.2025.n"></span>, and 2026
-      <span data-n="rec.below.2026.n"></span> of its first
-      <span data-n="rec.below.2026.tot"></span>.</p>
-    <p class="note warn">Shifted up by NSIDC&rsquo;s average AMSR2 difference,
-      2025 averages <span data-n="rec.ytd_adj.2025" data-fmt="s2"></span> and
-      2026 <span data-n="rec.ytd_adj.2026" data-fmt="s2"></span>, with
-      <span data-n="rec.below_adj.2025.n"></span> and
-      <span data-n="rec.below_adj.2026.n"></span> days below the old range.
-      The sensor change is too small to account for the gap.</p>
+    <p class="eyebrow">Since 2023</p>
+    <h2>The Antarctic is getting some of it back</h2>
+    <p>To compare <span data-n="meta.last_year"></span> with the others I&rsquo;ve only used 1 January to
+      <span data-n="meta.ytd_to"></span> here. Over those days in 2023 the Antarctic averaged
+      <span data-n="ytdby.S.2023" data-fmt="a2"></span> million km&sup2; below normal. In 2024 it was
+      <span data-n="ytdby.S.2024" data-fmt="a2"></span> below, in 2025 it was
+      <span data-n="ytdby.S.2025" data-fmt="a2"></span> and in 2026 it was
+      <span data-n="ytdby.S.2026" data-fmt="a2"></span>. That&rsquo;s still lower than every year from 1979 to 2015. The worst
+      of those was only <span data-n="rec.ytd_pre_lo" data-fmt="a2"></span> below.</p>
+    <p>In 2023 there were <span data-n="rec.below.2023.n"></span> days with less ice than there&rsquo;d been on that date in any
+      year from 1979 to 2015. There were <span data-n="rec.below.2024.n"></span> in 2024 and
+      <span data-n="rec.below.2025.n"></span> in 2025. In 2026 it&rsquo;s been <span data-n="rec.below.2026.n"></span> out of
+      <span data-n="rec.below.2026.tot"></span> so far.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Antarctic extent against normal, day by day, 2016 on</p>
-        <p class="fig-note">Million km&sup2; above or below the 1981 to 2010 mean
-          for the date. The shaded band is everything from 1979 to 2015.</p>
+        <p class="fig-title">The Antarctic against normal, day by day since 2016</p>
+        <p class="fig-note">In million km&sup2;. The shaded band goes from the lowest to the highest there was on each date from
+          1979 to 2015.</p>
       </div>
       <div class="legend">
-        <span><i class="sw" style="background:var(--pre)"></i>1979 to 2015, every year</span>
+        <span><i class="sw" style="background:var(--pre)"></i>1979 to 2015</span>
         <span><i style="background:var(--yold)"></i>2016 to 2022</span>
         <span><i style="background:var(--y23)"></i>2023</span>
         <span><i style="background:var(--y24)"></i>2024</span>
@@ -796,66 +690,62 @@ figure{border-color:#C9D6E2}
       <div class="fig-body">
         <div id="fig-recovery"></div>
       </div>
-      <figcaption id="recNote"></figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The poles, side by side</p>
-    <h2>Opposites for thirty-seven years, then together</h2>
-    <p>From <span data-n="agree.pre_from"></span> to
-      <span data-n="agree.pre_to"></span>, in the
-      <span data-n="agree.n_pre"></span> complete years, the Antarctic was
-      above its normal in <span data-n="agree.s_above_pre"></span> and both
-      poles were below theirs in only <span data-n="agree.n_both_low_pre"></span>
-      (<span id="bothPre"></span>). Their yearly anomalies moved against each
-      other, a correlation of <span data-n="agree.corr_pre" data-fmt="s2"></span>.
-      Since <span data-n="agree.post_from"></span> both have been below normal
-      in all <span data-n="agree.n_post"></span> years, and
-      <span data-n="meta.last_year"></span> so far makes
-      it eleven. The Arctic has been below normal every year since
-      <span data-n="n_below_since.N"></span>. Its two lowest yearly means
-      are <span data-n="ann_low.N.y"></span> and
-      <span data-n="ann_low2.N.y"></span>, at
-      <span data-n="ann_low.N.a" data-fmt="s2"></span> and
-      <span data-n="ann_low2.N.a" data-fmt="s2"></span>: closer together than
-      the AMSR2 difference, so the order between them means nothing.</p>
-    <p>Agreement in sign is not the same as moving together: the correlation
-      since 2016 is <span data-n="agree.corr_post" data-fmt="s2"></span>, ten
-      years too few to say much. What the two now share is a level, not a
-      rhythm.</p>
+    <p class="eyebrow">The satellites</p>
+    <h2>How they measure it</h2>
+    <p>The figures are the area of sea that&rsquo;s at least 15% ice, from the National Snow and Ice Data Center in the US
+      (NSIDC). They start on <span data-n="meta.first"></span>. An older satellite
+      <a href="https://nsidc.org/data/nsidc-0009">measured it from 1972 to 1977</a>, but that isn&rsquo;t part of this series.</p>
+    <p>They&rsquo;ve changed instruments a few times. The last time was on <span id="amsrFrom"></span>, when they went from the
+      American satellites, which NSIDC couldn&rsquo;t get data from any more, to a Japanese one called AMSR2. It
+      <a href="https://nsidc.org/data/user-resources/data-announcements/user-notice-sea-ice-index-transitioning-version-4-amsr2-data">reads
+      slightly low</a>. When NSIDC compared the two over the first half of 2025, they were
+      <span data-n="meta.short_n" data-fmt="2"></span> million km&sup2; apart on average in the Arctic and
+      <span data-n="meta.short_s" data-fmt="2"></span> in the Antarctic. If I add that back, the Antarctic was
+      <span data-n="rec.ytd_adj.2025" data-fmt="a2"></span> below normal in 2025 and
+      <span data-n="rec.ytd_adj.2026" data-fmt="a2"></span> in 2026, with <span data-n="rec.below_adj.2025.n"></span> and
+      <span data-n="rec.below_adj.2026.n"></span> of those very low days. So it doesn&rsquo;t change much.</p>
   </div>
-</section>
 
-<section>
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Which instrument the figures came from</p>
+        <p class="fig-note">The files don&rsquo;t say which satellite it was from 2022 to 2024.</p>
+      </div>
+      <div class="fig-body">
+        <div id="fig-sensors"></div>
+      </div>
+    </figure>
+  </div>
+
   <div class="wrap">
-    <p class="eyebrow">What is not here</p>
-    <h2>Four things the index will not say</h2>
-    <p><b>Thickness.</b> Extent is area. An Arctic covered in thin first-year
-      ice and one covered in thick old ice can have the same extent, and the
-      index cannot tell them apart.</p>
-    <p><b>Where.</b> The index is one number per pole per day. Which seas lost
-      the ice, the Weddell or the Ross, the Barents or the Beaufort, needs the
-      maps, not this file.</p>
-    <p><b>Why.</b> Nothing in the files measures the ocean warming under the
-      Antarctic ice, the winds that spread or pack it, or the air above the
-      Arctic, so the page says when and how much, never why.</p>
-    <p><b>The rest of the climate.</b> The site&rsquo;s other pages read the
-      air and the sea:
-      <a href="https://aabeshkarmacharya.github.io/carbon/">how fast carbon dioxide is building up</a>,
-      <a href="https://aabeshkarmacharya.github.io/warmed/">how much one weather station has warmed</a>,
-      and <a href="https://aabeshkarmacharya.github.io/sealevel/">what the tide gauges show</a>.</p>
+    <p>Until <span data-n="meta.smmr_end"></span> it was only measured every other day, so I filled in the days between with
+      the average of the two on either side, which is what NSIDC does. There&rsquo;s nothing at all between
+      <span data-n="meta.gap_from"></span> and <span data-n="meta.gap_to"></span>, so 1987 and 1988 aren&rsquo;t full years and I
+      left them out of the yearly figures. I also left out 14 September 1984, which NSIDC says is wrong, and the last day in the
+      Antarctic file, which wasn&rsquo;t complete yet when I downloaded it on <span data-n="meta.fetched"></span>.</p>
+    <p>This is only how much of the sea has ice on it. It doesn&rsquo;t say how thick the ice is, which seas it&rsquo;s gone from,
+      or why.</p>
+    <p>My other pages about the climate are on
+      <a href="https://aabeshkarmacharya.github.io/carbon/">carbon dioxide</a>,
+      <a href="https://aabeshkarmacharya.github.io/warmed/">how much it&rsquo;s warmed where you live</a> and
+      <a href="https://aabeshkarmacharya.github.io/sealevel/">sea level</a>.</p>
 
     <details>
-      <summary>Every year in the record</summary>
+      <summary>Every year since 1979</summary>
       <div class="tablewrap">
         <table id="tbl">
-          <thead><tr><th>Year</th><th>Arctic anomaly</th><th>Antarctic anomaly</th><th>Arctic melt-out</th><th>Arctic freeze-up</th><th>Days below, Arctic</th><th>Antarctic freeze-up</th><th>Antarctic melt-out</th><th>Days below, Antarctic</th></tr></thead>
+          <thead><tr><th>Year</th><th>Arctic</th><th>Antarctic</th><th>Arctic drops below</th><th>Arctic comes back</th><th>Days below, Arctic</th><th>Antarctic comes back</th><th>Antarctic drops below</th><th>Days below, Antarctic</th></tr></thead>
           <tbody id="tblBody"></tbody>
         </table>
       </div>
+      <p>The first two columns are against normal, in million km&sup2;. The figures with a star are for 2026 so far.</p>
     </details>
   </div>
 </section>
@@ -1090,7 +980,7 @@ var hero = (function(){
   function build(w){
     var narrow = w < NARROW, P = HERO_GEOM(w);
     var xt = decades(P.x0, P.x1, narrow), yt = [-2, -1, 0, 1];
-    var s = [svgOpen(w, P.h, "Yearly sea ice extent anomaly at both poles")];
+    var s = [svgOpen(w, P.h, "How far above or below normal the sea ice was each year at both poles")];
     s.push('<rect class="shade" x="' + P.X(AG.post_from - 0.5).toFixed(1) + '" y="' + P.T + '" width="' +
            (P.X(P.x1) - P.X(AG.post_from - 0.5)).toFixed(1) + '" height="' + P.ih + '"/>');
     s.push(grid(P, xt, yt));
@@ -1121,15 +1011,16 @@ var hero = (function(){
       var y = xs[i], last = y === M.last_year;
       var a = last ? D.ytdby.N[String(y)] : ANN.N[y], b = last ? D.ytdby.S[String(y)] : ANN.S[y];
       return "<b>" + y + (last ? ", 1 January to " + M.ytd_to : "") + "</b>" +
-        row("Arctic", a === undefined ? "&ndash;" : fSigned(a, 2) + " M km&sup2;") +
-        row("Antarctic", b === undefined ? "&ndash;" : fSigned(b, 2) + " M km&sup2;");
+        row("Arctic", a === undefined ? "&ndash;" : fSigned(a, 2)) +
+        row("Antarctic", b === undefined ? "&ndash;" : fSigned(b, 2)) +
+        '<div class="n">million km&sup2; against normal</div>';
     });
   }
   var f = fig("fig-hero", build, wire);
   return { draw: function(){
     f.draw();
-    el("heroCap").textContent = "Yearly mean extent against the 1981 to 2010 normal, million km\u00b2; " +
-      M.last_year + " is 1 January to " + M.ytd_to + " (open circles)";
+    el("heroCap").textContent = "How far each year was above or below normal, in million km\u00b2. " +
+      M.last_year + " only goes up to " + M.ytd_to + " (the open circles)";
   } };
 })();
 
@@ -1142,7 +1033,7 @@ var sensors = (function(){
     var narrow = w < NARROW;
     var h = narrow ? 112 : 92;
     var P = frame(w, h, [10, 10, 26, 10], t(R[0].from), t(R[R.length - 1].to) + 0.01, 0, 1);
-    var s = [svgOpen(w, h, "The instruments behind the Sea Ice Index")];
+    var s = [svgOpen(w, h, "Which satellite instrument the figures came from, by date")];
     var bh = narrow ? 30 : 34, y0 = P.T + 4;
     R.forEach(function(r, k){
       var x0 = P.X(t(r.from)), x1 = P.X(t(r.to) + 1 / 365);
@@ -1205,7 +1096,7 @@ var trends = (function(){
   function build(w){
     var narrow = w < NARROW, P = TRENDS_GEOM(w);
     var yt = ticks(P.y0, P.y1, 6);
-    var s = [svgOpen(w, P.h, "Trend in sea ice extent by month, percent per decade")];
+    var s = [svgOpen(w, P.h, "How much the sea ice in each month has changed every ten years, in percent")];
     s.push(grid(P, [], yt));
     s.push(zero(P));
     s.push(yAxis(P, yt, function(v){ return (v > 0 ? "+" : v < 0 ? MINUS : "") + Math.abs(v) + (v === yt[yt.length - 1] && !narrow ? "%" : ""); }));
@@ -1233,17 +1124,12 @@ var trends = (function(){
       if (i === null){ hideTip(); return; }
       var k = K[+i];
       showTip(ev, "<b>" + MLONG[k.m - 1] + "</b>" + '<div class="n" style="margin:0 0 4px">' + k.who + "</div>" +
-        row("Trend", fSigned(k.v, 1) + "% a decade") + row("95% range", fFix(k.v - k.ci, 1) + " to " + fFix(k.v + k.ci, 1)));
+        row("Every ten years", fSigned(k.v, 1) + "%") + row("95% range", fFix(k.v - k.ci, 1) + " to " + fFix(k.v + k.ci, 1)));
     });
     svg.addEventListener("mouseleave", hideTip);
   }
   var f = fig("fig-trends", build, wire);
-  return { draw: function(){
-    f.draw();
-    el("trendsNote").textContent = "Each month's mean is the simple average of its daily values, as in NSIDC's own monthly " +
-      "files; a month needs values covering 80% of its days. Ranges are widened for the year-to-year correlation of the " +
-      "residuals, which an ordinary least-squares range ignores.";
-  } };
+  return { draw: f.draw };
 })();
 
 /* ---- 3. melt-out and freeze-up -------------------------------------------- */
@@ -1273,7 +1159,7 @@ function datesFig(hostId, pole){
   function build(w){
     var narrow = w < NARROW, P = geom(w);
     var xt = decades(P.x0, P.x1, narrow), yt = ticks(P.y0, P.y1, 4);
-    var s = [svgOpen(w, P.h, (pole === "N" ? "Arctic" : "Antarctic") + " melt-out and freeze-up, days from their 1979 to 2015 average")];
+    var s = [svgOpen(w, P.h, (pole === "N" ? "Arctic" : "Antarctic") + " sea ice: how early or late it dropped below halfway and came back each year")];
     s.push(grid(P, xt, yt));
     s.push(zero(P));
     s.push(yAxis(P, yt, function(v){ return v > 0 ? "+" + v : v < 0 ? MINUS + Math.abs(v) : "0"; }));
@@ -1284,9 +1170,9 @@ function datesFig(hostId, pole){
       if (r.freeze !== null) s.push('<circle class="ring ' + cls + '" cx="' + P.X(r.y).toFixed(1) + '" cy="' + P.Y(off(r, "freeze")).toFixed(1) + '" r="3.3"/>');
     });
     var name = pole === "N" ? "Arctic" : "Antarctic";
-    s.push(label(P.L + 4, P.T - 9, narrow ? name + ", line at " + C.thr.toFixed(1) :
-      name + ": melt-out averaged " + doyLabel(Math.round(base.melt)) + ", freeze-up " + doyLabel(Math.round(base.freeze)) +
-      " (1979 to 2015); line at " + C.thr.toFixed(2) + " million km\u00b2", "start", "dlab strong"));
+    s.push(label(P.L + 4, P.T - 9, narrow ? name + ", days from the average" :
+      name + ". On average it dropped below on " + doyLabel(Math.round(base.melt)) + " and came back on " +
+      doyLabel(Math.round(base.freeze)), "start", "dlab strong"));
     s.push('</svg>');
     return s.join("");
   }
@@ -1296,8 +1182,8 @@ function datesFig(hostId, pole){
       var r = rows[i];
       function d(k){ return r[k] === null ? "&ndash;" : doyLabel(r[k]) + " (" + fSigned(off(r, k), 0) + ")"; }
       return "<b>" + (pole === "N" ? "Arctic " : "Antarctic ") + r.y + "</b>" +
-        row("Melt-out", d("melt")) + row("Freeze-up", d("freeze")) +
-        row("Days below the line", r.low === null || r.low === undefined ? "&ndash;" : r.low);
+        row("Dropped below", d("melt")) + row("Came back", d("freeze")) +
+        row("Days below", r.low === null || r.low === undefined ? "&ndash;" : r.low);
     });
   }
   return fig(hostId, build, wire);
@@ -1306,10 +1192,6 @@ var datesN = datesFig("fig-dates-n", "N");
 var datesS = datesFig("fig-dates-s", "S");
 var dates = { draw: function(){
   datesN.draw(); datesS.draw();
-  el("datesNote").textContent = "Days later (+) or earlier than the event's 1979 to 2015 average; dashed fits are freeze-up. " +
-    "The Arctic's high comes in March and its low in September, so both crossings fall in one " +
-    "calendar year; the Antarctic's low is in February and its high in September, so its freeze-up comes first. " +
-    "Years the December 1987 gap touches have no date. " + M.last_year + " has only the crossings that have happened.";
 } };
 
 /* ---- 4. the Antarctic break ----------------------------------------------- */
@@ -1323,7 +1205,7 @@ var brk = (function(){
   function build(w){
     var narrow = w < NARROW, P = BREAK_GEOM(w);
     var xt = decades(P.x0, P.x1, narrow), yt = [-2, -1, 0, 1];
-    var s = [svgOpen(w, P.h, "Antarctic yearly anomaly with a straight line and a step")];
+    var s = [svgOpen(w, P.h, "The Antarctic against normal each year, with a straight line and with a drop in 2016")];
     s.push(grid(P, xt, yt));
     s.push(zero(P));
     s.push(yAxis(P, yt, function(v){ return v > 0 ? "+" + v : v < 0 ? MINUS + Math.abs(v) : "0"; }));
@@ -1338,7 +1220,7 @@ var brk = (function(){
       s.push('<circle class="dot ant" cx="' + P.X(y).toFixed(1) + '" cy="' + P.Y(ANN.S[y]).toFixed(1) + '" r="3.6"/>');
     });
     s.push('<line class="cross" x1="' + P.X(T - 0.5).toFixed(1) + '" x2="' + P.X(T - 0.5).toFixed(1) + '" y1="' + P.T + '" y2="' + (P.T + P.ih) + '"/>');
-    s.push(label(P.X(T - 0.5) - 6, P.T + 14, narrow ? String(T) : "break, " + T, "end", "dlab strong"));
+    s.push(label(P.X(T - 0.5) - 6, P.T + 14, narrow ? String(T) : "the drop, " + T, "end", "dlab strong"));
     s.push('</svg>');
     return s.join("");
   }
@@ -1346,8 +1228,8 @@ var brk = (function(){
     var P = BREAK_GEOM(w);
     hover(host, P, BR.years, function(i){
       var y = BR.years[i];
-      return "<b>Antarctic " + y + "</b>" + row("Yearly anomaly", fSigned(ANN.S[y], 2)) +
-        row("Step and new slope", fSigned(BR.best[BR.winner].fit[i], 2)) + row("One straight line", fSigned(BR.best.line.fit[i], 2));
+      return "<b>Antarctic " + y + "</b>" + row("Against normal", fSigned(ANN.S[y], 2)) +
+        row("With a drop", fSigned(BR.best[BR.winner].fit[i], 2)) + row("One straight line", fSigned(BR.best.line.fit[i], 2));
     });
   }
   return fig("fig-break", build, wire);
@@ -1361,7 +1243,7 @@ var PROF_GEOM = function(w){
 var prof = (function(){
   function build(w){
     var narrow = w < NARROW, P = PROF_GEOM(w);
-    var s = [svgOpen(w, P.h, "Relative likelihood of each month as the start of the Antarctic step")];
+    var s = [svgOpen(w, P.h, "How well a drop starting in each month from 2013 to 2018 fits")];
     s.push(grid(P, [], [0, 1]));
     var bw = Math.max(1.5, P.iw / BR.prof.length - 1.5);
     BR.prof.forEach(function(r, i){
@@ -1384,18 +1266,17 @@ var prof = (function(){
       var tt = ev.target, i = tt && tt.getAttribute ? tt.getAttribute("data-i") : null;
       if (i === null){ hideTip(); return; }
       var r = BR.prof[+i];
-      showTip(ev, "<b>" + MLONG[r.m - 1] + " " + r.y + "</b>" + row("Likelihood against the best", fPct(r.rel)));
+      showTip(ev, "<b>" + MLONG[r.m - 1] + " " + r.y + "</b>" + row("Compared with the best", fPct(r.rel)));
     });
     svg.addEventListener("mouseleave", hideTip);
   }
   var f = fig("fig-profile", build, wire);
   return { draw: function(){
     f.draw();
-    el("breakNote").textContent = "BIC, lower is better, against the best model: one straight line +" + BR.dbic.line.toFixed(1) +
-      ", a step +" + BR.dbic.step.toFixed(1) + ", a bend +" + BR.dbic.bend.toFixed(1) +
-      ". The monthly search fits a step with one slope to every month's anomaly and reads the likelihood of each start month " +
-      "from how much it leaves unexplained; neighbouring months are not independent, so the bars show where the step is, " +
-      "not how certain.";
+    el("breakNote").textContent = "I tried four shapes and compared them with BIC, where lower is better. The best was a drop " +
+      "with a different slope after it, which is the one on the chart. A drop on its own scored " + BR.dbic.step.toFixed(1) +
+      " more, a bend " + BR.dbic.bend.toFixed(1) + " more and the straight line " + BR.dbic.line.toFixed(1) +
+      " more. The bars only show where the drop is, not how sure it is, because each month is a lot like the one before.";
   } };
 })();
 
@@ -1414,7 +1295,7 @@ var recovery = (function(){
   function build(w){
     var narrow = w < NARROW, P = REC_GEOM(w);
     var yt = [-3, -2, -1, 0, 1, 2], xt = CUM.slice(0, 12).map(function(c){ return c + 1; });
-    var s = [svgOpen(w, P.h, "Antarctic daily extent anomaly by year since 2016")];
+    var s = [svgOpen(w, P.h, "The Antarctic against normal on each day of the year, for every year since 2016")];
     var up = xs.map(function(x, i){ return P.X(x).toFixed(1) + "," + P.Y(RC.hi[i]).toFixed(1); });
     var dn = xs.map(function(x, i){ return P.X(x).toFixed(1) + "," + P.Y(RC.lo[i]).toFixed(1); }).reverse();
     s.push('<path class="pre" d="M' + up.join("L") + "L" + dn.join("L") + 'Z"/>');
@@ -1461,24 +1342,13 @@ var recovery = (function(){
     });
   }
   var f = fig("fig-recovery", build, wire);
-  return { draw: function(){
-    f.draw();
-    el("recNote").textContent = "29 February is folded into 28 February. " + M.last_year + " runs to " + M.ytd_to +
-      ". The band is the lowest and highest of 1979 to 2015 on each date, so a year below it was lower than any year before 2016 on that date.";
-  } };
+  return { draw: f.draw };
 })();
 
 /* ------------------------------------------------------------- lists, table */
 
 function lists(){
-  var f15 = TR.S.map(function(r){ return r.pct15; }), f25 = TR.S.map(function(r){ return r.pct; });
-  el("ant15lo").textContent = fSigned(Math.min.apply(null, f15), 1);
-  el("ant15hi").textContent = fSigned(Math.max.apply(null, f15), 1);
-  el("ant25lo").textContent = fSigned(Math.max.apply(null, f25), 1);
-  el("ant25hi").textContent = fSigned(Math.min.apply(null, f25), 1);
-  el("bothPre").textContent = AG.both_low_pre.join(", ");
   el("amsrFrom").textContent = isoLong(M.amsr2_from);
-  el("amsrFrom2").textContent = isoLong(M.amsr2_from);
 }
 
 function buildTable(){
@@ -1510,13 +1380,10 @@ fillNumbers();
 lists();
 buildTable();
 
-el("srcs").innerHTML = "Data: National Snow and Ice Data Center, Sea Ice Index, version 4 (G02135), daily extent for " +
-  "each hemisphere, <a href=\"" + M.doi + "\">doi:10.7265/a98x-0f50</a>, accessed " + esc(M.fetched) +
-  "; NSIDC asks that every use cite the data set, which this does. The sensor dates are read from the files&rsquo; own " +
-  "source column. The AMSR2 comparison is NSIDC Special Report 28, <i>Sea Ice Index Version 4 Analysis</i> (July 2025); " +
-  "the every-other-day years, the December 1987 gap and the bad day of 14 September 1984 are from the version 4 user guide. " +
-  "Every anomaly, trend, crossing date and fit on this page is computed from the two daily files; the script, the checks " +
-  "and the figures are in <code>ice/</code>. Values marked * in the table are for " + M.last_year + " so far.";
+el("srcs").innerHTML = "The measurements are the Sea Ice Index, version 4 (G02135), from the National Snow and Ice Data Center, " +
+  "<a href=\"" + M.doi + "\">doi:10.7265/a98x-0f50</a>, downloaded on " + esc(M.fetched) + ". The comparison of the two " +
+  "satellites is from NSIDC Special Report 28, <i>Sea Ice Index Version 4 Analysis</i> (July 2025), and the gaps and the wrong " +
+  "day are from the version 4 user guide.";
 
 var tmr = null;
 window.addEventListener("resize", function(){

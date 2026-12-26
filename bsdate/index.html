@@ -139,6 +139,7 @@ th:first-child,td:first-child{text-align:left}
 thead th{font-family:var(--t-f-label); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
   color:var(--ink-3); font-weight:400; white-space:nowrap}
 td.flag{color:var(--ss)}
+#year td{white-space:nowrap}                /* on a phone two-line rows push the last months out of the box */
 tr.here td{background:var(--ss-wash)}
 .yearctl{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 14px; font-family:var(--t-f-label); font-size:12px; color:var(--ink-2)}
 .chip{border:1px solid var(--rule-2); background:transparent; color:var(--ink-2); font:inherit; padding:5px 12px;
@@ -432,60 +433,29 @@ header.top .look-art::after{box-shadow:inset 0 2px 3px rgba(0,0,0,.8), 0 0 0 2px
 <div class="look-art" aria-hidden="true"></div>
   <div class="wide hero-grid">
     <div>
-      <p class="kicker">A tool &middot; Bikram Sambat from the sun &middot;
-        <span data-n="meta.first"></span>&ndash;<span data-n="meta.last"></span> BS</p>
+      <p class="kicker">Date converter, <span data-n="meta.first"></span> to
+        <span data-n="meta.last"></span> BS</p>
       <h1>What Is the Date in Bikram Sambat?</h1>
       <div class="today" id="today"></div>
-      <p class="sub">This converter carries no table of month lengths. It
-        computes each month&rsquo;s first day from the sun of the Surya
-        Siddhanta and the day rule that, in the
-        <a href="https://aabeshkarmacharya.github.io/calendar/">essay it comes from</a>,
-        put <span data-n="meta.record.n_ok" data-fmt="int"></span> of the
-        <span data-n="meta.record.n_past" data-fmt="int"></span> printed month
-        starts since 1913 on the printed day. Then it checks every date against
-        five converter tables and says where they part.</p>
+      <p class="sub">Bikram Sambat (BS) is Nepal&rsquo;s calendar, and its months go by
+        the sun. I&rsquo;ve got a rule for working them out, which I explain on
+        <a href="../calendar/">another page</a>, and it gets
+        <span data-n="meta.record.n_ok" data-fmt="int"></span> of the
+        <span data-n="meta.record.n_past" data-fmt="int"></span> month starts I can
+        check right. For the other seven I use the date other converters have, and
+        every date here is checked against five of them.</p>
     </div>
-    <div class="patro" id="patro-today" aria-label="This month on the Bikram Sambat calendar"></div>
+    <div class="patro" id="patro-today" aria-label="This month in Nepal&rsquo;s calendar"></div>
   </div>
 </header>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Read this first</p>
-    <h2>Computed, so it can be wrong in known ways</h2>
-    <ul class="limits">
-      <li><b>The method is inferred.</b> The committee that fixes Nepal&rsquo;s
-        calendar does not publish how. This model matches the printed past on
-        <span data-n="meta.record.n_ok" data-fmt="int"></span> of
-        <span data-n="meta.record.n_past" data-fmt="int"></span> month starts,
-        and all <span data-n="meta.record.n_miss"></span> it misses fell within
-        <span data-n="meta.record.max_miss" data-fmt="0"></span> minutes of the
-        cutoff that decides the day.</li>
-      <li><b>Near ties are flagged.</b> When a month&rsquo;s sankranti falls
-        within half an hour of its cutoff, the tool says so and gives the date
-        it would be on the other side. <span data-n="meta.n_near" data-fmt="int"></span>
-        of the <span data-n="meta.n_months" data-fmt="int"></span> months from
-        <span data-n="meta.first"></span> to <span data-n="meta.last"></span>
-        are near ties.</li>
-      <li><b>The future assumes nothing changes:</b> the same text, the same
-        rule, and Kathmandu&rsquo;s clock five hours and forty-five minutes
-        ahead of Greenwich. The committee could change its method, and nothing
-        here would know.</li>
-      <li><b>It stops at <span data-n="meta.first"></span> BS</b>, where the
-        oldest table starts, and at <span data-n="meta.last"></span> BS. The
-        sunrise that decides Shrawan comes from JPL&rsquo;s DE440s ephemeris,
-        which ends in 2150.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
     <p class="eyebrow">Convert</p>
-    <h2>Any date, either way</h2>
+    <h2>Look up another date</h2>
     <div class="conv">
       <div class="card">
-        <h3>Gregorian to Bikram Sambat</h3>
+        <h3>AD to BS</h3>
         <div class="row">
           <div class="fld"><label class="lab" for="ad-in">Date (AD)</label><input type="date" id="ad-in"></div>
           <button class="cta" id="ad-go" type="button">Convert</button>
@@ -493,7 +463,7 @@ header.top .look-art::after{box-shadow:inset 0 2px 3px rgba(0,0,0,.8), 0 0 0 2px
         <p class="err" id="ad-err" role="status"></p>
       </div>
       <div class="card">
-        <h3>Bikram Sambat to Gregorian</h3>
+        <h3>BS to AD</h3>
         <div class="row">
           <div class="fld"><label class="lab" for="bs-y">Year</label><input type="number" id="bs-y" inputmode="numeric"></div>
           <div class="fld"><label class="lab" for="bs-m">Month</label><select id="bs-m"></select></div>
@@ -512,7 +482,8 @@ header.top .look-art::after{box-shadow:inset 0 2px 3px rgba(0,0,0,.8), 0 0 0 2px
         <div>
           <div id="verdicts"></div>
           <ul class="tabs" id="tabs"></ul>
-          <p class="small" id="ans-link"></p>
+          <p class="small">The address of this page changes with the date, so you can
+            send somebody a link to it.</p>
         </div>
         <div class="patro" id="patro-pick"></div>
       </div>
@@ -522,21 +493,47 @@ header.top .look-art::after{box-shadow:inset 0 2px 3px rgba(0,0,0,.8), 0 0 0 2px
 
 <section>
   <div class="wrap">
+    <p class="eyebrow">The answer</p>
+    <h2>How sure is it?</h2>
+    <p>Up to <span data-n="meta.now"></span> BS it&rsquo;s as good as the five converters.
+      Where they all have the same date, that&rsquo;s what you get. There are 15 months they
+      disagree about, and for those you get mine and a note saying who has what. Before 2000 BS
+      (1943) only two of them go back far enough to check against, and before 1975 BS (1918)
+      only one.</p>
+    <p>After <span data-n="meta.now"></span> it&rsquo;s a prediction. A month starts when the
+      sun moves into the next sign of the zodiac, and which day that counts as depends on a
+      cut-off, which is midnight for most months. Of the months I could check, all
+      <span data-n="meta.record.n_far" data-fmt="int"></span> where that happened more than half
+      an hour from the cut-off came out right, and so did 46 of the
+      <span data-n="meta.record.near30"></span> where it was closer. So if your date depends on
+      a close one, I tell you the other date it could be. There are 61 of those in
+      the 1,404 months from 2084 to <span data-n="meta.last"></span>.</p>
+    <p>That&rsquo;s if nothing changes. The committee that approves Nepal&rsquo;s calendar
+      hasn&rsquo;t said how the months are worked out, as far as I can find, and it could start
+      doing it differently. I&rsquo;ve also assumed that Nepal&rsquo;s clocks stay five hours and
+      45 minutes ahead of Greenwich.</p>
+    <p>It starts at <span data-n="meta.first"></span> BS (1913) because none of the
+      converters goes back further. It stops at <span data-n="meta.last"></span> BS (2144) because
+      Shrawan goes by sunrise, and the NASA file I work that out from ends in 2150.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <p class="eyebrow">The year</p>
-    <h2>Twelve sankrantis</h2>
-    <p class="lede">Each month starts at a sankranti, the moment the Surya
-      Siddhanta&rsquo;s sun enters the next sign. The clock times are
-      Kathmandu&rsquo;s. The margin is how far the sankranti fell from the
-      cutoff that decided the first day: midnight, or sunrise for Shrawan and
-      sunset for Magh.</p>
+    <h2>When each month starts</h2>
+    <p class="lede">The times are when the sun moves into each sign by the Surya Siddhanta, the
+      old Sanskrit astronomy text my rule is based on. They&rsquo;re Kathmandu time. The cut-off
+      is midnight, or sunrise for Shrawan and sunset for Magh. Anything within half an hour of
+      it is in red.</p>
     <div class="yearctl">
-      <button class="chip" id="yr-prev" type="button" aria-label="Previous year">&larr;</button>
+      <button class="chip" id="yr-prev" type="button" aria-label="The year before">&larr;</button>
       <span id="yr-label"></span>
-      <button class="chip" id="yr-next" type="button" aria-label="Next year">&rarr;</button>
+      <button class="chip" id="yr-next" type="button" aria-label="The year after">&rarr;</button>
     </div>
     <div class="tablewrap">
       <table id="year">
-        <thead><tr><th>Month</th><th>Sign</th><th>Sankranti, Kathmandu</th><th>Cutoff</th><th>Margin</th><th>First day</th><th>Days</th><th>Tables</th></tr></thead>
+        <thead><tr><th>Month</th><th>First day</th><th>Days</th><th>Sign</th><th>The sun gets there</th><th>Cut-off</th><th>How far from it</th><th>Other converters</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -547,7 +544,19 @@ header.top .look-art::after{box-shadow:inset 0 2px 3px rgba(0,0,0,.8), 0 0 0 2px
 <footer>
   <div class="wrap">
     <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
-    <p class="srcs" id="srcs"></p>
+    <p class="srcs">I worked out the Surya Siddhanta&rsquo;s sun the way Edward Reingold and
+      Nachum Dershowitz do it in <i>Calendrical Calculations</i>. Sunrise and sunset are from
+      DE440s, by NASA&rsquo;s Jet Propulsion Laboratory. The five converters are
+      <a href="https://github.com/amitgaru/nepali-datetime">nepali-datetime</a>
+      <span data-n="meta.sources.0.version"></span>,
+      <a href="https://github.com/opensource-nepal/py-nepali">py-nepali</a>
+      <span data-n="meta.sources.1.version"></span>,
+      <a href="https://github.com/medic/bikram-sambat">bikram-sambat</a>
+      <span data-n="meta.sources.2.version"></span>,
+      <a href="https://github.com/subeshb1/Nepali-Date">nepali-date-converter</a>
+      <span data-n="meta.sources.3.version"></span> and
+      <a href="https://github.com/sharingapples/nepali-date">nepali-date</a>
+      <span data-n="meta.sources.4.version"></span>.</p>
   </div>
 </footer>
 
@@ -555,7 +564,9 @@ header.top .look-art::after{box-shadow:inset 0 2px 3px rgba(0,0,0,.8), 0 0 0 2px
 // Bikram Sambat from the sun's month starts: pure functions, no DOM, so the
 // page and assemble.py (under node) run the same code.  Days are Julian day
 // numbers (JDN); a table index si of -1 means the sun, 0..4 one of the five
-// converter tables.
+// converter tables, and -2 (BEST) what the page answers with: the tables' date
+// where they all have the same one, up to the last year anybody has a calendar
+// for, and the sun's everywhere else.
 function BSConv(P){
   "use strict";
   var Y0 = P.meta.first, NM = P.L.length, SRC = P.meta.sources;
@@ -565,6 +576,7 @@ function BSConv(P){
   var OVR = SRC.map(function(){ return {}; });
   P.diffs.forEach(function(d){ OVR[d[0]][idx(d[1], d[2])] = d[3]; });
 
+  var BEST = -2;
   function idx(y, m){ return (y - Y0) * 12 + (m - 1); }
   function covers(si, i){
     var s = SRC[si];
@@ -573,10 +585,26 @@ function BSConv(P){
   // the first day of month i, by the sun or by table si (null where it does not reach)
   function startOf(si, i){
     if (i < 0 || i > NM) return null;
+    if (si === BEST) return B[i];
     if (si < 0) return S[i];
     if (!covers(si, i)) return null;
     return Object.prototype.hasOwnProperty.call(OVR[si], i) ? OVR[si][i] : S[i];
   }
+  // the first day of month i that every table reaching it has, or null
+  function agreed(i){
+    var n = null;
+    for (var si = 0; si < SRC.length; si++){
+      var a = startOf(si, i);
+      if (a === null) continue;
+      if (n !== null && n !== a) return null;
+      n = a;
+    }
+    return n;
+  }
+  var B = S.map(function(s, i){
+    var a = i <= idx(P.meta.now + 1, 1) ? agreed(i) : null;
+    return a === null ? s : a;
+  });
   function sunIndex(j){
     if (j < S[0] || j >= S[NM]) return -1;
     var lo = 0, hi = NM - 1;
@@ -620,26 +648,32 @@ function BSConv(P){
   function same(a, b){ return a && b && a.y === b.y && a.m === b.m && a.d === b.d; }
   // Everything the page says about one day.
   function assess(j){
-    var sun = toBS(j, -1);
-    if (!sun) return null;
+    var sun = toBS(j, -1), best = toBS(j, BEST);
+    if (!best || !sun) return null;
     var tables = SRC.map(function(s, si){ return {name: s.name, bs: toBS(j, si)}; });
     var reach = tables.filter(function(t){ return t.bs; });
-    var agree = reach.filter(function(t){ return same(t.bs, sun); });
-    var other = reach.filter(function(t){ return !same(t.bs, sun); });
-    var start = tie(sun.i), alt = null;
-    if (start && start.near){
-      // the month starting a day earlier or later moves this day's number
-      var shift = start.alt - S[sun.i];
-      var a2 = j - start.alt + 1;
-      if (a2 >= 1) alt = {y: sun.y, m: sun.m, d: a2, why: "start", mg: start.mg};
-      else alt = {prev: true, why: "start", mg: start.mg, shift: shift};
+    var agree = reach.filter(function(t){ return same(t.bs, best); });
+    var other = reach.filter(function(t){ return !same(t.bs, best); });
+    // The sankranti this date hangs on is the one that started its month.  A month's last day can hang on
+    // the next one instead: if that's a close one, if it's what the tables disagree about, or, when they
+    // don't, if it's the closer of the two.
+    var start = tie(sun.i), end = j === S[sun.i + 1] - 1 ? tie(sun.i + 1) : null, key = start, alt = null;
+    if (end){
+      var closer = end.alt === j && Math.abs(end.mg) < Math.abs(start.mg);
+      if (closer && end.near) key = end;
+      else if (!start.near && (other.length ? other.some(function(t){ return t.bs.m !== sun.m; }) : closer)) key = end;
     }
-    var end = tie(sun.i + 1), altEnd = null;
-    if (end && end.near && end.alt === S[sun.i + 1] - 1 && j === S[sun.i + 1] - 1)
-      altEnd = {y: sun.i + 1 >= NM ? null : Y0 + Math.floor((sun.i + 1) / 12), m: (sun.i + 1) % 12 + 1, d: 1, mg: end.mg};
-    return {j: j, sun: sun, tables: tables, reach: reach.length, agree: agree.length,
-            other: other, printed: sun.y <= P.meta.now, start: start, alt: alt, altEnd: altEnd,
-            sankranti: {t: P.t[sun.i], so: P.so[sun.i]}};
+    // the date it would be if one this close had fallen the other side
+    if (key.near && key === end) alt = end.alt !== j ? null : {y: sun.m === 12 ? sun.y + 1 : sun.y, m: sun.m === 12 ? 1 : sun.m + 1, d: 1};
+    else if (key.near){
+      var d = j - start.alt + 1;
+      alt = d >= 1 ? {y: sun.y, m: sun.m, d: d}
+                   : {y: sun.m === 1 ? sun.y - 1 : sun.y, m: sun.m === 1 ? 12 : sun.m - 1,
+                      d: sun.i > 0 ? S[sun.i] - S[sun.i - 1] + 1 : null};
+    }
+    return {j: j, best: best, sun: sun, ruleRight: same(best, sun), tables: tables, reach: reach.length,
+            agree: agree.length, other: other, past: best.y <= P.meta.now, alt: alt,
+            mg: key.mg, month: key === end ? sun.m % 12 + 1 : sun.m};
   }
   function jdnFromGreg(y, m, d){
     var a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
@@ -652,7 +686,7 @@ function BSConv(P){
     return {d: e - Math.floor((153 * m + 2) / 5) + 1, m: m + 3 - 12 * Math.floor(m / 10),
             y: 100 * b + d - 4800 + Math.floor(m / 10)};
   }
-  return {S: S, NM: NM, Y0: Y0, idx: idx, startOf: startOf, toBS: toBS, toJDN: toJDN, tie: tie,
+  return {S: S, B: B, BEST: BEST, NM: NM, Y0: Y0, idx: idx, startOf: startOf, same: same, toBS: toBS, toJDN: toJDN, tie: tie,
           monthLength: monthLength, assess: assess, jdnFromGreg: jdnFromGreg, gregFromJdn: gregFromJdn,
           first: S[0], last: S[NM] - 1};
 }
@@ -667,6 +701,7 @@ var MONTHS = M.months, SIGNS = M.signs;
 var GM = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 var GMF = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
            "November", "December"];
+var SMALL = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 var WDF = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -693,6 +728,7 @@ function fillNumbers(){
 function pad(n){ return (n < 10 ? "0" : "") + n; }
 function weekday(n){ return (n + 1) % 7; }
 function adLong(n){ var g = C.gregFromJdn(n); return g.d + " " + GMF[g.m - 1] + " " + g.y; }
+function adDay(n){ var g = C.gregFromJdn(n); return g.d + " " + GMF[g.m - 1]; }
 function adShort(n){ var g = C.gregFromJdn(n); return g.d + " " + GM[g.m - 1]; }
 function iso(n){ var g = C.gregFromJdn(n); return g.y + "-" + pad(g.m) + "-" + pad(g.d); }
 function bsText(b){ return b.d + " " + MONTHS[b.m - 1] + " " + b.y; }
@@ -703,11 +739,11 @@ function names(list){
 }
 function marginWords(mg){
   var a = Math.abs(mg);
-  return a >= 120 ? (a / 60).toFixed(1) + " hours" : a.toFixed(a < 10 ? 1 : 0) + " minutes";
+  return a >= 120 ? (a / 60).toFixed(1) + " hours" : Math.round(a) + " minutes";
 }
-function signedMargin(mg){
-  var a = Math.abs(mg), s = mg > 0 ? "+" : mg < 0 ? "\u2212" : "";
-  return a >= 120 ? s + (a / 60).toFixed(1) + " h" : s + a.toFixed(1) + " min";
+function fromCut(mg){
+  var a = Math.abs(mg);
+  return (a >= 120 ? (a / 60).toFixed(1) + " hours" : a.toFixed(1) + " min") + (mg < 0 ? " before" : " after");
 }
 function todayJdn(){
   try {
@@ -725,7 +761,7 @@ var TODAY = todayJdn();
 // ----------------------------------------------------------- the calendar leaf
 var patro = (function(){
   function draw(hostId, i, pick){
-    var host = el(hostId), s0 = C.S[i], len = C.S[i + 1] - s0, y = C.Y0 + Math.floor(i / 12), m = i % 12;
+    var host = el(hostId), s0 = C.B[i], len = C.B[i + 1] - s0, y = C.Y0 + Math.floor(i / 12), m = i % 12;
     var g0 = C.gregFromJdn(s0), g1 = C.gregFromJdn(s0 + len - 1);
     var span = GM[g0.m - 1] + (g1.m !== g0.m ? "/" + GM[g1.m - 1] : "") + " " + g0.y + (g1.y !== g0.y ? "/" + g1.y : "");
     var h = '<div class="patro-head"><b>' + MONTHS[m] + " " + y + "</b><span>" + span + "<br>" + len + " days</span></div>";
@@ -744,60 +780,57 @@ var patro = (function(){
     var tail = (7 - (lead + len) % 7) % 7;
     for (var t = 0; t < tail; t++) h += '<div class="pday blank"></div>';
     h += "</div>";
-    var sk = s0 + P.so[i];
-    h += '<div class="patro-foot">Saturdays in red. The Surya Siddhanta&rsquo;s sun entered ' + SIGNS[m] + " at " +
-         clock(P.t[i]) + " on " + adShort(sk) + ", Kathmandu time." +
-         (y > M.now ? " Nobody has printed this year yet." : "") + "</div>";
+    var first = {0: "New Year&rsquo;s Day", 3: "Saune Sankranti", 9: "Maghe Sankranti"}[m];
+    h += '<div class="patro-foot">Saturdays' + (first ? " and " + first : "") + " are in red. By my rule, the sun moves into " +
+         SIGNS[m] + " at " + clock(P.t[i]) + " Kathmandu time on " + adDay(C.S[i] + P.so[i]) + ".</div>";
     host.innerHTML = h;
   }
   return {draw: draw};
 })();
 
 // ---------------------------------------------------------- what the tool says
+function who(a, has){                    // the converters that have something to say about this day
+  var far = a.past ? " that go back this far" : " that go this far";
+  if (a.reach === 1) return "The only converter" + far.replace("go", "goes") + " has " + has;
+  return (a.reach === 5 ? "All five converters" : a.reach === 2 ? "Both converters" + far : "All " + SMALL[a.reach] + " converters" + far) +
+         " have " + has;
+}
+function monthYear(s){ var p = s.split("-"); return GMF[+p[1] - 1] + " " + p[0]; }
 function verdicts(a){
-  var v = [];
-  if (!a.reach) v.push(["", "No converter table reaches this date, so it comes from the sun alone."]);
-  else if (a.agree === a.reach) v.push(["ok", (a.reach === 5 ? "All five converter tables agree" :
-      "All " + a.reach + " tables that reach this date agree") + " with the sun."]);
+  var v = [], groups = {}, keys = [];
+  a.other.forEach(function(t){
+    var k = bsText(t.bs);
+    if (!groups[k]){ groups[k] = []; keys.push(k); }
+    groups[k].push(t.name);
+  });
+  if (!a.reach) v.push(["", "None of the converters goes this far, so there\u2019s only my rule to go on."]);
+  else if (!a.ruleRight && a.agree === a.reach)
+    v.push(["warn", who(a, "this date") + ", so I\u2019ve gone with them. My rule gets " + bsText(a.sun) +
+      ". This is one of the seven months it gets wrong."]);
+  else if (a.agree === a.reach) v.push(["ok", who(a, "this date too") + "."]);
+  else if (a.reach === 1) v.push(["warn", who(a, keys[0] + " instead") + "."]);
   else {
-    var groups = {}, keys = [];
-    a.other.forEach(function(t){
-      var k = bsText(t.bs);
-      if (!groups[k]){ groups[k] = []; keys.push(k); }
-      groups[k].push(t.name);
-    });
-    if (a.printed && a.agree === 0 && keys.length === 1){
-      v.push(["warn", "<b>Printed calendars say " + keys[0] + ".</b> Every table that reaches this date agrees on " +
-        "that, so this month is one of the few the sun gets wrong, and the printed date is the one people used."]);
-    } else {
-      // a table published before the year began was projecting it
-      var yearStart = iso(C.S[C.idx(a.sun.y, 1)]);
-      var tag = function(name){
-        var s = M.sources.filter(function(x){ return x.name === name; })[0];
-        return a.printed && s && s.published < yearStart ? name + " (published " + s.published +
-          ", before this year began)" : name;
-      };
-      var parts = keys.map(function(k){ return names(groups[k].map(tag)) + (groups[k].length > 1 ? " say " : " says ") + k; });
-      v.push(["warn", "<b>The tables part here.</b> " + parts.join("; ") + "; " +
-        (a.agree ? names(a.tables.filter(function(t){ return t.bs && t.bs.y === a.sun.y && t.bs.m === a.sun.m &&
-          t.bs.d === a.sun.d; }).map(function(t){ return t.name; })) + (a.agree > 1 ? " agree" : " agrees") + " with the sun."
-          : "none agrees with the sun.") + (a.printed ? "" : " Nobody has printed this year yet.")]);
-    }
+    var mine = a.tables.filter(function(t){ return C.same(t.bs, a.best); }).map(function(t){ return t.name; });
+    var parts = keys.map(function(k){ return names(groups[k]) + (groups[k].length > 1 ? " have " : " has ") + k; });
+    // one that came out before the year began was predicting it
+    var yearStart = iso(C.B[C.idx(a.best.y, 1)]);
+    var early = !a.past ? [] : M.sources.filter(function(s){
+      return s.published < yearStart && a.other.some(function(t){ return t.name === s.name; }); });
+    v.push(["warn", "The converters disagree about this one. " + (mine.length ? names(mine) + (mine.length > 1 ? " have" : " has") +
+      " the same date as me, and " : "None of them has the same date as me. ") + parts.join(", and ") + "." +
+      early.map(function(s){ return " That version of " + s.name + " came out in " + monthYear(s.published) + ", before the year began."; }).join("")]);
   }
+  // up to now they settle it if they agree: how close it was only matters if they don't
+  if (a.past && a.reach && a.agree === a.reach) return v;
   if (a.alt){
-    var m = a.sun.m, when = a.alt.mg >= 0 ? "after " : "before ";
-    var other = a.alt.prev ? "the last day of " + MONTHS[(m + 10) % 12] : a.alt.d + " " + MONTHS[m - 1] + " " + a.sun.y;
-    v.push(["warn", "<b>Near tie.</b> The sankranti that " + (a.printed ? "began " : "begins ") + MONTHS[m - 1] +
-      (a.printed ? " fell " : " falls ") + marginWords(a.alt.mg) +
-      " " + when + cutName(m) + ". On the other side of that line this date would be " + other + "."]);
-  } else if (a.altEnd){
-    v.push(["warn", "<b>Near tie.</b> The sankranti that begins " + MONTHS[a.altEnd.m - 1] + " falls " +
-      marginWords(a.altEnd.mg) + " after " + cutName(a.altEnd.m) + ". A little earlier and this date would be 1 " +
-      MONTHS[a.altEnd.m - 1] + "."]);
-  } else {
-    v.push(["ok", "Its month began at a sankranti " + marginWords(a.start.mg) + " from the cutoff, so this date does " +
-      "not hang on minutes."]);
-  }
+    // enough minutes to put the sun on the other side of the cut-off
+    var n = Math.floor(Math.abs(a.mg)) + 1, by = (n === 1 ? "a minute" : n + " minutes") + (a.mg < 0 ? " later" : " earlier");
+    v.push(["warn", a.past ? "It was a close one. If the sun had changed sign " + by + ", this would have been " + bsText(a.alt) + "."
+                           : "It\u2019s a close one. If the sun changes sign " + by + " than I think, this will be " + bsText(a.alt) + "."]);
+  } else
+    v.push(["ok", "It " + (a.past ? "wasn\u2019t" : "isn\u2019t") + " a close one. The sun " + (a.past ? "changed" : "changes") + " sign for " +
+      MONTHS[a.month - 1] + " " + marginWords(a.mg) + (a.mg < 0 ? " before " : " after ") + cutName(a.month) +
+      ", and I\u2019ve only been wrong when it was within " + Math.round(M.record.max_miss) + " minutes."]);
   return v;
 }
 
@@ -805,26 +838,24 @@ var answer = (function(){
   function draw(j){
     var a = C.assess(j);
     if (!a) return false;
-    el("ans-bs").textContent = bsText(a.sun);
+    el("ad-err").textContent = el("bs-err").textContent = "";
+    el("ans-bs").textContent = bsText(a.best);
     el("ans-ad").textContent = WDF[weekday(j)] + ", " + adLong(j) + (j === TODAY ? " (today in Kathmandu)" : "");
     el("verdicts").innerHTML = verdicts(a).map(function(x){
       return '<p class="verdict ' + x[0] + '">' + x[1] + "</p>";
     }).join("");
-    var rows = ['<li><span>Surya Siddhanta (this tool)</span><span>' + bsText(a.sun) + "</span></li>"];
-    a.tables.forEach(function(t){
-      var same = t.bs && t.bs.y === a.sun.y && t.bs.m === a.sun.m && t.bs.d === a.sun.d;
-      rows.push('<li class="' + (t.bs && !same ? "diff" : "") + '"><span>' + t.name + "</span><span>" +
-        (t.bs ? bsText(t.bs) : "does not reach") + "</span></li>");
+    var rows = [{name: "My rule", bs: a.sun}].concat(a.tables).map(function(t){
+      return '<li class="' + (t.bs && !C.same(t.bs, a.best) ? "diff" : "") + '"><span>' + t.name + "</span><span>" +
+        (t.bs ? bsText(t.bs) : a.past ? "doesn\u2019t go back this far" : "doesn\u2019t go this far") + "</span></li>";
     });
     el("tabs").innerHTML = rows.join("");
-    el("ans-link").textContent = "Link to this date: #bs=" + a.sun.y + "-" + pad(a.sun.m) + "-" + pad(a.sun.d);
-    patro.draw("patro-pick", a.sun.i, j);
-    year.draw(a.sun.y, a.sun.i);
+    patro.draw("patro-pick", a.best.i, j);
+    year.draw(a.best.y, a.best.i);
     el("ad-in").value = iso(j);
-    el("bs-y").value = String(a.sun.y);
-    el("bs-m").value = String(a.sun.m);
-    fillDays(a.sun.d);
-    try { history.replaceState(null, "", "#bs=" + a.sun.y + "-" + pad(a.sun.m) + "-" + pad(a.sun.d)); } catch (e){}
+    el("bs-y").value = String(a.best.y);
+    el("bs-m").value = String(a.best.m);
+    fillDays(a.best.d);
+    try { history.replaceState(null, "", "#bs=" + a.best.y + "-" + pad(a.best.m) + "-" + pad(a.best.d)); } catch (e){}
     return true;
   }
   return {draw: draw};
@@ -837,28 +868,34 @@ var year = (function(){
     shownYear = y;
     var i0 = C.idx(y, 1), rows = [], near = 0;
     for (var k = 0; k < 12; k++){
-      var i = i0 + k, m = k + 1, mg = P.mg[i] / 10, len = C.S[i + 1] - C.S[i];
+      var i = i0 + k, m = k + 1, mg = P.mg[i] / 10, len = C.B[i + 1] - C.B[i];
       if (Math.abs(mg) <= 30) near++;
-      var differ = [], reach = 0;
+      var differ = {}, days = [], reach = 0, same = 0;
       M.sources.forEach(function(s, si){
         var st = C.startOf(si, i);
         if (st === null) return;
         reach++;
-        if (st !== C.S[i]) differ.push(s.name + " " + adShort(st));
+        if (st === C.B[i]){ same++; return; }
+        if (!differ[st]){ differ[st] = []; days.push(st); }
+        differ[st].push(s.name);
       });
-      var tabs = !reach ? "none reach" : differ.length ? differ.join(", ") : "all " + reach + " agree";
-      rows.push("<tr" + (i === here ? ' class="here"' : "") + "><td>" + MONTHS[k] + "</td><td>" + SIGNS[k] + "</td><td>" +
+      var tabs = !reach ? "none go this far" : (same === reach ? (reach === 1 ? "the only one agrees" : "all " + reach + " agree") :
+        same ? same + (same === 1 ? " agrees, " : " agree, ") : "") + days.map(function(st){
+          var who = differ[st];
+          return (who.length === 1 ? who[0] + " has " : who.length + " have ") + adShort(st); }).join(", ");
+      if (C.B[i] !== C.S[i]) tabs += ", my rule has " + adShort(C.S[i]);
+      rows.push("<tr" + (i === here ? ' class="here"' : "") + "><td>" + MONTHS[k] + "</td><td>" + adShort(C.B[i]) + " " +
+        C.gregFromJdn(C.B[i]).y + "</td><td>" + len + "</td><td>" + SIGNS[k] + "</td><td>" +
         adShort(C.S[i] + P.so[i]) + " " + clock(P.t[i]) + "</td><td>" + cutName(m) + "</td><td" +
-        (Math.abs(mg) <= 30 ? ' class="flag"' : "") + ">" + signedMargin(mg) + "</td><td>" + adShort(C.S[i]) + " " +
-        C.gregFromJdn(C.S[i]).y + "</td><td>" + len + "</td><td" + (differ.length ? ' class="flag"' : "") + ">" + tabs +
+        (Math.abs(mg) <= 30 ? ' class="flag"' : "") + ">" + fromCut(mg) + "</td><td" + (days.length || C.B[i] !== C.S[i] ? ' class="flag"' : "") + ">" + tabs +
         "</td></tr>");
     }
     el("year").querySelector("tbody").innerHTML = rows.join("");
-    var g0 = C.gregFromJdn(C.S[i0]);
-    el("yr-label").textContent = y + " BS (" + g0.y + "/" + String(g0.y + 1).slice(2) + ")" + (y > M.now ? ", projected" : "");
-    var total = C.S[i0 + 12] - C.S[i0];
-    el("yr-note").textContent = total + " days. " + (near ? near + (near === 1 ? " month starts" : " months start") +
-      " within half an hour of the cutoff (in red)." : "No month starts within half an hour of its cutoff.");
+    var g0 = C.gregFromJdn(C.B[i0]);
+    el("yr-label").textContent = y + " BS (" + g0.y + "/" + String(g0.y + 1).slice(2) + ")" + (y > M.now ? ", predicted" : "");
+    var total = C.B[i0 + 12] - C.B[i0];
+    el("yr-note").textContent = "The year has " + total + " days, and " + SMALL[near] + " of the months " + (near < 2 ? "is" : "are") +
+      " within half an hour of the cut-off.";
     el("yr-prev").disabled = y <= M.first;
     el("yr-next").disabled = y >= M.last;
   }
@@ -868,7 +905,7 @@ var year = (function(){
 // ------------------------------------------------------------------- inputs
 function fillDays(keep){
   var y = +el("bs-y").value, m = +el("bs-m").value, sel = el("bs-d");
-  var len = (y >= M.first && y <= M.last) ? C.monthLength(y, m) : 32;
+  var len = (y >= M.first && y <= M.last) ? C.monthLength(y, m, C.BEST) : 32;
   var cur = keep || +sel.value || 1, h = "";
   for (var d = 1; d <= len; d++) h += '<option value="' + d + '">' + d + "</option>";
   sel.innerHTML = h;
@@ -878,10 +915,10 @@ function fromAD(){
   var v = el("ad-in").value, err = el("ad-err");
   err.textContent = "";
   var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
-  if (!p){ err.textContent = "Enter a date."; return; }
+  if (!p){ err.textContent = "Pick a date first."; return; }
   var j = C.jdnFromGreg(+p[1], +p[2], +p[3]);
   if (j < C.first || j > C.last){
-    err.textContent = "This tool covers " + adLong(C.first) + " to " + adLong(C.last) + " (" + M.first + " to " + M.last + " BS).";
+    err.textContent = "I only have dates from " + adLong(C.first) + " to " + adLong(C.last) + " (" + M.first + " to " + M.last + " BS).";
     return;
   }
   answer.draw(j);
@@ -889,9 +926,9 @@ function fromAD(){
 function fromBS(){
   var y = +el("bs-y").value, m = +el("bs-m").value, d = +el("bs-d").value, err = el("bs-err");
   err.textContent = "";
-  if (!(y >= M.first && y <= M.last)){ err.textContent = "Choose a year from " + M.first + " to " + M.last + " BS."; return; }
-  var j = C.toJDN(y, m, d);
-  if (j === null){ err.textContent = MONTHS[m - 1] + " " + y + " has " + C.monthLength(y, m) + " days by the sun."; return; }
+  if (!(y >= M.first && y <= M.last)){ err.textContent = "The year has to be from " + M.first + " to " + M.last + " BS."; return; }
+  var j = C.toJDN(y, m, d, C.BEST);
+  if (j === null){ err.textContent = MONTHS[m - 1] + " " + y + " only has " + C.monthLength(y, m, C.BEST) + " days."; return; }
   answer.draw(j);
 }
 function controls(){
@@ -913,27 +950,20 @@ function controls(){
 function header(){
   var a = C.assess(TODAY), box = el("today");
   if (!a){
-    box.innerHTML = '<span class="big">Outside ' + M.first + "&ndash;" + M.last + ' BS</span>';
+    box.innerHTML = '<span class="big">I only go up to ' + M.last + " BS</span>";
     return;
   }
-  var v = verdicts(a), worst = v.filter(function(x){ return x[0] === "warn"; });
-  box.innerHTML = '<span class="big">' + bsText(a.sun) + '</span><span class="ad">' + WDF[weekday(TODAY)] + ", " +
-    adLong(TODAY) + ", in Kathmandu</span><span class=\"sure\">" + (worst.length ? worst[0][1] : v[0][1]) + "</span>";
-  patro.draw("patro-today", a.sun.i, TODAY);
-}
-
-function sources(){
-  el("srcs").innerHTML = 'Computed as in <a href="https://aabeshkarmacharya.github.io/calendar/">Seven Months in Thirteen ' +
-    "Hundred</a>: the Surya Siddhanta&rsquo;s sun after Reingold and Dershowitz, <i>Calendrical Calculations</i>, " +
-    "and Kathmandu&rsquo;s sunrise and sunset from JPL&rsquo;s DE440s ephemeris. Checked against " +
-    M.sources.map(function(s){ return '<a href="' + s.repo + '">' + s.name + "</a> " + s.version; }).join(", ") +
-    ". Code: build_data.py, conv.js and assemble.py in bsdate/.";
+  var sure = a.reach === 5 && a.agree === 5 && a.ruleRight ? "Five other date converters have the same date." :
+             verdicts(a).map(function(x){ return x[1]; }).join(" ");
+  box.innerHTML = '<span class="big">' + bsText(a.best) + '</span><span class="ad">' + WDF[weekday(TODAY)] + ", " +
+    adLong(TODAY) + ", in Kathmandu</span><span class=\"sure\">" + sure + "</span>";
+  patro.draw("patro-today", a.best.i, TODAY);
 }
 
 function fromHash(){
   var h = location.hash || "", p;
   if ((p = /bs=(\d{4})-(\d{1,2})-(\d{1,2})/.exec(h))){
-    var j = C.toJDN(+p[1], +p[2], +p[3]);
+    var j = C.toJDN(+p[1], +p[2], +p[3], C.BEST);
     if (j !== null) return j;
   }
   if ((p = /ad=(\d{4})-(\d{1,2})-(\d{1,2})/.exec(h))){
@@ -945,10 +975,9 @@ function fromHash(){
 
 fillNumbers();
 controls();
-sources();
 header();
 var start = fromHash();
-if (start === null) start = (TODAY >= C.first && TODAY <= C.last) ? TODAY : C.toJDN(M.now, 1, 1);
+if (start === null) start = (TODAY >= C.first && TODAY <= C.last) ? TODAY : C.toJDN(M.now, 1, 1, C.BEST);
 answer.draw(start);
 window.addEventListener("hashchange", function(){ var j = fromHash(); if (j !== null) answer.draw(j); });
 })();

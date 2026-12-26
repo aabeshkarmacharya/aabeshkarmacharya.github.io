@@ -16,8 +16,8 @@
 <style>
 /* An essay column with wide figures, in the house layout.  The colours do
    three jobs.  The Surya Siddhanta's sun, the one the calendar turns out to
-   be printed by, takes the calendar's own red; the real sun, from JPL's
-   ephemeris, a blue; the March equinox an ochre.  What the tables print is
+   go by, takes the calendar's own red; the real sun, from JPL's
+   ephemeris, a blue; the March equinox an ochre.  What the tables have is
    ink.  The three hues were run through the colour-blind validator against
    both surfaces. */
 :root{
@@ -143,7 +143,8 @@ svg{display:block; width:100%; height:auto; overflow:visible}
 .cell{shape-rendering:crispEdges}
 .cell.ok{fill:var(--okcell)} .cell.miss{fill:var(--ss)}
 .cell.disp{fill:var(--surface); stroke:var(--ss); stroke-width:1.2}
-.cell.fok{fill:var(--pale)} .cell.fsplit{fill:var(--true); opacity:.45} .cell.fnone{fill:var(--true)}
+.cell.disp.slim{fill:var(--ss); opacity:.35; stroke:none}   /* too narrow for an outline */
+.cell.fok{fill:var(--pale)} .cell.fsplit,.cell.fnone{fill:var(--true); opacity:.45}
 .cell.sel{stroke:var(--ink); stroke-width:1.5}
 
 .legend{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; font-family:var(--t-f-label);
@@ -205,6 +206,9 @@ summary{cursor:pointer; padding:14px 0; font-family:var(--t-f-label); font-size:
   text-transform:uppercase; color:var(--ink-2)}
 .tablewrap{overflow-x:auto; padding-bottom:18px}
 table{border-collapse:collapse; font-size:14px; width:100%; min-width:600px}
+#rules,#misses{min-width:0}
+.wrap .tablewrap{max-height:none}         /* eight rows at most, so no scrolling inside the box on a phone */
+#rules thead th,#misses thead th{white-space:normal}
 th,td{text-align:right; padding:6px 10px; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums}
 th:first-child,td:first-child{text-align:left}
 thead th{font-family:var(--t-f-label); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
@@ -219,6 +223,8 @@ ul.limits{padding-left:1.1em; margin:0 0 1.1em}
 ul.limits li{margin-bottom:.5em}
 
 @media (max-width:760px){
+  .legend i.ring{background:var(--ss); opacity:.35; border:0}
+  .leaf h4{letter-spacing:0}
   body{font-size:17px}
   :root{--gutter:16px}
   .fig-head,.fig-body,.ctl,.legend,figcaption{padding-left:16px; padding-right:16px}
@@ -504,343 +510,310 @@ header.top .look-art::after{box-shadow:inset 0 2px 3px rgba(0,0,0,.8), 0 0 0 2px
 <div class="look-art" aria-hidden="true"></div>
   <div class="wide hero-grid">
     <div>
-      <p class="kicker">Bikram Sambat &middot; five converter tables &middot; three suns &middot;
-        <span data-n="stats.first"></span>&ndash;<span data-n="stats.last"></span> BS</p>
+      <p class="kicker">Nepal&rsquo;s calendar, Bikram Sambat</p>
       <h1>Seven Months in Thirteen Hundred</h1>
-      <p class="sub">Nepal&rsquo;s calendar starts each month at a sankranti, the
-        moment the sun enters the next sign of the zodiac, and nobody publishes
-        how that moment becomes a date. Five converter tables agree on
-        <span data-n="stats.n_past" data-fmt="int"></span> month starts from
-        <span data-n="stats.first"></span> to <span data-n="stats.now"></span> BS.
-        The sun of the Surya Siddhanta, a Sanskrit astronomy text, with one rule
-        for the two solstice months, puts
-        <b data-n="stats.n_ok" data-fmt="int"></b> of them on the printed day.
-        All <span data-n="stats.n_miss"></span> it misses fall within
-        <span data-n="stats.max_miss_min" data-fmt="0"></span> minutes of the
-        line between two days. The real sun, from JPL&rsquo;s ephemeris, gets
-        <span data-n="stats.jpl_best" data-fmt="int"></span>.</p>
+      <p class="sub">Each month in Nepal&rsquo;s calendar starts when the sun
+        moves into the next sign of the zodiac. As far as I can find,
+        nobody&rsquo;s published how that moment gets turned into a date, so I
+        tried to work it out. If I place the sun the way an old Sanskrit
+        astronomy text does and add one extra rule, I get
+        <span data-n="stats.n_ok" data-fmt="int"></span> of
+        <span data-n="stats.n_past" data-fmt="int"></span> month starts right.
+        That leaves seven.</p>
     </div>
-    <div class="patro" id="patro" aria-label="This month on the Bikram Sambat calendar"></div>
+    <div class="patro" id="patro" aria-label="This month in Nepal&rsquo;s calendar"></div>
   </div>
 </header>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Read this first</p>
-    <h2>Five copies, and no method</h2>
-    <p class="lede">Nobody converts a Gregorian date to Bikram Sambat with a
-      formula. Every converter, in every language, carries a table of month
-      lengths that someone typed in, and one anchor: a New Year&rsquo;s Day whose
-      Gregorian date it knows. This page reads five such tables from five
-      packages on PyPI and npm. What it cannot know:</p>
-    <ul class="limits">
-      <li><b>Where the tables come from.</b> None names its source. At best they
-        are transcriptions of printed calendars, and where they agree it may be
-        because one was copied from another.</li>
-      <li><b>How the calendar is computed.</b> The committee that fixes Nepal&rsquo;s
-        calendar does not publish its method. The day rule on this page, which
-        decides the date a sankranti belongs to, is inferred from the data.
-        Nobody states it.</li>
-      <li><b>The early years, with confidence.</b> Before 2000 BS only two
-        tables reach back (to 1970 and 1975), and they disagree on
-        <span data-n="stats.n_disp_pre2000"></span> of those months.</li>
-      <li><b>The future, at all.</b> Today is Kartik 2083. Every year after
-        2083 in every table is a projection nobody has printed, so this page
-        scores only the past and treats the rest as predictions.</li>
-    </ul>
-    <p>The tables do agree with each other and with the dates people know. All
-      five, each counting from its own anchor, put New Year 2081 on
-      <span data-n="meta.known.1.ad_text"></span> and New Year 2082 on
-      <span data-n="meta.known.2.ad_text"></span>, and every table that reaches
-      them puts the Gorkha earthquake on 12 Baisakh 2072
-      (<span data-n="meta.known.5.ad_text"></span>) and the constitution on
-      3 Ashwin 2072 (<span data-n="meta.known.6.ad_text"></span>).</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="eyebrow">Kepler on the wall</p>
-    <h2>Asar is long because the Earth is far</h2>
-    <p class="lede">A Bikram Sambat month lasts as long as the sun takes to cross
-      thirty degrees of the zodiac, measured against the stars. That is not a
-      fixed time. The Earth moves slowest when it is farthest from the sun, in
-      early July, so the sun crawls through Mithuna, the sign that makes Asar,
-      in <span data-n="kepler.2.true" data-fmt="2"></span> days on average, and
-      races through Dhanu, which makes Poush, in
+    <p class="eyebrow">The months</p>
+    <h2>Why a month can have 32 days</h2>
+    <p class="lede">The calendar is called Bikram Sambat, or BS. Its year starts in
+      mid-April and it&rsquo;s 56 or 57 ahead of the Western one, so 2083 began on
+      14 April 2026. Every month has between 29 and 32 days, and it changes from
+      year to year.</p>
+    <p>A month lasts as long as the sun takes to cross its sign of the zodiac, which is a
+      twelfth of the way round the sky. That isn&rsquo;t a whole number of days, so the
+      same month can have 31 one year and 32 the next. It also depends on the time of
+      year. The Earth&rsquo;s farthest from the sun in early July and goes slowest then, so
+      Asar (mid-June to mid-July) is the longest at
+      <span data-n="kepler.2.true" data-fmt="2"></span> days on average, and Poush
+      (mid-December to mid-January) is the shortest at
       <span data-n="kepler.8.true" data-fmt="2"></span>.</p>
-    <p>That is Kepler&rsquo;s second law, printed on a wall. In mid-Asar the
-      Earth is <span data-n="kepler.2.au" data-fmt="4"></span> astronomical
-      units from the sun; in mid-Poush, <span data-n="kepler.8.au" data-fmt="4"></span>.
-      Every table shows the wave: Asar and Shrawan run 31 or 32 days, Poush and
-      Magh 29 or 30, and no month is ever shorter than 29 or longer than 32.</p>
     <figure class="figspace" id="fig-kepler-box">
       <div class="fig-head">
-        <div class="fig-title">How long each month lasts</div>
-        <p class="fig-note">Mean length of each month, <span data-n="stats.first"></span>
-          to <span data-n="stats.now"></span> BS. The lower panel is the
-          Earth&rsquo;s distance from the sun in the middle of the month.</p>
+        <div class="fig-title">How long the months are</div>
+        <p class="fig-note">The large dots are averages from
+          <span data-n="stats.first"></span> to <span data-n="stats.now"></span> BS,
+          in the tables that date converters use. The lines are two ways of working out
+          where the sun is, and the panel underneath is how far away it is in the middle
+          of the month, compared with the average. It&rsquo;s 1.7% farther than that in
+          Asar and 1.7% closer in Poush.</p>
       </div>
       <div class="fig-body"><div id="fig-kepler"></div></div>
       <div class="legend">
-        <span><i class="disc" style="background:var(--print)"></i>printed, mean</span>
-        <span><i class="box" style="background:var(--print);opacity:.3;width:18px;height:6px"></i>printed lengths, wider for more years</span>
-        <span><i style="background:var(--ss)"></i>Surya Siddhanta sun</span>
-        <span><i style="background:var(--true)"></i>real sun (JPL)</span>
+        <span><i class="disc" style="background:var(--print)"></i>Average in the tables</span>
+        <span><i class="box" style="background:var(--print);opacity:.3;width:18px;height:6px"></i>How often the month has that many days</span>
+        <span><i style="background:var(--ss)"></i>By the old text&rsquo;s sun</span>
+        <span><i style="background:var(--true)"></i>By the real sun</span>
       </div>
-      <figcaption>The printed months follow the Surya Siddhanta to within
-        <span data-n="stats.kep_close" data-fmt="2"></span> days in eight months.
-        Beside the solstices they part by a quarter of a day: that is the day
-        rule below, not the sun.</figcaption>
+      <figcaption>For eight of the months, the average in the tables is within
+        <span data-n="stats.kep_close" data-fmt="3"></span> days of the old
+        text&rsquo;s. For Asar, Shrawan, Poush and Magh it&rsquo;s 0.2 to 0.3 of a day
+        out.</figcaption>
     </figure>
-    <p>The printed months carry one more mark. In the tables Shrawan, not Asar,
-      is the longest month (<span data-n="kepler.3.mean" data-fmt="2"></span>
-      days on average against Asar&rsquo;s <span data-n="kepler.2.mean" data-fmt="2"></span>),
-      and Magh, not Poush, is the shortest
-      (<span data-n="kepler.9.mean" data-fmt="2"></span> against
-      <span data-n="kepler.8.mean" data-fmt="2"></span>). No sun does that. A
-      rule about days does: it moves about a quarter of a day a year from Asar
-      into Shrawan, and from Magh into Poush.</p>
+    <p>That&rsquo;s going by the sun. In the tables, the longest month is Shrawan,
+      with <span data-n="kepler.3.mean" data-fmt="2"></span> days on average against
+      <span data-n="kepler.2.mean" data-fmt="2"></span> for Asar, and the shortest is
+      Magh, with <span data-n="kepler.9.mean" data-fmt="2"></span> against
+      <span data-n="kepler.8.mean" data-fmt="2"></span> for Poush. The extra rule
+      explains it, further down.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Which sun</p>
-    <h2>An old text&rsquo;s sun, not the real one</h2>
-    <p class="lede">A sankranti is an instant, and a month starts on a day. To
-      score a sun against the tables it needs a rule for which day an instant
-      belongs to, and Hindu calendars use several.</p>
-    <p>The Orissa rule starts the month on the sunrise-to-sunrise day the
-      sankranti falls in; the Tamil rule on that day if it comes before sunset,
-      otherwise the next; the Bengal rule on the day after; the Malayali rule on
-      that day if it comes before three fifths of the daylight has passed. This
-      page scores three suns under eight rules against the
-      <span data-n="stats.n_past" data-fmt="int"></span> month starts the tables
-      agree on, using Kathmandu&rsquo;s own sunrise and sunset and the clock
-      Nepal kept: local mean time until 1920, five and a half hours ahead of
-      Greenwich until 1986, five and three quarters since.</p>
-    <p>The real sun, from JPL&rsquo;s DE440s ephemeris on the Lahiri zodiac
-      India uses, never gets more than <b data-n="stats.jpl_best" data-fmt="int"></b>
-      (<span data-n="stats.jpl_best_pct" data-fmt="1"></span>%). A second,
-      independent computation of it, from Meeus&rsquo;s formulae, agrees to
-      within <span data-n="stats.meeus_max_min" data-fmt="0"></span> minutes and
-      gets <span data-n="stats.meeus_best" data-fmt="int"></span>. Tried with every
-      clock time as the cutoff, five minutes apart, the real sun does best at
-      <span data-n="stats.jpl_best_clock"></span> and gets
-      <span data-n="stats.jpl_best_hour_n" data-fmt="int"></span>. The sun of the Surya Siddhanta sits
-      <span data-n="stats.ss_jpl_med_h" data-fmt="1"></span> hours later in
-      the median month, and from <span data-n="stats.ss_jpl_lo_neg" data-fmt="1"></span>
-      hours earlier to <span data-n="stats.ss_jpl_hi_h" data-fmt="1"></span>
-      later depending on the month and the decade: its year is longer and its
-      equation of centre larger. Its best clock time as a cutoff is exactly
-      midnight: with the month starting on the date its sankranti falls on, it
-      gets <b data-n="stats.ss_mid" data-fmt="int"></b>.</p>
-    <p>Its <span data-n="stats.ss_mid_miss"></span> misses are not scattered.
-      <span data-n="stats.ss_mid_miss_4"></span> are Shrawan and
-      <span data-n="stats.ss_mid_miss_10"></span> are Magh, the months that
-      begin at the two solstitial sankrantis, Karka and Makara.
-      <span data-n="stats.pat4_night"></span> of the Shrawan misses are
-      sankrantis between midnight and sunrise that the table puts on the day
-      before, and <span data-n="stats.pat10_night"></span> of the Magh misses
-      are sankrantis between sunset and midnight that the table puts on the day
-      after. So let a Karka sankranti in the night count for the
-      day before the night, a Makara sankranti in the night for the day after
-      it, and midnight decide the other ten months. Then the Surya Siddhanta
-      puts <b data-n="stats.n_ok" data-fmt="int"></b> of
-      <span data-n="stats.n_past" data-fmt="int"></span> month starts on the
-      printed day, <span data-n="stats.pct" data-fmt="1"></span>%. The Makara
-      half of that rule is the one ritual calendars give for Makar Sankranti,
-      which after dark is kept the next morning. The Karka half is its mirror
-      image.</p>
-    <p>That rule was read off the misses, so <span data-n="stats.n_ok" data-fmt="int"></span>
-      is a fit, not a test. But all <span data-n="stats.h1_plain"></span> misses
-      the plain midnight rule makes from <span data-n="stats.first"></span> to
-      <span data-n="stats.half"></span> are Shrawan or Magh, so the rule could have been read off those years alone. On the
-      <span data-n="stats.h2_n" data-fmt="int"></span> month starts after them it
-      puts <b data-n="stats.h2_ok" data-fmt="int"></b> on the printed day; the
-      real sun&rsquo;s best there, under whichever rule suits it, is
-      <span data-n="stats.h2_jpl" data-fmt="int"></span>.</p>
-    <div class="stats">
-      <div class="stat s"><b data-n="stats.n_ok" data-fmt="int"></b><span>month starts the Surya Siddhanta gets right</span></div>
-      <div class="stat"><b data-n="stats.n_miss"></b><span>it misses, all within <span data-n="stats.max_miss_min" data-fmt="0"></span> minutes of a cutoff</span></div>
-      <div class="stat j"><b data-n="stats.jpl_best" data-fmt="int"></b><span>the real sun&rsquo;s best, under any of eight rules</span></div>
-      <div class="stat"><b data-n="stats.n_far" data-fmt="int"></b><span>months more than 30 minutes from a cutoff: all right</span></div>
-    </div>
+    <p class="eyebrow">The tables</p>
+    <h2>I couldn&rsquo;t find the rule written down</h2>
+    <p class="lede">In Nepal a government committee has to
+      <a href="https://english.ratopati.com/story/48851/government-approval-is-mandatory-when-publishing-calendars-and-wall-calendars">approve
+      every calendar</a> before it&rsquo;s published. I haven&rsquo;t found anything
+      from them on how the months are worked out.</p>
+    <p>Nachum Dershowitz and Edward Reingold, who wrote the book
+      <i>Calendrical Calculations</i>, had no luck either. &ldquo;We have been unable to
+      ascertain the precise rules of the Nepalese solar calendar,&rdquo; they say in a
+      footnote to
+      <a href="https://www.cs.tau.ac.il/~nachum/papers/IndianCalendricalCalculations.pdf">a
+      paper on Indian calendars</a>.</p>
+    <p>So I went to the programs that convert dates, and took the tables out of five
+      open-source ones. None of them works out where the sun is. They have the length
+      of every month written out, and one New Year&rsquo;s Day to count from. All five
+      cover 2000 BS (1943) onwards, and two go further back, one to 1975 and one to
+      1970.</p>
+    <p>None of them says where its table came from. At best they were copied from
+      printed calendars, and where they agree it might only be because one was copied
+      from another. They do get the dates I can check. All five have the Gorkha
+      earthquake on 12 Baisakh 2072 (<span data-n="meta.known.5.ad_text"></span>), the
+      constitution on 3 Ashwin 2072 (<span data-n="meta.known.6.ad_text"></span>), and New
+      Year on <span data-n="meta.known.1.ad_text"></span> and then
+      <span data-n="meta.known.2.ad_text"></span>.</p>
+    <p>From <span data-n="stats.first"></span> to <span data-n="stats.now"></span> BS
+      there are <span data-n="stats.n_past" data-fmt="int"></span> month starts that the
+      tables don&rsquo;t disagree about, and those are the ones I&rsquo;ve used. For the
+      first 60 there&rsquo;s only one table to go on, and for the next 296 there are two.
+      I&rsquo;ve left out another <span data-n="stats.n_disputed"></span> because the
+      tables have different dates for them.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The sun</p>
+    <h2>The calendar doesn&rsquo;t go by the real sun</h2>
+    <p class="lede">The moment the sun changes sign is called a sankranti, and it can
+      come at any time of day or night. To get a date from it you have to know when it
+      was, and which day it counts as.</p>
+    <p>I tried two suns. One is where the sun really was, from NASA&rsquo;s Jet
+      Propulsion Laboratory, on the zodiac that India&rsquo;s official almanac uses. The
+      other is from the Surya Siddhanta, a Sanskrit astronomy text that&rsquo;s at least a
+      thousand years old and has its own recipe for working out where the sun is.
+      They&rsquo;re hours apart. Between 1912 and 2045 the text has the sun changing sign
+      <span data-n="stats.ss_jpl_med_h" data-fmt="1"></span> hours later in the median month,
+      and anywhere from <span data-n="stats.ss_jpl_lo_neg" data-fmt="1"></span> hours earlier
+      to <span data-n="stats.ss_jpl_hi_h" data-fmt="1"></span> hours later.</p>
+    <p>As for which day it counts as, calendars in different parts of India have their own
+      rules. I tried those and a few others, eight in all, with each sun.</p>
     <div class="tablewrap">
       <table id="rules">
-        <thead><tr><th>Day rule</th><th>Surya Siddhanta</th><th>JPL, Lahiri</th><th>JPL, Lahiri as mean</th><th>Meeus, Lahiri</th></tr></thead>
+        <thead><tr><th>The month starts on</th><th>Old text&rsquo;s sun</th><th>Real sun</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
-    <p class="small">Month starts matched, of <span data-n="stats.n_past" data-fmt="int"></span>,
-      by sun and day rule. &ldquo;Lahiri as mean&rdquo; reads the standard&rsquo;s
-      23&deg;15&prime;00.658&Prime; as a mean rather than a true ayanamsa, as some
-      panchang software does; it moves every sankranti about
-      <span data-n="stats.lahiri_mean_shift" data-fmt="0"></span> minutes later.</p>
+    <p class="small">How many of the
+      <span data-n="stats.n_past" data-fmt="int"></span> month starts come out right. I&rsquo;ll get to the last rule in
+      a moment.</p>
+    <p>The real sun never gets more than
+      <span data-n="stats.jpl_best" data-fmt="int"></span>, which is
+      <span data-n="stats.jpl_best_pct" data-fmt="1"></span>%. The old text gets
+      <span data-n="stats.ss_mid" data-fmt="int"></span> just by starting each month on the
+      date its sankranti falls on, midnight to midnight.</p>
+    <p>That leaves <span data-n="stats.ss_mid_miss"></span> wrong, and
+      <span data-n="stats.ss_mid_miss_4"></span> of them are in Shrawan and
+      <span data-n="stats.ss_mid_miss_10"></span> in Magh. Those are the months that start
+      when the sun enters Karka (Cancer) and Makara (Capricorn). In
+      <span data-n="stats.pat4_night"></span> of the Shrawan ones the sankranti was between
+      midnight and sunrise, and the tables start the month a day earlier. In
+      <span data-n="stats.pat10_night"></span> of the Magh ones it was between sunset and
+      midnight, and they start it a day later.</p>
+    <p>So the extra rule is for those two months. If the sankranti comes at night, Shrawan
+      starts on the day before that night, and Magh on the day after it. With that added,
+      the old text gets <span data-n="stats.n_ok" data-fmt="int"></span>, or
+      <span data-n="stats.pct" data-fmt="1"></span>%.</p>
+    <p>That&rsquo;s why Shrawan is the longest month and Magh the shortest. Some years Shrawan
+      starts a day early and takes that day from Asar, and some years Magh starts a day late
+      and leaves one with Poush.</p>
+    <p>There&rsquo;s an old religious rule very like it. P. V. Kane&rsquo;s <i>History of
+      Dharmasastra</i> says a sankranti that comes at night is kept the day after if
+      it&rsquo;s Makara and the day before if it&rsquo;s Karka, and the other ten are
+      different. (It makes exceptions around twilight that the calendar doesn&rsquo;t seem to
+      follow.)</p>
+    <p>I got the rule by looking at what was wrong, so it was bound to help. But all
+      <span data-n="stats.h1_plain"></span> misses up to <span data-n="stats.half"></span> BS
+      were in Shrawan or Magh, so I could have got it from those years alone. On the
+      <span data-n="stats.h2_n" data-fmt="int"></span> month starts after that, it gets
+      <span data-n="stats.h2_ok" data-fmt="int"></span> right, and the real sun&rsquo;s best is
+      <span data-n="stats.h2_jpl" data-fmt="int"></span>.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <p class="eyebrow">The misses</p>
-    <h2>Seven near ties</h2>
-    <p class="lede">Each sankranti lands some distance from the cutoff that
-      decides its day: midnight for ten months, sunrise for Shrawan, sunset for
-      Magh. Far from the cutoff, any sun that is roughly right gets the day
-      right. Near it, minutes decide.</p>
-    <p><span data-n="stats.near30" data-fmt="int"></span> month starts fell
-      within half an hour of their cutoff (<span data-n="stats.near30_mid"></span>
-      of midnight, <span data-n="stats.near30_rise"></span> of a Shrawan sunrise,
-      <span data-n="stats.near30_set"></span> of a Magh sunset), and only those
-      can tell one rule from a near neighbour. All <span data-n="stats.n_miss"></span>
-      misses are among them, the farthest <span data-n="stats.max_miss_min" data-fmt="0"></span>
-      minutes out. The other <span data-n="stats.n_far" data-fmt="int"></span>,
-      every one more than half an hour from a cutoff, all match. The fit is also
-      sharp: moving every Surya Siddhanta sankranti ten minutes later costs
-      <span data-n="stats.shift_p10_loss"></span> matches, and ten minutes
-      earlier costs <span data-n="stats.shift_m10_loss"></span>.</p>
+    <h2>The seven it gets wrong</h2>
+    <p class="lede">All seven were close. The sun changed sign within
+      <span data-n="stats.max_miss_min" data-fmt="0"></span> minutes of the cut-off, which is
+      midnight for ten of the months, sunrise for Shrawan and sunset for Magh.</p>
+    <p>There were <span data-n="stats.near30"></span> month starts within half an hour of a
+      cut-off, counting those seven. The other
+      <span data-n="stats.n_far" data-fmt="int"></span> are all right.</p>
     <figure class="figspace" id="fig-margin-box">
       <div class="fig-head">
-        <div class="fig-title">Where each sankranti fell, against its cutoff</div>
-        <p class="fig-note">One dot per month start, <span data-n="stats.first"></span>
-          to <span data-n="stats.now"></span> BS, at the hours between the Surya
-          Siddhanta&rsquo;s sankranti and the cutoff that decides its day
-          (left of the line: before it). The lower panel is the hour either side
-          of the cutoff.</p>
+        <div class="fig-title">How close each month was</div>
+        <p class="fig-note">There&rsquo;s a dot for each month start. Left of the dashed line,
+          the sun changed sign before the cut-off, and right of it after. The bottom panel is
+          the middle two hours of the top one.</p>
       </div>
       <div class="fig-body"><div id="fig-margin"></div></div>
       <div class="legend">
-        <span><i class="disc" style="background:var(--match)"></i>sun gives the printed day</span>
-        <span><i class="disc" style="background:var(--ss)"></i>table prints another day</span>
+        <span><i class="disc" style="background:var(--match)"></i>I get the same day as the tables</span>
+        <span><i class="disc" style="background:var(--ss)"></i>I get a different day</span>
       </div>
-      <figcaption>Six of the seven misses are sankrantis a few minutes after the
-        cutoff that the table puts on the earlier day. The committee&rsquo;s own
-        sankrantis may run a few minutes earlier than these, or its sunrise
-        later (Kathmandu&rsquo;s horizon is hills, and this page&rsquo;s
-        sunrise has none), or a table may hold a slip. Seven points cannot say
-        which.</figcaption>
+      <figcaption>In six of the seven, the sun changed sign just after the cut-off and the
+        tables count it as before.</figcaption>
     </figure>
     <div class="tablewrap">
       <table id="misses">
-        <thead><tr><th>Month</th><th>Tables</th><th>Surya Siddhanta</th><th>Cutoff</th><th>Sankranti, minutes from it</th></tr></thead>
+        <thead><tr><th>Month</th><th>In the tables</th><th>By my rule</th><th>The sun changed sign</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
+    <p>At least three of them aren&rsquo;t mistakes in the tables, because something happened
+      in those months that I can check. Democracy Day is on 7 Falgun, for example, and in 2017
+      <a href="https://thehimalayantimes.com/nepal/nepal-observes-67th-democracy-day-great-fervour">it
+      was held on 18 February</a>. The tables have that right and by my rule it was the 6th. The
+      other two are the start of the People&rsquo;s Movement (7 Falgun 2046, or 18 February 1990)
+      and the day Girija Prasad Koirala died (7 Chaitra 2066, or 20 March 2010).</p>
+    <p>So the committee must do something a little differently, and I don&rsquo;t know what. It
+      isn&rsquo;t that my times are all a bit late. Making every sankranti two to four minutes earlier gets two more months right, but after
+      that it starts to lose others. Ten minutes earlier costs
+      <span data-n="stats.shift_m10_loss" data-fmt="w"></span>, and ten minutes later costs
+      <span data-n="stats.shift_p10_loss" data-fmt="w"></span>.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Disputes, and the years nobody has printed</p>
-    <h2>Where the tables disagree, the sun takes a side</h2>
-    <p class="lede">The five tables disagree on <span data-n="stats.n_disputed"></span>
-      past months. In <span data-n="stats.proj_n"></span> of them, all in 2081
-      to 2083, the odd one out is the oldest package, published in July 2018,
-      when those years were still projections. The four published since agree
-      with each other, and the sun sides with them in all
-      <span data-n="stats.proj_sun"></span>.</p>
-    <p>Of the <span data-n="stats.disp_old"></span> older disputes one is
-      clear: in Ashwin 1975 the sankranti fell
-      <span data-n="stats.disp_clear_mg" data-fmt="0"></span> minutes from
-      midnight, and the sun sides with nepali-datetime against bikram-sambat.
-      The other <span data-n="stats.disp_close_n"></span> fell within
-      <span data-n="stats.disp_close_max" data-fmt="0"></span> minutes of their
-      cutoffs, too close to call.</p>
+    <p class="eyebrow">From 2084 on</p>
+    <h2>The tables split after 2083</h2>
+    <p class="lede">When I made this, the latest calendar out was the one for 2083. After that
+      the tables are only predicting, and they stop agreeing. There are
+      <span data-n="stats.fut_n"></span> months from 2084 to 2100, and they disagree on
+      <span data-n="stats.fut_split"></span> of them.</p>
+    <p>If the calendar goes on being worked out the same way, I&rsquo;d expect my dates to be
+      right nearly every time. The first one to watch is Asar 2084. I get 16 June 2027, and so
+      do two of the tables. The other three have the 15th.</p>
+    <p>One of those two, py-nepali, agrees with me on
+      <span data-n="stats.fut_pyn_ok"></span> of its <span data-n="stats.fut_pyn_n"></span>
+      months after 2083, and in the other one the sankranti is
+      <span data-n="stats.fut_pyn_mg" data-fmt="1"></span> minutes from the cut-off.
+      That&rsquo;s too good a match to be luck, so I think it was worked out in much the same
+      way. The other four disagree with me on <span data-n="stats.fut_other_lo"></span> to
+      <span data-n="stats.fut_other_hi"></span> months each. Nearly all of those are more than
+      half an hour from a cut-off, which is farther than any of the misses so far.</p>
     <figure class="figspace" id="fig-grid-box">
       <div class="fig-head">
-        <div class="fig-title">Every month start, <span data-n="stats.first"></span> to <span data-n="stats.last"></span> BS</div>
-        <p class="fig-note">One column per year, one row per month. Select a
-          column to read that year leaf by leaf below.</p>
+        <div class="fig-title">Every month start from <span data-n="stats.first"></span> to <span data-n="stats.last"></span> BS</div>
+        <p class="fig-note">There&rsquo;s a column for each year and a row for each month. Click
+          on a year to see it further down.</p>
       </div>
       <div class="fig-body"><div id="fig-grid"></div></div>
       <div class="legend">
-        <span><i class="box" style="background:var(--okcell)"></i>sun gives the printed day</span>
-        <span><i class="box" style="background:var(--ss)"></i>it does not</span>
-        <span><i class="ring"></i>tables disagree</span>
-        <span><i class="box" style="background:var(--pale);outline:1px solid var(--rule-2)"></i>future: every table agrees with the sun</span>
-        <span><i class="box" style="background:var(--true)"></i>future: a table disagrees</span>
+        <span><i class="box" style="background:var(--okcell)"></i>I get the same day as the tables</span>
+        <span><i class="box" style="background:var(--ss)"></i>I get a different day</span>
+        <span><i class="ring"></i>The tables disagree</span>
+        <span><i class="box" style="background:var(--pale);outline:1px solid var(--rule-2)"></i>After 2083, and all the tables agree with me</span>
+        <span><i class="box" style="background:var(--true);opacity:.45"></i>After 2083, and at least one doesn&rsquo;t</span>
       </div>
     </figure>
-    <p>After 2083 nothing is printed, and the tables come apart: they disagree
-      among themselves on <span data-n="stats.fut_split"></span> of the
-      <span data-n="stats.fut_n"></span> months to 2100. If the committee keeps
-      doing what it has done since 1913, the sun&rsquo;s dates are the ones it
-      will print. One table, py-nepali, agrees with the sun on
-      <b data-n="stats.fut_pyn_ok"></b> of its <span data-n="stats.fut_pyn_n"></span>
-      future months, and its one exception falls
-      <span data-n="stats.fut_pyn_mg" data-fmt="1"></span> minutes from a
-      cutoff. The other four disagree with the sun on
-      <span data-n="stats.fut_other_lo"></span> to
-      <span data-n="stats.fut_other_hi"></span> future months each, almost all
-      of them more than half an hour from a cutoff, where the past never
-      missed. Those are predictions: if the method holds, those rows will be
-      wrong when calendars for those years are printed.</p>
     <div class="tablewrap">
       <table id="future">
-        <thead><tr><th>Table</th><th>Published</th><th>Years</th><th>Future months</th><th>Same as sun</th><th>Differ, over 30 min</th><th>Differ, within 30 min</th></tr></thead>
+        <thead><tr><th>Table</th><th>Released</th><th>Years after 2083</th><th>Months</th><th>Same as mine</th><th>Different, over 30 min away</th><th>Different, closer</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
+    <p>Of the <span data-n="stats.n_disputed"></span> months they disagree about up to 2083, ten
+      are in 2081 to 2083, and it&rsquo;s always nepali-date that&rsquo;s different. That
+      version came out in July 2018, when those years hadn&rsquo;t happened yet. I agree with
+      the other four tables on all ten. Four of the five older ones are within
+      <span data-n="stats.disp_close_max" data-fmt="0"></span> minutes of the cut-off, which is
+      too close to say. The other is Ashwin 1975, where the sankranti was
+      <span data-n="stats.disp_clear_mg" data-fmt="0"></span> minutes after midnight and I side
+      with nepali-datetime against bikram-sambat.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The drift</p>
-    <h2>A day every sixty-one years</h2>
-    <p class="lede">Bikram Sambat counts sidereal years, measured against the
-      stars, and the seasons keep the shorter tropical year, so 1 Baisakh
-      slides later through the seasons. This page set out expecting the
-      textbook rate, a day every 71 or 72 years. The printed calendar drifts
-      faster.</p>
-    <p>On the real sidereal year 1 Baisakh would move a day later every
-      <span data-n="stats.rate_sid" data-fmt="1"></span> years against the
-      Gregorian calendar. The calendar Nepal prints keeps the Surya
-      Siddhanta&rsquo;s year instead, <span data-n="stats.ss_year" data-fmt="6"></span>
-      days, about three and a half minutes longer, and on it 1 Baisakh moves a
-      day every <b data-n="stats.rate_ss" data-fmt="1"></b> years
-      (<span data-n="stats.rate_ss_season" data-fmt="1"></span> against the
-      March equinox). The tables bear that out on their own: from
-      <span data-n="stats.first"></span> to <span data-n="stats.now"></span> their
-      1 Baisakh moves a day every <span data-n="stats.tab_rate"></span> years
-      (<span data-n="stats.tab_lo"></span> to <span data-n="stats.tab_hi"></span>
-      at 95 per cent), too fast for the real sidereal year.</p>
+    <p class="eyebrow">New Year</p>
+    <h2>It gets a day later every 61 years or so</h2>
+    <p class="lede">Nepal&rsquo;s year goes by the stars, and that&rsquo;s a little longer than
+      the year the seasons go by. So New Year, on 1 Baisakh, is slowly getting later in the
+      spring.</p>
+    <p>Going by the real sun, it would move a day every
+      <span data-n="stats.rate_sid" data-fmt="1"></span> years against the Western calendar. But
+      the Surya Siddhanta&rsquo;s year is <span data-n="stats.ss_year" data-fmt="6"></span> days,
+      which is about three and a half minutes too long, and a calendar that goes by it moves a
+      day every <span data-n="stats.rate_ss" data-fmt="1"></span> years. (Against the March
+      equinox, it&rsquo;s <span data-n="stats.rate_ss_season" data-fmt="1"></span>.)</p>
+    <p>You can get much the same answer from the tables alone. They have 114 New Years in them.
+      If the year&rsquo;s always the same length, it has to be between 365.2581 and 365.2589 days
+      for every one of those to come out on the right date, and that&rsquo;s a day every 61 to 64
+      years.</p>
     <figure class="figspace" id="fig-drift-box">
       <div class="fig-head">
-        <div class="fig-title">The Gregorian date of 1 Baisakh, 1 to 3000 CE</div>
-        <p class="fig-note">Proleptic Gregorian dates, Kathmandu local mean
-          time, every tenth year. The tables start in 1913; everything else is
-          the model run backwards and forwards.</p>
+        <div class="fig-title">The date of Nepal&rsquo;s New Year, from the year 1 to 3000</div>
+        <p class="fig-note">These are dates on the Western calendar, for every tenth year. The
+          tables only start in 1913, so the rest is worked out, and before 1582 the Western
+          calendar is carried back to years when it didn&rsquo;t exist.</p>
       </div>
       <div class="fig-body"><div id="fig-drift"></div></div>
       <div class="legend">
-        <span><i style="background:var(--ss)"></i>1 Baisakh, Surya Siddhanta</span>
-        <span><i style="background:var(--true)"></i>1 Baisakh, real sidereal sun</span>
+        <span><i style="background:var(--ss)"></i>New Year by the old text&rsquo;s sun</span>
+        <span><i style="background:var(--true)"></i>New Year by the real sun</span>
         <span><i style="background:var(--eq)"></i>March equinox</span>
       </div>
-      <figcaption>The saw teeth are the Gregorian leap-year rule. The model puts
-        1 Baisakh on the equinox in about <span data-n="stats.eq_ss"></span> CE,
-        when the Surya Siddhanta&rsquo;s first point of Mesha sat there; on the
-        Lahiri zodiac the two met in about <span data-n="stats.eq_lah"></span> CE.</figcaption>
+      <figcaption>The zigzags are the Western calendar&rsquo;s leap years. By the old text, New
+        Year was on the equinox in about the year <span data-n="stats.eq_ss"></span>, and by the
+        real sun in about <span data-n="stats.eq_lah"></span>.</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Any year</p>
-    <h2>One year, leaf by leaf</h2>
-    <p class="lede">Each leaf is a month. The big numeral is the length the
-      tables print; beside it are the lengths the Surya Siddhanta (the old sun)
-      and the real sun give under the same day rule, the Gregorian date the month starts in the corner, and the
-      Kathmandu clock time of the old sun&rsquo;s sankranti.</p>
+    <p class="eyebrow">Look one up</p>
+    <h2>Any year, month by month</h2>
+    <p class="lede">The big number is how many days the month has in the tables, and the date in
+      the corner is when it starts. Under that is how many days it would have by each sun, using
+      my rule for both, and the time in Kathmandu when the old text has the sun changing
+      sign.</p>
     <figure class="figspace" id="fig-strip-box">
       <div class="ctl">
-        <button class="chip" id="yr-prev" type="button" aria-label="Previous year">&larr;</button>
+        <button class="chip" id="yr-prev" type="button" aria-label="The year before">&larr;</button>
         <label for="yr-sel">Year (BS)</label>
         <select class="yr" id="yr-sel"></select>
-        <button class="chip" id="yr-next" type="button" aria-label="Next year">&rarr;</button>
+        <button class="chip" id="yr-next" type="button" aria-label="The year after">&rarr;</button>
         <span id="yr-sum"></span>
       </div>
       <div class="fig-body">
@@ -848,63 +821,63 @@ header.top .look-art::after{box-shadow:inset 0 2px 3px rgba(0,0,0,.8), 0 0 0 2px
         <p class="stripnote" id="strip-note"></p>
       </div>
     </figure>
-    <p>The same sun converts any single day, either way, from 1970 to 2200 BS,
-      and says how sure each answer is:
-      <a href="https://aabeshkarmacharya.github.io/bsdate/">What Is the Date in Bikram Sambat?</a></p>
+    <p>If you only want to convert a date, there&rsquo;s <a href="../bsdate/">a converter</a>
+      that works the same way. It goes from 1970 to 2200 BS and tells you how sure it is.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Method</p>
-    <h2>How the suns were computed</h2>
-    <p><b>The tables.</b> fetch.py downloads the five packages at pinned
-      versions, unpacks each into its own directory and reads its table out of
-      the source text with a regular expression; none of their code is run.
-      Each table is walked forward from its own anchor. A month counts as
-      printed past only if every table that reaches it gives the same first
-      day.</p>
+    <p class="eyebrow">The details</p>
+    <h2>How I worked out the sun and the dates</h2>
+    <p>India&rsquo;s zodiac starts from a point called Lahiri, which is defined as
+      23&deg;15&prime;00.658&Prime; from the equinox on 21 March 1956. I carried that to other
+      years with the standard 1976 figures for how the equinox moves, and it comes to
+      <span data-n="stats.lahiri_j2000"></span> in 2000. Some software reads the 1956 figure
+      slightly differently. That makes every sankranti about
+      <span data-n="stats.lahiri_mean_shift" data-fmt="0"></span> minutes later, and the real
+      sun&rsquo;s best score is still <span data-n="stats.jpl_best" data-fmt="int"></span>.</p>
+    <p>Starting the zodiac wherever suits it best only gets it to 1,115. Using a time on the clock
+      as the cut-off doesn&rsquo;t help either. The best is
+      <span data-n="stats.jpl_best_clock"></span>, which gets
+      <span data-n="stats.jpl_best_hour_n" data-fmt="int"></span>. For the old text, the best time
+      on the clock is midnight, give or take a few minutes.</p>
+    <p>To check the real sun, I worked it out again with Jean Meeus&rsquo;s formulas. The two are
+      never more than <span data-n="stats.meeus_max_min" data-fmt="0"></span> minutes apart, and
+      the best score that way is <span data-n="stats.meeus_best" data-fmt="int"></span>.</p>
+    <p>The Surya Siddhanta has the sun going round once in 365&nbsp;+&nbsp;279457/1080000 days,
+      counted from the start of the Kali Yuga in 3102&nbsp;BC. Then there&rsquo;s a correction for
+      its changing speed, which uses the text&rsquo;s own table of 24 sines, a circle of 14 degrees
+      that shrinks to 13&deg;40&prime;, and a slowest point that goes round 387 times in 4.32
+      billion years. I followed the steps in <i>Calendrical Calculations</i>.</p>
+    <p>Sunrise and sunset are for the middle of Kathmandu (27.7172&deg;N, 85.3240&deg;E) with a flat
+      horizon, so I haven&rsquo;t counted the hills. The times are on the clock Nepal had in each
+      year, which was local time until 1920, five and a half hours ahead of Greenwich until 1986,
+      and five and three quarters since.</p>
+    <p>I worked out the old text&rsquo;s sun and the score a second time with separate code, and got
+      the same <span data-n="stats.n_ok" data-fmt="int"></span>.</p>
     <details>
       <summary>The five tables</summary>
       <div class="tablewrap">
         <table id="sources">
-          <thead><tr><th>Package</th><th>Registry</th><th>Version</th><th>Published</th><th>Years (BS)</th><th>Anchor</th></tr></thead>
+          <thead><tr><th>Package</th><th>From</th><th>Version</th><th>Released</th><th>Years (BS)</th><th>Counts from</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
     </details>
-    <p><b>The real sun.</b> sun.py takes the sun&rsquo;s apparent geocentric
-      longitude from JPL&rsquo;s DE440s ephemeris through Skyfield, on the true
-      ecliptic and equinox of date, and subtracts the Lahiri ayanamsa as the
-      Indian Astronomical Ephemeris defines it: a true ayanamsa of
-      23&deg;15&prime;00.658&Prime; at 0h on 21 March 1956, carried by the IAU
-      1976 precession. That gives <span data-n="stats.lahiri_j2000"></span> at
-      J2000. Each sankranti is found to well under a second. The check is a
-      second sun from Meeus&rsquo;s <i>Astronomical Algorithms</i>, chapter 25,
-      which shares nothing with the first but the ayanamsa.</p>
-    <p><b>The Surya Siddhanta&rsquo;s sun.</b> A mean motion from the text&rsquo;s
-      sidereal year of 365&nbsp;+&nbsp;279457/1080000 days, counted from the
-      Kali Yuga epoch at Ujjain, less one equation of centre computed with the
-      text&rsquo;s own 24-entry sine table, an epicycle of 14 degrees shrinking
-      to 13&deg;40&prime; at the quadrants, and an apogee that turns 387 times
-      in a kalpa. The procedure is the one Reingold and Dershowitz give for the
-      modern Hindu calendars in <i>Calendrical Calculations</i>; the code is
-      this page&rsquo;s own.</p>
-    <p><b>Days.</b> Sunrise, sunset and the sun&rsquo;s transit are computed
-      for 27.7172&deg;N, 85.3240&deg;E with standard refraction and no terrain.
-      The clock is Kathmandu&rsquo;s civil time in each year. Every number on
-      this page comes out of build_data.py. Before it writes the page,
-      assemble.py computes the Surya Siddhanta&rsquo;s sun a second time,
-      written differently, walks the five tables from their anchors again,
-      and refuses to go on unless it gets the same
-      <span data-n="stats.n_ok" data-fmt="int"></span>.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
-    <p class="srcs" id="srcs"></p>
+    <p class="srcs">The real sun is from
+      <a href="https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/">DE440s</a>, by
+      NASA&rsquo;s Jet Propulsion Laboratory, read with
+      <a href="https://rhodesmill.org/skyfield/">Skyfield</a>. Kathmandu&rsquo;s clocks are from the
+      tz database. The books are Edward Reingold and Nachum Dershowitz&rsquo;s <i>Calendrical
+      Calculations</i>, chapter 25 of Jean Meeus&rsquo;s <i>Astronomical Algorithms</i> (1998), and
+      volume 5, part 1 of P. V. Kane&rsquo;s <i>History of Dharmasastra</i> (1958).</p>
   </div>
 </footer>
 
@@ -919,15 +892,19 @@ var MONTHS = M.months, SIGNS = M.signs;
 var SHORT = ["Bai", "Jes", "Asa", "Shr", "Bha", "Ash", "Kar", "Man", "Pou", "Mag", "Fal", "Cha"];
 var GM = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+var GML = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+           "October", "November", "December"];
+var SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+// each finishes "The month starts on"
 var RULE_NAMES = {
-  nepal: "Inferred: midnight, but Shrawan by sunrise and Magh by sunset",
-  midnight: "Midnight: the date the sankranti falls on",
-  bengal: "Bengal: the day after",
-  orissa: "Orissa: the sunrise-to-sunrise day it falls in",
-  dawn: "The first day to dawn after it",
-  tamil: "Tamil: that day if before sunset",
-  malayali: "Malayali: that day if before three fifths of daylight",
-  noon: "That day if before noon"
+  midnight: "The date the sankranti falls on, midnight to midnight",
+  bengal: "The day after that (Bengal)",
+  orissa: "The day it falls in, sunrise to sunrise (Odisha)",
+  dawn: "The first day with a sunrise after it",
+  noon: "The same day if it\u2019s before noon, or else the next",
+  malayali: "The same day if three fifths of the daylight hasn\u2019t gone yet, or else the next (Kerala)",
+  tamil: "The same day if it\u2019s before sunset, or else the next (Tamil Nadu)",
+  nepal: "The date it falls on, with my extra rule for Shrawan and Magh"
 };
 
 function el(id){ return document.getElementById(id); }
@@ -965,6 +942,7 @@ function dig(path){
 function fmt(v, f){
   if (v === null || v === undefined) return "\u2013";
   if (f === "int") return Math.round(v).toLocaleString("en-US");
+  if (f === "w") return SMALL[v] || String(v);
   if (f && /^\d$/.test(f)) return Number(v).toFixed(+f);
   return String(v);
 }
@@ -990,7 +968,8 @@ function dateToJdn(y, m, d){
 }
 function weekday(n){ return (n + 1) % 7; }
 function adShort(n){ var g = jdnToDate(n); return g.d + " " + GM[g.m - 1]; }
-function adLong(n){ var g = jdnToDate(n); return g.d + " " + GM[g.m - 1] + " " + g.y; }
+function adLong(n){ var g = jdnToDate(n); return g.d + " " + GML[g.m - 1] + " " + g.y; }
+function adDay(n){ var g = jdnToDate(n); return g.d + " " + GML[g.m - 1]; }
 function clock(mins){
   if (mins === null || mins === undefined) return "\u2013";
   var h = Math.floor(mins / 60), m = mins % 60;
@@ -998,7 +977,7 @@ function clock(mins){
 }
 var BYYEAR = {};
 Y.forEach(function(r){ BYYEAR[r.y] = r; });
-// the printed first day of every month of a year, and the sun's
+// the first day of every month of a year by the tables, and by the old text's sun with my rule
 function starts(r){
   var out = [], n = r.s;
   for (var m = 0; m < 12; m++){ out.push(n); n += (r.L[m] || 0); }
@@ -1027,13 +1006,22 @@ function row(k, v){ return '<div class="r"><span>' + k + "</span><span>" + v + "
 
 // ---------------------------------------------------- the header's month
 var patro = (function(){
+  // which day of the month the sankranti is on: a night one is the extra rule at work
+  function firstDay(r, m){
+    if (m === 3 && r.t[m] < 360 && r.mg[m] < 0) return "on the 2nd";
+    if (m === 9 && r.t[m] > 1000 && r.mg[m] > 0) return "the evening before the 1st";
+    return "on the 1st";
+  }
   function draw(){
     var host = el("patro");
     var now = new Date();
     var today = dateToJdn(now.getFullYear(), now.getMonth() + 1, now.getDate());
     var yr = null, mi = 0;
+    // the tables' dates up to 2083, and after that my rule's, because the tables disagree
+    function days(r){ return isPast(r) ? starts(r) : sunStarts(r); }
+    function lens(r){ return isPast(r) ? r.L : r.sun; }
     for (var i = 0; i < Y.length; i++){
-      var r = Y[i], st = starts(r), end = st[11] + r.L[11];
+      var r = Y[i], st = days(r), end = st[11] + lens(r)[11];
       if (today >= st[0] && today < end){
         yr = r;
         for (var m = 11; m >= 0; m--) if (today >= st[m]){ mi = m; break; }
@@ -1041,7 +1029,7 @@ var patro = (function(){
       }
     }
     if (!yr){ yr = BYYEAR[ST.now]; mi = 6; today = null; }
-    var s0 = starts(yr)[mi], len = yr.L[mi];
+    var s0 = days(yr)[mi], len = lens(yr)[mi];
     var g0 = jdnToDate(s0), g1 = jdnToDate(s0 + len - 1);
     var adSpan = GM[g0.m - 1] + (g1.m !== g0.m ? "/" + GM[g1.m - 1] : "") + " " + g0.y +
                  (g1.y !== g0.y ? "/" + g1.y : "");
@@ -1061,9 +1049,11 @@ var patro = (function(){
     var tail = (7 - (lead + len) % 7) % 7;
     for (var t = 0; t < tail; t++) h += '<div class="pday blank"></div>';
     h += "</div>";
-    var foot = "Saturdays in red. The Surya Siddhanta&rsquo;s sun entered " + SIGNS[mi] + " at " +
-               clock(yr.t[mi]) + ", Kathmandu time" + (today === null ? "." : "; today is outlined.");
-    if (yr.y > ST.now) foot += " This year is a projection: nobody has printed it.";
+    var first = {0: "New Year&rsquo;s Day", 3: "Saune Sankranti", 9: "Maghe Sankranti"}[mi];
+    var foot = "Saturdays" + (first ? " and " + first : "") + " are in red" +
+               (today === null ? "" : ", and today has a box round it") + ". By the old text, the sun moves into " +
+               SIGNS[mi] + " at " + clock(yr.t[mi]) + " Kathmandu time " + firstDay(yr, mi) + ".";
+    if (!isPast(yr)) foot += " The calendar for " + yr.y + " wasn&rsquo;t out when I made this, so these are the dates I get.";
     h += '<div class="patro-foot">' + foot + "</div>";
     host.innerHTML = h;
   }
@@ -1075,7 +1065,7 @@ var kepler = (function(){
   function draw(){
     var f = fig("fig-kepler"), K = D.kepler;
     var mL = f.narrow ? 38 : 50, mR = 14, top = 10, h1 = f.narrow ? 230 : 270, gap = 46, h2 = 92, H = top + h1 + gap + h2 + 34;
-    var svg = svgFor(f, H, "Mean length of each Bikram Sambat month, printed and computed, with the Earth-Sun distance");
+    var svg = svgFor(f, H, "The average length of each month in the tables, by the old text\u2019s sun and by the real sun, with the distance to the sun underneath");
     var pw = f.w - mL - mR, bw = pw / 12;
     var y0 = 28.6, y1 = 32.4;
     function yv(v){ return top + h1 - (v - y0) / (y1 - y0) * h1; }
@@ -1107,8 +1097,8 @@ var kepler = (function(){
     });
     // direct labels on the two months the rule moves
     if (!f.narrow){
-      text(svg, xc(3) + 9, yv(K[3].mean) + 4, "Shrawan, printed", "dlab strong halo", "start");
-      text(svg, xc(9) + 9, yv(K[9].mean) + 13, "Magh, printed", "dlab strong halo", "start");
+      text(svg, xc(3) + 9, yv(K[3].mean) + 4, "Shrawan in the tables", "dlab strong halo", "start");
+      text(svg, xc(9) + bw * 0.4 + 6, yv(K[9].mean) + 13, "Magh in the tables", "dlab strong halo", "start");
     }
     // the distance panel
     var t2 = top + h1 + gap, a0 = 0.981, a1 = 1.019;
@@ -1117,7 +1107,7 @@ var kepler = (function(){
       mk("line", {x1: mL, x2: mL + pw, y1: ya(v), y2: ya(v), "class": "gl"}, svg);
       text(svg, mL - 6, ya(v) + 4, v.toFixed(3), "tk", "end");
     });
-    text(svg, mL - (f.narrow ? 34 : 46), t2 - 12, "Earth-Sun distance, AU", "axlab", "start");
+    text(svg, mL - (f.narrow ? 34 : 46), t2 - 12, "distance to the sun, average = 1", "axlab", "start");
     mk("path", {d: K.map(function(k, i){ return (i ? "L" : "M") + xc(i).toFixed(1) + " " + ya(k.au).toFixed(1); }).join(" "),
                 "class": "ln print thin"}, svg);
     K.forEach(function(k, i){ mk("circle", {cx: xc(i), cy: ya(k.au), r: 3, "class": "dot print"}, svg); });
@@ -1126,11 +1116,11 @@ var kepler = (function(){
       var hit = mk("rect", {x: mL + bw * i, y: top, width: bw, height: H - top - 20, "class": "hit"}, svg);
       hit.addEventListener("mousemove", function(evt){
         var c = k.counts, parts = [];
-        [29, 30, 31, 32].forEach(function(d, j){ if (c[j]) parts.push(d + " days: " + c[j] + " yrs"); });
-        showTip(evt, "<b>" + MONTHS[i].toUpperCase() + " (" + SIGNS[i] + ")</b>" +
-          row("printed, mean", k.mean.toFixed(2)) + row("Surya Siddhanta", k.ss.toFixed(2)) +
-          row("real sun", k.true.toFixed(2)) + row("Earth-Sun, AU", k.au.toFixed(4)) +
-          '<div class="r"><span>' + parts.join(", ") + "</span></div>");
+        [29, 30, 31, 32].forEach(function(d, j){ if (c[j]) parts.push(d + " days in " + c[j] + (parts.length ? "" : " years")); });
+        showTip(evt, "<b>" + MONTHS[i] + " (the sun\u2019s in " + SIGNS[i] + ")</b>" +
+          row("Average in the tables", k.mean.toFixed(2) + " days") + row("By the old text", k.ss.toFixed(2)) +
+          row("By the real sun", k.true.toFixed(2)) + row("Distance to the sun", k.au.toFixed(4)) +
+          '<div class="r"><span>It had ' + parts.join(" and ") + ".</span></div>");
       });
       hit.addEventListener("mouseleave", hideTip);
     });
@@ -1155,7 +1145,7 @@ var margin = (function(){
     var f = fig("fig-margin"), P = past();
     var mL = f.narrow ? 34 : 64, mR = 14, rowH = f.narrow ? 13 : 15, top = 22;
     var hA = rowH * 12, gap = 58, hB = rowH * 12, H = top + hA + gap + hB + 34;
-    var svg = svgFor(f, H, "Minutes between each sankranti and the cutoff that decides its day");
+    var svg = svgFor(f, H, "How long before or after the cut-off the sun changed sign, for each month start");
     var pw = f.w - mL - mR;
     function panel(t0, lo, hi, ticks, unit, label, keep){
       function xv(v){ return mL + (v - lo) / (hi - lo) * pw; }
@@ -1176,18 +1166,17 @@ var margin = (function(){
         var c = mk("circle", {cx: xv(Math.max(lo, Math.min(hi, p.mg))), cy: cy, r: p.miss ? 4.5 : 2.2,
                               "class": "dot " + (p.miss ? "miss" : "match")}, svg);
         c.addEventListener("mousemove", function(evt){
-          var cut = p.m === 3 ? "sunrise" : p.m === 9 ? "sunset" : "midnight";
-          showTip(evt, "<b>" + MONTHS[p.m].toUpperCase() + " " + p.y + "</b>" +
-            row("from " + cut, signed(p.mg, 1) + " min") +
-            row("the tables", p.miss ? (p.d < 0 ? "a day earlier" : "a day later") : "same day as the sun"));
+          showTip(evt, "<b>" + MONTHS[p.m] + " " + p.y + "</b>The sun changed sign " + fromCut(p.mg, p.m) + ". " +
+            (p.miss ? "The tables start the month a day " + (p.d < 0 ? "earlier" : "later") + " than I do."
+                    : "I get the same day as the tables."));
         });
         c.addEventListener("mouseleave", hideTip);
       });
     }
     panel(top, -720, 720, f.narrow ? [-720, -360, 0, 360, 720] : [-720, -540, -360, -180, 0, 180, 360, 540, 720], 60,
-          "all " + P.length + " months, hours from the cutoff", function(){ return true; });
+          "hours from the cut-off, all " + P.length.toLocaleString("en-US") + " months", function(){ return true; });
     panel(top + hA + gap, -60, 60, f.narrow ? [-60, -30, 0, 30, 60] : [-60, -45, -30, -15, 0, 15, 30, 45, 60], 1,
-          "the hour around the cutoff, minutes", function(p){ return Math.abs(p.mg) <= 60; });
+          "minutes from the cut-off, the closest ones", function(p){ return Math.abs(p.mg) <= 60; });
   }
   return {draw: draw};
 })();
@@ -1205,22 +1194,22 @@ var grid = (function(){
     var f = fig("fig-grid");
     var mL = f.narrow ? 30 : 64, mR = 8, top = 16, rh = f.narrow ? 12 : 15;
     var n = Y.length, cw = (f.w - mL - mR) / n, H = top + rh * 12 + 40;
-    var svg = svgFor(f, H, "Every month start from " + Y[0].y + " to " + Y[n - 1].y + " BS, coloured by whether the sun gives the printed day");
+    var svg = svgFor(f, H, "Every month start from " + Y[0].y + " to " + Y[n - 1].y + " BS, coloured by whether my rule gives the same day as the tables");
     var x0 = function(i){ return mL + i * cw; };
     Y.forEach(function(r, i){
       for (var m = 0; m < 12; m++){
         var k = kind(r, m);
         if (!k) continue;
         var c = mk("rect", {x: x0(i) + 0.3, y: top + m * rh + 0.5, width: Math.max(1, cw - 0.6), height: rh - 1,
-                            "class": "cell " + k}, svg);
+                            "class": "cell " + k + (f.narrow ? " slim" : "")}, svg);
         (function(r, m, k){
           c.addEventListener("mousemove", function(evt){
             var s = starts(r)[m], ss = sunStarts(r)[m];
-            var what = {ok: "the sun gives the printed day", miss: "the tables print another day",
-                        disp: "the tables disagree", fok: "projection: every table agrees with the sun",
-                        fsplit: "projection: the tables disagree", fnone: "projection: no table agrees with the sun"}[k];
-            showTip(evt, "<b>" + MONTHS[m].toUpperCase() + " " + r.y + "</b>" + row("tables", adLong(s)) +
-              row("Surya Siddhanta", ss === null ? "\u2013" : adLong(ss)) + '<div class="r"><span>' + what + "</span></div>");
+            var what = {disp: "The tables disagree about this one.", fsplit: "The tables disagree about this one.",
+                        fnone: "Only one table goes this far, and I get a different day."}[k];
+            showTip(evt, "<b>" + MONTHS[m] + " " + r.y + "</b>" +
+              (r.sp[m] ? "" : row("In the tables", adLong(s))) +
+              row("By my rule", ss === null ? "\u2013" : adLong(ss)) + (what ? '<div class="r"><span>' + what + "</span></div>" : ""));
           });
           c.addEventListener("mouseleave", hideTip);
           c.addEventListener("click", function(){ pick(r.y); });
@@ -1235,11 +1224,11 @@ var grid = (function(){
     for (var m = 0; m < 12; m++){
       if (!f.narrow || m % 3 === 0) text(svg, mL - 6, top + rh * (m + 0.5) + 4, f.narrow ? SHORT[m] : MONTHS[m], "tk", "end");
     }
-    // the line between printed and projected years
+    // the line between the years I've scored and the ones the tables only predict
     var iNow = Y.findIndex(function(r){ return r.y === ST.now; }) + 1;
     mk("line", {x1: x0(iNow), x2: x0(iNow), y1: top - 6, y2: top + rh * 12 + 4, "class": "rule-v"}, svg);
-    text(svg, x0(iNow) - 4, H - 6, "printed", "tk", "end");
-    text(svg, x0(iNow) + 4, H - 6, "projected", "tk", "start");
+    text(svg, x0(iNow) - 4, H - 6, "up to " + ST.now, "tk", "end");
+    text(svg, x0(iNow) + 4, H - 6, f.narrow ? "after" : "after that", "tk", "start");
   }
   return {draw: draw};
 })();
@@ -1253,7 +1242,7 @@ var drift = (function(){
   function draw(){
     var f = fig("fig-drift"), R = D.drift;
     var mL = f.narrow ? 46 : 58, mR = f.narrow ? 12 : 16, top = 14, h = f.narrow ? 250 : 320, H = top + h + 36;
-    var svg = svgFor(f, H, "The Gregorian date of 1 Baisakh and of the March equinox, 1 to 3000 CE");
+    var svg = svgFor(f, H, "The Western date of Nepal\u2019s New Year and of the March equinox, from the year 1 to 3000");
     var pw = f.w - mL - mR, x0 = 0, x1 = 3000, y0 = 72, y1 = 120;
     function xv(v){ return mL + (v - x0) / (x1 - x0) * pw; }
     function yv(v){ return top + h - (v - y0) / (y1 - y0) * h; }
@@ -1262,7 +1251,7 @@ var drift = (function(){
       text(svg, mL - 6, yv(d) + 4, doyLabel(d), "tk", "end");
     });
     (f.narrow ? [0, 1000, 2000, 3000] : [0, 500, 1000, 1500, 2000, 2500, 3000]).forEach(function(v){
-      text(svg, xv(v), top + h + 18, v === 0 ? "1 CE" : String(v), "tk", "middle");
+      text(svg, xv(v), top + h + 18, v === 0 ? "1" : String(v), "tk", "middle");
       mk("line", {x1: xv(v), x2: xv(v), y1: top, y2: top + h, "class": "gl"}, svg);
     });
     function path(j, cls){
@@ -1275,12 +1264,12 @@ var drift = (function(){
     // today, and the two meetings with the equinox
     var nowR = R.reduce(function(a, b){ return Math.abs(b[0] - 2026) < Math.abs(a[0] - 2026) ? b : a; });
     mk("circle", {cx: xv(nowR[0]), cy: yv(nowR[2]), r: 4.5, "class": "dot ss"}, svg);
-    text(svg, xv(nowR[0]) - 8, yv(nowR[2]) - 9, "today: " + doyLabel(nowR[2]), "dlab strong halo", "end");
+    text(svg, xv(nowR[0]) - 8, yv(nowR[2]) - 9, "now " + doyLabel(nowR[2]), "dlab strong halo", "end");
     [[ST.eq_ss, "ss"], [ST.eq_lah, "true"]].forEach(function(p){
       var near = R.reduce(function(a, b){ return Math.abs(b[0] - p[0]) < Math.abs(a[0] - p[0]) ? b : a; });
       mk("circle", {cx: xv(p[0]), cy: yv(near[1]), r: 4.5, "class": "dot " + p[1]}, svg);
       text(svg, xv(p[0]) + 8, yv(near[1]) + (p[1] === "ss" ? 18 : -12),
-           (f.narrow ? "" : "on the equinox, ") + "about " + p[0] + " CE", "dlab halo", "start");
+           "about " + p[0], "dlab halo", "start");
     });
     var cross = mk("line", {x1: 0, x2: 0, y1: top, y2: top + h, "class": "rule-v", visibility: "hidden"}, svg);
     var hit = mk("rect", {x: mL, y: top, width: pw, height: h, "class": "hit"}, svg);
@@ -1289,8 +1278,8 @@ var drift = (function(){
       var yr = x0 + (xx - mL) / pw * (x1 - x0);
       var r = R.reduce(function(a, c){ return Math.abs(c[0] - yr) < Math.abs(a[0] - yr) ? c : a; });
       cross.setAttribute("x1", xv(r[0])); cross.setAttribute("x2", xv(r[0])); cross.setAttribute("visibility", "visible");
-      showTip(evt, "<b>" + r[0] + " CE</b>" + row("1 Baisakh, Surya Siddhanta", doyLabel(r[2])) +
-        row("1 Baisakh, real sidereal", doyLabel(r[3])) + row("March equinox", doyLabel(r[1])));
+      showTip(evt, "<b>The year " + r[0] + "</b>" + row("New Year by the old text", doyLabel(r[2])) +
+        row("New Year by the real sun", doyLabel(r[3])) + row("March equinox", doyLabel(r[1])));
     });
     hit.addEventListener("mouseleave", function(){ hideTip(); cross.setAttribute("visibility", "hidden"); });
   }
@@ -1303,53 +1292,65 @@ D.disputed.forEach(function(x){ DISP[x.y + "-" + x.m] = x; });
 D.future.forEach(function(x){ FUTX[x.y + "-" + x.m] = x; });
 function signed(v, dp){ return (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(dp); }
 function cutName(m){ return m === 3 ? "sunrise" : m === 9 ? "sunset" : "midnight"; }
+function span(mins){
+  var v = Math.abs(mins);
+  if (v >= 90) return Math.round(v / 60) + " hours";
+  v = Math.round(v);
+  return v < 1 ? "less than a minute" : v === 1 ? "a minute" : v + " minutes";
+}
+function fromCut(mg, m){ return span(mg) + (mg < 0 ? " before " : " after ") + cutName(m); }
 function names(list){
-  if (!list.length) return "none of them";
+  if (!list.length) return "";
   return list.length === 1 ? list[0] : list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
 }
 var strip = (function(){
   function draw(){
     var r = BYYEAR[selected], host = el("strip"), st = starts(r), ss = sunStarts(r);
-    var h = "", notes = [], groups = {}, order = [];
+    var h = "", notes = [], groups = {}, order = [], lone = {them: [], me: []};
     for (var m = 0; m < 12; m++){
       var cls = "leaf", flag = "";
       if (!isPast(r)) cls += " fut";
-      if (r.sp[m]){ cls += " disp"; flag = "tables differ"; }
-      else if (r.d[m] !== 0 && r.d[m] !== null){ cls += isPast(r) ? " miss" : ""; flag = "sun differs"; }
+      if (r.sp[m]){ cls += " disp"; flag = "tables disagree"; }
+      else if (r.d[m] !== 0 && r.d[m] !== null){ cls += isPast(r) ? " miss" : ""; flag = "I get " + adShort(ss[m]); }
       var ssL = r.sun[m], jL = r.jpl[m];
       h += '<div class="' + cls + '"><h4>' + MONTHS[m] + '</h4><span class="ad">' + adShort(st[m]) + "</span>" +
            '<span class="big">' + (r.L[m] === null ? "\u2013" : r.L[m]) + "</span>" +
-           '<div class="vs"><span class="s">old sun <b>' + (ssL === null ? "\u2013" : ssL) + '</b></span><br><span class="j">real sun <b>' +
+           '<div class="vs"><span class="s">old text <b>' + (ssL === null ? "\u2013" : ssL) + '</b></span><br><span class="j">real sun <b>' +
            (jL === null ? "\u2013" : jL) + "</b></span></div>" +
            '<div class="when">' + SIGNS[m] + " " + clock(r.t[m]) + "</div>" +
            (flag ? '<span class="flag">' + flag + "</span>" : "") + "</div>";
       if (isPast(r) && r.d[m] !== 0 && r.d[m] !== null && !r.sp[m]){
-        notes.push(MONTHS[m] + ": the tables start it on " + adShort(st[m]) + ", the Surya Siddhanta on " + adShort(ss[m]) +
-                   " (its sankranti fell " + Math.abs(r.mg[m]) + " minutes " + (r.mg[m] > 0 ? "after " : "before ") + cutName(m) + ").");
+        notes.push("The tables start " + MONTHS[m] + " on " + adDay(st[m]) + " and I get " + adDay(ss[m]) +
+                   ". The sun changed sign " + fromCut(r.mg[m], m) + ".");
       }
       var key = r.y + "-" + (m + 1);
       var side = r.sp[m] ? (DISP[key] ? DISP[key].with_sun : (FUTX[key] ? FUTX[key].agree : null)) : null;
       if (side){
         // months whose disputes split the same way share one sentence
-        var g = names(side);
-        if (!groups[g]){ groups[g] = []; order.push(g); }
-        groups[g].push(MONTHS[m] + " (" + adShort(ss[m]) + ")");
+        var all = DISP[key] ? Object.keys(DISP[key].sides).reduce(function(n, k){ return n + DISP[key].sides[k].length; }, 0)
+                            : FUTX[key].n_tables;
+        var g = side.length > 2 ? SMALL[side.length] + " of the " + SMALL[all] + " tables" : names(side);
+        if (!groups[g]){ groups[g] = {m: [], d: []}; order.push(g); }
+        groups[g].m.push(MONTHS[m]);
+        groups[g].d.push(adDay(ss[m]));
       } else if (!isPast(r) && FUTX[key] && !FUTX[key].agree.length){
-        notes.push(MONTHS[m] + ": " + (FUTX[key].n_tables === 1 ? "the one table that reaches it" : "every table") +
-                   " starts it on " + adShort(st[m]) + "; the old sun gives " + adShort(ss[m]) + ", " +
-                   Math.abs(r.mg[m]) + " minutes from " + cutName(m) + ".");
+        lone.them.push(MONTHS[m] + " on " + adDay(st[m]));
+        lone.me.push(adDay(ss[m]));
       }
     }
     order.forEach(function(g){
-      notes.push(names(groups[g]) + ": the tables disagree on the first day, and the old sun gives the date in brackets, with " +
-                 g + ".");
+      var x = groups[g], one = x.m.length === 1;
+      notes.push("The tables disagree about when " + names(x.m) + (one ? " starts" : " start") + ". I get " + names(x.d) +
+                 (g ? ", the same as " + g : ", which none of them has") + ".");
     });
+    if (lone.me.length) notes.push("The " + (r.nt === 1 ? "only table that goes this far starts " : "tables start ") + names(lone.them) +
+                                   ". I get " + names(lone.me) + ".");
     host.innerHTML = h;
     var total = r.L.reduce(function(a, b){ return a + (b || 0); }, 0);
-    el("yr-sum").textContent = total + " days \u00b7 1 Baisakh = " + adLong(st[0]) + (isPast(r) ? "" : " \u00b7 projected");
+    el("yr-sum").textContent = total + " days, starting on " + adLong(st[0]) + (isPast(r) ? "" : " (a prediction)");
     el("strip-note").textContent = notes.length ? notes.join(" ") :
-      (isPast(r) ? "Every month of " + r.y + " starts on the day the Surya Siddhanta gives." :
-                   "Every table that reaches " + r.y + " agrees with the Surya Siddhanta here.");
+      (isPast(r) ? "I get the same day as the tables for all twelve months." :
+                   "All the tables that go this far have the same twelve days as I do.");
     el("yr-sel").value = String(r.y);
   }
   return {draw: draw};
@@ -1362,41 +1363,35 @@ function pick(y){
 }
 
 // --------------------------------------------------------------- tables
+function isoLong(s){ var p = s.split("-"); return (+p[2]) + " " + GML[+p[1] - 1] + " " + p[0]; }
+function isoShort(s){ var p = s.split("-"); return (+p[2]) + " " + GM[+p[1] - 1] + " " + p[0]; }
 function tables(){
-  var tb = el("rules").querySelector("tbody"), cols = ["ss", "jpl", "jpl_mean", "meeus"], best = 0;
-  Object.keys(RULE_NAMES).forEach(function(k){ cols.forEach(function(c){ best = Math.max(best, D.grid[c][k]); }); });
+  var tb = el("rules").querySelector("tbody"), cols = ["ss", "jpl"], best = {};
+  cols.forEach(function(c){ best[c] = Math.max.apply(null, Object.keys(RULE_NAMES).map(function(k){ return D.grid[c][k]; })); });
   tb.innerHTML = Object.keys(RULE_NAMES).map(function(k){
     return "<tr><td class=\"l\">" + RULE_NAMES[k] + "</td>" + cols.map(function(c){
       var v = D.grid[c][k];
-      return "<td" + (v === best ? ' class="best"' : "") + ">" + v.toLocaleString("en-US") + "</td>";
+      return "<td" + (v === best[c] ? ' class="best"' : "") + ">" + v.toLocaleString("en-US") + "</td>";
     }).join("") + "</tr>";
   }).join("");
   el("misses").querySelector("tbody").innerHTML = D.misses.map(function(x){
-    var td = x.table.split("-"), sd = x.sun.split("-");
-    return "<tr><td>" + x.month + " " + x.y + "</td><td>" + (+td[2]) + " " + GM[+td[1] - 1] + " " + td[0] +
-           "</td><td>" + (+sd[2]) + " " + GM[+sd[1] - 1] + " " + sd[0] + "</td><td>" + cutName(x.m - 1) +
-           "</td><td>" + signed(x.mg, 1) + "</td></tr>";
+    return "<tr><td>" + x.month + " " + x.y + "</td><td>" + isoShort(x.table) + "</td><td>" + isoShort(x.sun) +
+           "</td><td>" + Math.abs(x.mg).toFixed(1) + " min " + (x.mg < 0 ? "before " : "after ") + cutName(x.m - 1) + "</td></tr>";
   }).join("");
   el("future").querySelector("tbody").innerHTML = M.sources.map(function(s){
-    return "<tr><td>" + s.name + "</td><td>" + s.published + "</td><td>" + s.future_years + "</td><td>" + s.future_n +
+    return "<tr><td>" + s.name + "</td><td>" + isoLong(s.published) + "</td><td>" + s.future_years.replace("\u2013", " to ") + "</td><td>" + s.future_n +
            "</td><td>" + s.future_ok + "</td><td>" + s.future_sure + "</td><td>" + s.future_close + "</td></tr>";
   }).join("");
   el("sources").querySelector("tbody").innerHTML = M.sources.map(function(s){
     return '<tr><td><a href="' + s.repo + '">' + s.name + "</a></td><td>" + s.registry + "</td><td>" + s.version +
-           "</td><td>" + s.published + "</td><td>" + s.first + "\u2013" + s.last + "</td><td>1 Baisakh " + s.anchor_bs +
-           " = " + s.anchor_ad + "</td></tr>";
+           "</td><td>" + isoLong(s.published) + "</td><td>" + s.first + " to " + s.last + "</td><td>1 Baisakh " + s.anchor_bs +
+           " on " + isoLong(s.anchor_ad) + "</td></tr>";
   }).join("");
-  el("srcs").innerHTML = "Tables: " + M.sources.map(function(s){
-      return '<a href="' + s.repo + '">' + s.name + "</a> " + s.version; }).join(", ") +
-    '. The real sun: JPL&rsquo;s <a href="https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/">DE440s</a> ephemeris through ' +
-    '<a href="https://rhodesmill.org/skyfield/">Skyfield</a>, checked against Jean Meeus, <i>Astronomical Algorithms</i> (1998), chapter 25. ' +
-    "The Surya Siddhanta&rsquo;s sun follows Edward Reingold and Nachum Dershowitz, <i>Calendrical Calculations</i>. " +
-    "Kathmandu&rsquo;s clock history is the tz database&rsquo;s. Code: fetch.py, sun.py, build_data.py and assemble.py in calendar/.";
 }
 
 function controls(){
   var sel = el("yr-sel");
-  sel.innerHTML = Y.map(function(r){ return '<option value="' + r.y + '">' + r.y + (r.y > ST.now ? " (projected)" : "") + "</option>"; }).join("");
+  sel.innerHTML = Y.map(function(r){ return '<option value="' + r.y + '">' + r.y + (r.y > ST.now ? " (predicted)" : "") + "</option>"; }).join("");
   sel.addEventListener("change", function(){ pick(+sel.value); });
   el("yr-prev").addEventListener("click", function(){ pick(selected - 1); });
   el("yr-next").addEventListener("click", function(){ pick(selected + 1); });

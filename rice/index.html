@@ -399,7 +399,7 @@ header.top .look-art::after{content:"RICE"; position:absolute; right:clamp(24px,
   font-family:"Courier Prime",monospace; font-weight:700; font-size:26px; color:var(--rcd-stamp);
   border:3px solid var(--rcd-stamp-ring); border-radius:50%; width:92px; height:92px; display:grid; place-items:center;
   transform:rotate(-12deg)}
-header.top .kicker::before{content:"CARD NO. "; font-weight:400}
+header.top .kicker::before{content:"RATION CARD: "; font-weight:400}
 
 body{counter-reset:entry}
 section .eyebrow{counter-increment:entry}
@@ -447,130 +447,44 @@ header.top .look-art::before{content:""; position:absolute; left:24px; right:24p
 <header class="top">
 <div class="look-art" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker">FAOSTAT &middot; rice, <span data-n="meta.first" data-fmt="yr"></span>&ndash;<span data-n="meta.last" data-fmt="yr"></span>
-      &middot; Nepal, India, Bangladesh, Southern Asia</p>
+    <p class="kicker">Rice in Nepal, 1961 to 2024</p>
     <h1>The Rice We Grow and Still Buy</h1>
-    <p class="sub">In 1961 a hectare of Nepali paddy yielded more than a
-      hectare of Indian, Bangladeshi or South Asian paddy. It has yielded less
-      than all three for most of the years since. The ground was lost early,
-      and it has been closing since 1990. The imports have not.</p>
+    <p class="sub">In 1961 Nepal got more rice out of a hectare than India or Bangladesh did.
+      They both went past it in 1977, and they&rsquo;ve been ahead nearly every year since.
+      Nepal used to sell more rice abroad than it bought, too. In 2023 about a tenth of its
+      rice came from other countries.</p>
   </div>
 </header>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Read this first</p>
-    <h2>Three reasons to hold these numbers loosely</h2>
-    <p class="lede">FAOSTAT is a reporting system, not a measuring instrument.
-      Almost everything below is a number Nepal sent to Rome, and the way Nepal
-      arrived at it changed over the period the chart covers.</p>
-
-    <div class="caveat">
-      <span class="lbl">Limitation</span>
-      <h3>1. The numbers are Nepal&rsquo;s own, from a survey whose method moved</h3>
-      <p>FAO does not go and weigh the harvest. Nepal&rsquo;s area, production
-        and yield come from the national statistics office&rsquo;s crop survey,
-        and that survey&rsquo;s sampling frame, crop-cutting protocol and
-        district coverage were not the same in 1965, 1995 and 2020. A change in
-        how a thing is counted looks exactly like a change in the thing. Nothing
-        in the archive separates the two.</p>
-
-      <h3>2. The country was rebuilt in 2015</h3>
-      <p>Nepal&rsquo;s constitution replaced 14 zones and 75 districts with 7
-        provinces and 753 local units. The enumeration areas the crop survey
-        runs on were redrawn on top of that. A series that runs
-        <span data-n="meta.first" data-fmt="yr"></span> to
-        <span data-n="meta.last" data-fmt="yr"></span> under one label is
-        therefore reporting two different administrative definitions of the same
-        country, and the join is not marked anywhere in the data.</p>
-
-      <h3>3. Some of these values are not reported at all</h3>
-      <p>FAOSTAT flags every cell, and most charts of it drop the flag. Here is
-        what the flags say. Of Nepal&rsquo;s
-        <span data-n="meta.n_years" data-fmt="int"></span> annual rice yields,
-        <span data-n="flags.qcl.nepal.counts.A" data-fmt="int"></span> are
-        marked <span class="flagtag">A</span>, an official figure, and
-        <b data-n="flags.nepal_yield_estimated.0" data-fmt="yr"></b> is marked
-        <span class="flagtag">E</span>, an FAO estimate. That is the most recent
-        year, which is also the highest. On the import side it is worse:
-        <b data-n="flags.fb_imputed" data-fmt="int"></b> of the
-        <span data-n="flags.fb_total" data-fmt="int"></span> supply-line values
-        in Nepal&rsquo;s food balance sheet carry <span class="flagtag">I</span>,
-        imputed by FAO, and
-        <span data-n="flags.fb_official" data-fmt="int"></span> carry
-        <span class="flagtag">A</span>. Not one figure in the import series on
-        this page was reported by Nepal. They are FAO&rsquo;s reconstruction of
-        a balance that has to add up.</p>
-    </div>
-
-    <p>None of that makes the archive useless. It makes it a record of what was
-      reported, which is a different object from a record of what was grown. The
-      yield comparison below survives it reasonably well, because the
-      methodological drift is small next to a factor of two. The import series
-      survives it less well, and the page says so where it matters.</p>
-
-    <p class="note">One arithmetic check the page does make. FAOSTAT publishes
-      yield as its own column and also publishes the production and the area it
-      was divided by. Recomputing yield from those two columns reproduces the
-      published figure to
-      <span data-n="meta.identity_kg" data-fmt="2"></span> kg per hectare across
-      all four areas and all
-      <span data-n="meta.n_years" data-fmt="int"></span> years, which is the
-      rounding and nothing else. The build fails if it ever stops doing so.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="eyebrow">The record</p>
-    <h2>Nepal started ahead and finished behind</h2>
-    <p class="lede">In <span data-n="meta.first" data-fmt="yr"></span> Nepal
-      harvested <b data-n="levels.nepal_first" data-fmt="int"></b> kilograms of
-      paddy per hectare. India harvested
-      <span data-n="levels.india_first" data-fmt="int"></span>. Nepal was
-      <span data-n="ratio_stat.india.first" data-fmt="0"></span> per cent of
-      India&rsquo;s figure, which is to say a quarter more.</p>
-
-    <p>India passed Nepal in
-      <b data-n="overtaken.india.first" data-fmt="yr"></b> and has been above it
-      in <span data-n="overtaken.india.years_below" data-fmt="int"></span> of the
-      years since. Bangladesh passed it the same year. The Southern Asia region
-      passed it in <span data-n="overtaken.southasia.forgood" data-fmt="yr"></span>
-      and never fell back. At the widest, in
-      <span data-n="ratio_stat.southasia.min_year" data-fmt="yr"></span>, Nepal
-      was at <span data-n="ratio_stat.southasia.min" data-fmt="0"></span> per
-      cent of the regional yield, down from
-      <span data-n="ratio_stat.southasia.max" data-fmt="0"></span> per cent in
-      <span data-n="ratio_stat.southasia.max_year" data-fmt="yr"></span>.</p>
-
-    <p>It has not stayed there. In
-      <span data-n="meta.last" data-fmt="yr"></span> Nepal is at
-      <b data-n="ratio_stat.india.now" data-fmt="1"></b> per cent of India,
-      <b data-n="ratio_stat.southasia.now" data-fmt="1"></b> per cent of the
-      region and <b data-n="ratio_stat.bangladesh.now" data-fmt="1"></b> per
-      cent of Bangladesh. Two of those three gaps are now small. The third is
-      not.</p>
-
-    <div class="stats">
-      <div class="stat n"><b data-n="levels.nepal_last" data-fmt="int"></b><span>Nepal, kg per hectare, <span data-n="meta.last" data-fmt="yr"></span></span></div>
-      <div class="stat"><b data-n="levels.india_last" data-fmt="int"></b><span>India</span></div>
-      <div class="stat"><b data-n="levels.bangladesh_last" data-fmt="int"></b><span>Bangladesh</span></div>
-      <div class="stat"><b data-n="levels.southasia_last" data-fmt="int"></b><span>Southern Asia</span></div>
-    </div>
+    <p class="eyebrow">The harvest</p>
+    <h2>Everybody went past it in 1977</h2>
+    <p>In 1961 Nepal got <span data-n="levels.nepal_first" data-fmt="int"></span> kg of paddy
+      from each hectare it harvested. (Paddy is rice before it&rsquo;s been milled.) India got
+      <span data-n="levels.india_first" data-fmt="int"></span> and Bangladesh got
+      about <span data-n="levels.bangladesh_first" data-fmt="int"></span>. Nepal stayed in front until
+      <span data-n="overtaken.india.first" data-fmt="yr"></span>, when both of them went past it
+      and so did Southern Asia as a whole. From then to 2024 there were only two years when it
+      wasn&rsquo;t behind all three.</p>
+    <p>In 2024 Nepal got <span data-n="levels.nepal_last" data-fmt="int"></span> kg, India
+      <span data-n="levels.india_last" data-fmt="int"></span>, Southern Asia
+      <span data-n="levels.southasia_last" data-fmt="int"></span> and Bangladesh
+      <span data-n="levels.bangladesh_last" data-fmt="int"></span>.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Rice yield, <span data-n="meta.first" data-fmt="yr"></span>&ndash;<span data-n="meta.last" data-fmt="yr"></span></p>
-        <p class="fig-note">Kilograms of paddy per hectare harvested. Southern
-          Asia is the FAO region and contains Nepal, which is about
-          <span data-n="meta.nepal_share_sasia_area" data-fmt="1"></span> per
-          cent of its rice area. The final Nepali point is hollow because
-          FAOSTAT flags it as an estimate rather than a reported figure.</p>
+        <p class="fig-title">Paddy from each hectare</p>
+        <p class="fig-note">Southern Asia is how the UN&rsquo;s food agency, the FAO, splits up
+          the world. Nepal is in it as well, but with only
+          <span data-n="meta.nepal_share_sasia_area" data-fmt="0"></span>% of the rice land it
+          doesn&rsquo;t change much. The hollow dot is an estimate the FAO made for Nepal in
+          2024.</p>
       </div>
       <div class="ctl">
-        <button class="chip" id="c-zero" aria-pressed="true">Axis from zero</button>
+        <button class="chip" id="c-zero" aria-pressed="true">Start at zero</button>
       </div>
       <div class="legend">
         <span><i class="n"></i>Nepal</span>
@@ -580,86 +494,83 @@ header.top .look-art::before{content:""; position:absolute; left:24px; right:24p
       </div>
       <div class="fig-body">
         <svg id="svg-yields" role="img"
-             aria-label="Rice yield per hectare for Nepal, India, Bangladesh and Southern Asia, 1961 to 2024"></svg>
+             aria-label="Line chart of kilograms of paddy per hectare in Nepal, India, Bangladesh and Southern Asia, 1961 to 2024"></svg>
       </div>
-      <figcaption>FAOSTAT domain QCL, item 27 (Rice), element 5412 (Yield).
-        Paddy, not milled rice. Retrieved <span data-n="meta.retrieved"></span>.</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">When it happened</p>
-    <h2>The stagnation was the first thirty years, not the last</h2>
-    <p class="lede">Split the record at 1990 and the story reverses. Nepal was
-      the slowest of the four before that year and is not the slowest after it.</p>
-
-    <p>From <span data-n="meta.first" data-fmt="yr"></span> to
-      <span data-n="eras.0.to" data-fmt="yr"></span>, Nepal&rsquo;s yield grew
-      at <b data-n="eras.0.by.nepal.fit" data-fmt="2"></b> per cent a year.
-      India managed <span data-n="eras.0.by.india.fit" data-fmt="2"></span>,
-      Bangladesh <span data-n="eras.0.by.bangladesh.fit" data-fmt="2"></span>,
-      the region <span data-n="eras.0.by.southasia.fit" data-fmt="2"></span>.
-      Nepal was not growing slowly. It was not growing.</p>
-
-    <p>From <span data-n="eras.1.from" data-fmt="yr"></span> to
-      <span data-n="eras.1.to" data-fmt="yr"></span>, Nepal grew at
-      <b data-n="eras.1.by.nepal.fit" data-fmt="2"></b> per cent a year against
-      India&rsquo;s <span data-n="eras.1.by.india.fit" data-fmt="2"></span> and
-      the region&rsquo;s <span data-n="eras.1.by.southasia.fit" data-fmt="2"></span>.
-      Faster, not slower. Only Bangladesh, at
-      <span data-n="eras.1.by.bangladesh.fit" data-fmt="2"></span>, pulled
-      further ahead.</p>
-
-    <p>Over the whole record the averages still favour everyone else
-      (Nepal <span data-n="whole.nepal.fit" data-fmt="2"></span> per cent a year
-      against the region&rsquo;s
-      <span data-n="whole.southasia.fit" data-fmt="2"></span>), but that
-      average is carrying a quarter century in which nothing moved. Nepal&rsquo;s
-      yield was still below its
-      <span data-n="lost.start" data-fmt="yr"></span> level of
-      <span data-n="lost.y0" data-fmt="int"></span> kilograms as late as
-      <b data-n="lost.last_below" data-fmt="yr"></b>, in
-      <span data-n="lost.n" data-fmt="int"></span> separate years. That is the
-      whole of the gap.</p>
-
-    <p class="note">These growth rates are least-squares lines through the logs
-      of every year in the window, not the first year against the last. Nepal&rsquo;s
-      yield fell <span data-n="vary.worst_drop" data-fmt="abs1"></span> per cent
-      in a single year in <span data-n="vary.worst_year" data-fmt="yr"></span>,
-      and its year-to-year spread is
-      <span data-n="vary.nepal" data-fmt="1"></span> per cent against
-      Bangladesh&rsquo;s <span data-n="vary.bangladesh" data-fmt="1"></span>, so
-      an endpoint-to-endpoint rate would be at the mercy of which year you
-      stopped on. Both versions are in the payload; they differ by a few tenths.</p>
+    <p class="eyebrow">Land and yield</p>
+    <h2>First it was more land, then more from each hectare</h2>
+    <p>For the first twenty-five years the yield went nowhere. It averaged 1,895 kg from 1981 to
+      1985, which is a bit less than the 1,958 it averaged from 1961 to 1965. The harvest still
+      grew by 18% in that time, because they were harvesting 22% more land.</p>
+    <p>Since 1990 it&rsquo;s been the other way round. There was about as much land under rice in
+      2024 as there was then, but the yield had gone from 2,407 kg to 4,192. Over the whole 64
+      years, about three quarters of the extra rice came from better yields and the rest from
+      more land.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Growth in yield per year, before and after 1990</p>
-        <p class="fig-note">Per cent a year, fitted through the logs. The left
-          bar of each pair is <span data-n="eras.0.from" data-fmt="yr"></span>&ndash;<span data-n="eras.0.to" data-fmt="yr"></span>,
-          the right is <span data-n="eras.1.from" data-fmt="yr"></span>&ndash;<span data-n="eras.1.to" data-fmt="yr"></span>.</p>
+        <p class="fig-title">Nepal&rsquo;s harvest, and what it&rsquo;s made of</p>
+        <p class="fig-note">All three lines start at 100 in 1961. A field that&rsquo;s harvested
+          twice in a year counts twice in the area.</p>
       </div>
       <div class="fig-body">
-        <svg id="svg-eras" role="img"
-             aria-label="Yield growth per year in two eras for four areas"></svg>
+        <svg id="svg-index" role="img"
+             aria-label="Line chart of Nepal's rice harvest, area harvested and yield, each starting at 100 in 1961"></svg>
       </div>
-      <figcaption>The break at 1990 is chosen from Nepal&rsquo;s own series: it
-        is the first round year after the recovery starts. All four areas are
-        split at the same place so the break can be seen not to be doing the
-        work.</figcaption>
     </figure>
   </div>
 
+  <div class="wrap">
+    <p>Up to 1990 Nepal&rsquo;s yield grew by
+      <span data-n="eras.0.by.nepal.fit" data-fmt="1"></span>% a year, which was the slowest of
+      the four. Since then it&rsquo;s been
+      <span data-n="eras.1.by.nepal.fit" data-fmt="1"></span>%. That&rsquo;s faster than
+      India&rsquo;s <span data-n="eras.1.by.india.fit" data-fmt="1"></span>% and about the same
+      as Southern Asia&rsquo;s <span data-n="eras.1.by.southasia.fit" data-fmt="1"></span>%.
+      Bangladesh has been the fastest, with
+      <span data-n="eras.1.by.bangladesh.fit" data-fmt="1"></span>%.</p>
+  </div>
+
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Nepal&rsquo;s yield as a share of each comparator</p>
-        <p class="fig-note">Above the line, Nepal harvests more per hectare than
-          they do. Below it, less.</p>
+        <p class="fig-title">How fast the yields grew</p>
+        <p class="fig-note">Percent a year, before and after 1990. It&rsquo;s from a line fitted
+          through every year, so one bad harvest doesn&rsquo;t throw it off.</p>
+      </div>
+      <div class="fig-body">
+        <svg id="svg-eras" role="img"
+             aria-label="Bar chart of how fast rice yields grew each year in the four places, 1961 to 1990 and 1990 to 2024"></svg>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The gap</p>
+    <h2>It&rsquo;s catching up a little</h2>
+    <p>These numbers jump around from one year to the next, so I&rsquo;ve averaged five years at a
+      time. From 2005 to 2009 Nepal got about 81% as much from a hectare as Southern Asia did, and
+      from 2020 to 2024 it got about 89%. Against India it went from 85% to 91%, and against
+      Bangladesh from 69% to 77%.</p>
+    <p>The deep dip is <span data-n="vary.worst_year" data-fmt="yr"></span>, when Nepal&rsquo;s
+      yield fell by <span data-n="vary.worst_drop" data-fmt="abs0"></span>% in one year. The year
+      after, it was back to normal.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Nepal&rsquo;s yield next to theirs</p>
+        <p class="fig-note">Above the 100% line, Nepal gets more from a hectare than they do.</p>
       </div>
       <div class="legend">
         <span><i class="i"></i>Against India</span>
@@ -668,232 +579,115 @@ header.top .look-art::before{content:""; position:absolute; left:24px; right:24p
       </div>
       <div class="fig-body">
         <svg id="svg-gap" role="img"
-             aria-label="Nepal's rice yield as a percentage of India, Bangladesh and Southern Asia"></svg>
+             aria-label="Line chart of Nepal's rice yield as a percentage of India's, Bangladesh's and Southern Asia's"></svg>
       </div>
-      <figcaption>The 1982 trough is a single bad harvest, not a structural
-        break: Nepal&rsquo;s yield fell by a quarter that year and recovered the
-        next.</figcaption>
     </figure>
+  </div>
+
+  <div class="wrap">
+    <p>If Nepal had got as much from a hectare as Southern Asia did in 2024, it would&rsquo;ve had
+      about <span data-n="gapwork.southasia.tonnes" data-fmt="int"></span> tonnes more paddy.
+      That&rsquo;s a bit over half of what it imported the year before. With Bangladesh&rsquo;s
+      yield it would&rsquo;ve been about
+      <span data-n="gapwork.bangladesh.tonnes" data-fmt="int"></span> tonnes more, but most of
+      Bangladesh is a river delta, so I wouldn&rsquo;t expect Nepal to match it.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">Where the extra rice came from</p>
-    <h2>More land first, then better land use</h2>
-    <p class="lede">Nepal&rsquo;s paddy harvest grew from
-      <span data-n="levels.nepal_prod_first" data-fmt="int"></span> thousand
-      tonnes to <span data-n="levels.nepal_prod_last" data-fmt="int"></span>
-      thousand, a factor of
-      <b data-n="grow.production" data-fmt="2"></b>. Area harvested grew by a
-      factor of <span data-n="grow.area" data-fmt="2"></span>, yield by
-      <span data-n="grow.yield" data-fmt="2"></span>.</p>
-
-    <p>Over the whole record, then,
-      <span data-n="grow.share_yield" data-fmt="0"></span> per cent of the
-      growth in output came from yield and the rest from planting more. But the
-      two halves are not alike. Up to
-      <span data-n="grow.early.to" data-fmt="yr"></span>, production rose by a
-      factor of <span data-n="grow.early.production" data-fmt="2"></span> while
-      yield <em>fell</em> to
-      <span data-n="grow.early.yield" data-fmt="2"></span> times its starting
-      value. Every extra tonne in that quarter century came from area, which
-      grew <span data-n="grow.early.area" data-fmt="2"></span>-fold. Nepal fed
-      more people by ploughing more of the Tarai, not by getting more out of it.</p>
-
-    <p>Land ran out. Yield had to do the work after that, and since
-      <span data-n="grow.early.to" data-fmt="yr"></span> it has, more than
-      doubling. It has still not caught the population.</p>
+    <p class="eyebrow">People</p>
+    <h2>Three times as many people to feed</h2>
+    <p>By <span data-n="perhead_stat.last" data-fmt="yr"></span> the harvest was 2.7 times what it
+      had been in 1961, but there were 3.1 times as many people. So there&rsquo;s less homegrown
+      rice for each of them. It was <span data-n="perhead_stat.v_first" data-fmt="int"></span> kg
+      of paddy each in 1961, and in 2023 it was
+      <span data-n="perhead_stat.v_last" data-fmt="int"></span>. About a third of that weight
+      goes when it&rsquo;s milled.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Nepal&rsquo;s production, area and yield, <span data-n="meta.first" data-fmt="yr"></span> = 100</p>
-        <p class="fig-note">All three indexed to their own
-          <span data-n="meta.first" data-fmt="yr"></span> value, so the
-          vertical distance between area and yield is the story.</p>
-      </div>
-      <div class="fig-body">
-        <svg id="svg-index" role="img"
-             aria-label="Nepal rice production, area harvested and yield indexed to 1961"></svg>
-      </div>
-      <figcaption>Production is the product of the other two, so the three lines
-        are not independent. Area is harvested area, which counts a
-        double-cropped hectare twice.</figcaption>
-    </figure>
-  </div>
-
-  <div class="wrap">
-    <p>Per head of population, Nepal grows less rice now than it did in
-      <span data-n="perhead_stat.first" data-fmt="yr"></span>. The population
-      went up <b data-n="perhead_stat.pop_mult" data-fmt="2"></b>-fold over the
-      record; the harvest went up
-      <span data-n="grow.production" data-fmt="2"></span>-fold. Paddy per head
-      has fallen from <span data-n="perhead_stat.v_first" data-fmt="int"></span>
-      kilograms a year to <b data-n="perhead_stat.v_last" data-fmt="int"></b> in
-      <span data-n="perhead_stat.last" data-fmt="yr"></span>, a fall of
-      <span data-n="perhead_stat.change" data-fmt="abs0"></span> per cent. The
-      lowest year in the series is
-      <span data-n="perhead_stat.trough_year" data-fmt="yr"></span>, at
-      <span data-n="perhead_stat.trough" data-fmt="int"></span> kilograms, and
-      that is the crop failure rather than the trend: yield fell
-      <span data-n="vary.worst_drop" data-fmt="abs0"></span> per cent that year
-      and recovered the next.</p>
-
-    <p>That is the connection between the two halves of this page. The imports
-      are not filling a hole left by falling output. Output rose. They are
-      filling the gap between output and a population that rose faster.</p>
-  </div>
-
-  <div class="wide figspace">
-    <figure>
-      <div class="fig-head">
-        <p class="fig-title">Paddy grown per head of population</p>
-        <p class="fig-note">Kilograms a year. The dashed line is the
-          <span data-n="perhead_stat.first" data-fmt="yr"></span> figure.</p>
+        <p class="fig-title">Paddy grown for each person in Nepal</p>
+        <p class="fig-note">Kilograms a year. The dashed line is how much it was in 1961.</p>
       </div>
       <div class="fig-body">
         <svg id="svg-perhead" role="img"
-             aria-label="Nepal paddy production per head of population, 1961 onwards"></svg>
+             aria-label="Line chart of paddy grown per person in Nepal, 1961 to 2023"></svg>
       </div>
-      <figcaption>Production from the crop archive, population from the food
-        balance sheets. This is paddy grown, not rice eaten: milling takes
-        roughly a third of the weight off, and the food balance accounts for
-        that separately.</figcaption>
     </figure>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">The other side</p>
-    <h2>A net exporter until 1986, a tenth imported now</h2>
-    <p class="lede">For <span data-n="imports.net_export_n" data-fmt="int"></span>
-      of the years between <span data-n="imports.hist_from" data-fmt="yr"></span>
-      and <span data-n="imports.net_export_last" data-fmt="yr"></span>, Nepal
-      sent out more rice than it brought in. The last such year was
-      <b data-n="imports.net_export_last" data-fmt="yr"></b>.</p>
-
-    <p>Imports first passed a tenth of domestic supply in
-      <span data-n="imports.first_over_ten" data-fmt="yr"></span>. They peaked
-      at <b data-n="imports.peak" data-fmt="1"></b> per cent in
-      <span data-n="imports.peak_year" data-fmt="yr"></span> and were
-      <b data-n="imports.now" data-fmt="1"></b> per cent
-      (<span data-n="imports.now_kt" data-fmt="int"></span> thousand tonnes)
-      in <span data-n="imports.now_year" data-fmt="yr"></span>. The
-      series is volatile because it is a residual: it moves with the monsoon,
-      with the Indian export ban of 2023, and with whatever the border trade did
-      that year.</p>
-
-    <p class="note"><b>Two vintages, plotted separately and on purpose.</b> FAO
-      rebuilt the food balance methodology, so the archive holds an old series
-      for <span data-n="imports.hist_from" data-fmt="yr"></span>&ndash;<span data-n="imports.hist_to" data-fmt="yr"></span>
-      and a new one from <span data-n="imports.curr_from" data-fmt="yr"></span>.
-      Over the four years they overlap, every Nepali rice tonnage in the new
-      series is <b data-n="imports.basis_ratio" data-fmt="3"></b> times the old
-      one: a change of commodity basis, milled against paddy equivalent,
-      not a change in what was shipped. Splicing the tonnages would put a fifty
-      per cent step into 2010 that never happened. The <em>share</em> survives
-      the change: the two vintages agree on it to
-      <span data-n="imports.overlap_gap" data-fmt="2"></span> percentage points
-      across the overlap, and the build refuses to draw them on one axis if that
-      ever exceeds two. Both are still drawn as separate lines.</p>
+    <p class="eyebrow">Imports</p>
+    <h2>It used to sell more rice than it bought</h2>
+    <p>From 1961 to <span data-n="imports.net_export_last" data-fmt="yr"></span> there was only one
+      year when Nepal bought more rice from abroad than it sold. There hasn&rsquo;t been a year
+      since when it sold more. Imports first got past a tenth of the country&rsquo;s rice in
+      <span data-n="imports.first_over_ten" data-fmt="yr"></span>, and by
+      <span data-n="imports.peak_year" data-fmt="yr"></span> they were up to
+      <span data-n="imports.peak" data-fmt="0"></span>%. In
+      <span data-n="imports.now_year" data-fmt="yr"></span> they were down to
+      <span data-n="imports.now" data-fmt="0"></span>%, or
+      <span data-n="imports.now_kt" data-fmt="int"></span>,000 tonnes. That was the year India
+      <a href="https://kathmandupost.com/money/2023/07/30/traders-hike-rice-prices-as-india-orders-export-halt">banned
+      exports of non-basmati white rice</a>.</p>
+    <p>You might think it buys more now because there are more people, but it isn&rsquo;t that
+      simple. In 1985 Nepal grew 174 kg of paddy for each person, which is less than it does now, and it was
+      still selling more rice than it bought. These numbers don&rsquo;t say what changed.</p>
   </div>
 
   <div class="wide figspace">
     <figure>
       <div class="fig-head">
-        <p class="fig-title">Imports as a share of domestic rice supply</p>
-        <p class="fig-note">Import quantity divided by domestic supply quantity,
-          from the food balance sheets. The grey line is the old methodology,
-          the coloured line the current one. They overlap for four years.</p>
+        <p class="fig-title">How much of Nepal&rsquo;s rice is imported</p>
+        <p class="fig-note">Imports as a share of all the rice there was in the country that year.
+          There are two lines because the FAO changed the way it works this out. They overlap for
+          four years, and they&rsquo;re never more than about one percentage point apart.</p>
       </div>
       <div class="fig-body">
         <svg id="svg-imports" role="img"
-             aria-label="Rice imports as a share of Nepal's domestic supply, 1961 onwards"></svg>
+             aria-label="Line chart of rice imports as a share of Nepal's rice supply, 1961 to 2023"></svg>
       </div>
-      <figcaption>Every value in this figure carries FAOSTAT&rsquo;s
-        <span class="flagtag">I</span> flag: imputed by FAO, not reported by
-        Nepal. Read the level with that in mind. The shape (nothing, then
-        something, then a lot) is more trustworthy than any single year.</figcaption>
     </figure>
   </div>
 
   <div class="wrap">
-    <p>What would close the remaining gap? At Southern Asia&rsquo;s
-      <span data-n="meta.last" data-fmt="yr"></span> yield, Nepal&rsquo;s own
-      <span data-n="levels.nepal_area_last_mha" data-fmt="2"></span> million
-      hectares would have produced about
-      <b data-n="gapwork.southasia.tonnes" data-fmt="int"></b> tonnes more paddy.
-      At Bangladesh&rsquo;s, about
-      <b data-n="gapwork.bangladesh.tonnes" data-fmt="int"></b> tonnes more,
-      or roughly
-      <span data-n="gapwork.bangladesh.per_ha" data-fmt="int"></span> kilograms
-      on every hectare. That is arithmetic, not a forecast: Bangladesh grows
-      rice on a delta with three crops a year, and Nepal does not have that
-      country&rsquo;s land or water.</p>
+    <p>I wouldn&rsquo;t lean on any one year here. The FAO marks all
+      <span data-n="flags.fb_total" data-fmt="int"></span> of its numbers for Nepal&rsquo;s rice
+      supply as &ldquo;imputed&rdquo;, which means it filled them in itself. I also haven&rsquo;t
+      joined the two lines up. The new tonnages are 1.5 times the old ones, because they count
+      paddy and the old ones count milled rice.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">What this does not show</p>
-    <h2>Five limits</h2>
-    <p><b>The reporting is the measurement.</b> Stated at the top and it does
-      not go away: every Nepali number here came through a national crop survey
-      whose method and whose country both changed during the period. Where the
-      archive flags an estimate, this page says so; where it flags an imputation,
-      this page says so. It cannot flag a methodology that drifted quietly.</p>
-    <p><b>Southern Asia contains Nepal.</b> The regional aggregate is not an
-      independent comparator. Nepal is about
-      <span data-n="meta.nepal_share_sasia_area" data-fmt="1"></span> per cent of
-      its rice area, so the contamination is small, but it is not zero and it
-      flatters the comparison slightly in Nepal&rsquo;s direction.</p>
-    <p><b>Harvested area is not land.</b> A hectare cropped twice counts twice.
-      Cropping intensity rose over this period, so part of what reads as more
-      area is the same ground used harder. And yield per harvested hectare
-      is not yield per hectare of ground.</p>
-    <p><b>No cause is established anywhere on this page.</b> Irrigation,
-      fertiliser, seed variety, land fragmentation, labour leaving for the Gulf:
-      all of these are offered as explanations of Nepali yields and none of them
-      is in this archive. The page reports what was harvested from how much land,
-      and stops.</p>
-    <p><b>The two archives do not share a calendar.</b> The crop domain and the
-      food balance domain attribute the same harvest to different years, because
-      one is a crop year and the other a supply year. Nothing here divides a
-      number from one by a number from the other except the per-head series,
-      which uses only population from the food balance and says so.</p>
+    <p class="eyebrow">About the data</p>
+    <h2>Where the numbers come from</h2>
+    <p>The FAO doesn&rsquo;t measure the harvests itself. It collects what each country reports, and
+      <span data-n="flags.qcl.nepal.counts.A" data-fmt="int"></span> of Nepal&rsquo;s
+      <span data-n="meta.n_years" data-fmt="int"></span> yields are marked as official. If the way
+      they were counted changed at some point, it&rsquo;d look the same as the harvest changing,
+      and nothing in the data would tell you.</p>
+    <p>I did check that each yield is what you get when you divide the harvest by the area. They all
+      match, for every year and all four places.</p>
+    <p>None of this says why Nepal&rsquo;s yields did what they did. It could be irrigation,
+      fertiliser, seeds, or people leaving to work abroad, but none of those are in here.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
-    <p class="srcs">
-      <b>Sources.</b> <a href="https://www.fao.org/faostat/">FAOSTAT</a> bulk
-      downloads, retrieved <span data-n="meta.retrieved"></span>.
-      <span data-n="meta.domain_qcl"></span> for area harvested, production and
-      yield, item 27 (Rice, paddy), <span data-n="meta.first" data-fmt="yr"></span>&ndash;<span data-n="meta.last" data-fmt="yr"></span>.
-      <span data-n="meta.domain_fbs"></span> for imports, domestic supply and
-      population. Files:
-      <code>Production_Crops_Livestock_E_All_Data_(Normalized).zip</code>,
-      <code>FoodBalanceSheets_E_Asia.zip</code>,
-      <code>FoodBalanceSheetsHistoric_E_Asia.zip</code>, all from
-      <code>bulks-faostat.fao.org/production/</code>.
-    </p>
-    <p class="srcs" style="margin-top:1em">
-      <b>Method.</b> Growth rates are ordinary least squares on the logarithm of
-      yield against year, over every year in the window. Yield is checked
-      against production divided by area harvested for all four areas and all
-      <span data-n="meta.n_years" data-fmt="int"></span> years before the page is
-      written, and the build fails if the two disagree by more than the
-      rounding. The two food balance vintages are checked for a constant
-      commodity-basis ratio and are never spliced. Flags are carried through from
-      the archive rather than discarded. Everything is computed from the bulk
-      files by <code>fetch.py</code> and <code>analyze.py</code>; no figure on
-      this page is quoted from a secondary source.
-    </p>
+    <p class="srcs">The data is from the FAO&rsquo;s statistics site,
+      <a href="https://www.fao.org/faostat/">FAOSTAT</a>. The harvests, areas and yields are from
+      &ldquo;Crops and livestock products&rdquo;, and the imports, supply and population are from
+      the old and new versions of &ldquo;Food Balances&rdquo;. I downloaded them on
+      <span data-n="meta.retrieved"></span>.</p>
   </div>
 </footer>
 
@@ -985,6 +779,14 @@ function chip(id, onToggle, initial){
     onToggle(now);
   });
   return { on: function(){ return b.getAttribute("aria-pressed") === "true"; }, node: b };
+}
+
+/* The unit runs up the side where there's room for it, and sits above the
+   axis on a phone, where it would print over the numbers. */
+function unit(g, F, M, ph, wide, narrow){
+  if (F.narrow){ txt(g, 0, 11, narrow || wide, "axlab", "start"); return; }
+  txt(g, 0, 0, wide, "axlab")
+    .setAttribute("transform", "translate(13," + (M.t + ph / 2) + ") rotate(-90)");
 }
 
 /* Each figure sizes its coordinate system to the column it is sitting in.
@@ -1111,9 +913,8 @@ var yields = (function(){
     yearTicks(F.narrow).forEach(function(y){
       txt(g, X(y), M.t + ph + 18, String(y), "tk");
     });
-    txt(g, M.l + pw / 2, H - 8, F.narrow ? "YEAR" : "YEAR OF HARVEST", "axlab");
-    var yl = txt(g, 0, 0, F.narrow ? "KG/HA" : "KILOGRAMS PER HECTARE", "axlab");
-    yl.setAttribute("transform", "translate(13," + (M.t + ph / 2) + ") rotate(-90)");
+    txt(g, M.l + pw / 2, H - 8, "YEAR", "axlab");
+    unit(g, F, M, ph, "KILOGRAMS A HECTARE", "KG A HECTARE");
 
     var labels = [];
     SERIES.forEach(function(s){
@@ -1143,7 +944,7 @@ var yields = (function(){
                    stroke: "var(--ink-3)", "stroke-width": 1,
                    "stroke-dasharray": "3 4" }, g);
       txt(g, X(ot) + 6, M.t + 14,
-          F.narrow ? String(ot) : ot + ": the region passes Nepal",
+          F.narrow ? String(ot) : ot + ": all three pass Nepal",
           "dlab halo", "start");
     }
 
@@ -1167,8 +968,8 @@ var yields = (function(){
       var rows = SERIES.map(function(s){
         return s.name + " " + fInt(D["yield"][s.key][i]);
       }).join("<br>");
-      showTip(ev, "<b>" + yr + (EST[yr] ? "  \u00b7  Nepal estimated" : "") + "</b>" +
-        '<span class="v">' + rows + " kg/ha</span>");
+      showTip(ev, "<b>" + yr + (EST[yr] ? "  \u00b7  Nepal\u2019s is an estimate" : "") + "</b>" +
+        '<span class="v">' + rows + "<br>kg a hectare</span>");
     });
     hit.addEventListener("mouseleave", function(){
       cross.setAttribute("opacity", 0);
@@ -1200,8 +1001,7 @@ var eras = (function(){
       txt(g, M.l - 8, Y(v) + 4, fFix(v, 1), "tk", "end");
     });
     mk("line", { x1: M.l, x2: M.l + pw, y1: Y(0), y2: Y(0), "class": "ax" }, g);
-    var yl = txt(g, 0, 0, F.narrow ? "% / YR" : "PER CENT A YEAR", "axlab");
-    yl.setAttribute("transform", "translate(13," + (M.t + ph / 2) + ") rotate(-90)");
+    unit(g, F, M, ph, "% A YEAR");
 
     var groupW = pw / SERIES.length;
     var barW = Math.min(46, groupW / (E.length + 1.4));
@@ -1216,9 +1016,9 @@ var eras = (function(){
                              opacity: ei === 0 ? 0.42 : 1 }, g);
         hoverable(r, '<span class="nm">' + s.name + "</span><br>" +
           "<b>" + e.from + MINUS + e.to + "</b>" +
-          '<span class="v">' + fFix(v, 2) + "% a year, fitted<br>" +
-          fFix(e.by[s.key].endpoint, 2) + "% end to end</span>");
-        txt(g, x + w / 2, Y(v) - 7, fFix(v, 2), "dlab")
+          '<span class="v">' + fFix(v, 2) + "% a year<br>" + fFix(e.by[s.key].endpoint, 2) +
+          "% going by the first and last years only</span>");
+        txt(g, x + w / 2, Y(v) - 7, fFix(v, F.narrow ? 1 : 2), "dlab")
           .setAttribute("fill", s.colour);
       });
       txt(g, cx, M.t + ph + 20, F.narrow ? SHORT[s.key] : s.name, "dlab");
@@ -1265,14 +1065,13 @@ var gap = (function(){
     /* parity, which is the only value on this axis that means anything */
     mk("line", { x1: M.l, x2: M.l + pw, y1: Y(100), y2: Y(100),
                  stroke: "var(--ink-2)", "stroke-width": 1.3 }, g);
-    txt(g, M.l + 6, Y(100) - 7, F.narrow ? "parity" : "same yield as them",
-        "dlab halo", "start");
+    txt(g, M.l + pw - 4, Y(100) - 7, "same as them", "dlab halo", "end");
 
     mk("line", { x1: M.l, x2: M.l + pw, y1: M.t + ph, y2: M.t + ph, "class": "ax" }, g);
     yearTicks(F.narrow).forEach(function(y){
       txt(g, X(y), M.t + ph + 18, String(y), "tk");
     });
-    txt(g, M.l + pw / 2, H - 8, F.narrow ? "YEAR" : "YEAR OF HARVEST", "axlab");
+    txt(g, M.l + pw / 2, H - 8, "YEAR", "axlab");
 
     var labels = [];
     against.forEach(function(s){
@@ -1340,16 +1139,15 @@ var index = (function(){
     yearTicks(F.narrow).forEach(function(y){
       txt(g, X(y), M.t + ph + 18, String(y), "tk");
     });
-    txt(g, M.l + pw / 2, H - 8, F.narrow ? "YEAR" : "YEAR OF HARVEST", "axlab");
-    var yl = txt(g, 0, 0, T0 + " = 100", "axlab");
-    yl.setAttribute("transform", "translate(13," + (M.t + ph / 2) + ") rotate(-90)");
+    txt(g, M.l + pw / 2, H - 8, "YEAR", "axlab");
+    unit(g, F, M, ph, T0 + " = 100");
 
     /* the stagnation, shaded: area carries the whole of the growth here */
     var mid = D.grow.early.to;
     mk("rect", { x: X(T0), y: M.t, width: X(mid) - X(T0), height: ph,
                  fill: "var(--ink-3)", opacity: 0.07 }, g);
     txt(g, (X(T0) + X(mid)) / 2, M.t + 14,
-        F.narrow ? "yield flat" : "yield flat, area growing",
+        F.narrow ? "same yield" : "more land, same yield",
         "dlab halo");
 
     var labels = [];
@@ -1410,9 +1208,8 @@ var perhead = (function(){
       if (y < t0 || y > t1) return;
       txt(g, X(y), M.t + ph + 18, String(y), "tk");
     });
-    txt(g, M.l + pw / 2, H - 8, F.narrow ? "YEAR" : "YEAR OF HARVEST", "axlab");
-    var yl = txt(g, 0, 0, F.narrow ? "KG/HEAD" : "KILOGRAMS PER HEAD", "axlab");
-    yl.setAttribute("transform", "translate(13," + (M.t + ph / 2) + ") rotate(-90)");
+    txt(g, M.l + pw / 2, H - 8, "YEAR", "axlab");
+    unit(g, F, M, ph, "KILOGRAMS FOR EACH PERSON", "KG EACH");
 
     var base = D.perhead_stat.v_first;
     mk("line", { x1: M.l, x2: M.l + pw, y1: Y(base), y2: Y(base),
@@ -1420,7 +1217,7 @@ var perhead = (function(){
                  "stroke-dasharray": "5 4" }, g);
     txt(g, M.l + pw - 4, Y(base) - 7,
         F.narrow ? String(Math.round(base)) + " kg"
-                 : D.perhead_stat.first + ": " + Math.round(base) + " kg a head",
+                 : D.perhead_stat.first + ": " + Math.round(base) + " kg each",
         "dlab halo", "end");
 
     var pts = P.map(function(p){ return [X(p[0]), Y(p[1])]; });
@@ -1438,7 +1235,7 @@ var perhead = (function(){
          calling it "the trough" would read as the bottom of a trend */
       txt(g, X(p[0]), Y(p[1]) + 20,
           F.narrow ? String(Math.round(p[1])) + " kg"
-                   : tr + " crop failure: " + Math.round(p[1]) + " kg",
+                   : tr + ", a bad harvest: " + Math.round(p[1]) + " kg",
           "dlab halo");
     });
 
@@ -1455,7 +1252,7 @@ var perhead = (function(){
       });
       if (!best) return;
       showTip(ev, "<b>" + best[0] + "</b>" + '<span class="v">' +
-        fFix(best[1], 0) + " kg of paddy per head</span>");
+        fFix(best[1], 0) + " kg of paddy for each person</span>");
     });
     hit.addEventListener("mouseleave", hideTip);
   }
@@ -1489,9 +1286,8 @@ var imports = (function(){
       if (y < t0 || y > t1) return;
       txt(g, X(y), M.t + ph + 18, String(y), "tk");
     });
-    txt(g, M.l + pw / 2, H - 8, F.narrow ? "YEAR" : "SUPPLY YEAR", "axlab");
-    var yl = txt(g, 0, 0, F.narrow ? "% SUPPLY" : "SHARE OF DOMESTIC SUPPLY", "axlab");
-    yl.setAttribute("transform", "translate(13," + (M.t + ph / 2) + ") rotate(-90)");
+    txt(g, M.l + pw / 2, H - 8, "YEAR", "axlab");
+    unit(g, F, M, ph, "% OF ITS RICE THAT\u2019S IMPORTED", "% IMPORTED");
 
     /* the overlap, shaded, because it is the honest part of the join */
     if (I.overlap.length){
@@ -1499,7 +1295,7 @@ var imports = (function(){
       mk("rect", { x: X(a), y: M.t, width: Math.max(2, X(b2) - X(a)), height: ph,
                    fill: "var(--accent)", opacity: 0.1 }, g);
       txt(g, X(a) - 6, M.t + 14,
-          F.narrow ? "both" : "both methodologies", "dlab halo", "end");
+          "both", "dlab halo", "end");
     }
 
     function line(rows, colour, width, dash){
@@ -1522,7 +1318,7 @@ var imports = (function(){
       if (p[0] < I.curr_from && p[1] > alone[1]) alone = p;
     });
     txt(g, X(alone[0]), Y(alone[1]) - 14,
-        F.narrow ? "old" : "old methodology", "dlab halo", "middle")
+        F.narrow ? "old" : "the old way", "dlab halo", "middle")
       .setAttribute("fill", "var(--sas)");
     var lastC = I.curr[I.curr.length - 1];
     txt(g, X(lastC[0]) - 6, Y(lastC[1]) - 10,
@@ -1540,7 +1336,7 @@ var imports = (function(){
       /* to the left of the rule, into the quarter century where the line is
          flat on zero and nothing else is competing for the space */
       txt(g, X(ne) - 6, M.t + ph - 30,
-          F.narrow ? String(ne) : ne + ": last year as a net exporter",
+          F.narrow ? String(ne) : ne + ": the last year it sold more than it bought",
           "dlab halo", "end");
     }
 
@@ -1567,10 +1363,10 @@ var imports = (function(){
       var h = at(I.hist), c = at(I.curr);
       if (!h && !c) return;
       var rows = [];
-      if (c) rows.push("current " + c);
-      if (h) rows.push("old " + h);
-      showTip(ev, "<b>" + yr + "  \u00b7  imputed</b>" +
-        '<span class="v">' + rows.join("<br>") + " of supply</span>");
+      if (c) rows.push(c + (h ? " the new way" : " imported"));
+      if (h) rows.push(h + (c ? " the old way" : " imported"));
+      showTip(ev, "<b>" + yr + "</b>" +
+        '<span class="v">' + rows.join("<br>") + "</span>");
     });
     hit.addEventListener("mouseleave", hideTip);
   }

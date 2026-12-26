@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en" data-look="seatchart" data-page="nightbus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7dfe0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1624">
+<meta name="description" content="A Booking System for Night Buses">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%23F5C11A%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23121212%27%3ENB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>A Booking System for Night Buses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&amp;display=swap">
+<style>
+/* A seat chart on a booking counter's pink paper: pencil for a seat somebody is still
+   thinking about, pen for one that's paid for. At night it's the bus, with its windows lit. */
+:root{
+  color-scheme: light;
+  --ground:#f7dfe0; --surface:#fdf4f3; --surface-2:#f9e9e9; --sunk:#f2d3d5;
+  --ink:#1b2743; --ink-2:#4c586e; --ink-3:#586377; --rule:#dfb1b5; --rule-2:#b3838a;
+  --accent:#1d49b0; --pen:#1d49b0; --on-pen:#ffffff; --pencil:#737a85; --alarm:#a5261d;
+  --measure:68ch; --wide:1120px; --gutter:24px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#0e1624; --surface:#162133; --surface-2:#1b283d; --sunk:#0a111c;
+    --ink:#ebe8e0; --ink-2:#a6b0bf; --ink-3:#97a2b3; --rule:#2d3b52; --rule-2:#4a5a75;
+    --accent:#efb44d; --pen:#efb44d; --on-pen:#1a1405; --pencil:#8291a7; --alarm:#ff9a8b;
+  }
+}
+:root[data-theme="dark"][data-look-off]{
+  color-scheme: dark;
+  --ground:#0e1624; --surface:#162133; --surface-2:#1b283d; --sunk:#0a111c;
+  --ink:#ebe8e0; --ink-2:#a6b0bf; --ink-3:#97a2b3; --rule:#2d3b52; --rule-2:#4a5a75;
+  --accent:#efb44d; --pen:#efb44d; --on-pen:#1a1405; --pencil:#8291a7; --alarm:#ff9a8b;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--ground); color:var(--ink);
+  font-family:"Libre Franklin","Franklin Gothic Book","Segoe UI",system-ui,sans-serif;
+  font-size:18px; line-height:1.62; -webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0; font-family:"Libre Franklin","Franklin Gothic Medium","Segoe UI",system-ui,sans-serif; text-wrap:balance}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em}
+.wrap,.wide{margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+.wrap{max-width:calc(var(--measure) + 2 * var(--gutter))}
+.wide{max-width:calc(var(--wide) + 2 * var(--gutter))}
+section{padding-block:clamp(38px,5.6vw,70px)}
+section+section{border-top:1px solid var(--rule)}
+p{margin:0 0 1.1em}
+section p,section table{max-width:76ch}
+a{color:inherit; text-decoration:underline; text-decoration-color:var(--rule-2); text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+
+header.top{background:var(--ground); border-bottom:2px solid var(--ink); padding-block:clamp(40px,7vw,84px)}
+.kicker{font-size:15px; font-weight:600; color:var(--ink-2); margin-bottom:14px}
+h1{font-size:clamp(34px,5.4vw,64px); line-height:1.04; font-weight:800; max-width:18ch; margin-bottom:.4em}
+.sub{max-width:62ch; font-size:clamp(17px,1.8vw,20px); color:var(--ink-2); line-height:1.5; margin:0}
+.eyebrow{font-size:15px; font-weight:600; color:var(--ink-3); margin-bottom:6px}
+h2{font-size:clamp(26px,3.6vw,38px); line-height:1.1; font-weight:800; margin-bottom:.5em}
+.lede{font-size:20px; line-height:1.52; color:var(--ink-2)}
+
+figure{margin:0; background:var(--surface); border:2px solid var(--ink); overflow:hidden}
+.figspace{margin-block:clamp(26px,3.4vw,42px)}
+.fig-head{padding:18px 22px 0}
+.fig-title{font-weight:800; font-size:19px; margin-bottom:4px}
+.fig-note{font-size:15px; color:var(--ink-2); line-height:1.45; max-width:86ch; margin:0}
+.fig-body{padding:6px 22px 20px; display:grid; grid-template-columns:minmax(0,1fr); gap:14px 30px}
+figcaption{padding:14px 22px 16px; border-top:1px dashed var(--ink-2); font-size:15px; color:var(--ink-2); line-height:1.5}
+
+/* The replay's controls: a button, a slider to drag, and the two moments worth finding on it */
+.ctl{display:grid; grid-template-columns:auto auto minmax(0,1fr); gap:10px 14px; align-items:center; padding:16px 22px 4px}
+.ctl button{font:inherit; font-size:16px; font-weight:600; padding:9px 16px; border:2px solid var(--pen); border-radius:0;
+  background:var(--pen); color:var(--on-pen); cursor:pointer; min-width:84px}
+.ctl button.plain{background:transparent; color:var(--ink); border-color:var(--ink-2); font-weight:400}
+.ctl button.plain[aria-pressed="true"]{background:var(--ink); color:var(--surface); border-color:var(--ink)}
+.slide{position:relative; padding-bottom:26px}
+.slide input{display:block; width:100%; margin:0; accent-color:var(--pen)}
+.slide span{position:absolute; top:22px; font-size:13px; color:var(--ink-2); white-space:nowrap;
+  border-left:1px solid var(--ink-2); padding-left:5px; line-height:1.2}
+.slide span.end{transform:translateX(-100%); border-left:0; border-right:1px solid var(--ink-2); padding:0 5px 0 0}
+.now{padding:12px 22px 0; margin:0; font-size:16px; min-height:3.1em; max-width:none}
+.now b{font-variant-numeric:tabular-nums}
+
+/* The chart: a line for every seat, a column for every stretch of road */
+.chart{font-size:13px; padding-right:62px; max-width:900px}
+.stops{position:relative; height:80px; margin-left:30px}
+.stops span{position:absolute; bottom:6px; transform-origin:0 100%; transform:rotate(-38deg); white-space:nowrap}
+.line{display:grid; align-items:center; height:15px}
+.line.row-end{margin-bottom:5px}
+.line b{font-weight:400; color:var(--ink-2); font-size:12px; line-height:1; font-variant-numeric:tabular-nums}
+.line i{height:100%; border-left:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.line i:last-of-type{border-right:1px solid var(--rule)}
+.on{grid-row:1; z-index:1; height:9px; margin:0 3px}
+.on.paid{background:var(--pen)}
+.on.held{border:1px solid var(--pencil);
+  background:repeating-linear-gradient(115deg, var(--pencil) 0 1px, transparent 1px 4px)}
+.legend{display:flex; flex-wrap:wrap; gap:4px 20px; margin:12px 0 0; font-size:15px; color:var(--ink-2)}
+.legend .on{display:inline-block; width:26px; height:10px; margin:0 7px 0 0}
+.log{list-style:none; margin:0; padding:0; font-size:15px; line-height:1.4; color:var(--ink-2); min-height:9.5em}
+.log li{margin:0 0 7px}
+.log li:first-child{color:var(--ink)}
+.log li.big{color:var(--alarm); font-weight:600}
+@media (min-width:1000px){
+  .fig-body{grid-template-columns:minmax(0,800px) minmax(0,1fr)}
+  .log{margin-top:86px; min-height:0}
+}
+
+.tablewrap{overflow-x:auto; margin-block:1.4em}
+table{border-collapse:collapse; font-size:16px; width:100%; min-width:560px}
+th,td{text-align:right; padding:8px 12px; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left; padding-left:0; font-variant-numeric:normal}
+thead th{font-size:14px; font-weight:600; color:var(--ink-2); vertical-align:bottom; line-height:1.25}
+tr.ours td{font-weight:600}
+
+footer{background:var(--sunk); border-top:1px solid var(--rule); padding-block:40px}
+.srcs{font-size:15px; color:var(--ink-2); line-height:1.6; max-width:86ch}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  .fig-head,.fig-body,figcaption,.ctl,.now{padding-left:14px; padding-right:14px}
+  .wrap,.wide{padding-inline:18px}
+  .ctl{grid-template-columns:auto auto}
+  .slide{grid-column:1 / -1}
+  .chart{padding-right:50px}
+  .stops{height:96px}
+  .stops span{transform:rotate(-55deg)}
+  .slide{padding-bottom:44px}
+  .slide span.end{top:40px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important; transition-duration:.01ms !important}
+}
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#f7dfe0; --t-paper:#fdf4f3; --t-paper-2:#f9e9e9;
+  --t-ink:#1b2743; --t-ink-2:#4c586e; --t-ink-3:#586377;
+  --t-line:#dfb1b5; --t-line-2:#b3838a; --t-grid:rgba(27,39,67,.08);
+  --t-accent:#1d49b0; --t-accent-2:#a5261d; --t-accent-ink:#ffffff;
+  --t-head-bg:#f7dfe0; --t-head-ink:#1b2743; --t-head-ink-2:#4c586e; --t-head-kick:#4c586e;
+  --t-head-rule:2px solid #1b2743; --t-hero-bg:#f7dfe0;
+  --t-foot-bg:#f2d3d5; --t-foot-ink:#4c586e; --t-foot-ink-2:#586377;
+  --t-f-display:"Libre Franklin","Franklin Gothic Medium","Segoe UI",system-ui,sans-serif;
+  --t-f-body:"Libre Franklin","Franklin Gothic Book","Segoe UI",system-ui,sans-serif;
+  --t-f-label:"Libre Franklin","Franklin Gothic Book","Segoe UI",system-ui,sans-serif;
+  --t-f-num:"Libre Franklin","Franklin Gothic Medium","Segoe UI",system-ui,sans-serif;
+  --t-f-chart:"Libre Franklin","Segoe UI",system-ui,sans-serif;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(34px,5.4vw,64px); --t-h1-weight:800; --t-h1-track:-.01em; --t-h1-lh:1.04;
+  --t-h2-size:clamp(26px,3.6vw,38px); --t-h2-weight:800; --t-h2-track:0; --t-h2-lh:1.1;
+  --t-h3-weight:600;
+  --t-label-size:15px; --t-label-case:none; --t-label-track:0; --t-label-weight:600; --t-label-ink:#586377;
+  --t-radius:0; --t-fig-border:2px solid #1b2743; --t-cap-rule:1px dashed #4c586e;
+}
+
+figcaption{background:var(--t-paper); color:var(--t-ink-2)}
+footer{border-top:1px solid var(--t-line)}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#0e1624; --t-paper:#162133; --t-paper-2:#1b283d;
+  --t-ink:#ebe8e0; --t-ink-2:#a6b0bf; --t-ink-3:#97a2b3;
+  --t-line:#2d3b52; --t-line-2:#4a5a75; --t-grid:rgba(235,232,224,.08);
+  --t-accent:#efb44d; --t-accent-2:#ff9a8b; --t-accent-ink:#1a1405;
+  --t-head-bg:#0e1624; --t-head-ink:#ebe8e0; --t-head-ink-2:#a6b0bf; --t-head-kick:#a6b0bf;
+  --t-head-rule:2px solid #ebe8e0; --t-hero-bg:#0e1624;
+  --t-foot-bg:#0a111c; --t-foot-ink:#a6b0bf; --t-foot-ink-2:#97a2b3;
+  --t-label-ink:#97a2b3;
+  --t-fig-border:2px solid #ebe8e0; --t-cap-rule:1px dashed #a6b0bf;
+}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">Django and PostgreSQL, on a laptop</p>
+    <h1>A Booking System for Night Buses</h1>
+    <p class="sub">I built Night Bus, a booking service for long-distance
+      buses, and had a script play 250 customers who all went for one
+      36-seat bus in 20 seconds. Each wanted between one and
+      four seats. When it was over, 58 of them had tickets, for
+      80 passengers, and no two passengers ever had the same seat
+      on the same stretch of road.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What happened to one bus</h2>
+    <p class="lede">Press play. This is a recording of the service at work.
+      Every bar comes from a real request that the script sent, and the
+      service answered it on my laptop.</p>
+  </div>
+
+  <div class="wide figspace">
+    <figure>
+      <div class="fig-head">
+        <p class="fig-title">Kathmandu to Mahendranagar, the 4:00 pm bus</p>
+        <p class="fig-note">Each row is a seat, and each column is the road
+          between two stops. A bar is one passenger&rsquo;s journey. It&rsquo;s
+          striped while the seat is only held, and solid once it&rsquo;s paid
+          for.</p>
+      </div>
+      <div class="ctl">
+        <button type="button" id="play">Play</button>
+        <button type="button" id="slow" class="plain" aria-pressed="false">Slower</button>
+        <div class="slide">
+          <input type="range" id="time" min="0" max="26" step="0.05" value="26"
+                 aria-label="Seconds into the run">
+          <span style="left:30.9%">a worker program is stopped</span>
+          <span class="end" style="left:76.6%">the last customer arrives</span>
+        </div>
+      </div>
+      <p class="now" id="now"></p>
+      <div class="fig-body">
+        <div>
+          <div class="chart" id="chart"></div>
+          <p class="legend"><span><span class="on paid"></span>paid for</span><span><span class="on held"></span>held until they pay</span></p>
+        </div>
+        <ul class="log" id="log" aria-label="The last few things that happened"></ul>
+        <noscript><p>The recording needs JavaScript. The rest of the page doesn&rsquo;t.</p></noscript>
+      </div>
+      <figcaption>The bus company, its timetable and its fares are made up. The
+        towns are real, and in the order a bus passes them. The script decides
+        by chance what each customer wants and does, and how often is my
+        guess.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <p>A seat on a long route can be sold several times in one night. Somebody
+      rides it from Kathmandu to Butwal, and from Butwal on, it&rsquo;s free
+      for somebody else. So this bus has 36 seats to sell on each of
+      six stretches of road, which makes 216
+      seat-stretches. By the end of the run 207 of the
+      216 were sold. Seat 1A went to
+      four different customers, one after another along the
+      road.</p>
+
+    <p>Of the 250 customers, 57 found room straight away
+      and had seats held for them. Another 113 found the bus full on
+      their stretch and joined the waiting list, and 80 found it
+      full and left. When seats come free, they&rsquo;re offered to whoever
+      has waited longest among those whose group fits. That&rsquo;s how
+      21 of the customers on the waiting list got seats.</p>
+
+    <p>Picking a seat only holds it. You then have ten minutes to pay, or it
+      goes back on sale. I ran the company&rsquo;s clock at 150 times
+      normal speed, so the 20 seconds are 50 minutes
+      of its time, and ten minutes to pay is four seconds.
+      That&rsquo;s why striped bars keep disappearing. In all, 19
+      holds ran out.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What I made go wrong</h2>
+    <p>I made things go wrong on purpose, to see what the service would do.</p>
+
+    <p>The service runs as three copies of its server program and two helper
+      programs, called workers, which do the jobs that can wait, such as
+      sending money back. About eight seconds into the run I stopped
+      one worker without warning, in the middle of a job. It was
+      the payment company telling the bus company that somebody had paid. In this run a worker&rsquo;s claim on a job lasts
+      two seconds. The other worker picked the job up
+      two seconds after I stopped the first, and
+      finished it.</p>
+
+    <p>The payment company is made up, and I set it to misbehave. One time in
+      five, when the bus company asks it something, it
+      says to try again later. It sends about one confirmation in
+      eight twice, and about one in ten
+      not at all, so the bus company has to ask.</p>
+
+    <p>The script makes some customers awkward as well. Of the 78
+      who had seats held, ten were set never to pay,
+      eleven to have a card refused before paying,
+      five to pay after their time was up, and
+      five to cancel after paying. And 25 of the 250 sent their booking twice,
+      as a phone on a bad connection does. Each of those got one booking and
+      the same answer both times.</p>
+
+    <p>In the end 68 customers sent money. For
+      ten of them it arrived after their
+      four seconds were up. The script told
+      five of those to be late. The other
+      five ran out of time: four seconds is
+      short when a customer takes up to two and a half of them to decide, and
+      three of the five had a card refused
+      first. Five of the late ones got seats anyway, because
+      there were seats free, and five got their money back.
+      Another five got it back because they cancelled.
+      That leaves 58 customers with tickets and 10 with all
+      their money returned.</p>
+
+    <p>Afterwards I went through the recording one change at a time, and at no
+      point did two bookings have the same seat on the same stretch. The
+      database has a rule that makes that impossible, and while the run was
+      going the script also looked for it 94 times. When the workers
+      had caught up, the script ran ten checks over the whole
+      database, among them wrong fares, money kept without a ticket, tickets
+      without money, and anybody left waiting for a seat that was free. None
+      of the checks found anything, and none of the 578 requests the
+      customers sent ended in a server error.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Mistakes the run found in my code</h2>
+    <p>My tests all passed before I wrote the script that plays the customers.
+      Running it turned up four things they hadn&rsquo;t.</p>
+
+    <p>With a long waiting list, every booking read the whole seat table once
+      for each customer waiting, while everybody else queued behind it. Now
+      it&rsquo;s read once.</p>
+
+    <p>The workers were slow, because each job that talked to the payment
+      company set up a new connection first, and that took longer than the
+      job. They share one connection now.</p>
+
+    <p>Checks on unfinished payments piled up faster than the workers could do
+      them. Now each payment is asked about after a minute, then two, then
+      four.</p>
+
+    <p>Some server programs crashed on their first request. The database
+      library I use on Windows can&rsquo;t open its first connections from
+      several threads at the same moment, so each server now opens one before
+      it starts.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Checking a seat is free, then booking it</h2>
+    <p>The simplest way to sell a seat is to check that it&rsquo;s free and
+      then write the booking down. Done that way, 530 of
+      849 ticket holders had a seat that somebody else also had,
+      because two buyers can check at the same moment and both find it
+      free.</p>
+
+    <p>I tried it on the same database with 400 buyers,
+      40 at a time, each after one seat for part of the road
+      on a bus with 36 seats. I did that five
+      times, and the table adds the runs up, 2,000 buyers in all.
+      Then I tried three ways of stopping it.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>How seats are sold</th><th>Tickets sold</th><th>Ticket holders sharing a seat</th>
+          <th>Times a buyer had to start again</th><th>Half of buyers waited less than</th><th>1 in 20 waited more than</th></tr></thead>
+        <tbody>
+          <tr><td>Check, then book</td><td>849</td><td>530</td><td>0</td><td>42 ms</td><td>86 ms</td></tr>
+          <tr><td>The same, with the database cancelling any sale that could clash</td><td>610</td><td>0</td><td>6,333</td><td>50 ms</td><td>1,301 ms</td></tr>
+          <tr><td>A rule that a seat can&rsquo;t be taken twice</td><td>600</td><td>0</td><td>392</td><td>42 ms</td><td>146 ms</td></tr>
+          <tr class="ours"><td>That rule, and one buyer at a time on each bus</td><td>591</td><td>0</td><td>0</td><td>83 ms</td><td>157 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The times are in thousandths of a second, and they&rsquo;re a
+      buyer&rsquo;s whole wait, queueing included. Telling the database to
+      cancel any sale that could clash with another one stops the sharing, but
+      a cancelled buyer has to start again, and that happened
+      6,333 times. A rule that no seat can be taken twice on the
+      same stretch stops it with far fewer restarts. The last row is what
+      Night Bus does: it has that rule, and buyers of the same bus go one at a
+      time. Then nobody shares a seat and nobody starts again. It costs some
+      waiting. Half of buyers waited less than 83 ms, against
+      42 ms with the rule alone. The three safe ways sell
+      slightly different numbers of tickets because each buyer picks at random
+      among the free seats, so the bus fills up differently every time.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Which seat to give somebody</h2>
+    <p>When a customer doesn&rsquo;t pick a seat, Night Bus seats a group
+      together and fills the bus from the front. I tried a cleverer rule as
+      well. It sold 0.3 of a percentage point more of the bus, which
+      wasn&rsquo;t worth the extra code, so I took it out.</p>
+
+    <p>The clever rule gives the seat that leaves the smallest gap before and
+      after the journey, so that long empty stretches stay whole for somebody
+      going all the way. I tried four rules on 1,000 made-up buses
+      with 60 booking requests each. That&rsquo;s far fewer than
+      in the recording, so these buses end up emptier.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>How the seat is chosen</th><th>Seat-stretches sold</th>
+          <th>Groups seated apart, on an average bus</th></tr></thead>
+        <tbody>
+          <tr class="ours"><td>Together, as far forward as possible (Night Bus)</td><td>81.7%</td><td>0.7</td></tr>
+          <tr><td>Together, leaving the smallest gap</td><td>82.0%</td><td>0.7</td></tr>
+          <tr><td>The first free seats, together or not</td><td>82.1%</td><td>6.5</td></tr>
+          <tr><td>Any free seats</td><td>79.4%</td><td>14.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>An average bus seats about 15 groups of two or more.
+      Taking the first free seats sells slightly more than either rule that
+      keeps groups together, but it seats 6.5 of those groups
+      apart. If passengers could swap seats at every stop, so that no gap was ever
+      wasted, the same requests would fill 82.5% of a bus.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Checking that the tests catch broken code</h2>
+    <p>I broke the code in 22 places, one at a time, and the tests
+      caught every one. The first time I tried, a few got through, and I fixed
+      those tests.</p>
+
+    <p>There are 145 tests. A script makes each break in a copy of the
+      code and runs the test that&rsquo;s meant to catch it. For example, one
+      break lets two buyers of the same bus go at once, and another lets any
+      amount of money buy a ticket.</p>
+
+    <p>One test makes up stories: random runs of bookings, payments,
+      cancellations and minutes going by, on a bus with four seats. A short
+      account of what should be true is kept separately, in a few lines of
+      code with no database, and after every step the two have to agree.</p>
+
+    <p>The 250 customers on this page are a test as well, run with
+      60.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it&rsquo;s built</h2>
+    <p>It&rsquo;s written in Python with Django, and the data is in a
+      PostgreSQL database. A seat that&rsquo;s taken on one stretch of one bus
+      is one row in a table, and the table won&rsquo;t accept a second row for
+      the same bus, seat and stretch. So the database can&rsquo;t contain a
+      seat sold twice, whatever my code does.</p>
+
+    <p>Before anything changes on a bus, the code locks that bus, drops the
+      holds that have run out and offers the freed seats to the waiting list.
+      The workers do the same the moment a hold ends, so that pages change on
+      time, but the seats stay right if the workers are late. With every
+      worker stopped, a hold still ends when the next customer comes along.
+      Refunds do wait for a worker.</p>
+
+    <p>The jobs for the workers are rows in the database too, saved together
+      with the booking that needs them, so neither can be saved without the
+      other. A worker claims a job for a short time, which is thirty seconds
+      outside this run. If the worker dies, the claim runs out and another
+      worker takes the job.</p>
+
+    <p>A phone on a bad connection sends a booking, hears nothing and sends it
+      again. Each request carries a code the phone made up, and a repeat with
+      the same code gets the first one&rsquo;s answer.</p>
+
+    <p>The page for one bus is told about every change as it happens. Each
+      server program uses one database connection for that, however many
+      browsers are watching.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What&rsquo;s missing</h2>
+    <p>No money moves, and nobody gets a text or an email. There are no
+      accounts, and no limit on how fast one person can send requests.
+      There&rsquo;s one kind of seat and one price for each stretch. A real
+      service would need all of those things.</p>
+
+    <p>It all ran on one laptop, so the times say little about a real server.
+      Half of the 578 requests were answered in less than
+      98 ms, and one in twenty took more than 294 ms.</p>
+
+    <p>The customers all went for one bus. A test books on several buses at
+      once, but I haven&rsquo;t tried a thousand.</p>
+
+    <p>Another run of the same script gives somewhat different numbers,
+      because the timing is never the same twice.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs">The towns from Narayanghat to Mahendranagar are on the
+      Mahendra Highway, in this order (Wikipedia,
+      <a href="https://en.wikipedia.org/wiki/Mahendra_Highway">Mahendra Highway</a>,
+      read on 25 December 2026). Kathmandu and Mugling are on the roads that
+      join it at Narayanghat. Every other number on this page was measured on
+      my own laptop on 25 December 2026.</p>
+  </div>
+</footer>
+<script type="application/json" id="run">{"rows":9,"stops":["Kathmandu","Mugling","Narayanghat","Butwal","Kohalpur","Attariya","Mahendranagar"],"events":[{"t":0.089,"kind":"held","ref":"H69GTB","state":"held","seats":["1A","1B"],"party":2,"boards":0,"alights":2},{"t":0.139,"kind":"held","ref":"KJXH5A","state":"held","seats":["1A"],"party":1,"boards":2,"alights":3},{"t":0.196,"kind":"held","ref":"NXRX9H","state":"held","seats":["1C","1D"],"party":2,"boards":0,"alights":4},{"t":0.256,"kind":"held","ref":"ZET88H","state":"held","seats":["2A","2B"],"party":2,"boards":0,"alights":5},{"t":0.291,"kind":"held","ref":"T2Q2QX","state":"held","seats":["2C"],"party":1,"boards":0,"alights":2},{"t":0.321,"kind":"held","ref":"C4JWU7","state":"held","seats":["3A","3B","3C","3D"],"party":4,"boards":0,"alights":3},{"t":0.352,"kind":"held","ref":"D7HRAD","state":"held","seats":["2D"],"party":1,"boards":0,"alights":4},{"t":0.388,"kind":"held","ref":"UCA5BG","state":"held","seats":["4A","4B"],"party":2,"boards":0,"alights":6},{"t":0.429,"kind":"held","ref":"GFD28G","state":"held","seats":["4C","4D"],"party":2,"boards":0,"alights":2},{"t":0.466,"kind":"held","ref":"953QVN","state":"held","seats":["5A"],"party":1,"boards":1,"alights":5},{"t":0.488,"kind":"held","ref":"6FWV3R","state":"held","seats":["1A","1B"],"party":2,"boards":3,"alights":4},{"t":0.521,"kind":"held","ref":"D2AC2F","state":"held","seats":["3A","3B","3C","3D"],"party":4,"boards":3,"alights":6},{"t":0.556,"kind":"held","ref":"5URUE8","state":"held","seats":["5B"],"party":1,"boards":0,"alights":5},{"t":0.579,"kind":"held","ref":"H3U8HA","state":"held","seats":["5C"],"party":1,"boards":0,"alights":2},{"t":0.605,"kind":"held","ref":"EEJNR9","state":"held","seats":["5D"],"party":1,"boards":0,"alights":3},{"t":0.631,"kind":"held","ref":"SMNMRY","state":"held","seats":["4C","4D"],"party":2,"boards":2,"alights":4},{"t":0.667,"kind":"held","ref":"NU7GVE","state":"held","seats":["6A","6B"],"party":2,"boards":0,"alights":3},{"t":0.689,"kind":"held","ref":"QSP6JR","state":"held","seats":["6C","6D"],"party":2,"boards":2,"alights":3},{"t":0.718,"kind":"held","ref":"7G33RS","state":"held","seats":["7A","7B","7C"],"party":3,"boards":0,"alights":4},{"t":0.741,"kind":"held","ref":"3G9869","state":"held","seats":["2C"],"party":1,"boards":2,"alights":5},{"t":0.76,"kind":"held","ref":"5F38C6","state":"held","seats":["5C"],"party":1,"boards":3,"alights":6},{"t":0.784,"kind":"held","ref":"UA4B5D","state":"held","seats":["7D"],"party":1,"boards":0,"alights":4},{"t":0.81,"kind":"held","ref":"XVS9A6","state":"held","seats":["8A","8B","8C"],"party":3,"boards":0,"alights":6},{"t":0.84,"kind":"held","ref":"NEZAP6","state":"held","seats":["8D"],"party":1,"boards":2,"alights":6},{"t":0.862,"kind":"held","ref":"R4NWS2","state":"held","seats":["5D"],"party":1,"boards":3,"alights":6},{"t":0.918,"kind":"held","ref":"E8WZTW","state":"held","seats":["9A","9B"],"party":2,"boards":0,"alights":6},{"t":0.941,"kind":"held","ref":"5RJB3P","state":"held","seats":["9C","9D"],"party":2,"boards":0,"alights":6},{"t":0.97,"kind":"held","ref":"MUK996","state":"held","seats":["6A"],"party":1,"boards":3,"alights":4},{"t":1.151,"kind":"waiting","ref":"UMQ7D5","state":"waiting","seats":[],"party":2,"boards":0,"alights":4},{"t":1.174,"kind":"waiting","ref":"P9376J","state":"waiting","seats":[],"party":1,"boards":2,"alights":6},{"t":1.193,"kind":"refused","party":1,"boards":2,"alights":6},{"t":1.262,"kind":"held","ref":"K2B3AV","state":"held","seats":["6C"],"party":1,"boards":1,"alights":2},{"t":1.304,"kind":"refused","party":1,"boards":0,"alights":4},{"t":1.341,"kind":"waiting","ref":"S52ESN","state":"waiting","seats":[],"party":1,"boards":0,"alights":4},{"t":1.416,"kind":"waiting","ref":"Y4SJFG","state":"waiting","seats":[],"party":4,"boards":2,"alights":5},{"t":1.445,"kind":"waiting","ref":"K3GFT7","state":"waiting","seats":[],"party":1,"boards":0,"alights":4},{"t":1.48,"kind":"paid","ref":"KJXH5A","state":"paid","seats":["1A"],"party":1,"boards":2,"alights":3},{"t":1.647,"kind":"paid","ref":"ZET88H","state":"paid","seats":["2A","2B"],"party":2,"boards":0,"alights":5},{"t":1.696,"kind":"waiting","ref":"NKSKY2","state":"waiting","seats":[],"party":2,"boards":0,"alights":3},{"t":1.737,"kind":"held","ref":"943R6J","state":"held","seats":["6B"],"party":1,"boards":3,"alights":4},{"t":1.8,"kind":"payment failed","ref":"NU7GVE","state":"held","seats":["6A","6B"],"party":2,"boards":0,"alights":3},{"t":1.865,"kind":"waiting","ref":"D6DWY3","state":"waiting","seats":[],"party":3,"boards":0,"alights":5},{"t":1.905,"kind":"held","ref":"W4YCSG","state":"held","seats":["6D"],"party":1,"boards":0,"alights":2},{"t":1.932,"kind":"held","ref":"7CMWMQ","state":"held","seats":["1B","5C"],"party":2,"boards":2,"alights":3},{"t":1.953,"kind":"held","ref":"7NENMR","state":"held","seats":["1A"],"party":1,"boards":4,"alights":6},{"t":1.981,"kind":"refused","party":1,"boards":0,"alights":4},{"t":1.996,"kind":"payment failed","ref":"6FWV3R","state":"held","seats":["1A","1B"],"party":2,"boards":3,"alights":4},{"t":2.017,"kind":"payment failed","ref":"5URUE8","state":"held","seats":["5B"],"party":1,"boards":0,"alights":5},{"t":2.098,"kind":"held","ref":"QAQ779","state":"held","seats":["8D"],"party":1,"boards":0,"alights":2},{"t":2.19,"kind":"paid","ref":"D7HRAD","state":"paid","seats":["2D"],"party":1,"boards":0,"alights":4},{"t":2.277,"kind":"paid","ref":"H69GTB","state":"paid","seats":["1A","1B"],"party":2,"boards":0,"alights":2},{"t":2.347,"kind":"refused","party":1,"boards":2,"alights":5},{"t":2.377,"kind":"waiting","ref":"3WVV5E","state":"waiting","seats":[],"party":1,"boards":0,"alights":3},{"t":2.475,"kind":"paid","ref":"7G33RS","state":"paid","seats":["7A","7B","7C"],"party":3,"boards":0,"alights":4},{"t":2.506,"kind":"payment failed","ref":"UCA5BG","state":"held","seats":["4A","4B"],"party":2,"boards":0,"alights":6},{"t":2.609,"kind":"held","ref":"R2NHV6","state":"held","seats":["6C","6D"],"party":2,"boards":3,"alights":4},{"t":2.641,"kind":"held","ref":"QDTZZF","state":"held","seats":["1B","1C"],"party":2,"boards":4,"alights":6},{"t":2.667,"kind":"waiting","ref":"HKDHTJ","state":"waiting","seats":[],"party":2,"boards":2,"alights":5},{"t":2.697,"kind":"waiting","ref":"3H9X7J","state":"waiting","seats":[],"party":2,"boards":3,"alights":6},{"t":2.763,"kind":"refused","party":1,"boards":0,"alights":2},{"t":2.804,"kind":"paid","ref":"NEZAP6","state":"paid","seats":["8D"],"party":1,"boards":2,"alights":6},{"t":2.824,"kind":"paid","ref":"NU7GVE","state":"paid","seats":["6A","6B"],"party":2,"boards":0,"alights":3},{"t":2.863,"kind":"held","ref":"QHYPUS","state":"held","seats":["1D"],"party":1,"boards":4,"alights":5},{"t":2.923,"kind":"paid","ref":"UA4B5D","state":"paid","seats":["7D"],"party":1,"boards":0,"alights":4},{"t":2.98,"kind":"waiting","ref":"SBN5NS","state":"waiting","seats":[],"party":1,"boards":0,"alights":2},{"t":3.038,"kind":"refused","party":2,"boards":0,"alights":4},{"t":3.057,"kind":"refused","party":1,"boards":3,"alights":6},{"t":3.107,"kind":"held","ref":"V3ZCKN","state":"held","seats":["4C","4D"],"party":2,"boards":4,"alights":5},{"t":3.159,"kind":"refused","party":4,"boards":2,"alights":6},{"t":3.192,"kind":"held","ref":"HQ4ZJ5","state":"held","seats":["2D"],"party":1,"boards":4,"alights":6},{"t":3.211,"kind":"waiting","ref":"4EKJCG","state":"waiting","seats":[],"party":1,"boards":2,"alights":6},{"t":3.303,"kind":"held","ref":"P8H4FB","state":"held","seats":["1D"],"party":1,"boards":5,"alights":6},{"t":3.397,"kind":"paid","ref":"6FWV3R","state":"paid","seats":["1A","1B"],"party":2,"boards":3,"alights":4},{"t":3.47,"kind":"payment failed","ref":"5F38C6","state":"held","seats":["5C"],"party":1,"boards":3,"alights":6},{"t":3.488,"kind":"waiting","ref":"FXUVZE","state":"waiting","seats":[],"party":1,"boards":0,"alights":4},{"t":3.506,"kind":"paid","ref":"D2AC2F","state":"paid","seats":["3A","3B","3C","3D"],"party":4,"boards":3,"alights":6},{"t":3.539,"kind":"refused","party":1,"boards":0,"alights":4},{"t":3.553,"kind":"paid","ref":"5URUE8","state":"paid","seats":["5B"],"party":1,"boards":0,"alights":5},{"t":3.595,"kind":"paid","ref":"R4NWS2","state":"paid","seats":["5D"],"party":1,"boards":3,"alights":6},{"t":3.638,"kind":"paid","ref":"MUK996","state":"paid","seats":["6A"],"party":1,"boards":3,"alights":4},{"t":3.672,"kind":"refused","party":1,"boards":0,"alights":2},{"t":3.694,"kind":"paid","ref":"T2Q2QX","state":"paid","seats":["2C"],"party":1,"boards":0,"alights":2},{"t":3.719,"kind":"cancelled","ref":"H3U8HA","state":"cancelled","seats":["5C"],"party":1,"boards":0,"alights":2},{"t":3.719,"kind":"offered","ref":"SBN5NS","state":"held","seats":["5C"],"party":1,"boards":0,"alights":2},{"t":3.761,"kind":"paid","ref":"E8WZTW","state":"paid","seats":["9A","9B"],"party":2,"boards":0,"alights":6},{"t":3.784,"kind":"paid","ref":"UCA5BG","state":"paid","seats":["4A","4B"],"party":2,"boards":0,"alights":6},{"t":3.818,"kind":"refused","party":4,"boards":0,"alights":3},{"t":3.856,"kind":"waiting","ref":"WUV9EZ","state":"waiting","seats":[],"party":1,"boards":1,"alights":3},{"t":3.896,"kind":"paid","ref":"7CMWMQ","state":"paid","seats":["1B","5C"],"party":2,"boards":2,"alights":3},{"t":3.944,"kind":"waiting","ref":"WGYKRT","state":"waiting","seats":[],"party":3,"boards":0,"alights":2},{"t":3.983,"kind":"waiting","ref":"6FQ2JR","state":"waiting","seats":[],"party":1,"boards":0,"alights":3},{"t":4.006,"kind":"held","ref":"VJBXB3","state":"held","seats":["6A"],"party":1,"boards":4,"alights":5},{"t":4.046,"kind":"paid","ref":"953QVN","state":"paid","seats":["5A"],"party":1,"boards":1,"alights":5},{"t":4.122,"kind":"paid","ref":"SMNMRY","state":"paid","seats":["4C","4D"],"party":2,"boards":2,"alights":4},{"t":4.144,"kind":"refused","party":1,"boards":0,"alights":5},{"t":4.162,"kind":"refused","party":1,"boards":2,"alights":4},{"t":4.208,"kind":"lapsed","ref":"NXRX9H","state":"lapsed","seats":["1C","1D"],"party":2,"boards":0,"alights":4},{"t":4.208,"kind":"offered","ref":"UMQ7D5","state":"held","seats":["1C","1D"],"party":2,"boards":0,"alights":4},{"t":4.208,"kind":"paid","ref":"943R6J","state":"paid","seats":["6B"],"party":1,"boards":3,"alights":4},{"t":4.268,"kind":"paid","ref":"K2B3AV","state":"paid","seats":["6C"],"party":1,"boards":1,"alights":2},{"t":4.32,"kind":"refused","party":2,"boards":2,"alights":6},{"t":4.345,"kind":"lapsed","ref":"C4JWU7","state":"lapsed","seats":["3A","3B","3C","3D"],"party":4,"boards":0,"alights":3},{"t":4.345,"kind":"offered","ref":"NKSKY2","state":"held","seats":["3A","3B"],"party":2,"boards":0,"alights":3},{"t":4.345,"kind":"offered","ref":"3WVV5E","state":"held","seats":["3C"],"party":1,"boards":0,"alights":3},{"t":4.345,"kind":"offered","ref":"WUV9EZ","state":"held","seats":["3D"],"party":1,"boards":1,"alights":3},{"t":4.345,"kind":"refused","party":1,"boards":2,"alights":3},{"t":4.396,"kind":"refused","party":1,"boards":0,"alights":2},{"t":4.418,"kind":"paid","ref":"3G9869","state":"paid","seats":["2C"],"party":1,"boards":2,"alights":5},{"t":4.437,"kind":"lapsed","ref":"GFD28G","state":"lapsed","seats":["4C","4D"],"party":2,"boards":0,"alights":2},{"t":4.437,"kind":"held","ref":"BQTHM9","state":"held","seats":["4C"],"party":1,"boards":0,"alights":2},{"t":4.485,"kind":"waiting","ref":"YHE8AS","state":"waiting","seats":[],"party":1,"boards":3,"alights":6},{"t":4.523,"kind":"paid","ref":"QSP6JR","state":"paid","seats":["6C","6D"],"party":2,"boards":2,"alights":3},{"t":4.542,"kind":"refused","party":1,"boards":0,"alights":3},{"t":4.608,"kind":"lapsed","ref":"EEJNR9","state":"lapsed","seats":["5D"],"party":1,"boards":0,"alights":3},{"t":4.608,"kind":"offered","ref":"6FQ2JR","state":"held","seats":["5D"],"party":1,"boards":0,"alights":3},{"t":4.608,"kind":"cancelled","ref":"943R6J","state":"cancelled","seats":["6B"],"party":1,"boards":3,"alights":4},{"t":4.608,"kind":"offered","ref":"YHE8AS","state":"held","seats":["6B"],"party":1,"boards":3,"alights":6},{"t":4.675,"kind":"refused","party":2,"boards":3,"alights":4},{"t":4.689,"kind":"waiting","ref":"3SDDSP","state":"waiting","seats":[],"party":1,"boards":0,"alights":3},{"t":4.71,"kind":"refused","party":1,"boards":2,"alights":4},{"t":4.766,"kind":"lapsed","ref":"5F38C6","state":"lapsed","seats":["5C"],"party":1,"boards":3,"alights":6},{"t":4.826,"kind":"lapsed","ref":"XVS9A6","state":"lapsed","seats":["8A","8B","8C"],"party":3,"boards":0,"alights":6},{"t":4.826,"kind":"offered","ref":"P9376J","state":"held","seats":["8A"],"party":1,"boards":2,"alights":6},{"t":4.826,"kind":"offered","ref":"S52ESN","state":"held","seats":["8B"],"party":1,"boards":0,"alights":4},{"t":4.826,"kind":"offered","ref":"K3GFT7","state":"held","seats":["8C"],"party":1,"boards":0,"alights":4},{"t":4.869,"kind":"refused","party":4,"boards":0,"alights":6},{"t":4.92,"kind":"waiting","ref":"Y4NG5K","state":"waiting","seats":[],"party":2,"boards":0,"alights":3},{"t":4.945,"kind":"lapsed","ref":"5RJB3P","state":"lapsed","seats":["9C","9D"],"party":2,"boards":0,"alights":6},{"t":4.945,"kind":"offered","ref":"HKDHTJ","state":"held","seats":["9C","9D"],"party":2,"boards":2,"alights":5},{"t":4.945,"kind":"offered","ref":"WGYKRT","state":"held","seats":["8A","9C","9D"],"party":3,"boards":0,"alights":2},{"t":4.945,"kind":"paid","ref":"QAQ779","state":"paid","seats":["8D"],"party":1,"boards":0,"alights":2},{"t":5.022,"kind":"paid","ref":"5F38C6","state":"paid","seats":["5C"],"party":1,"boards":3,"alights":6,"late":true},{"t":5.06,"kind":"refused","party":1,"boards":1,"alights":6},{"t":5.087,"kind":"refused","party":1,"boards":3,"alights":6},{"t":5.111,"kind":"waiting","ref":"KGD28D","state":"waiting","seats":[],"party":1,"boards":3,"alights":6},{"t":5.133,"kind":"payment failed","ref":"R2NHV6","state":"held","seats":["6C","6D"],"party":2,"boards":3,"alights":4},{"t":5.204,"kind":"waiting","ref":"THJ8EA","state":"waiting","seats":[],"party":1,"boards":0,"alights":3},{"t":5.237,"kind":"paid","ref":"QDTZZF","state":"paid","seats":["1B","1C"],"party":2,"boards":4,"alights":6},{"t":5.306,"kind":"paid","ref":"P8H4FB","state":"paid","seats":["1D"],"party":1,"boards":5,"alights":6},{"t":5.442,"kind":"waiting","ref":"DSVTZ6","state":"waiting","seats":[],"party":1,"boards":0,"alights":6},{"t":5.488,"kind":"refused","party":2,"boards":0,"alights":4},{"t":5.524,"kind":"paid","ref":"VJBXB3","state":"paid","seats":["6A"],"party":1,"boards":4,"alights":5},{"t":5.58,"kind":"refunded","ref":"943R6J","state":"cancelled","seats":["6B"],"party":1,"boards":3,"alights":4,"amount":550},{"t":5.626,"kind":"refunded","ref":"GFD28G","state":"lapsed","seats":["4C","4D"],"party":2,"boards":0,"alights":2,"amount":1100},{"t":5.713,"kind":"waiting","ref":"4YV6MN","state":"waiting","seats":[],"party":1,"boards":2,"alights":3},{"t":5.734,"kind":"refused","party":3,"boards":0,"alights":5},{"t":5.76,"kind":"refunded","ref":"NXRX9H","state":"lapsed","seats":["1C","1D"],"party":2,"boards":0,"alights":4,"amount":3100},{"t":5.811,"kind":"payment failed","ref":"HQ4ZJ5","state":"held","seats":["2D"],"party":1,"boards":4,"alights":6},{"t":5.832,"kind":"refused","party":2,"boards":0,"alights":3},{"t":5.876,"kind":"paid","ref":"NKSKY2","state":"paid","seats":["3A","3B"],"party":2,"boards":0,"alights":3},{"t":5.909,"kind":"lapsed","ref":"W4YCSG","state":"lapsed","seats":["6D"],"party":1,"boards":0,"alights":2},{"t":5.956,"kind":"lapsed","ref":"7NENMR","state":"lapsed","seats":["1A"],"party":1,"boards":4,"alights":6},{"t":6.108,"kind":"refused","party":1,"boards":0,"alights":3},{"t":6.273,"kind":"waiting","ref":"AAANRG","state":"waiting","seats":[],"party":1,"boards":2,"alights":3},{"t":6.316,"kind":"waiting","ref":"3MHBPC","state":"waiting","seats":[],"party":2,"boards":0,"alights":4},{"t":6.356,"kind":"paid","ref":"SBN5NS","state":"paid","seats":["5C"],"party":1,"boards":0,"alights":2},{"t":6.421,"kind":"waiting","ref":"SEBS6V","state":"waiting","seats":[],"party":1,"boards":0,"alights":3},{"t":6.448,"kind":"refused","party":1,"boards":1,"alights":5},{"t":6.479,"kind":"waiting","ref":"JGB8KN","state":"waiting","seats":[],"party":3,"boards":2,"alights":3},{"t":6.54,"kind":"refused","party":2,"boards":2,"alights":6},{"t":6.561,"kind":"paid","ref":"6FQ2JR","state":"paid","seats":["5D"],"party":1,"boards":0,"alights":3},{"t":6.629,"kind":"lapsed","ref":"R2NHV6","state":"lapsed","seats":["6C","6D"],"party":2,"boards":3,"alights":4},{"t":6.629,"kind":"offered","ref":"3H9X7J","state":"held","seats":["6C","6D"],"party":2,"boards":3,"alights":6},{"t":6.629,"kind":"waiting","ref":"STECEX","state":"waiting","seats":[],"party":1,"boards":0,"alights":5},{"t":6.74,"kind":"waiting","ref":"MUN5RB","state":"waiting","seats":[],"party":4,"boards":0,"alights":5},{"t":6.791,"kind":"waiting","ref":"JSAY5U","state":"waiting","seats":[],"party":1,"boards":3,"alights":5},{"t":6.816,"kind":"refused","party":1,"boards":3,"alights":5},{"t":6.873,"kind":"lapsed","ref":"QHYPUS","state":"lapsed","seats":["1D"],"party":1,"boards":4,"alights":5},{"t":6.873,"kind":"payment failed","ref":"K3GFT7","state":"held","seats":["8C"],"party":1,"boards":0,"alights":4},{"t":6.923,"kind":"refused","party":2,"boards":3,"alights":6},{"t":6.942,"kind":"refused","party":3,"boards":2,"alights":4},{"t":7.009,"kind":"waiting","ref":"FXNU8Y","state":"waiting","seats":[],"party":1,"boards":0,"alights":5},{"t":7.08,"kind":"held","ref":"YCBJZ3","state":"held","seats":["4D"],"party":1,"boards":0,"alights":2},{"t":7.115,"kind":"lapsed","ref":"V3ZCKN","state":"lapsed","seats":["4C","4D"],"party":2,"boards":4,"alights":5},{"t":7.174,"kind":"waiting","ref":"X67UY6","state":"waiting","seats":[],"party":1,"boards":1,"alights":6},{"t":7.194,"kind":"lapsed","ref":"HQ4ZJ5","state":"lapsed","seats":["2D"],"party":1,"boards":4,"alights":6},{"t":7.194,"kind":"held","ref":"VFRGJ8","state":"held","seats":["3D"],"party":1,"boards":0,"alights":1},{"t":7.247,"kind":"paid","ref":"WGYKRT","state":"paid","seats":["8A","9C","9D"],"party":3,"boards":0,"alights":2},{"t":7.279,"kind":"paid","ref":"P9376J","state":"paid","seats":["8A"],"party":1,"boards":2,"alights":6},{"t":7.304,"kind":"refused","party":1,"boards":0,"alights":4},{"t":7.321,"kind":"refused","party":3,"boards":2,"alights":4},{"t":7.349,"kind":"waiting","ref":"AJYPM8","state":"waiting","seats":[],"party":1,"boards":2,"alights":3},{"t":7.382,"kind":"paid","ref":"HQ4ZJ5","state":"paid","seats":["2D"],"party":1,"boards":4,"alights":6,"late":true},{"t":7.433,"kind":"waiting","ref":"SH2SNB","state":"waiting","seats":[],"party":2,"boards":0,"alights":2},{"t":7.458,"kind":"waiting","ref":"D6RY3P","state":"waiting","seats":[],"party":1,"boards":0,"alights":4},{"t":7.509,"kind":"paid","ref":"UMQ7D5","state":"paid","seats":["1C","1D"],"party":2,"boards":0,"alights":4},{"t":7.558,"kind":"refused","party":1,"boards":3,"alights":4},{"t":7.598,"kind":"refunded","ref":"XVS9A6","state":"lapsed","seats":["8A","8B","8C"],"party":3,"boards":0,"alights":6,"amount":6600},{"t":7.642,"kind":"paid","ref":"BQTHM9","state":"paid","seats":["4C"],"party":1,"boards":0,"alights":2},{"t":7.714,"kind":"waiting","ref":"CQJGC8","state":"waiting","seats":[],"party":2,"boards":0,"alights":6},{"t":7.736,"kind":"refunded","ref":"H3U8HA","state":"cancelled","seats":["5C"],"party":1,"boards":0,"alights":2,"amount":550},{"t":7.891,"kind":"refused","party":1,"boards":0,"alights":3},{"t":7.988,"kind":"payment failed","ref":"YHE8AS","state":"held","seats":["6B"],"party":1,"boards":3,"alights":6},{"t":8.04,"kind":"killed"},{"t":8.16,"kind":"waiting","ref":"EAWJS6","state":"waiting","seats":[],"party":3,"boards":2,"alights":3},{"t":8.25,"kind":"refunded","ref":"R2NHV6","state":"lapsed","seats":["6C","6D"],"party":2,"boards":3,"alights":4,"amount":1100},{"t":8.277,"kind":"refused","party":1,"boards":1,"alights":6},{"t":8.311,"kind":"waiting","ref":"XPKEHS","state":"waiting","seats":[],"party":1,"boards":2,"alights":3},{"t":8.338,"kind":"paid","ref":"WUV9EZ","state":"paid","seats":["3D"],"party":1,"boards":1,"alights":3},{"t":8.395,"kind":"paid","ref":"K3GFT7","state":"paid","seats":["8C"],"party":1,"boards":0,"alights":4},{"t":8.42,"kind":"waiting","ref":"NKF3PS","state":"waiting","seats":[],"party":1,"boards":0,"alights":4},{"t":8.493,"kind":"waiting","ref":"CH778G","state":"waiting","seats":[],"party":4,"boards":0,"alights":5},{"t":8.561,"kind":"paid","ref":"7NENMR","state":"paid","seats":["1A"],"party":1,"boards":4,"alights":6,"late":true},{"t":8.629,"kind":"paid","ref":"3H9X7J","state":"paid","seats":["6C","6D"],"party":2,"boards":3,"alights":6},{"t":8.651,"kind":"refused","party":1,"boards":1,"alights":3},{"t":8.717,"kind":"payment failed","ref":"VFRGJ8","state":"held","seats":["3D"],"party":1,"boards":0,"alights":1},{"t":8.759,"kind":"waiting","ref":"NJXDEU","state":"waiting","seats":[],"party":1,"boards":0,"alights":3},{"t":8.785,"kind":"held","ref":"5GHWX5","state":"held","seats":["4C","4D"],"party":2,"boards":4,"alights":5},{"t":8.812,"kind":"paid","ref":"YCBJZ3","state":"paid","seats":["4D"],"party":1,"boards":0,"alights":2},{"t":8.884,"kind":"cancelled","ref":"3H9X7J","state":"cancelled","seats":["6C","6D"],"party":2,"boards":3,"alights":6},{"t":8.884,"kind":"offered","ref":"KGD28D","state":"held","seats":["6C"],"party":1,"boards":3,"alights":6},{"t":8.884,"kind":"offered","ref":"JSAY5U","state":"held","seats":["6D"],"party":1,"boards":3,"alights":5},{"t":8.928,"kind":"paid","ref":"YHE8AS","state":"paid","seats":["6B"],"party":1,"boards":3,"alights":6},{"t":9.089,"kind":"held","ref":"H49GUM","state":"held","seats":["7A"],"party":1,"boards":4,"alights":6},{"t":9.112,"kind":"paid","ref":"S52ESN","state":"paid","seats":["8B"],"party":1,"boards":0,"alights":4},{"t":9.137,"kind":"refused","party":1,"boards":0,"alights":5},{"t":9.189,"kind":"refused","party":1,"boards":0,"alights":3},{"t":9.234,"kind":"refused","party":1,"boards":2,"alights":5},{"t":9.368,"kind":"refunded","ref":"3H9X7J","state":"cancelled","seats":["6C","6D"],"party":2,"boards":3,"alights":6,"amount":2400},{"t":9.386,"kind":"waiting","ref":"657ZDN","state":"waiting","seats":[],"party":1,"boards":2,"alights":5},{"t":9.409,"kind":"waiting","ref":"DJB5DS","state":"waiting","seats":[],"party":1,"boards":1,"alights":3},{"t":9.506,"kind":"paid","ref":"VFRGJ8","state":"paid","seats":["3D"],"party":1,"boards":0,"alights":1},{"t":9.536,"kind":"waiting","ref":"WYCY7Z","state":"waiting","seats":[],"party":1,"boards":0,"alights":6},{"t":9.58,"kind":"waiting","ref":"KX3WBT","state":"waiting","seats":[],"party":3,"boards":0,"alights":3},{"t":9.7,"kind":"payment failed","ref":"H49GUM","state":"held","seats":["7A"],"party":1,"boards":4,"alights":6},{"t":9.773,"kind":"waiting","ref":"RMGADA","state":"waiting","seats":[],"party":4,"boards":2,"alights":5},{"t":9.806,"kind":"waiting","ref":"Z7E336","state":"waiting","seats":[],"party":3,"boards":3,"alights":6},{"t":9.899,"kind":"held","ref":"KCCNG3","state":"held","seats":["6D"],"party":1,"boards":0,"alights":2},{"t":9.952,"kind":"waiting","ref":"W84P8P","state":"waiting","seats":[],"party":1,"boards":2,"alights":6},{"t":9.979,"kind":"held","ref":"A3UGHW","state":"held","seats":["7B","7C"],"party":2,"boards":4,"alights":6},{"t":10.014,"kind":"waiting","ref":"EUF7RP","state":"waiting","seats":[],"party":1,"boards":0,"alights":4},{"t":10.045,"kind":"refused","party":1,"boards":2,"alights":5},{"t":10.077,"kind":"waiting","ref":"C64Z24","state":"waiting","seats":[],"party":1,"boards":1,"alights":5},{"t":10.111,"kind":"waiting","ref":"5KZY8R","state":"waiting","seats":[],"party":2,"boards":1,"alights":5},{"t":10.14,"kind":"waiting","ref":"9T5N6C","state":"waiting","seats":[],"party":1,"boards":0,"alights":6},{"t":10.249,"kind":"refused","party":1,"boards":3,"alights":4},{"t":10.273,"kind":"waiting","ref":"X2ZKW3","state":"waiting","seats":[],"party":1,"boards":0,"alights":3},{"t":10.305,"kind":"waiting","ref":"KCS82Z","state":"waiting","seats":[],"party":2,"boards":2,"alights":4},{"t":10.342,"kind":"refused","party":2,"boards":0,"alights":5},{"t":10.398,"kind":"waiting","ref":"DECFWU","state":"waiting","seats":[],"party":1,"boards":0,"alights":4},{"t":10.426,"kind":"paid","ref":"H49GUM","state":"paid","seats":["7A"],"party":1,"boards":4,"alights":6},{"t":10.485,"kind":"refused","party":2,"boards":1,"alights":6},{"t":10.552,"kind":"held","ref":"QGXMQC","state":"held","seats":["1D"],"party":1,"boards":4,"alights":5},{"t":10.586,"kind":"waiting","ref":"S4PCBJ","state":"waiting","seats":[],"party":1,"boards":0,"alights":5},{"t":10.614,"kind":"paid","ref":"KCCNG3","state":"paid","seats":["6D"],"party":1,"boards":0,"alights":2},{"t":10.674,"kind":"refused","party":2,"boards":2,"alights":3},{"t":10.703,"kind":"held","ref":"KY7H7C","state":"held","seats":["7D"],"party":1,"boards":4,"alights":6},{"t":10.801,"kind":"held","ref":"UKS5WE","state":"held","seats":["5A"],"party":1,"boards":0,"alights":1},{"t":10.828,"kind":"paid","ref":"KGD28D","state":"paid","seats":["6C"],"party":1,"boards":3,"alights":6},{"t":10.865,"kind":"held","ref":"RHXRVD","state":"held","seats":["8B"],"party":1,"boards":4,"alights":6},{"t":10.903,"kind":"paid","ref":"JSAY5U","state":"paid","seats":["6D"],"party":1,"boards":3,"alights":5},{"t":10.955,"kind":"waiting","ref":"UWXDHN","state":"waiting","seats":[],"party":1,"boards":2,"alights":3},{"t":11.01,"kind":"waiting","ref":"RUMJJC","state":"waiting","seats":[],"party":1,"boards":2,"alights":4},{"t":11.052,"kind":"refused","party":1,"boards":0,"alights":4},{"t":11.114,"kind":"waiting","ref":"7NYWET","state":"waiting","seats":[],"party":1,"boards":0,"alights":6},{"t":11.23,"kind":"refused","party":2,"boards":1,"alights":3},{"t":11.432,"kind":"paid","ref":"UKS5WE","state":"paid","seats":["5A"],"party":1,"boards":0,"alights":1},{"t":11.453,"kind":"waiting","ref":"56BUEQ","state":"waiting","seats":[],"party":1,"boards":0,"alights":2},{"t":11.493,"kind":"paid","ref":"5GHWX5","state":"paid","seats":["4C","4D"],"party":2,"boards":4,"alights":5},{"t":11.565,"kind":"refused","party":1,"boards":0,"alights":3},{"t":11.588,"kind":"refused","party":4,"boards":0,"alights":3},{"t":11.713,"kind":"refused","party":1,"boards":0,"alights":5},{"t":11.775,"kind":"waiting","ref":"TWWQDU","state":"waiting","seats":[],"party":1,"boards":2,"alights":4},{"t":11.877,"kind":"refused","party":4,"boards":0,"alights":5},{"t":11.998,"kind":"waiting","ref":"8U9DWC","state":"waiting","seats":[],"party":1,"boards":0,"alights":3},{"t":12.044,"kind":"waiting","ref":"QDQ2YX","state":"waiting","seats":[],"party":2,"boards":1,"alights":6},{"t":12.131,"kind":"refused","party":4,"boards":2,"alights":6},{"t":12.174,"kind":"refused","party":1,"boards":3,"alights":4},{"t":12.206,"kind":"waiting","ref":"98EFRT","state":"waiting","seats":[],"party":1,"boards":3,"alights":5},{"t":12.264,"kind":"waiting","ref":"9NH4X2","state":"waiting","seats":[],"party":1,"boards":3,"alights":6},{"t":12.335,"kind":"refused","party":2,"boards":1,"alights":3},{"t":12.478,"kind":"waiting","ref":"TFZB2N","state":"waiting","seats":[],"party":2,"boards":4,"alights":6},{"t":12.519,"kind":"held","ref":"B9XCZ5","state":"held","seats":["8C"],"party":1,"boards":4,"alights":6},{"t":12.607,"kind":"refused","party":3,"boards":0,"alights":2},{"t":12.631,"kind":"refused","party":2,"boards":3,"alights":5},{"t":12.822,"kind":"waiting","ref":"VT5V6P","state":"waiting","seats":[],"party":1,"boards":2,"alights":3},{"t":12.869,"kind":"refused","party":2,"boards":1,"alights":5},{"t":13.082,"kind":"paid","ref":"B9XCZ5","state":"paid","seats":["8C"],"party":1,"boards":4,"alights":6},{"t":13.118,"kind":"waiting","ref":"HRATY9","state":"waiting","seats":[],"party":2,"boards":3,"alights":6},{"t":13.158,"kind":"refused","party":1,"boards":2,"alights":5},{"t":13.181,"kind":"waiting","ref":"4B8DRG","state":"waiting","seats":[],"party":4,"boards":1,"alights":4},{"t":13.278,"kind":"waiting","ref":"HHCB8B","state":"waiting","seats":[],"party":1,"boards":0,"alights":4},{"t":13.317,"kind":"paid","ref":"A3UGHW","state":"paid","seats":["7B","7C"],"party":2,"boards":4,"alights":6},{"t":13.456,"kind":"waiting","ref":"FEJUJX","state":"waiting","seats":[],"party":4,"boards":0,"alights":3},{"t":13.519,"kind":"paid","ref":"RHXRVD","state":"paid","seats":["8B"],"party":1,"boards":4,"alights":6},{"t":13.601,"kind":"refused","party":1,"boards":0,"alights":5},{"t":13.661,"kind":"waiting","ref":"7D2UHD","state":"waiting","seats":[],"party":1,"boards":0,"alights":3},{"t":13.687,"kind":"refused","party":4,"boards":0,"alights":3},{"t":13.973,"kind":"refused","party":2,"boards":3,"alights":4},{"t":14.074,"kind":"refused","party":1,"boards":1,"alights":3},{"t":14.131,"kind":"waiting","ref":"WE7BE7","state":"waiting","seats":[],"party":2,"boards":1,"alights":2},{"t":14.532,"kind":"waiting","ref":"QNAX5S","state":"waiting","seats":[],"party":1,"boards":0,"alights":6},{"t":14.575,"kind":"lapsed","ref":"QGXMQC","state":"lapsed","seats":["1D"],"party":1,"boards":4,"alights":5},{"t":14.603,"kind":"waiting","ref":"8DA2XR","state":"waiting","seats":[],"party":1,"boards":2,"alights":4},{"t":14.725,"kind":"lapsed","ref":"KY7H7C","state":"lapsed","seats":["7D"],"party":1,"boards":4,"alights":6},{"t":14.725,"kind":"waiting","ref":"Y4M4NV","state":"waiting","seats":[],"party":1,"boards":2,"alights":6},{"t":14.833,"kind":"waiting","ref":"A9T54X","state":"waiting","seats":[],"party":2,"boards":1,"alights":6},{"t":14.902,"kind":"waiting","ref":"V99DTR","state":"waiting","seats":[],"party":1,"boards":1,"alights":4},{"t":15.078,"kind":"waiting","ref":"N3PP9W","state":"waiting","seats":[],"party":2,"boards":2,"alights":6},{"t":15.128,"kind":"refused","party":1,"boards":0,"alights":4},{"t":15.152,"kind":"waiting","ref":"DRDV22","state":"waiting","seats":[],"party":1,"boards":0,"alights":5},{"t":15.196,"kind":"refused","party":2,"boards":0,"alights":2},{"t":15.222,"kind":"waiting","ref":"92K9EE","state":"waiting","seats":[],"party":1,"boards":0,"alights":5},{"t":15.323,"kind":"waiting","ref":"M6J2GH","state":"waiting","seats":[],"party":2,"boards":4,"alights":6},{"t":15.347,"kind":"refused","party":1,"boards":0,"alights":6},{"t":15.544,"kind":"refused","party":1,"boards":0,"alights":5},{"t":15.595,"kind":"paid","ref":"KY7H7C","state":"paid","seats":["7D"],"party":1,"boards":4,"alights":6,"late":true},{"t":15.734,"kind":"held","ref":"34V6PR","state":"held","seats":["6C"],"party":1,"boards":0,"alights":1},{"t":15.801,"kind":"waiting","ref":"2ZJYH7","state":"waiting","seats":[],"party":2,"boards":4,"alights":6},{"t":15.927,"kind":"held","ref":"AYPN8Q","state":"held","seats":["2A","2B"],"party":2,"boards":5,"alights":6},{"t":15.989,"kind":"waiting","ref":"2MEPUM","state":"waiting","seats":[],"party":2,"boards":0,"alights":4},{"t":16.073,"kind":"refused","party":4,"boards":0,"alights":6},{"t":16.198,"kind":"refused","party":1,"boards":2,"alights":3},{"t":16.256,"kind":"waiting","ref":"PGGRDJ","state":"waiting","seats":[],"party":2,"boards":0,"alights":2},{"t":16.319,"kind":"waiting","ref":"FK23V8","state":"waiting","seats":[],"party":3,"boards":2,"alights":3},{"t":16.378,"kind":"lapsed","ref":"3WVV5E","state":"lapsed","seats":["3C"],"party":1,"boards":0,"alights":3},{"t":16.378,"kind":"offered","ref":"3SDDSP","state":"held","seats":["3C"],"party":1,"boards":0,"alights":3},{"t":16.497,"kind":"waiting","ref":"5TKYYY","state":"waiting","seats":[],"party":1,"boards":0,"alights":6},{"t":16.528,"kind":"waiting","ref":"BJAMH6","state":"waiting","seats":[],"party":3,"boards":0,"alights":3},{"t":16.56,"kind":"refused","party":2,"boards":0,"alights":5},{"t":16.625,"kind":"waiting","ref":"AGMTDD","state":"waiting","seats":[],"party":1,"boards":0,"alights":6},{"t":16.746,"kind":"waiting","ref":"2JM8U2","state":"waiting","seats":[],"party":1,"boards":0,"alights":2},{"t":16.916,"kind":"waiting","ref":"YWWWVQ","state":"waiting","seats":[],"party":1,"boards":0,"alights":2},{"t":16.971,"kind":"lapsed","ref":"HKDHTJ","state":"lapsed","seats":["9C","9D"],"party":2,"boards":2,"alights":5},{"t":16.971,"kind":"offered","ref":"4EKJCG","state":"held","seats":["9C"],"party":1,"boards":2,"alights":6},{"t":16.971,"kind":"offered","ref":"4YV6MN","state":"held","seats":["9D"],"party":1,"boards":2,"alights":3},{"t":16.971,"kind":"offered","ref":"98EFRT","state":"held","seats":["9D"],"party":1,"boards":3,"alights":5},{"t":17.062,"kind":"waiting","ref":"Y2PKBT","state":"waiting","seats":[],"party":1,"boards":2,"alights":4},{"t":17.136,"kind":"refused","party":2,"boards":0,"alights":4},{"t":17.233,"kind":"held","ref":"CDGY5K","state":"held","seats":["2C"],"party":1,"boards":5,"alights":6},{"t":17.285,"kind":"paid","ref":"3SDDSP","state":"paid","seats":["3C"],"party":1,"boards":0,"alights":3},{"t":17.332,"kind":"waiting","ref":"MQN22T","state":"waiting","seats":[],"party":1,"boards":0,"alights":6},{"t":17.451,"kind":"waiting","ref":"7UGMBV","state":"waiting","seats":[],"party":2,"boards":3,"alights":6},{"t":17.669,"kind":"waiting","ref":"42FAWZ","state":"waiting","seats":[],"party":1,"boards":0,"alights":4},{"t":17.808,"kind":"refused","party":1,"boards":0,"alights":6},{"t":17.837,"kind":"refused","party":2,"boards":0,"alights":6},{"t":17.905,"kind":"refused","party":2,"boards":0,"alights":4},{"t":17.968,"kind":"waiting","ref":"UZZRG3","state":"waiting","seats":[],"party":2,"boards":0,"alights":3},{"t":18.096,"kind":"waiting","ref":"FJQHWW","state":"waiting","seats":[],"party":1,"boards":2,"alights":3},{"t":18.193,"kind":"refused","party":1,"boards":0,"alights":3},{"t":18.227,"kind":"waiting","ref":"5QNS8E","state":"waiting","seats":[],"party":1,"boards":0,"alights":1},{"t":18.305,"kind":"waiting","ref":"3TCKJB","state":"waiting","seats":[],"party":1,"boards":0,"alights":3},{"t":18.358,"kind":"waiting","ref":"9DRHNN","state":"waiting","seats":[],"party":1,"boards":1,"alights":6},{"t":18.407,"kind":"paid","ref":"4YV6MN","state":"paid","seats":["9D"],"party":1,"boards":2,"alights":3},{"t":18.487,"kind":"waiting","ref":"G3DK9M","state":"waiting","seats":[],"party":2,"boards":0,"alights":6},{"t":18.653,"kind":"waiting","ref":"PU5SUG","state":"waiting","seats":[],"party":1,"boards":0,"alights":2},{"t":18.732,"kind":"waiting","ref":"W4H5RX","state":"waiting","seats":[],"party":1,"boards":2,"alights":4},{"t":18.872,"kind":"waiting","ref":"JQT3BY","state":"waiting","seats":[],"party":1,"boards":0,"alights":4},{"t":19.018,"kind":"waiting","ref":"V8AR3T","state":"waiting","seats":[],"party":1,"boards":2,"alights":6},{"t":19.085,"kind":"waiting","ref":"8AKNMT","state":"waiting","seats":[],"party":2,"boards":0,"alights":2},{"t":19.136,"kind":"refused","party":1,"boards":2,"alights":6},{"t":19.169,"kind":"waiting","ref":"FQYECM","state":"waiting","seats":[],"party":2,"boards":0,"alights":6},{"t":19.244,"kind":"waiting","ref":"UGMSB5","state":"waiting","seats":[],"party":1,"boards":3,"alights":6},{"t":19.314,"kind":"waiting","ref":"R3VGRE","state":"waiting","seats":[],"party":1,"boards":0,"alights":1},{"t":19.411,"kind":"paid","ref":"4EKJCG","state":"paid","seats":["9C"],"party":1,"boards":2,"alights":6},{"t":19.486,"kind":"refused","party":1,"boards":0,"alights":4},{"t":19.539,"kind":"refused","party":1,"boards":2,"alights":4},{"t":19.596,"kind":"refused","party":2,"boards":2,"alights":4},{"t":19.631,"kind":"paid","ref":"98EFRT","state":"paid","seats":["9D"],"party":1,"boards":3,"alights":5},{"t":19.695,"kind":"waiting","ref":"PM953M","state":"waiting","seats":[],"party":2,"boards":2,"alights":4},{"t":19.739,"kind":"lapsed","ref":"34V6PR","state":"lapsed","seats":["6C"],"party":1,"boards":0,"alights":1},{"t":19.739,"kind":"offered","ref":"5QNS8E","state":"held","seats":["6C"],"party":1,"boards":0,"alights":1},{"t":19.739,"kind":"waiting","ref":"KGE2VV","state":"waiting","seats":[],"party":4,"boards":0,"alights":1},{"t":19.803,"kind":"held","ref":"GF8H4K","state":"held","seats":["1D"],"party":1,"boards":4,"alights":5},{"t":19.892,"kind":"refused","party":2,"boards":0,"alights":5},{"t":19.92,"kind":"gone"},{"t":19.942,"kind":"lapsed","ref":"AYPN8Q","state":"lapsed","seats":["2A","2B"],"party":2,"boards":5,"alights":6},{"t":19.942,"kind":"waiting","ref":"33YFTU","state":"waiting","seats":[],"party":2,"boards":0,"alights":2},{"t":20.074,"kind":"waiting","ref":"BFYKAY","state":"waiting","seats":[],"party":1,"boards":2,"alights":6},{"t":20.129,"kind":"refused","party":1,"boards":3,"alights":4},{"t":20.3,"kind":"paid","ref":"CDGY5K","state":"paid","seats":["2C"],"party":1,"boards":5,"alights":6},{"t":20.365,"kind":"paid","ref":"AYPN8Q","state":"paid","seats":["2A","2B"],"party":2,"boards":5,"alights":6,"late":true},{"t":20.441,"kind":"refunded","ref":"HKDHTJ","state":"lapsed","seats":["9C","9D"],"party":2,"boards":2,"alights":5,"amount":3000},{"t":21.088,"kind":"paid","ref":"GF8H4K","state":"paid","seats":["1D"],"party":1,"boards":4,"alights":5},{"t":21.837,"kind":"cancelled","ref":"GF8H4K","state":"cancelled","seats":["1D"],"party":1,"boards":4,"alights":5},{"t":21.931,"kind":"refunded","ref":"GF8H4K","state":"cancelled","seats":["1D"],"party":1,"boards":4,"alights":5,"amount":500},{"t":22.461,"kind":"paid","ref":"5QNS8E","state":"paid","seats":["6C"],"party":1,"boards":0,"alights":1},{"t":24.966,"kind":"cancelled","ref":"5QNS8E","state":"cancelled","seats":["6C"],"party":1,"boards":0,"alights":1},{"t":24.966,"kind":"offered","ref":"R3VGRE","state":"held","seats":["6C"],"party":1,"boards":0,"alights":1},{"t":25.093,"kind":"refunded","ref":"5QNS8E","state":"cancelled","seats":["6C"],"party":1,"boards":0,"alights":1,"amount":400}]}</script>
+<script>
+(function () {
+  "use strict";
+  var run = JSON.parse(document.getElementById("run").textContent);
+  var stops = run.stops, legs = stops.length - 1, events = run.events;
+  var chart = document.getElementById("chart");
+  var slider = document.getElementById("time");
+  var playButton = document.getElementById("play");
+  var slowButton = document.getElementById("slow");
+  var now = document.getElementById("now");
+  var log = document.getElementById("log");
+
+  function make(tag, className, text) {
+    var element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text) element.textContent = text;
+    return element;
+  }
+
+  // The empty chart: a line for every seat, a cell for every stretch of road.
+  var names = make("div", "stops");
+  stops.forEach(function (name, i) {
+    var label = make("span", "", name);
+    label.style.left = (100 * i) / legs + "%";
+    names.appendChild(label);
+  });
+  chart.appendChild(names);
+  var lines = {};
+  for (var row = 1; row <= run.rows; row++) {
+    "ABCD".split("").forEach(function (letter) {
+      var line = make("div", letter === "D" ? "line row-end" : "line");
+      line.style.gridTemplateColumns = "30px repeat(" + legs + ", 1fr)";
+      line.appendChild(make("b", "", row + letter));
+      for (var leg = 0; leg < legs; leg++) {
+        var cell = make("i");
+        cell.style.gridArea = "1 / " + (leg + 2);
+        line.appendChild(cell);
+      }
+      lines[row + letter] = line;
+      chart.appendChild(line);
+    });
+  }
+
+  var bookings = {}; // reference -> how it stands
+  var bars = {}; // reference -> its bars on the chart
+  var done = 0; // how many events have been shown
+  var said = []; // the newest lines of the log
+
+  function list(words) {
+    return words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " and " + words[words.length - 1];
+  }
+  function seatsOf(e) { return (e.seats.length > 1 ? "seats " : "seat ") + list(e.seats); }
+  function road(e) { return stops[e.boards] + " to " + stops[e.alights]; }
+  function rupees(n) { return "Rs " + n.toLocaleString("en-IN"); }
+
+  // One line for the log, or nothing if the event isn't worth one.
+  function sentence(e) {
+    switch (e.kind) {
+      case "held": return e.ref + " is holding " + seatsOf(e) + ", " + road(e) + ".";
+      case "waiting": return e.ref + " joined the waiting list, " + road(e) + ".";
+      case "offered": return e.ref + " was waiting, and now holds " + seatsOf(e) + ".";
+      case "paid":
+        if (e.moved) return e.ref + " paid late and was given " + seatsOf(e) + ".";
+        return e.ref + (e.late ? " paid late and kept " : " paid for ") + seatsOf(e) + ".";
+      case "lapsed": return e.ref + " didn't pay in time, so " + seatsOf(e) + " went back on sale.";
+      case "cancelled": return e.ref + " cancelled.";
+      case "payment failed": return e.ref + "'s card was refused.";
+      case "refunded": return e.ref + " got " + rupees(e.amount) + " back.";
+      case "refused": return "Somebody wanted " + (e.party > 1 ? e.party + " seats" : "a seat") + ", " + road(e) + ", and there wasn't room.";
+      case "killed": return "One worker program was stopped in the middle of a job.";
+      case "gone": return "The last customer has arrived.";
+    }
+  }
+
+  function show(e) {
+    (bars[e.ref] || []).forEach(function (bar) { bar.remove(); });
+    delete bars[e.ref];
+    bookings[e.ref] = e;
+    if (e.state !== "held" && e.state !== "paid") return;
+    bars[e.ref] = e.seats.map(function (seat) {
+      var bar = make("span", "on " + e.state);
+      bar.style.gridColumn = (e.boards + 2) + " / " + (e.alights + 2);
+      lines[seat].appendChild(bar);
+      return bar;
+    });
+  }
+
+  function start() {
+    Object.keys(bars).forEach(function (ref) { bars[ref].forEach(function (bar) { bar.remove(); }); });
+    bookings = {}; bars = {}; done = 0; said = [];
+  }
+
+  // Shows the bus as it stood `t` seconds into the run.
+  function goTo(t) {
+    if (done && events[done - 1].t > t) start();
+    while (done < events.length && events[done].t <= t) {
+      var e = events[done++];
+      if (e.ref) show(e);
+      var line = sentence(e);
+      if (line) said.unshift({ text: line, big: !e.ref && e.kind !== "refused" });
+    }
+    said.length = Math.min(said.length, 7);
+    log.replaceChildren.apply(log, said.map(function (s) { return make("li", s.big ? "big" : "", s.text); }));
+
+    var paid = 0, held = 0, waiting = 0;
+    Object.keys(bookings).forEach(function (ref) {
+      var b = bookings[ref];
+      if (b.state === "paid") paid += b.party;
+      if (b.state === "held") held += b.party;
+      if (b.state === "waiting") waiting += 1;
+    });
+    now.replaceChildren(
+      make("b", "", t.toFixed(1) + " seconds in. "),
+      (paid === 1 ? "1 passenger has a ticket, " : paid + " passengers have tickets, ") +
+      (held === 1 ? "1 seat is being held and " : held + " seats are being held and ") +
+      (waiting === 1 ? "1 customer is waiting." : waiting + " customers are waiting."));
+    slider.setAttribute("aria-valuetext", t.toFixed(1) + " seconds");
+  }
+
+  var length = Number(slider.max), playing = false, last = 0;
+
+  function frame(stamp) {
+    if (!playing) return;
+    var t = Number(slider.value) + ((stamp - last) / 1000) * (slowButton.getAttribute("aria-pressed") === "true" ? 0.25 : 1);
+    last = stamp;
+    if (t >= length) { t = length; stop(); }
+    slider.value = t;
+    goTo(t);
+    if (playing) requestAnimationFrame(frame);
+  }
+  function stop() { playing = false; playButton.textContent = "Play"; }
+
+  playButton.addEventListener("click", function () {
+    if (playing) return stop();
+    if (Number(slider.value) >= length) slider.value = 0;
+    playing = true;
+    playButton.textContent = "Pause";
+    last = performance.now();
+    requestAnimationFrame(frame);
+  });
+  slowButton.addEventListener("click", function () {
+    slowButton.setAttribute("aria-pressed", slowButton.getAttribute("aria-pressed") === "true" ? "false" : "true");
+  });
+  slider.addEventListener("input", function () { stop(); goTo(Number(slider.value)); });
+
+  goTo(length); // the page opens on how the run ended
+})();
+</script>
+</body>
+</html>

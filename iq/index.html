@@ -1,0 +1,2809 @@
+<!doctype html>
+<html lang="en" data-look="answersheet" data-page="iq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131315">
+<meta name="description" content="A Rough IQ Test">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%23F5C11A%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23121212%27%3EIQ%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>A Rough IQ Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;family=Tinos:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --ground:#FFFFFF; --surface:#FFFFFF; --surface-2:#FCEEF1; --sunk:#FCEEF1;
+  --ink:#16161A; --ink-2:#3F3F46; --ink-3:#65656E; --rule:#F2B9C6; --rule-2:#D9567A;
+  --accent:#BE1E55;
+  --wide:1040px; --gutter:20px;
+  --mq-pen:#16161A; --mq-pen-ink:#FFFFFF;
+  --mq-good:#1D6B3A; --mq-bad:#B3261E;
+  --mq-f0:#77777E; --mq-f1:#A3A3A9; --mq-f2:#C9C9CD; --mq-f3:#E6E6E8; --mq-f4:#FFFFFF; --mq-edge:#16161A;
+  --mq-label:var(--t-f-label,"Archivo Narrow"),"Arial Narrow",Arial,sans-serif;
+  --mq-text:var(--t-f-body,"Tinos"),"Times New Roman",Times,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --ground:#131315; --surface:#1B1B1F; --surface-2:#261C20; --sunk:#261C20;
+    --ink:#F1EEEA; --ink-2:#CFCAC4; --ink-3:#A49F99; --rule:#4A2F37; --rule-2:#B4577A;
+    --accent:#FF8FB0;
+    --mq-pen:#F1EEEA; --mq-pen-ink:#16161A;
+    --mq-good:#7FD39B; --mq-bad:#FF9A8F;
+    --mq-f0:#2A2A2F; --mq-f1:#414148; --mq-f2:#5B5B63; --mq-f3:#7A7A83; --mq-f4:#9C9CA5; --mq-edge:#F1EEEA;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--ground); color:var(--ink); font-family:var(--mq-text); font-size:19px; line-height:1.55}
+.wrap{max-width:calc(var(--wide) + 2 * var(--gutter)); margin-inline:auto;
+  padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+h1,h2,h3{margin:0; font-family:var(--t-f-display,"Archivo Narrow"),"Arial Narrow",Arial,sans-serif; font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+button{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+header.top{padding-block:22px 18px}
+header.top .kicker{margin:0 0 8px; font-family:var(--mq-label); font-size:13px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--accent)}
+header.top h1{font-size:clamp(30px,5.2vw,56px); line-height:1.02; text-transform:uppercase; letter-spacing:.01em}
+header.top .sub{margin:12px 0 0; max-width:74ch; color:var(--ink-2)}
+main > section{padding-block:clamp(26px,4.5vw,48px)}
+main > section + section{border-top:1px solid var(--rule)}
+.mq-sheet{position:relative; border:2px solid var(--rule-2); background:var(--surface); max-width:920px; margin-inline:auto;
+  scroll-margin-top:8px}
+.mq-strip{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 16px;
+  background:var(--surface-2); border-bottom:2px solid var(--rule-2); font-family:var(--mq-label); font-size:15px;
+  font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); min-height:44px}
+.mq-strip b{color:var(--ink); font-weight:700}
+.mq-clock{font-variant-numeric:tabular-nums; white-space:nowrap}
+.mq-clock[data-low="1"]{color:var(--mq-bad)}
+.mq-track{height:6px; background:var(--rule)}
+.mq-track i{display:block; height:100%; width:100%; background:var(--mq-pen); transform-origin:left center}
+.mq-body{padding:20px 16px 22px}
+@media (min-width:700px){ .mq-body{padding:26px 30px 30px} }
+.mq-body > h2{font-size:clamp(23px,2.8vw,30px); text-transform:uppercase; letter-spacing:.03em; line-height:1.15; margin:0 0 12px}
+.mq-body > h3{font-size:20px; margin:20px 0 8px}
+.mq-body p,.mq-body li{max-width:68ch}
+.mq-body ul,.mq-body ol{margin:0 0 1em; padding-left:1.25em}
+.mq-body li{margin:0 0 .35em}
+.mq-prompt{font-size:20px; margin:0 0 14px; max-width:60ch}
+.mq-small{font-family:var(--mq-label); font-size:15px; color:var(--ink-3); letter-spacing:.02em}
+.mq-live{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.mq-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:18px}
+.mq-go,.mq-alt{font-family:var(--mq-label); font-size:17px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+  min-height:48px; padding:11px 24px; cursor:pointer; border:2px solid var(--mq-pen); border-radius:0;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation}
+.mq-go{background:var(--mq-pen); color:var(--mq-pen-ink)}
+.mq-alt{background:transparent; color:var(--ink)}
+.mq-go:disabled{opacity:.38; cursor:default}
+.mq-go:focus-visible,.mq-alt:focus-visible{outline-offset:3px}
+.mq-hint{font-family:var(--mq-label); font-size:15px; color:var(--ink-3)}
+.mq-keys{display:none}
+@media (hover:hover) and (pointer:fine){ .mq-keys{display:inline} p.mq-keys{display:block} }
+.mq-opts{display:grid; gap:10px; margin:0; padding:0; border:0; min-width:0}
+.mq-opts.mq-pics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mq-opts.mq-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:560px){ .mq-opts.mq-four{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.mq-opts.mq-words{grid-template-columns:1fr}
+.mq-opts.mq-short{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:560px){ .mq-opts.mq-short{grid-template-columns:repeat(6,minmax(0,1fr))} .mq-opts.mq-days{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.mq-opts.mq-days{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:560px){ .mq-opts.mq-days{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.mq-opt{position:relative; display:flex; align-items:center; gap:10px; min-height:50px; padding:8px 10px; margin:0;
+  background:var(--surface); border:2px solid var(--rule-2); border-radius:0; cursor:pointer; text-align:left;
+  font-family:var(--mq-text); font-size:19px; line-height:1.25; color:var(--ink);
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation}
+@media (hover:hover){ .mq-opt:hover{border-color:var(--ink-2)} }
+.mq-bub{flex:none; width:30px; height:30px; border-radius:50%; border:2px solid var(--rule-2); display:flex; align-items:center;
+  justify-content:center; font-family:var(--mq-label); font-size:15px; font-weight:700; color:var(--accent); line-height:1}
+.mq-opt[aria-checked="true"]{border-color:var(--mq-pen); box-shadow:inset 0 0 0 1px var(--mq-pen)}
+.mq-opt[aria-checked="true"] .mq-bub{background:var(--mq-pen); border-color:var(--mq-pen); color:var(--mq-pen-ink)}
+.mq-pics .mq-opt,.mq-four .mq-opt{flex-direction:column; align-items:stretch; gap:4px; padding:6px}
+.mq-pics .mq-bub,.mq-four .mq-bub{width:26px; height:26px; font-size:14px}
+.mq-opt svg{display:block; width:100%; height:auto}
+.mq-short .mq-opt{justify-content:flex-start; font-family:var(--mq-label); font-size:22px; font-weight:700}
+.mq-opt[data-mark="right"]{border-color:var(--mq-good); box-shadow:inset 0 0 0 1px var(--mq-good)}
+.mq-opt[data-mark="wrong"]{border-color:var(--mq-bad); box-shadow:inset 0 0 0 1px var(--mq-bad)}
+.mq-opt:disabled{cursor:default; color:var(--ink)}
+.mq-two-col{display:grid; gap:18px; align-items:start}
+@media (min-width:760px){ .mq-two-col{grid-template-columns:minmax(0,360px) minmax(0,1fr); gap:30px} }
+.mq-matrix{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; width:100%; max-width:360px; margin-inline:auto;
+  border:2px solid var(--ink)}
+.mq-matrix > div{aspect-ratio:1; border:1px solid var(--ink-3); display:flex; align-items:center; justify-content:center; color:var(--ink)}
+.mq-matrix svg{display:block; width:100%; height:100%}
+.mq-matrix .mq-gap{background:var(--surface-2); font-family:var(--mq-label); font-weight:700; font-size:44px; color:var(--accent)}
+.mq-series{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 20px}
+.mq-series span{min-width:52px; height:56px; padding:0 8px; border:2px solid var(--rule-2); display:flex; align-items:center;
+  justify-content:center; font-family:var(--mq-label); font-size:28px; font-weight:700; font-variant-numeric:tabular-nums}
+.mq-series .mq-gap{background:var(--surface-2); color:var(--accent)}
+.mq-lines{margin:0 0 14px; padding:0; list-style:none; font-size:21px; line-height:1.4}
+.mq-lines li{margin:0 0 .3em; max-width:none}
+.mq-ask{font-size:21px; font-weight:700; margin:0 0 14px}
+.mq-target{max-width:230px; margin:0 auto 4px; border:2px solid var(--ink); background:var(--surface)}
+.mq-target svg{display:block; width:100%; height:auto}
+.mq-blocks polygon{stroke:var(--mq-edge); stroke-width:1.1; stroke-linejoin:round}
+.mq-f0{fill:var(--mq-f0)} .mq-f1{fill:var(--mq-f1)} .mq-f2{fill:var(--mq-f2)} .mq-f3{fill:var(--mq-f3)} .mq-f4{fill:var(--mq-f4)}
+.mq-digit{height:150px; display:flex; align-items:center; justify-content:center; font-family:var(--mq-label); font-weight:700;
+  font-size:110px; line-height:1; font-variant-numeric:tabular-nums; border:2px solid var(--rule-2); background:var(--surface-2); margin:0 0 16px}
+.mq-typed{min-height:58px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 14px}
+.mq-typed span{width:40px; height:50px; border:2px solid var(--rule-2); display:flex; align-items:center; justify-content:center;
+  font-family:var(--mq-label); font-size:28px; font-weight:700}
+.mq-typed .mq-empty{border-style:dashed; color:var(--ink-3); width:auto; padding:0 12px; font-size:16px; font-weight:400; letter-spacing:.02em}
+.mq-pad{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; max-width:330px}
+.mq-pad button{min-height:54px; font-family:var(--mq-label); font-size:24px; font-weight:700; background:var(--surface);
+  border:2px solid var(--rule-2); border-radius:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+.mq-pad button:active{background:var(--surface-2)}
+.mq-pad .mq-wide{grid-column:span 2; font-size:17px; letter-spacing:.05em; text-transform:uppercase}
+.mq-pad .mq-ok{background:var(--mq-pen); color:var(--mq-pen-ink); border-color:var(--mq-pen); font-size:17px; letter-spacing:.05em; text-transform:uppercase}
+.mq-figure{margin:18px 0; padding:0; border:0; background:transparent}
+.mq-figure svg{display:block; width:100%; height:auto; overflow:visible}
+.mq-figure text{font-family:var(--t-f-chart,"Archivo Narrow"),"Arial Narrow",Arial,sans-serif; fill:var(--ink-2)}
+.mq-key{display:flex; flex-wrap:wrap; gap:6px 20px; font-family:var(--mq-label); font-size:15px; color:var(--ink-2); margin:4px 0 12px; max-width:none}
+.mq-key i{display:inline-block; width:22px; height:0; border-top:3px solid var(--mq-pen); vertical-align:middle; margin-right:6px}
+.mq-key i.mq-theirs{border-top:3px dashed var(--accent)}
+.mq-cap{font-family:var(--mq-label); font-size:15px; color:var(--ink-3); margin:6px 0 0; max-width:74ch; background:transparent; border:0; padding:0}
+.mq-answer{font-size:clamp(22px,3vw,28px); line-height:1.3; margin:0 0 12px; max-width:32ch; font-weight:700}
+.mq-parts{display:grid; gap:10px; margin:14px 0; max-width:640px}
+.mq-part{display:grid; grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto; gap:10px; align-items:center; font-family:var(--mq-label); font-size:17px}
+.mq-part .mq-meter{position:relative; height:16px; border:2px solid var(--rule-2); background:var(--surface)}
+.mq-part .mq-meter i{position:absolute; left:0; top:0; bottom:0; background:var(--mq-pen)}
+.mq-part .mq-meter b{position:absolute; top:-5px; bottom:-5px; width:3px; margin-left:-1.5px; background:var(--accent)}
+.mq-part .mq-num{font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700; min-width:4.6em}
+@media (max-width:560px){
+  .mq-part{grid-template-columns:minmax(0,1fr) auto; gap:4px 10px}
+  .mq-part .mq-meter{grid-column:1 / -1; grid-row:2}
+  .mq-part .mq-num{min-width:0; text-align:right}
+}
+.mq-table{border-collapse:collapse; margin:10px 0 16px; font-size:17px; width:100%; max-width:640px}
+.mq-table th,.mq-table td{text-align:left; padding:6px 10px 6px 0; border-bottom:1px solid var(--rule); vertical-align:top;
+  font-variant-numeric:tabular-nums}
+.mq-table th{font-family:var(--mq-label); font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); font-weight:700;
+  position:static; box-shadow:none; background:transparent}
+.mq-table td.mq-n,.mq-table th.mq-n{text-align:right; padding-right:0; padding-left:10px}
+.mq-table td.mq-digits{font-family:var(--mq-label); font-size:19px; letter-spacing:.12em; white-space:nowrap}
+.mq-scroll{overflow-x:auto; max-width:100%}
+details.mq-more{border:2px solid var(--rule); background:var(--surface); margin:16px 0; padding:0}
+details.mq-more > summary{cursor:pointer; padding:12px 14px; font-family:var(--mq-label); font-size:17px; font-weight:700;
+  letter-spacing:.04em; text-transform:uppercase}
+details.mq-more > div{padding:4px 14px 14px}
+.mq-review{display:grid; gap:18px; margin:0; padding:0; list-style:none}
+.mq-review > li{border-top:1px solid var(--rule); padding-top:14px; max-width:none}
+.mq-review .mq-matrix{max-width:210px; margin:0}
+.mq-review .mq-target{max-width:150px; margin:0}
+.mq-review .mq-thumbs{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin:8px 0}
+.mq-review .mq-thumb{width:84px; border:2px solid var(--rule); padding:3px; font-family:var(--mq-label); font-size:13px; text-align:center; color:var(--ink-3)}
+.mq-review .mq-thumb svg{display:block; width:100%; height:auto; color:var(--ink)}
+.mq-review .mq-thumb[data-mark="right"]{border-color:var(--mq-good); color:var(--mq-good)}
+.mq-review .mq-thumb[data-mark="wrong"]{border-color:var(--mq-bad); color:var(--mq-bad)}
+.mq-tick{color:var(--mq-good); font-weight:700} .mq-cross{color:var(--mq-bad); font-weight:700}
+.mq-form{display:flex; flex-wrap:wrap; gap:14px 18px; align-items:flex-end; margin:12px 0 14px}
+.mq-form label{display:grid; gap:4px; font-family:var(--mq-label); font-size:14px; font-weight:700; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3)}
+.mq-form .mq-in{font-family:var(--mq-label); font-size:22px; font-weight:700; color:var(--ink); background-color:var(--surface);
+  border:2px solid var(--rule-2); border-radius:0; padding:8px 10px; min-height:48px; width:8.5em; max-width:100%}
+.mq-form select.mq-in{width:auto; font-size:18px; font-weight:400}
+.mq-notes h2{font-size:clamp(23px,2.8vw,30px); text-transform:uppercase; letter-spacing:.03em; line-height:1.15; margin:0 0 14px}
+.mq-notes h3{font-size:21px; margin:24px 0 8px}
+.mq-notes p,.mq-notes li{max-width:74ch}
+.mq-notes ul,.mq-notes ol{margin:0 0 1em; padding-left:1.25em}
+.mq-notes li{margin:0 0 .4em}
+.mq-links{display:flex; flex-wrap:wrap; gap:8px 22px; margin:0; padding:0; list-style:none; font-family:var(--mq-label); font-size:18px}
+.mq-links li{margin:0}
+footer{padding-block:26px 40px; background:var(--surface-2)}
+footer p{max-width:86ch; font-size:16.5px; line-height:1.5}
+footer .srcs{color:var(--ink-2)}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
+@media print{ .mq-row,.mq-pad,.mq-strip,.mq-track{display:none !important} }
+.mq-reader{font-size:20px; max-width:66ch; min-height:3.2em; padding:12px 14px; border:2px solid var(--rule); background:var(--surface)}
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#FCEEF1;
+  --t-ink:#16161A; --t-ink-2:#3F3F46; --t-ink-3:#65656E;
+  --t-line:#F2B9C6; --t-line-2:#D9567A; --t-grid:rgba(190,30,85,.12);
+  --t-accent:#BE1E55; --t-accent-2:#16161A; --t-accent-ink:#FFFFFF;
+  --t-head-bg:#FFFFFF; --t-head-ink:#16161A; --t-head-ink-2:#3F3F46; --t-head-kick:#BE1E55;
+  --t-head-rule:0 solid transparent; --t-hero-bg:#FFFFFF;
+  --t-foot-bg:#FCEEF1; --t-foot-ink:#3F3F46; --t-foot-ink-2:#65656E;
+  --t-f-display:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --t-f-body:"Tinos","Times New Roman",Times,serif;
+  --t-f-label:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --t-f-num:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --t-f-chart:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --t-body-size:19px; --t-body-lh:1.55;
+  --t-h1-size:clamp(30px,5.2vw,56px); --t-h1-weight:700; --t-h1-case:uppercase; --t-h1-track:.01em; --t-h1-lh:1.02;
+  --t-h2-size:clamp(23px,2.8vw,30px); --t-h2-weight:700; --t-h2-case:uppercase; --t-h2-track:.03em; --t-h2-lh:1.15;
+  --t-h3-weight:700;
+  --t-label-size:13px; --t-label-track:.08em; --t-label-weight:700; --t-label-ink:#BE1E55;
+  --t-radius:0;
+  --as-mark:#16161A;
+}
+
+header.top{position:relative; padding-bottom:30px; border-bottom:2px solid var(--t-line-2);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Crect width='15' height='8' fill='%2316161A'/%3E%3C/svg%3E");
+  background-repeat:repeat-x; background-position:left 20px bottom 9px; background-size:30px 8px}
+header.top .kicker{font-family:var(--t-f-label); font-weight:700; font-size:13px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--t-head-kick)}
+header.top .sub{color:var(--t-ink-2)}
+
+header.top .look-art{display:none}
+@media (min-width:1000px){
+  header.top .look-art{display:block; position:absolute; right:max(24px, calc((100% - 1040px) / 2)); top:26px;
+    width:188px; height:44px; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 44'%3E%3Cg fill='none' stroke='%23D9567A' stroke-width='2.4'%3E%3Ccircle cx='22' cy='22' r='17'/%3E%3Ccircle cx='70' cy='22' r='17'/%3E%3Ccircle cx='166' cy='22' r='17'/%3E%3C/g%3E%3Ccircle cx='118' cy='22' r='18' fill='%2316161A'/%3E%3Cg font-family='Arial Narrow,Arial,sans-serif' font-size='17' font-weight='700' fill='%23BE1E55' text-anchor='middle'%3E%3Ctext x='22' y='28'%3EA%3C/text%3E%3Ctext x='70' y='28'%3EB%3C/text%3E%3Ctext x='166' y='28'%3ED%3C/text%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-size:contain}
+  header.top .sub{max-width:min(74ch, calc(100% - 230px))}
+}
+
+.mq-notes{counter-reset:asq}
+.mq-notes h2{position:relative; padding-left:1.75em}
+.mq-notes h2::before{counter-increment:asq; content:counter(asq); position:absolute; left:0; top:.02em;
+  width:1.32em; height:1.32em; border:2px solid var(--t-line-2); border-radius:50%; box-sizing:border-box;
+  display:flex; align-items:center; justify-content:center; font-size:.78em; letter-spacing:0; color:var(--t-accent)}
+a{color:var(--t-ink); text-decoration-color:var(--t-accent); text-underline-offset:3px}
+
+footer{position:relative; border-top:2px solid var(--t-line-2); padding-top:34px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Crect width='15' height='8' fill='%2316161A'/%3E%3C/svg%3E");
+  background-repeat:repeat-x; background-position:left 20px top 11px; background-size:30px 8px}
+footer a{color:var(--t-foot-ink)}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#131315; --t-paper:#1B1B1F; --t-paper-2:#261C20;
+  --t-ink:#F1EEEA; --t-ink-2:#CFCAC4; --t-ink-3:#A49F99;
+  --t-line:#4A2F37; --t-line-2:#B4577A; --t-grid:rgba(255,143,176,.14);
+  --t-accent:#FF8FB0; --t-accent-2:#F1EEEA; --t-accent-ink:#1B1B1F;
+  --t-head-bg:#131315; --t-head-ink:#F1EEEA; --t-head-ink-2:#CFCAC4; --t-head-kick:#FF8FB0;
+  --t-hero-bg:#131315;
+  --t-foot-bg:#1B1B1F; --t-foot-ink:#CFCAC4; --t-foot-ink-2:#A49F99;
+  --t-label-ink:#FF8FB0;
+  --as-mark:#F1EEEA;
+}
+
+header.top{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Crect width='15' height='8' fill='%23F1EEEA'/%3E%3C/svg%3E")}
+footer{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Crect width='15' height='8' fill='%23F1EEEA'/%3E%3C/svg%3E")}
+@media (min-width:1000px){
+  header.top .look-art{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 44'%3E%3Cg fill='none' stroke='%23B4577A' stroke-width='2.4'%3E%3Ccircle cx='22' cy='22' r='17'/%3E%3Ccircle cx='70' cy='22' r='17'/%3E%3Ccircle cx='166' cy='22' r='17'/%3E%3C/g%3E%3Ccircle cx='118' cy='22' r='18' fill='%23F1EEEA'/%3E%3Cg font-family='Arial Narrow,Arial,sans-serif' font-size='17' font-weight='700' fill='%23FF8FB0' text-anchor='middle'%3E%3Ctext x='22' y='28'%3EA%3C/text%3E%3Ctext x='70' y='28'%3EB%3C/text%3E%3Ctext x='166' y='28'%3ED%3C/text%3E%3C/g%3E%3C/svg%3E")}
+}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">About twenty minutes</p>
+    <h1>A rough IQ test</h1>
+    <p class="sub">Questions of the kinds IQ tests use, new every time you take it, and at the
+      end a range on the IQ scale. A range is the most a quiz taken alone can give you, and
+      further down I say how far to trust even that.</p>
+  </div>
+</header>
+
+<main>
+  <section aria-label="The test">
+    <div class="wrap">
+      <div class="mq-sheet" id="sheet">
+        <div class="mq-body"><p>The test is drawn by a script, and scripts are switched off in this browser.</p></div>
+      </div>
+      <p class="mq-live" id="live" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="mq-notes" id="meaning">
+    <div class="wrap">
+      <h2>What a score means</h2>
+      <p>An IQ score is a ranking. It says how many people out of a hundred score lower than you,
+        and it isn&rsquo;t an amount of anything. Test makers put the middle at 100 and then decide
+        how many points one standard deviation is worth. A standard deviation is the usual measure
+        of how spread out scores are: about two people in three land within one standard
+        deviation of the middle. Most tests use 15 points. Some older ones used 16 or 24, which is
+        why Mensa, which takes the top two people in a hundred, asks for 130 on a Wechsler test,
+        132 on the Stanford-Binet and 148 on the Cattell. All three are the same rank.</p>
+      <p>If you have a score from somewhere else, put it in here.</p>
+      <div class="mq-form">
+        <label>Score
+          <input class="mq-in" id="rd-score" type="number" inputmode="decimal" min="20" max="250" step="1" value="115">
+        </label>
+        <label>Points to one standard deviation
+          <select class="mq-in" id="rd-scale">
+            <option value="15" selected>15, the Wechsler tests and most others</option>
+            <option value="16">16, where Mensa asks for 132</option>
+            <option value="24">24, where Mensa asks for 148</option>
+          </select>
+        </label>
+      </div>
+      <p class="mq-reader" id="rd-out" aria-live="polite"></p>
+      <p>The band names on this page are the ones the Wechsler scale for children has printed since
+        2014. I use them because they are the plainest set I know of. The adult scale of 2008 still
+        said &ldquo;superior&rdquo; and &ldquo;very superior&rdquo; for the top two bands and
+        &ldquo;borderline&rdquo; for 70 to 79.</p>
+    </div>
+  </section>
+
+  <section class="mq-notes" id="how">
+    <div class="wrap">
+      <h2>How the range is worked out</h2>
+      <p>A real IQ test gets its scale from a norm group. Thousands of people, chosen to match the
+        population, sit the test under supervision, and your score is your place among them. This
+        test has no norm group, and since your answers never leave your browser it can&rsquo;t
+        collect one. Its scale is built on assumptions, and here they are.</p>
+      <p>The first is how hard each question is. For every question I&rsquo;ve set the share of
+        adults I expect to get it right, going by published studies of questions built the same way. Those
+        studies agree on the pattern: a matrix with one rule is solved by most people, each further
+        rule loses a lot of them, and a number series gets harder with every operation its rule
+        strings together. I haven&rsquo;t measured these shares on the questions here. They are
+        my reading of other people&rsquo;s results.</p>
+      <p>The second is a standard piece of test theory. It says the chance of getting a question
+        right climbs smoothly with ability, and it allows for lucky guesses, which matter when
+        there are only four to seven answers to pick from.</p>
+      <p>The scoring starts from what is true of anyone before they answer: most people are near
+        100. Each answer then shifts the odds. A hard question got right moves you up more than an
+        easy one, and an easy one missed moves you down more than a hard one. What comes out is a
+        spread of scores you could plausibly have, and the range I print is the middle four fifths
+        of it.</p>
+      <p>Two things make the range wide. One is luck. Twenty-seven questions and a memory task
+        can&rsquo;t pin anyone down. I&rsquo;ve assumed this test is no steadier than a published
+        16-question test of the same kinds of question, whose reliability is 0.81, although this
+        one is longer, because questions that haven&rsquo;t been tried out always include a few
+        duds. That blurs any result by about seven points either way. The other is that my
+        difficulty figures could be off across the board, which would move every result the same
+        way. I&rsquo;ve allowed six points either way for that. The six is a judgment, with no data
+        behind it. Both figures are typical misses and not outer limits, and they don&rsquo;t simply
+        add up. Put together, they make the range about twenty-one points wide.</p>
+      <p>The estimate is pulled towards 100 on purpose. On a short test, a very high or very low
+        score usually owes something to luck, and the arithmetic allows for that. The cost is that
+        if you really are far from average, your range will sit a little nearer 100 than you
+        do.</p>
+      <p>The test also runs out at both ends. Get every question right and the result is
+        &ldquo;121 or higher&rdquo;, because there are no questions here hard enough to tell 125
+        from 145. At the low end it stops at &ldquo;85 or lower&rdquo;, and I print no number under
+        that.</p>
+      <p>I checked the arithmetic on six thousand simulated people whose true scores were known.
+        The printed range held the true score 80% of the time, and about as often for low ranges
+        as for middle and high ones. For the simulated people who really were more than 15 points
+        from 100 it was nearer seven times in ten, because of the pull towards the middle. That
+        shows the sums do what I say. It can&rsquo;t show the assumptions are right. Only testing
+        real people on this and on a proper IQ test would, and I haven&rsquo;t done that.</p>
+    </div>
+  </section>
+
+  <section class="mq-notes" id="wrong">
+    <div class="wrap">
+      <h2>What would make it wrong</h2>
+      <p>The biggest unknown is the one above: how hard the questions really are. If they&rsquo;re
+        harder than I&rsquo;ve assumed, every range on this page is too low, and if they are easier,
+        too high.</p>
+      <p>The people who make the ICAR, the best-known free test used in research, were asked
+        whether it can give a person&rsquo;s IQ. Their answer was &ldquo;You shouldn&rsquo;t. Since
+        there are no norms, you cannot infer an individual&rsquo;s IQ.&rdquo; Their questions have
+        been tried on tens of thousands of people and mine on none, so that applies to this page
+        even more. What I print is an estimate of where a real test might put you, resting on the
+        assumptions above. It isn&rsquo;t an IQ score, which is why it comes as a range and why I
+        call it rough.</p>
+      <p>You take it alone, so a calculator, a pencil, a friend at your shoulder or a second
+        browser tab would all push the score up without the page knowing. Being tired, distracted,
+        anxious or not much bothered pushes it down, and a psychologist giving a test would notice
+        that where a web page can&rsquo;t.</p>
+      <p>Taking it a second time is worth a few points. Across fifty studies of people sitting
+        ability tests twice, scores rose by about a quarter of a standard deviation the second
+        time, which is four points on this scale. Here the questions change every time, and that
+        should soften it, but you still know what is coming. So I keep your first result and show
+        it next to any later one.</p>
+      <p>The logic questions are in English. I wrote them as plainly as I could, but if English
+        isn&rsquo;t your first language they will take you longer. The cube figures and some of the
+        patterns are fiddly on a phone, so a bigger screen helps.</p>
+      <p>A real test scores you against people of your own age. This one has a single scale for
+        every adult, so a twenty-year-old and a seventy-year-old who give the same answers get the
+        same range. For a child the range doesn&rsquo;t mean anything.</p>
+      <p>A full test also has vocabulary, general knowledge and tasks that time how quickly you
+        work. None of those is here.</p>
+      <p>Last, the test can&rsquo;t say reliably which kind of thinking you are best at. With six to
+        eight questions a part, a real and large difference between two parts shows up as clear
+        about one time in ten. The result does name the part that went best, but that proves
+        little.</p>
+    </div>
+  </section>
+
+  <section class="mq-notes" id="made">
+    <div class="wrap">
+      <h2>How the questions are made</h2>
+      <p>Every question is made by a program when you press Start, so every visit gets a
+        different test and there is no answer key to look up. The plan never changes: the same
+        kinds of question in the same order, easy to hard, so one visit&rsquo;s test is as hard as
+        another&rsquo;s.</p>
+      <p>I looked at using published questions first. Raven&rsquo;s matrices belong to a
+        publisher. The ICAR questions are free to researchers, but their terms say they may not be
+        put on a public website, and they have no norms. Two sets of matrix puzzles do have open
+        licences, the MaRs-IB and the Open Matrices Item Bank, and their questions have at least
+        been tried on people. But neither has norms for the general public: the first says of
+        itself that it &ldquo;should not be considered a normative measure of intelligence&rdquo;,
+        and the second was tried out on applicants to medical school. They cover one of the five
+        kinds of question here, and a fixed set can be looked up. So I made my own, and the price
+        is the unknown described above.</p>
+      <p>A made-up question is only fair if it has exactly one right answer, and each kind is
+        checked for that before you see it. For a matrix, the program tries every picture that
+        could go in the empty square against every rule a person might read into the rows or the
+        columns, and keeps the puzzle only if one picture fits. For a series it fits every family
+        of rule it knows and keeps the series only if they all give the same next term. For the
+        word problems it goes through every possible order, queue or overlap of groups. For the
+        cube figures it checks that no wrong answer can be turned into the right one, in any of the
+        24 ways a cube can be turned.</p>
+      <p>Then a second program, written for the purpose, solves about sixty-five thousand of the
+        questions again, and a third, in another language, about nine thousand. The page is only
+        built if all of them agree with the answers marked.</p>
+      <p>The six answers to a matrix are also built so that none stands out. Each differs from
+        the other five in the same pattern, so the right one can&rsquo;t be found by looking for the odd
+        one out or for the one the others most resemble.</p>
+    </div>
+  </section>
+
+  <section class="mq-notes" id="more">
+    <div class="wrap">
+      <h2>Four smaller tests</h2>
+      <p>Each of these measures one thing, and compares your result with published figures where
+        I could find any worth trusting.</p>
+      <ul class="mq-links">
+        <li><a href="../span/">How many digits can you hold?</a></li>
+        <li><a href="../reaction/">How fast do you react?</a></li>
+        <li><a href="../stroop/">The Stroop test</a></li>
+        <li><a href="../rotation/">Turning shapes in your head</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs" id="srcs">Where the figures come from. The 16-question test and its reliability:
+      David Condon and William Revelle,
+      <a href="https://doi.org/10.1016/j.intell.2014.01.004">&ldquo;The International Cognitive
+      Ability Resource: development and initial validation of a public-domain measure&rdquo;</a>,
+      <em>Intelligence</em> 43 (2014). The ICAR&rsquo;s terms and the answer quoted:
+      <a href="https://sms.statistik.tu-dortmund.de/en/research/projects/completed-research-projects/international-cognitive-ability-resource-icar/">its
+      page at TU Dortmund</a>. What makes a matrix hard: Patricia Carpenter, Marcel Just and Peter
+      Shell, <a href="https://doi.org/10.1037/0033-295X.97.3.404">&ldquo;What one intelligence test
+      measures&rdquo;</a>, <em>Psychological Review</em> 97 (1990), and Gabriele Chierchia and
+      others, <a href="https://doi.org/10.1098/rsos.190232">&ldquo;The matrix reasoning item bank
+      (MaRs-IB)&rdquo;</a>, <em>Royal Society Open Science</em> 6 (2019), which is also the source
+      of the sentence quoted from it. What makes a number series hard: Bao Sheng Loe and others,
+      <a href="https://doi.org/10.3390/jintelligence6020020">&ldquo;Evaluating an automated number
+      series item generator using linear logistic test models&rdquo;</a>, <em>Journal of
+      Intelligence</em> 6 (2018). The Open Matrices Item Bank: Marco Koch and others,
+      <a href="https://doi.org/10.3390/jintelligence10030041">&ldquo;Development and validation of
+      the Open Matrices Item Bank&rdquo;</a>, <em>Journal of Intelligence</em> 10 (2022). Digits
+      backwards: Shifali Singh and others,
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8922997/">&ldquo;The TestMyBrain digital
+      neuropsychology toolkit&rdquo;</a>, <em>Journal of Clinical and Experimental
+      Neuropsychology</em> 43 (2021), and David Woods and others,
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2978794/">&ldquo;Improving digit span
+      assessment of short-term verbal memory&rdquo;</a>, the same journal, 33 (2011). Retaking a
+      test: John Hausknecht and others,
+      <a href="https://pubmed.ncbi.nlm.nih.gov/17371085/">&ldquo;Retesting in selection: a
+      meta-analysis of coaching and practice effects for tests of cognitive ability&rdquo;</a>,
+      <em>Journal of Applied Psychology</em> 92 (2007). The band names and Mensa&rsquo;s three
+      cut-offs are as Wikipedia gives them in
+      <a href="https://en.wikipedia.org/wiki/IQ_classification">&ldquo;IQ classification&rdquo;</a>
+      and <a href="https://en.wikipedia.org/wiki/Mensa_International">&ldquo;Mensa
+      International&rdquo;</a>.</p>
+  </div>
+</footer>
+
+<script>
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  function mix(a, b) {
+    var h = (a ^ 0x9E3779B9) >>> 0;
+    h = Math.imul(h ^ (b >>> 0), 0x85EBCA6B) >>> 0;
+    h ^= h >>> 13;
+    h = Math.imul(h, 0xC2B2AE35) >>> 0;
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+  MQ.mix = mix;
+  MQ.rng = function (seed) {
+    var a = seed >>> 0;
+    function next() {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    next.seed = seed >>> 0;
+    next.int = function (n) { return Math.floor(next() * n); };
+    next.range = function (lo, hi) { return lo + Math.floor(next() * (hi - lo + 1)); };
+    next.pick = function (arr) { return arr[Math.floor(next() * arr.length)]; };
+    next.chance = function (p) { return next() < p; };
+    next.shuffle = function (arr) {
+      var out = arr.slice(), i, j, t;
+      for (i = out.length - 1; i > 0; i--) {
+        j = Math.floor(next() * (i + 1));
+        t = out[i]; out[i] = out[j]; out[j] = t;
+      }
+      return out;
+    };
+    next.sample = function (arr, k) { return next.shuffle(arr).slice(0, k); };
+    next.fork = function (k) { return MQ.rng(mix(seed >>> 0, k)); };
+    return next;
+  };
+  function erfc(x) {
+    if (x < 0) return 2 - erfc(-x);
+    if (x < 2.5) {
+      var sum = x, term = x, n = 0;
+      while (Math.abs(term) > 1e-17 * Math.abs(sum) && n < 200) {
+        n++;
+        term = -term * x * x / n;
+        sum += term / (2 * n + 1);
+      }
+      return 1 - 2 / Math.sqrt(Math.PI) * sum;
+    }
+    if (x > 27) return 0;
+    var tiny = 1e-300, f = x, C = x, D = 0, k, an, delta;
+    for (k = 1; k < 400; k++) {
+      an = k / 2;
+      D = x + an * D; if (D === 0) D = tiny;
+      C = x + an / C; if (C === 0) C = tiny;
+      D = 1 / D;
+      delta = C * D;
+      f *= delta;
+      if (Math.abs(delta - 1) < 1e-16) break;
+    }
+    return Math.exp(-x * x) / Math.sqrt(Math.PI) / f;
+  }
+  MQ.erfc = erfc;
+  MQ.phi = function (z) { return 0.5 * erfc(-z / Math.SQRT2); };
+  MQ.upper = function (z) { return 0.5 * erfc(z / Math.SQRT2); };
+  MQ.density = function (z) { return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI); };
+  MQ.phiInv = function (p) {
+    if (!(p > 0 && p < 1)) return p <= 0 ? -Infinity : Infinity;
+    var q = p < 0.5 ? p : 1 - p;
+    var t = Math.sqrt(-2 * Math.log(q));
+    var z = t - (2.515517 + 0.802853 * t + 0.010328 * t * t) /
+                (1 + 1.432788 * t + 0.189269 * t * t + 0.001308 * t * t * t);
+    z = p < 0.5 ? -z : z;
+    for (var i = 0; i < 60; i++) {
+      var err = (z < 0 ? MQ.phi(z) - p : (1 - p) - MQ.upper(z));
+      var step = err / MQ.density(z);
+      z -= step;
+      if (Math.abs(step) < 1e-13) break;
+    }
+    return z;
+  };
+  MQ.sum = function (a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; };
+  MQ.mean = function (a) { return a.length ? MQ.sum(a) / a.length : NaN; };
+  MQ.sd = function (a) {
+    if (a.length < 2) return NaN;
+    var m = MQ.mean(a), s = 0;
+    for (var i = 0; i < a.length; i++) s += (a[i] - m) * (a[i] - m);
+    return Math.sqrt(s / (a.length - 1));
+  };
+  MQ.sorted = function (a) { return a.slice().sort(function (x, y) { return x - y; }); };
+  MQ.quantile = function (a, q) {
+    if (!a.length) return NaN;
+    var s = MQ.sorted(a), pos = (s.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return s[lo] + (s[hi] - s[lo]) * (pos - lo);
+  };
+  MQ.median = function (a) { return MQ.quantile(a, 0.5); };
+  MQ.linreg = function (xs, ys) {
+    var n = xs.length, mx = MQ.mean(xs), my = MQ.mean(ys), sxx = 0, sxy = 0, i;
+    for (i = 0; i < n; i++) { sxx += (xs[i] - mx) * (xs[i] - mx); sxy += (xs[i] - mx) * (ys[i] - my); }
+    if (n < 3 || sxx === 0) return { n: n, slope: NaN, intercept: NaN, se: NaN, r2: NaN };
+    var slope = sxy / sxx, intercept = my - slope * mx, sse = 0, sst = 0, e;
+    for (i = 0; i < n; i++) {
+      e = ys[i] - (intercept + slope * xs[i]);
+      sse += e * e;
+      sst += (ys[i] - my) * (ys[i] - my);
+    }
+    return { n: n, slope: slope, intercept: intercept,
+             se: Math.sqrt(sse / (n - 2) / sxx), r2: sst > 0 ? 1 - sse / sst : NaN };
+  };
+  MQ.digits = function (r, n) {
+    for (var tries = 0; tries < 500; tries++) {
+      var out = [], ok = true, i, d, k, pool;
+      for (i = 0; i < n && ok; i++) {
+        pool = [];
+        for (d = 1; d <= 9; d++) {
+          var clash = false;
+          for (k = Math.max(0, i - 4); k < i; k++) if (out[k] === d) clash = true;
+          if (i >= 2 && out[i - 1] - out[i - 2] === 1 && d - out[i - 1] === 1) clash = true;
+          if (i >= 2 && out[i - 1] - out[i - 2] === -1 && d - out[i - 1] === -1) clash = true;
+          if (!clash) pool.push(d);
+        }
+        if (!pool.length) ok = false; else out.push(r.pick(pool));
+      }
+      if (ok) return out;
+    }
+    throw new Error("no digit string of length " + n);
+  };
+  MQ.digitPair = function (r, n) {
+    var a = MQ.digits(r, n), b = MQ.digits(r, n), tries = 0;
+    while (a.join("") === b.join("") && tries++ < 100) b = MQ.digits(r, n);
+    return [a, b];
+  };
+  MQ.digitsOk = function (seq) {
+    for (var i = 0; i < seq.length; i++) {
+      if (!(seq[i] >= 1 && seq[i] <= 9) || seq[i] !== Math.floor(seq[i])) return false;
+      for (var k = Math.max(0, i - 4); k < i; k++) if (seq[k] === seq[i]) return false;
+      if (i >= 2 && seq[i - 1] - seq[i - 2] === 1 && seq[i] - seq[i - 1] === 1) return false;
+      if (i >= 2 && seq[i - 1] - seq[i - 2] === -1 && seq[i] - seq[i - 1] === -1) return false;
+    }
+    return true;
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = MQ;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  var IT = MQ.items = {};
+  function mod(a, n) { return ((a % n) + n) % n; }
+  function range(a, b) { var out = []; for (var i = a; i <= b; i++) out.push(i); return out; }
+  var KIND = { shape: "nominal", fill: "ordinal", size: "ordinal", count: "ordinal",
+               dot: "cyclic", sq: "cyclic", style: "nominal", m: "mask" };
+  var DOMAIN = { shape: range(0, 5), fill: range(0, 2), size: range(0, 2), count: range(1, 4),
+                 dot: range(0, 7), sq: range(0, 7), style: range(0, 1), m: range(0, 255) };
+  var RING = 8;
+  IT.KIND = KIND; IT.DOMAIN = DOMAIN;
+  var MASKOPS = [
+    function (a, b) { return a | b; },
+    function (a, b) { return a ^ b; },
+    function (a, b) { return a & b; },
+    function (a, b) { return a & ~b; },
+    function (a, b) { return b & ~a; }
+  ];
+  function all3(L, f) { return f(L[0]) && f(L[1]) && f(L[2]); }
+  function sortedKey(l) { return l.slice().sort(function (a, b) { return a - b; }).join(","); }
+  function linesFit(kind, L) {
+    if (all3(L, function (l) { return l[0] === l[1] && l[1] === l[2]; })) return true;
+    if (sortedKey(L[0]) === sortedKey(L[1]) && sortedKey(L[1]) === sortedKey(L[2])) return true;
+    if (kind === "ordinal") {
+      if (all3(L, function (l) { return l[1] - l[0] === l[2] - l[1]; })) return true;
+      if (all3(L, function (l) { return l[2] === l[0] + l[1]; })) return true;
+      if (all3(L, function (l) { return l[2] === l[0] - l[1]; })) return true;
+    }
+    if (kind === "cyclic") {
+      if (all3(L, function (l) { return mod(l[1] - l[0], RING) === mod(l[2] - l[1], RING); })) return true;
+    }
+    if (kind === "mask") {
+      for (var k = 0; k < MASKOPS.length; k++) {
+        if (all3(L, (function (op) { return function (l) { return l[2] === op(l[0], l[1]); }; })(MASKOPS[k]))) return true;
+      }
+    }
+    return false;
+  }
+  function gridFits(kind, g) {
+    return linesFit(kind, [[g[0], g[1], g[2]], [g[3], g[4], g[5]], [g[6], g[7], g[8]]]) ||
+           linesFit(kind, [[g[0], g[3], g[6]], [g[1], g[4], g[7]], [g[2], g[5], g[8]]]);
+  }
+  IT.gridFits = gridFits;
+  function defensible(attr, cells8) {
+    var out = [], dom = DOMAIN[attr], g = [], i;
+    for (i = 0; i < 8; i++) g.push(cells8[i][attr]);
+    for (i = 0; i < dom.length; i++) {
+      g[8] = dom[i];
+      if (gridFits(KIND[attr], g)) out.push(dom[i]);
+    }
+    return out;
+  }
+  IT.defensible = defensible;
+  var LATIN = [[0, 1, 2, 1, 2, 0, 2, 0, 1], [0, 1, 2, 2, 0, 1, 1, 2, 0]];
+  var SHAPE_NAMES = ["circle", "square", "triangle", "diamond", "cross", "star"];
+  var FILL_NAMES = ["empty", "grey", "black"];
+  IT.SHAPE_NAMES = SHAPE_NAMES;
+  function list3(a) { return a[0] + ", " + a[1] + " and " + a[2]; }
+  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+  function latin(r, values) {
+    var base = LATIN[r.int(2)], rows = r.shuffle([0, 1, 2]), sym = r.shuffle(values), out = [], i, c;
+    for (i = 0; i < 3; i++) for (c = 0; c < 3; c++) out.push(sym[base[rows[i] * 3 + c]]);
+    return out;
+  }
+  var BUILD = {};
+  BUILD.M1 = function (r) {
+    var shape = r.int(6), fill = r.pick([0, 2]), up = r.chance(0.7), start = r.pick([1, 2]), g = [], i, c;
+    for (i = 0; i < 3; i++) for (c = 0; c < 3; c++) {
+      g.push({ shape: shape, fill: fill, count: up ? start + c : start + 2 - c });
+    }
+    return { tmpl: "obj", attrs: ["shape", "fill", "count"], grid: g,
+             alts: { count: g[7].count, shape: mod(shape + 1 + r.int(5), 6), fill: fill === 0 ? 2 : 0 },
+             why: up ? "Each row gains one shape at every step." : "Each row loses one shape at every step." };
+  };
+  BUILD.M2 = function (r) {
+    var shapes = r.sample(range(0, 5), 3), up = r.chance(0.5), size = 1, g = [], i, c;
+    for (i = 0; i < 3; i++) for (c = 0; c < 3; c++) {
+      g.push({ shape: shapes[i], fill: up ? c : 2 - c, size: size });
+    }
+    return { tmpl: "obj", attrs: ["shape", "fill", "size"], grid: g,
+             alts: { shape: shapes[r.int(2)], fill: g[7].fill, size: r.pick([0, 2]) },
+             why: "Every row keeps its own shape and goes from " + (up ? "empty to grey to black." : "black to grey to empty.") };
+  };
+  BUILD.M3 = function (r) {
+    var step = r.pick([1, 2, 3, 5, 6, 7]), rowStep = r.pick([1, 2, 3, 5, 6, 7]), start = r.int(8), sq = r.int(8), g = [], i, c;
+    for (i = 0; i < 3; i++) for (c = 0; c < 3; c++) {
+      g.push({ dot: mod(start + i * rowStep + c * step, RING), sq: sq, style: 0 });
+    }
+    var wrong = mod(g[7].dot + (step <= 3 ? step + 1 : step - 1), RING);
+    return { tmpl: "ring", attrs: ["dot", "sq", "style"], grid: g,
+             alts: { dot: wrong, sq: mod(sq + r.pick([1, 2, 6, 7]), RING), style: 1 },
+             why: "The dot moves " + (step <= 3 ? plural(step, "place") + " clockwise" : plural(8 - step, "place") + " anticlockwise") +
+                  " at every step. The square stays where it is." };
+  };
+  BUILD.M4 = function (r) {
+    var shapes = r.sample(range(0, 5), 3), sh = latin(r, shapes), fill = r.pick([0, 2]);
+    var starts = r.pick([[1, 2, 1], [2, 1, 2], [1, 1, 2], [2, 2, 1], [1, 2, 2], [2, 1, 1]]), g = [], i, c;
+    for (i = 0; i < 3; i++) for (c = 0; c < 3; c++) g.push({ shape: sh[i * 3 + c], fill: fill, count: starts[i] + c });
+    var others = [];
+    for (i = 0; i < 3; i++) if (shapes[i] !== g[8].shape) others.push(shapes[i]);
+    return { tmpl: "obj", attrs: ["shape", "fill", "count"], grid: g,
+             alts: { shape: r.pick(others), fill: fill === 0 ? 2 : 0, count: g[7].count },
+             why: "Each row has a " + list3([SHAPE_NAMES[shapes[0]], SHAPE_NAMES[shapes[1]], SHAPE_NAMES[shapes[2]]].sort()) +
+                  " picture, and each step adds one more shape." };
+  };
+  function bits(m) { var out = []; for (var b = 0; b < 8; b++) if (m & (1 << b)) out.push(b); return out; }
+  function maskOf(list) { var m = 0; for (var i = 0; i < list.length; i++) m |= 1 << list[i]; return m; }
+  IT.bits = bits;
+  BUILD.M5 = function (r) {
+    var g = [], i, segs, a, b, na, nb;
+    for (i = 0; i < 3; i++) {
+      segs = r.shuffle(range(0, 7));
+      na = r.pick([1, 2, 2]); nb = r.pick([1, 2, 2, 3]);
+      a = maskOf(segs.slice(0, na)); b = maskOf(segs.slice(na, na + nb));
+      g.push({ m: a }, { m: b }, { m: a | b });
+    }
+    var key = g[8].m, inA = bits(g[6].m), inB = bits(g[7].m), out = bits(255 & ~key);
+    return { tmpl: "line", attrs: ["m"], grid: g,
+             flips: [r.pick(inA), r.pick(inB), r.pick(out)],
+             why: "The third picture in each row is the first two put together." };
+  };
+  BUILD.M6 = function (r) {
+    var ds = r.pick([1, 2, 3]), ss = r.pick([1, 2, 3]), flip = r.chance(0.5);
+    var dStep = flip ? RING - ds : ds, sStep = flip ? ss : RING - ss;
+    var d0 = r.int(8), s0 = r.int(8), dRow = r.pick([1, 2, 3, 5, 6, 7]), sRow = r.pick([1, 2, 3, 5, 6, 7]), g = [], i, c;
+    for (i = 0; i < 3; i++) for (c = 0; c < 3; c++) {
+      g.push({ dot: mod(d0 + i * dRow + c * dStep, RING), sq: mod(s0 + i * sRow + c * sStep, RING), style: 0 });
+    }
+    return { tmpl: "ring", attrs: ["dot", "sq", "style"], grid: g,
+             alts: { dot: mod(g[7].dot - dStep, RING) === g[8].dot ? mod(g[8].dot + 1, RING) : mod(g[7].dot - dStep, RING),
+                     sq: mod(g[7].sq - sStep, RING) === g[8].sq ? mod(g[8].sq + 1, RING) : mod(g[7].sq - sStep, RING),
+                     style: 1 },
+             why: "At every step the dot moves " + plural(ds, "place") + (flip ? " anticlockwise" : " clockwise") +
+                  " and the square " + plural(ss, "place") + (flip ? " clockwise." : " anticlockwise.") };
+  };
+  BUILD.M7 = function (r) {
+    var shapes = r.sample(range(0, 5), 3), rows = r.shuffle([0, 1, 2]), fills = r.shuffle([0, 1, 2]);
+    var up = r.chance(0.6), start = r.pick([1, 2]), g = [], i, c;
+    for (i = 0; i < 3; i++) for (c = 0; c < 3; c++) {
+      g.push({ shape: shapes[LATIN[0][rows[i] * 3 + c]], fill: fills[LATIN[1][rows[i] * 3 + c]],
+               count: up ? start + c : start + 2 - c });
+    }
+    var oS = [], oF = [];
+    for (i = 0; i < 3; i++) { if (shapes[i] !== g[8].shape) oS.push(shapes[i]); if (i !== g[8].fill) oF.push(i); }
+    return { tmpl: "obj", attrs: ["shape", "fill", "count"], grid: g,
+             alts: { shape: r.pick(oS), fill: r.pick(oF), count: g[7].count },
+             why: "Each row has every shape once and every shade once, and " + (up ? "gains" : "loses") + " one shape at every step." };
+  };
+  BUILD.M8 = function (r) {
+    var g = [], i, segs, a, b, shared, na, nb;
+    for (i = 0; i < 3; i++) {
+      segs = r.shuffle(range(0, 7));
+      shared = r.pick([1, 1, 2]); na = r.pick([1, 2]); nb = r.pick([1, 2]);
+      a = maskOf(segs.slice(0, shared + na));
+      b = maskOf(segs.slice(0, shared).concat(segs.slice(shared + na, shared + na + nb)));
+      g.push({ m: a }, { m: b }, { m: a ^ b });
+    }
+    var key = g[8].m, both = bits(g[6].m & g[7].m), inKey = bits(key), none = bits(255 & ~(g[6].m | g[7].m));
+    if (!none.length) return null;
+    return { tmpl: "line", attrs: ["m"], grid: g,
+             flips: [r.pick(both), r.pick(inKey), r.pick(none)],
+             why: "The third picture keeps the lines that are in only one of the first two. A line in both is dropped." };
+  };
+  var PATTERNS = [[0, 0, 0], [1, 1, 1], [1, 0, 0], [0, 1, 1], [0, 1, 0], [1, 0, 1]];
+  function cellKey(tmpl, c) {
+    if (tmpl === "line") return "m" + c.m;
+    if (tmpl === "ring") return "d" + c.dot + "q" + c.sq + "s" + c.style;
+    return "s" + c.shape + "f" + c.fill + ("count" in c ? "n" + c.count : "z" + c.size);
+  }
+  IT.cellKey = cellKey;
+  function finishMatrix(r, slot, spec) {
+    var a, i, k, cells8 = spec.grid.slice(0, 8), key = spec.grid[8], seen = {};
+    for (a = 0; a < spec.attrs.length; a++) {
+      var d = defensible(spec.attrs[a], cells8);
+      if (d.length !== 1 || d[0] !== key[spec.attrs[a]]) return null;
+    }
+    for (i = 0; i < 9; i += 3) {
+      if (cellKey(spec.tmpl, spec.grid[i]) === cellKey(spec.tmpl, spec.grid[i + 1]) &&
+          cellKey(spec.tmpl, spec.grid[i + 1]) === cellKey(spec.tmpl, spec.grid[i + 2])) return null;
+    }
+    if (spec.tmpl === "line") {
+      for (i = 0; i < 9; i++) if (spec.grid[i].m === 0) return null;
+      if (bits(key.m).length < 2) return null;
+    }
+    var options = [];
+    for (i = 0; i < PATTERNS.length; i++) {
+      var o = {}, p = PATTERNS[i];
+      for (k in key) if (key.hasOwnProperty(k)) o[k] = key[k];
+      if (spec.tmpl === "line") {
+        for (k = 0; k < 3; k++) if (p[k]) o.m ^= 1 << spec.flips[k];
+        if (o.m === 0) return null;
+      } else {
+        for (k = 0; k < 3; k++) {
+          if (p[k]) {
+            if (spec.alts[spec.attrs[k]] === key[spec.attrs[k]]) return null;
+            o[spec.attrs[k]] = spec.alts[spec.attrs[k]];
+          }
+        }
+      }
+      var id = cellKey(spec.tmpl, o);
+      if (seen[id]) return null;
+      seen[id] = true;
+      options.push(o);
+    }
+    if (spec.tmpl === "line" && (spec.flips[0] === spec.flips[1] || spec.flips[0] === spec.flips[2] || spec.flips[1] === spec.flips[2])) return null;
+    var order = r.shuffle(range(0, 5)), shuffled = [], keyAt = -1;
+    for (i = 0; i < 6; i++) { shuffled.push(options[order[i]]); if (order[i] === 0) keyAt = i; }
+    return { kind: "matrix", slot: slot, tmpl: spec.tmpl, attrs: spec.attrs, cells: cells8,
+             options: shuffled, key: keyAt, why: spec.why };
+  }
+  IT.matrix = function (slot, r) {
+    for (var tries = 0; tries < 400; tries++) {
+      var spec = BUILD[slot](r);
+      var item = spec && finishMatrix(r, slot, spec);
+      if (item) return item;
+    }
+    throw new Error("no matrix for " + slot);
+  };
+  IT.MATRIX_SLOTS = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8"];
+  function diffs(t) { var d = []; for (var i = 1; i < t.length; i++) d.push(t[i] - t[i - 1]); return d; }
+  function isInt(x) { return typeof x === "number" && isFinite(x) && Math.floor(x) === x; }
+  var FAMILY = {
+    step: function (t) {
+      if (t.length < 3) return null;
+      var d = diffs(t);
+      for (var i = 1; i < d.length; i++) if (d[i] !== d[0]) return null;
+      return t[t.length - 1] + d[0];
+    },
+    growing: function (t) {
+      if (t.length < 4) return null;
+      var d = diffs(t), dd = diffs(d);
+      for (var i = 1; i < dd.length; i++) if (dd[i] !== dd[0]) return null;
+      return t[t.length - 1] + d[d.length - 1] + dd[0];
+    },
+    ratio: function (t) {
+      if (t.length < 3 || t[0] === 0) return null;
+      var q = t[1] / t[0];
+      if (!isInt(q) || q === 1 || q === 0) return null;
+      for (var i = 1; i < t.length; i++) if (t[i] !== t[i - 1] * q) return null;
+      return t[t.length - 1] * q;
+    },
+    affine: function (t) {
+      if (t.length < 4 || t[1] === t[0]) return null;
+      var m = (t[2] - t[1]) / (t[1] - t[0]);
+      if (!isInt(m) || m === 0) return null;
+      var c = t[1] - m * t[0];
+      for (var i = 1; i < t.length; i++) if (t[i] !== m * t[i - 1] + c) return null;
+      return m * t[t.length - 1] + c;
+    },
+    sum: function (t) {
+      if (t.length < 4) return null;
+      var c = t[2] - t[1] - t[0];
+      for (var i = 2; i < t.length; i++) if (t[i] !== t[i - 1] + t[i - 2] + c) return null;
+      return t[t.length - 1] + t[t.length - 2] + c;
+    }
+  };
+  var SIMPLE = ["step", "growing", "ratio", "affine", "sum"];
+  function simpleFits(t) {
+    var out = [];
+    for (var i = 0; i < SIMPLE.length; i++) {
+      var v = FAMILY[SIMPLE[i]](t);
+      if (v !== null) out.push(v);
+    }
+    return out;
+  }
+  function predictions(t) {
+    var out = {}, i, k, v;
+    function add(x) { if (x !== null && isFinite(x)) out[x] = true; }
+    v = simpleFits(t);
+    for (i = 0; i < v.length; i++) add(v[i]);
+    var d = diffs(t), dv = [FAMILY.ratio(d), FAMILY.affine(d), FAMILY.sum(d)];
+    for (i = 0; i < dv.length; i++) if (dv[i] !== null) add(t[t.length - 1] + dv[i]);
+    var even = [], odd = [];
+    for (i = 0; i < t.length; i++) (i % 2 === 0 ? even : odd).push(t[i]);
+    var mine = t.length % 2 === 0 ? even : odd, other = t.length % 2 === 0 ? odd : even;
+    if (simpleFits(other).length) {
+      v = simpleFits(mine);
+      for (i = 0; i < v.length; i++) add(v[i]);
+    }
+    if (t.length >= 6) {
+      var pairs = [[], []], fits = [[], []], m, c, ok;
+      for (i = 0; i + 1 < t.length; i++) pairs[i % 2].push([t[i], t[i + 1]]);
+      for (k = 0; k < 2; k++) {
+        for (m = -3; m <= 4; m++) {
+          if (m === 0) continue;
+          c = pairs[k][0][1] - m * pairs[k][0][0];
+          if (Math.abs(c) > 30) continue;
+          ok = true;
+          for (i = 1; i < pairs[k].length; i++) if (pairs[k][i][1] !== m * pairs[k][i][0] + c) ok = false;
+          if (ok) fits[k].push([m, c]);
+        }
+      }
+      var nextKind = (t.length - 1) % 2;
+      if (fits[0].length && fits[1].length) {
+        for (i = 0; i < fits[nextKind].length; i++) add(fits[nextKind][i][0] * t[t.length - 1] + fits[nextKind][i][1]);
+      }
+    }
+    var list = [];
+    for (k in out) if (out.hasOwnProperty(k)) list.push(Number(k));
+    return list.sort(function (a, b) { return a - b; });
+  }
+  IT.predictions = predictions;
+  var SER = {};
+  function signed(n) { return (n < 0 ? "minus " : "plus ") + Math.abs(n); }
+  SER.N1 = function (r) {
+    var d = r.pick([3, 4, 6, 7, 8, 9, 11, 12, 13]), down = r.chance(0.3), a = down ? r.range(60, 95) : r.range(2, 30), t = [], i;
+    for (i = 0; i < 6; i++) t.push(a + (down ? -d : d) * i);
+    return { terms: t, lures: [t[5] + 1, t[5] - 1, t[5] + (down ? d : -d) + (down ? -10 : 10), t[5] + 2, t[5] - 2, t[5] + 10, t[5] - 10],
+             why: (down ? "Take away " : "Add ") + d + " each time." };
+  };
+  SER.N2 = function (r) {
+    var d0 = r.range(1, 5), k = r.pick([1, 2, 3, 4]), down = r.chance(0.3), t = [], d = d0, i, steps = [];
+    var total = 6 * d0 + 15 * k, a = down ? r.range(total + 1, total + 40) : r.range(1, 30);
+    t.push(a);
+    for (i = 0; i < 6; i++) { steps.push(d); t.push(t[i] + (down ? -d : d)); d += k; }
+    var back = down ? -1 : 1;
+    return { terms: t, lures: [t[5] + back * steps[4], t[6] + k, t[6] - k, t[6] + 1, t[6] - 1, t[6] + 2 * k, t[6] - 2 * k, t[6] + 2],
+             why: "The step grows by " + k + " each time: " + (down ? "minus " : "plus ") + steps.join(down ? ", minus " : ", plus ") + "." };
+  };
+  SER.N3 = function (r) {
+    var da = r.pick([2, 3, 4, 5]), db = r.pick([-2, -3, -4, -5, 6, 7]);
+    if (Math.abs(db) === da) db = db < 0 ? db - 1 : db + 1;
+    var a = r.range(2, 20), b = db < 0 ? r.range(40, 70) : r.range(25, 45), t = [], i;
+    for (i = 0; i < 4; i++) { t.push(a + da * i); t.push(b + db * i); }
+    return { terms: t, lures: [t[6] + da, t[7] - db, t[7] + 1, t[7] - 1, t[5] - db, t[7] + da, t[7] - da, t[7] + 2],
+             why: "Two series take turns. One goes up " + da + " at a time and the other goes " +
+                  (db < 0 ? "down " : "up ") + Math.abs(db) + "." };
+  };
+  SER.N4 = function (r) {
+    var m = r.pick([2, 2, 3]), k = r.range(1, 9), sub = r.chance(0.6), first = r.int(2), a = r.range(2, 12), t = [a], i;
+    var c = sub ? -k : k;
+    for (i = 0; i < 7; i++) t.push(i % 2 === first ? t[i] * m : t[i] + c);
+    var times = (m === 2 ? "double" : "multiply by 3"), plus = (sub ? "take away " : "add ") + k;
+    var why = first === 0 ? times + ", then " + plus : plus + ", then " + times;
+    return { terms: t, lures: [t[6] + c, t[6] * m, t[7] + c, t[7] - c, t[7] + 1, t[7] - 1, t[6] + (t[6] - t[5]), t[7] + m, t[7] - m, t[7] + 2],
+             why: why.charAt(0).toUpperCase() + why.slice(1) + ", over and over." };
+  };
+  var LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  SER.L1 = function (r) {
+    var d = r.pick([2, 3, 4]), down = r.chance(0.3), a = down ? r.range(1 + 5 * d, 26) : r.range(1, 26 - 5 * d), t = [], i;
+    for (i = 0; i < 6; i++) t.push(a + (down ? -d : d) * i);
+    return { terms: t, letters: true, lures: [t[5] + 1, t[5] - 1, t[5] + 2, t[5] - 2, t[5] + 3, t[5] - 3],
+             why: "Move " + (down ? "back " : "on ") + d + " letters each time." };
+  };
+  SER.L2 = function (r) {
+    var da = r.pick([1, 2]), db = r.pick([-1, -2]), a = r.range(1, 5), b = r.range(21, 26), t = [], i;
+    if (r.chance(0.5)) { var s = a; a = b; b = s; s = da; da = db; db = s; }
+    for (i = 0; i < 4; i++) { t.push(a + da * i); t.push(b + db * i); }
+    return { terms: t, letters: true, lures: [t[6] + da, t[7] - db, t[7] + 1, t[7] - 1, t[7] + 2, t[7] - 2, t[6] - da],
+             why: "Two series take turns. One moves " + (da > 0 ? "on " : "back ") + plural(Math.abs(da), "letter") +
+                  " at a time and the other moves " + (db > 0 ? "on " : "back ") + plural(Math.abs(db), "letter") + "." };
+  };
+  SER.L3 = function (r) {
+    var d0 = r.pick([1, 1, 2, 2, 3]), down = r.chance(0.4), total = 5 * d0 + 10;
+    var a = down ? r.range(1 + total, 26) : r.range(1, 26 - total), t = [a], d = d0, i, steps = [];
+    for (i = 0; i < 5; i++) { steps.push(d); t.push(t[i] + (down ? -d : d)); d += 1; }
+    return { terms: t, letters: true, lures: [t[4] + (down ? -steps[3] : steps[3]), t[5] + 1, t[5] - 1, t[5] + 2, t[5] - 2, t[5] + 3, t[5] - 3],
+             why: "The jump " + (down ? "back " : "") + "grows by one letter each time: " + steps.join(", ") + "." };
+  };
+  IT.SERIES_SLOTS = ["N1", "L1", "L2", "N2", "N3", "L3", "N4"];
+  IT.series = function (slot, r) {
+    for (var tries = 0; tries < 400; tries++) {
+      var s = SER[slot](r), shown = s.terms.slice(0, s.terms.length - 1), key = s.terms[s.terms.length - 1], i, ok = true;
+      var lo = s.letters ? 1 : 0, hi = s.letters ? 26 : 600, met = {};
+      for (i = 0; i < s.terms.length; i++) {
+        if (s.terms[i] < lo || s.terms[i] > hi || met[s.terms[i]]) ok = false;
+        met[s.terms[i]] = true;
+      }
+      if (!ok) continue;
+      var p = predictions(shown);
+      if (p.length !== 1 || p[0] !== key) continue;
+      var opts = [key], seen = {};
+      seen[key] = true;
+      for (i = 0; i < s.lures.length && opts.length < 6; i++) {
+        var v = s.lures[i];
+        if (v < lo || v > hi || seen[v]) continue;
+        seen[v] = true;
+        opts.push(v);
+      }
+      for (i = 1; opts.length < 6 && i < 40; i++) {
+        var w = key + (i % 2 ? (i + 1) / 2 + 2 : -(i / 2 + 2));
+        if (w < lo || w > hi || seen[w]) continue;
+        seen[w] = true;
+        opts.push(w);
+      }
+      if (opts.length < 6) continue;
+      opts.sort(function (x, y) { return x - y; });
+      var show = function (n) { return s.letters ? LETTERS.charAt(n - 1) : String(n); };
+      return { kind: "series", slot: slot, letters: !!s.letters, values: shown, optionValues: opts,
+               terms: shown.map(show), options: opts.map(show), key: opts.indexOf(key), why: s.why };
+    }
+    throw new Error("no series for " + slot);
+  };
+  var NAMES = ["Asha", "Bina", "Dev", "Gita", "Hari", "Kiran", "Maya", "Nita", "Ravi", "Sita", "Tara", "Uma"];
+  var SCALES = [
+    { more: "taller", less: "shorter", most: "tallest", least: "shortest" },
+    { more: "older", less: "younger", most: "oldest", least: "youngest" },
+    { more: "faster", less: "slower", most: "fastest", least: "slowest" },
+    { more: "heavier", less: "lighter", most: "heaviest", least: "lightest" }
+  ];
+  var NONE = "It can\u2019t be worked out";
+  function permutations(n) {
+    var out = [];
+    (function rec(cur, left) {
+      if (!left.length) { out.push(cur); return; }
+      for (var i = 0; i < left.length; i++) rec(cur.concat([left[i]]), left.slice(0, i).concat(left.slice(i + 1)));
+    })([], range(0, n - 1));
+    return out;
+  }
+  var PERMS = {};
+  function perms(n) { return PERMS[n] || (PERMS[n] = permutations(n)); }
+  function whoAt(n, pairs, rank) {
+    var P = perms(n), who = {}, i, k, pos, ok, list = [];
+    for (i = 0; i < P.length; i++) {
+      pos = [];
+      for (k = 0; k < n; k++) pos[P[i][k]] = k;
+      ok = true;
+      for (k = 0; k < pairs.length; k++) if (pos[pairs[k][0]] > pos[pairs[k][1]]) { ok = false; break; }
+      if (ok) who[P[i][rank]] = true;
+    }
+    for (k in who) if (who.hasOwnProperty(k)) list.push(Number(k));
+    return list;
+  }
+  IT.whoAt = whoAt;
+  var ORDINAL = ["", "second ", "third "];
+  function ordering(slot, r, n, opts) {
+    var names = r.sample(NAMES, n), scale = r.pick(SCALES), i;
+    var idx = range(0, n - 2), marked = [];
+    for (i = 0; i < n - 1; i++) marked.push(false);
+    if (opts.mixed) {
+      var flips = r.sample(idx, Math.max(1, Math.floor((n - 1) / 2)));
+      for (i = 0; i < flips.length; i++) marked[flips[i]] = true;
+    }
+    var order = opts.scrambled ? r.shuffle(idx) : idx;
+    if (opts.scrambled && n > 3) {
+      var inOrder = true;
+      for (i = 0; i < order.length; i++) if (order[i] !== i) inOrder = false;
+      if (inOrder) order = order.slice(1).concat([order[0]]);
+    }
+    var pairs = [], lines = [];
+    for (i = 0; i < n - 1; i++) pairs.push([i, i + 1]);
+    for (i = 0; i < order.length; i++) {
+      var a = order[i];
+      lines.push(marked[a] ? names[a + 1] + " is " + scale.less + " than " + names[a] + "."
+                           : names[a] + " is " + scale.more + " than " + names[a + 1] + ".");
+    }
+    var fromTop = r.chance(0.5), depth = opts.second ? 1 : 0, rank = fromTop ? depth : n - 1 - depth;
+    var who = whoAt(n, pairs, rank);
+    if (who.length !== 1) return null;
+    var sortedNames = names.slice().sort(), options = sortedNames.concat([NONE]);
+    return { kind: "words", slot: slot, lines: lines,
+             ask: "Who is the " + ORDINAL[depth] + (fromTop ? scale.most : scale.least) + "?",
+             options: options, key: options.indexOf(names[who[0]]),
+             check: { type: "order", n: n, names: names, pairs: pairs, rank: rank },
+             why: "From " + scale.most + " to " + scale.least + ": " + names.join(", ") + "." };
+  }
+  function queueFits(n, clues) {
+    var P = perms(n), out = [], i, k, pos, ok, c;
+    for (i = 0; i < P.length; i++) {
+      pos = [];
+      for (k = 0; k < n; k++) pos[P[i][k]] = k;
+      ok = true;
+      for (k = 0; k < clues.length && ok; k++) {
+        c = clues[k];
+        if (c.t === "behind1") ok = pos[c.a] === pos[c.b] + 1;
+        else if (c.t === "behind") ok = pos[c.a] > pos[c.b];
+        else if (c.t === "gap1") ok = Math.abs(pos[c.a] - pos[c.b]) === 2;
+        else if (c.t === "notfront") ok = pos[c.a] !== 0;
+        else if (c.t === "notback") ok = pos[c.a] !== n - 1;
+        else ok = false;
+      }
+      if (ok) out.push(P[i]);
+    }
+    return out;
+  }
+  IT.queueFits = queueFits;
+  function clueText(c, names) {
+    if (c.t === "behind1") return names[c.a] + " is directly behind " + names[c.b] + ".";
+    if (c.t === "behind") return names[c.a] + " is somewhere behind " + names[c.b] + ".";
+    if (c.t === "gap1") return "Exactly one person stands between " + names[c.a] + " and " + names[c.b] + ".";
+    if (c.t === "notfront") return names[c.a] + " is not at the front.";
+    return names[c.a] + " is not at the back.";
+  }
+  var PLACE = ["first", "second", "third", "fourth", "fifth"];
+  function queue(slot, r) {
+    var n = 5, names = r.sample(NAMES, n), truth = r.shuffle(range(0, n - 1)), pos = [], i, j, all = [];
+    for (i = 0; i < n; i++) pos[truth[i]] = i;
+    for (i = 0; i < n; i++) {
+      if (pos[i] !== 0) all.push({ t: "notfront", a: i });
+      if (pos[i] !== n - 1) all.push({ t: "notback", a: i });
+      for (j = 0; j < n; j++) {
+        if (i === j) continue;
+        if (pos[i] === pos[j] + 1) all.push({ t: "behind1", a: i, b: j });
+        else if (pos[i] > pos[j]) all.push({ t: "behind", a: i, b: j });
+        if (i < j && Math.abs(pos[i] - pos[j]) === 2) all.push({ t: "gap1", a: i, b: j });
+      }
+    }
+    all = r.shuffle(all);
+    var clues = [];
+    for (i = 0; i < all.length && queueFits(n, clues).length !== 1; i++) {
+      var before = queueFits(n, clues).length, after = queueFits(n, clues.concat([all[i]])).length;
+      if (after < before) clues.push(all[i]);
+    }
+    if (queueFits(n, clues).length !== 1) return null;
+    for (i = clues.length - 1; i >= 0; i--) {
+      var without = clues.slice(0, i).concat(clues.slice(i + 1));
+      if (queueFits(n, without).length === 1) clues = without;
+    }
+    var kinds = {};
+    for (i = 0; i < clues.length; i++) kinds[clues[i].t] = true;
+    if (clues.length < 4 || clues.length > 5 || !kinds.behind1 || !(kinds.behind || kinds.gap1)) return null;
+    var place = r.pick([1, 2, 3]);
+    var lines = ["Five people are standing in a queue."];
+    for (i = 0; i < clues.length; i++) lines.push(clueText(clues[i], names));
+    var sortedNames = names.slice().sort(), ordered = [];
+    for (i = 0; i < n; i++) ordered.push(names[truth[i]]);
+    return { kind: "words", slot: slot, lines: lines, ask: "Who is " + PLACE[place] + " in the queue?",
+             options: sortedNames, key: sortedNames.indexOf(names[truth[place]]),
+             check: { type: "queue", n: n, names: names, clues: clues, place: place },
+             why: "Only one queue fits, front to back: " + ordered.join(", ") + "." };
+  }
+  var DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  var SAYS = { "-2": "The day before yesterday was a {D}.", "-1": "Yesterday was a {D}.",
+               "1": "Tomorrow is a {D}.", "2": "The day after tomorrow is a {D}." };
+  var ASKS = { "-2": "What day was the day before yesterday?", "-1": "What day was yesterday?",
+               "0": "What day is it today?", "1": "What day is tomorrow?", "2": "What day is the day after tomorrow?" };
+  IT.DAYS = DAYS;
+  function daySimple(slot, r) {
+    var a = r.pick([-2, -1, 1, 2]), b = r.pick([-2, -1, 1, 2]);
+    if (a === b || a === -b && Math.abs(a) === 1) return null;
+    if (a * b > 0) return null;
+    var given = r.int(7), today = mod(given - a, 7), ans = mod(today + b, 7);
+    return { kind: "words", slot: slot, lines: [SAYS[a].replace("{D}", DAYS[given])], ask: ASKS[b],
+             options: DAYS.slice(), key: ans,
+             check: { type: "days", given: given, offGiven: a, offAsked: b },
+             why: "Today is " + DAYS[today] + "." };
+  }
+  var NUMWORD = ["", "", "Two", "Three", "Four"];
+  function dayCompound(slot, r) {
+    var n1 = r.pick([2, 3, 4]), n2 = r.pick([2, 3, 4]), after1 = r.chance(0.5), after2 = !after1;
+    var anchor1 = r.pick([-1, 1]), anchor2 = r.pick([-1, 1]);
+    var off1 = anchor1 + (after1 ? n1 : -n1), off2 = anchor2 + (after2 ? n2 : -n2);
+    if (mod(off1 - off2, 7) === 0 || off1 === 0 || off2 === 0) return null;
+    var given = r.int(7), today = mod(given - off1, 7), ans = mod(today + off2, 7);
+    var word = function (anchor) { return anchor < 0 ? "yesterday" : "tomorrow"; };
+    var asked = NUMWORD[n2].toLowerCase() + " days " + (after2 ? "after " : "before ") + word(anchor2);
+    return { kind: "words", slot: slot,
+             lines: [NUMWORD[n1] + " days " + (after1 ? "after " : "before ") + word(anchor1) +
+                     (off1 < 0 ? " was a " : " will be a ") + DAYS[given] + "."],
+             ask: off2 < 0 ? "What day was " + asked + "?" : "What day will " + asked + " be?",
+             options: DAYS.slice(), key: ans,
+             check: { type: "days", given: given, offGiven: off1, offAsked: off2 },
+             why: "Today is " + DAYS[today] + "." };
+  }
+  var NOUNS = ["zups", "mibs", "toks", "grols", "pabs", "wims", "draks", "snels", "virs", "quops", "yads", "lums", "kabs", "vops"];
+  function holds(q, x, y, model) {
+    var some = false, someNot = false, r;
+    for (r = 1; r < 8; r++) {
+      if (!(model & (1 << r))) continue;
+      if (r & (1 << x)) { if (r & (1 << y)) some = true; else someNot = true; }
+    }
+    if (q === "all") return !someNot;
+    if (q === "no") return !some;
+    if (q === "some") return some;
+    return someNot;
+  }
+  function follows(premises, s, needAll) {
+    for (var model = 0; model < 256; model += 2) {
+      if (needAll) {
+        var has = [false, false, false], r;
+        for (r = 1; r < 8; r++) if (model & (1 << r)) { if (r & 1) has[0] = true; if (r & 2) has[1] = true; if (r & 4) has[2] = true; }
+        if (!(has[0] && has[1] && has[2])) continue;
+      }
+      var ok = true;
+      for (var i = 0; i < premises.length; i++) if (!holds(premises[i][0], premises[i][1], premises[i][2], model)) ok = false;
+      if (ok && !holds(s[0], s[1], s[2], model)) return false;
+    }
+    return true;
+  }
+  IT.follows = follows;
+  var FORMS = [
+    { p: [["all", 0, 1], ["no", 1, 2]], yes: [["no", 0, 2], ["no", 2, 0]],
+      no: [["all", 0, 2], ["some", 0, 2], ["all", 2, 1], ["no", 0, 1], ["some", 2, 1]] },
+    { p: [["some", 0, 1], ["all", 1, 2]], yes: [["some", 0, 2], ["some", 2, 0]],
+      no: [["all", 0, 2], ["no", 0, 2], ["somenot", 0, 2], ["all", 2, 0], ["all", 2, 1]] },
+    { p: [["no", 0, 1], ["all", 2, 1]], yes: [["no", 0, 2], ["no", 2, 0]],
+      no: [["all", 2, 0], ["some", 0, 2], ["all", 1, 2], ["some", 2, 0], ["all", 0, 2]] }
+  ];
+  function say(s, nouns) {
+    var x = nouns[s[1]], y = nouns[s[2]];
+    if (s[0] === "all") return "All " + x + " are " + y;
+    if (s[0] === "no") return "No " + x + " are " + y;
+    if (s[0] === "some") return "Some " + x + " are " + y;
+    return "Some " + x + " are not " + y;
+  }
+  function syllogism(slot, r) {
+    var form = r.pick(FORMS), nouns = r.sample(NOUNS, 3), right = r.pick(form.yes), wrong = r.sample(form.no, 3), i;
+    var both = function (s) { return [follows(form.p, s, false), follows(form.p, s, true)]; };
+    var b = both(right);
+    if (!(b[0] && b[1])) return null;
+    for (i = 0; i < wrong.length; i++) { b = both(wrong[i]); if (b[0] || b[1]) return null; }
+    var statements = r.shuffle([right].concat(wrong)), options = [], key = -1;
+    for (i = 0; i < statements.length; i++) { options.push(say(statements[i], nouns) + "."); if (statements[i] === right) key = i; }
+    options.push("None of these has to be true.");
+    return { kind: "words", slot: slot,
+             lines: [say(form.p[0], nouns) + ".", say(form.p[1], nouns) + "."],
+             ask: "Which of these has to be true?", options: options, key: key,
+             check: { type: "syllogism", premises: form.p, statements: statements },
+             why: "Only \u201c" + say(right, nouns) + "\u201d is true however the three groups overlap." };
+  }
+  var WORDS = {
+    V1: function (r) { return ordering("V1", r, 3, { mixed: false, scrambled: false, second: false }); },
+    V2: function (r) { return daySimple("V2", r); },
+    V3: function (r) { return ordering("V3", r, 4, { mixed: true, scrambled: true, second: true }); },
+    V4: function (r) { return syllogism("V4", r); },
+    V5: function (r) { return queue("V5", r); },
+    V6: function (r) { return dayCompound("V6", r); }
+  };
+  IT.WORD_SLOTS = ["V1", "V2", "V3", "V4", "V6", "V5"];
+  IT.words = function (slot, r) {
+    for (var tries = 0; tries < 2000; tries++) {
+      var item = WORDS[slot](r);
+      if (item) return item;
+    }
+    throw new Error("no word problem for " + slot);
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = MQ;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  var B = MQ.blocks = {};
+  function mul(A, C) {
+    var out = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], i, j, k;
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) for (k = 0; k < 3; k++) out[i][j] += A[i][k] * C[k][j];
+    return out;
+  }
+  function apply(M, v) {
+    return [M[0][0] * v[0] + M[0][1] * v[1] + M[0][2] * v[2],
+            M[1][0] * v[0] + M[1][1] * v[1] + M[1][2] * v[2],
+            M[2][0] * v[0] + M[2][1] * v[1] + M[2][2] * v[2]];
+  }
+  function transpose(M) {
+    return [[M[0][0], M[1][0], M[2][0]], [M[0][1], M[1][1], M[2][1]], [M[0][2], M[1][2], M[2][2]]];
+  }
+  function turn(axis, deg) {
+    var n = Math.sqrt(axis[0] * axis[0] + axis[1] * axis[1] + axis[2] * axis[2]);
+    var x = axis[0] / n, y = axis[1] / n, z = axis[2] / n, a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), t = 1 - c;
+    return [[t * x * x + c, t * x * y - s * z, t * x * z + s * y],
+            [t * x * y + s * z, t * y * y + c, t * y * z - s * x],
+            [t * x * z - s * y, t * y * z + s * x, t * z * z + c]];
+  }
+  var IDENTITY = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  B.mul = mul; B.apply = apply; B.turn = turn; B.IDENTITY = IDENTITY;
+  B.angleBetween = function (M1, M2) {
+    var R = mul(M2, transpose(M1)), tr = R[0][0] + R[1][1] + R[2][2];
+    return Math.acos(Math.max(-1, Math.min(1, (tr - 1) / 2))) * 180 / Math.PI;
+  };
+  var ROTS = (function () {
+    var perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    var parity = [1, -1, -1, 1, 1, -1], out = [], p, sx, sy, sz, s, M;
+    for (p = 0; p < 6; p++) {
+      for (sx = -1; sx <= 1; sx += 2) for (sy = -1; sy <= 1; sy += 2) for (sz = -1; sz <= 1; sz += 2) {
+        if (parity[p] * sx * sy * sz !== 1) continue;
+        s = [sx, sy, sz];
+        M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+        M[0][perms[p][0]] = s[0]; M[1][perms[p][1]] = s[1]; M[2][perms[p][2]] = s[2];
+        out.push(M);
+      }
+    }
+    return out;
+  })();
+  B.ROTS = ROTS;
+  function normal(cubes) {
+    var mn = [Infinity, Infinity, Infinity], i, k, out = [];
+    for (i = 0; i < cubes.length; i++) for (k = 0; k < 3; k++) if (cubes[i][k] < mn[k]) mn[k] = cubes[i][k];
+    for (i = 0; i < cubes.length; i++) out.push([cubes[i][0] - mn[0], cubes[i][1] - mn[1], cubes[i][2] - mn[2]]);
+    out.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
+    return out;
+  }
+  B.canon = function (cubes) {
+    var best = null, i, k, pts, key;
+    for (i = 0; i < ROTS.length; i++) {
+      pts = [];
+      for (k = 0; k < cubes.length; k++) pts.push(apply(ROTS[i], cubes[k]));
+      key = JSON.stringify(normal(pts));
+      if (best === null || key < best) best = key;
+    }
+    return best;
+  };
+  B.mirror = function (cubes) {
+    var out = [];
+    for (var i = 0; i < cubes.length; i++) out.push([-cubes[i][0], cubes[i][1], cubes[i][2]]);
+    return out;
+  };
+  B.chiral = function (cubes) { return B.canon(cubes) !== B.canon(B.mirror(cubes)); };
+  B.same = function (a, b) { return B.canon(a) === B.canon(b); };
+  var AXES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  B.build = function (dirs, steps) {
+    var pos = [0, 0, 0], cubes = [[0, 0, 0]], seen = { "0,0,0": 0 }, i, k, key, a, b;
+    for (i = 0; i < dirs.length; i++) {
+      for (k = 0; k < steps[i]; k++) {
+        pos = [pos[0] + dirs[i][0], pos[1] + dirs[i][1], pos[2] + dirs[i][2]];
+        key = pos.join(",");
+        if (seen.hasOwnProperty(key)) return null;
+        seen[key] = cubes.length;
+        cubes.push(pos);
+      }
+    }
+    for (a = 0; a < cubes.length; a++) for (b = a + 2; b < cubes.length; b++) {
+      if (Math.abs(cubes[a][0] - cubes[b][0]) + Math.abs(cubes[a][1] - cubes[b][1]) + Math.abs(cubes[a][2] - cubes[b][2]) === 1) return null;
+    }
+    return cubes;
+  };
+  B.snake = function (r, steps) {
+    for (var tries = 0; tries < 500; tries++) {
+      var dirs = [r.pick(AXES)], i, d, choices;
+      for (i = 1; i < steps.length; i++) {
+        choices = [];
+        for (d = 0; d < 6; d++) {
+          if (dot(AXES[d], dirs[i - 1]) !== 0) continue;
+          if (i === 2 && dot(AXES[d], dirs[0]) !== 0) continue;
+          choices.push(AXES[d]);
+        }
+        dirs.push(r.pick(choices));
+      }
+      var cubes = B.build(dirs, steps);
+      if (cubes && B.chiral(cubes)) return { dirs: dirs, steps: steps.slice(), cubes: cubes };
+    }
+    throw new Error("no snake for " + steps.join("-"));
+  };
+  B.variants = function (fig) {
+    var out = [], last = fig.dirs.length - 1, d, dirs, cubes;
+    for (d = 0; d < 6; d++) {
+      if (dot(AXES[d], fig.dirs[last - 1]) !== 0) continue;
+      if (AXES[d][0] === fig.dirs[last][0] && AXES[d][1] === fig.dirs[last][1] && AXES[d][2] === fig.dirs[last][2]) continue;
+      dirs = fig.dirs.slice(0, last).concat([AXES[d]]);
+      cubes = B.build(dirs, fig.steps);
+      if (cubes) out.push({ dirs: dirs, steps: fig.steps.slice(), cubes: cubes });
+    }
+    return out;
+  };
+  var CAMERA = mul(turn([1, 0, 0], 24), turn([0, 1, 0], -28));
+  var LIGHT = (function () { var v = [-0.45, 0.8, 0.4], n = Math.sqrt(dot(v, v)); return [v[0] / n, v[1] / n, v[2] / n]; })();
+  B.CAMERA = CAMERA;
+  var FACES = [
+    { n: [1, 0, 0], c: [[.5, -.5, -.5], [.5, .5, -.5], [.5, .5, .5], [.5, -.5, .5]] },
+    { n: [-1, 0, 0], c: [[-.5, -.5, -.5], [-.5, -.5, .5], [-.5, .5, .5], [-.5, .5, -.5]] },
+    { n: [0, 1, 0], c: [[-.5, .5, -.5], [-.5, .5, .5], [.5, .5, .5], [.5, .5, -.5]] },
+    { n: [0, -1, 0], c: [[-.5, -.5, -.5], [.5, -.5, -.5], [.5, -.5, .5], [-.5, -.5, .5]] },
+    { n: [0, 0, 1], c: [[-.5, -.5, .5], [.5, -.5, .5], [.5, .5, .5], [-.5, .5, .5]] },
+    { n: [0, 0, -1], c: [[-.5, -.5, -.5], [-.5, .5, -.5], [.5, .5, -.5], [.5, -.5, -.5]] }
+  ];
+  function centre(cubes) {
+    var c = [0, 0, 0], i;
+    for (i = 0; i < cubes.length; i++) { c[0] += cubes[i][0]; c[1] += cubes[i][1]; c[2] += cubes[i][2]; }
+    return [c[0] / cubes.length, c[1] / cubes.length, c[2] / cubes.length];
+  }
+  function reach(cubes, c) {
+    var best = 0, i, sx, sy, sz, dx, dy, dz, d;
+    for (i = 0; i < cubes.length; i++) for (sx = -.5; sx <= .5; sx += 1) for (sy = -.5; sy <= .5; sy += 1) for (sz = -.5; sz <= .5; sz += 1) {
+      dx = cubes[i][0] + sx - c[0]; dy = cubes[i][1] + sy - c[1]; dz = cubes[i][2] + sz - c[2];
+      d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (d > best) best = d;
+    }
+    return best;
+  }
+  function blocked(p, v, q) {
+    var t0 = 1e-6, t1 = Infinity, k, lo, hi, a, b;
+    for (k = 0; k < 3; k++) {
+      lo = q[k] - .5; hi = q[k] + .5;
+      if (Math.abs(v[k]) < 1e-12) { if (p[k] <= lo || p[k] >= hi) return false; continue; }
+      a = (lo - p[k]) / v[k]; b = (hi - p[k]) / v[k];
+      if (a > b) { var s = a; a = b; b = s; }
+      if (a > t0) t0 = a;
+      if (b < t1) t1 = b;
+      if (t0 >= t1) return false;
+    }
+    return true;
+  }
+  B.frame = function (cubes, M, size) {
+    size = size || 100;
+    var T = mul(CAMERA, M), c = centre(cubes), scale = (size / 2 - 3) / reach(cubes, c);
+    return { T: T, centre: c, scale: scale, size: size,
+             toEye: apply(transpose(T), [0, 0, 1]),
+             place: function (p) {
+               var w = apply(T, [p[0] - c[0], p[1] - c[1], p[2] - c[2]]);
+               return [size / 2 + w[0] * scale, size / 2 - w[1] * scale, w[2]];
+             } };
+  };
+  B.view = function (cubes, M, size) {
+    size = size || 100;
+    var T = mul(CAMERA, M), c = centre(cubes), scale = (size / 2 - 3) / reach(cubes, c);
+    var occupied = {}, i, f, k, order = [], polys = [], shown = [];
+    for (i = 0; i < cubes.length; i++) occupied[cubes[i].join(",")] = true;
+    for (i = 0; i < cubes.length; i++) {
+      order.push({ i: i, z: apply(T, [cubes[i][0] - c[0], cubes[i][1] - c[1], cubes[i][2] - c[2]])[2] });
+    }
+    order.sort(function (a, b) { return a.z - b.z || a.i - b.i; });
+    var toEye = apply(transpose(T), [0, 0, 1]);
+    for (var o = 0; o < order.length; o++) {
+      i = order[o].i;
+      var q = cubes[i], seen = 0, tested = 0;
+      for (f = 0; f < 6; f++) {
+        var face = FACES[f], n = apply(T, face.n);
+        if (n[2] <= 1e-9) continue;
+        if (occupied[(q[0] + face.n[0]) + "," + (q[1] + face.n[1]) + "," + (q[2] + face.n[2])]) continue;
+        var pts = [];
+        for (k = 0; k < 4; k++) {
+          var w = apply(T, [q[0] + face.c[k][0] - c[0], q[1] + face.c[k][1] - c[1], q[2] + face.c[k][2] - c[2]]);
+          pts.push([Math.round((size / 2 + w[0] * scale) * 100) / 100, Math.round((size / 2 - w[1] * scale) * 100) / 100]);
+        }
+        var lit = Math.max(0, dot(n, LIGHT));
+        polys.push({ pts: pts, shade: Math.min(4, Math.floor(lit * 5)), cube: i, face: f });
+        for (var u = 1; u <= 3; u++) for (var v2 = 1; v2 <= 3; v2++) {
+          var a = u / 4, b = v2 / 4, p = [0, 0, 0], hit = false;
+          for (k = 0; k < 3; k++) {
+            p[k] = q[k] + face.c[0][k] + (face.c[1][k] - face.c[0][k]) * a + (face.c[3][k] - face.c[0][k]) * b;
+          }
+          for (k = 0; k < cubes.length && !hit; k++) if (k !== i && blocked(p, toEye, cubes[k])) hit = true;
+          tested++;
+          if (!hit) seen++;
+        }
+      }
+      shown[i] = tested ? seen / 9 : 0;
+    }
+    var least = Infinity;
+    for (i = 0; i < cubes.length; i++) if (shown[i] < least) least = shown[i];
+    return { polys: polys, size: size, least: least };
+  };
+  B.endOn = function (dirs, M) {
+    var T = mul(CAMERA, M), worst = 0, i;
+    for (i = 0; i < dirs.length; i++) worst = Math.max(worst, Math.abs(apply(T, dirs[i])[2]));
+    return worst;
+  };
+  B.ARM = 0.75; B.AXIS = 0.9; B.SEEN = 4 / 9;
+  B.goodView = function (fig, M) {
+    return B.endOn(fig.dirs, M) < B.ARM && B.endOn([[1, 0, 0], [0, 1, 0], [0, 0, 1]], M) < B.AXIS && B.view(fig.cubes, M).least >= B.SEEN;
+  };
+  B.dots = function (cubes, M) {
+    var fr = B.frame(cubes, M, 100), out = [], i, p;
+    for (i = 0; i < cubes.length; i++) { p = fr.place(cubes[i]); out.push([(p[0] - 50) / fr.scale, (p[1] - 50) / fr.scale]); }
+    return out;
+  };
+  function farthest(dotsA, dotsB) {
+    var worst = 0, i, k, best, d;
+    for (i = 0; i < dotsA.length; i++) {
+      best = Infinity;
+      for (k = 0; k < dotsB.length; k++) {
+        d = Math.sqrt(Math.pow(dotsA[i][0] - dotsB[k][0], 2) + Math.pow(dotsA[i][1] - dotsB[k][1], 2));
+        if (d < best) best = d;
+      }
+      if (best > worst) worst = best;
+    }
+    return worst;
+  }
+  B.alike = function (dotsA, dotsB) {
+    if (dotsA.length !== dotsB.length) return false;
+    return Math.min(farthest(dotsA, dotsB), farthest(dotsB, dotsA)) < 0.45;
+  };
+  B.svg = function (view, cls) {
+    var out = ['<svg viewBox="0 0 ' + view.size + " " + view.size + '" class="' + (cls || "mq-blocks") + '" aria-hidden="true" focusable="false">'], i, k, p;
+    for (i = 0; i < view.polys.length; i++) {
+      p = [];
+      for (k = 0; k < 4; k++) p.push(view.polys[i].pts[k][0] + "," + view.polys[i].pts[k][1]);
+      out.push('<polygon class="mq-f' + view.polys[i].shade + '" points="' + p.join(" ") + '"/>');
+    }
+    out.push("</svg>");
+    return out.join("");
+  };
+  B.anyTurn = function (r, minDeg, maxDeg) {
+    var z = 2 * r() - 1, phi = 2 * Math.PI * r(), s = Math.sqrt(1 - z * z);
+    return turn([s * Math.cos(phi), s * Math.sin(phi), z], minDeg + (maxDeg - minDeg) * r());
+  };
+  B.pose = function (r, fig) {
+    for (var tries = 0; tries < 200; tries++) {
+      var M = mul(B.anyTurn(r, 8, 22), ROTS[r.int(24)]);
+      if (B.goodView(fig, M)) return M;
+    }
+    throw new Error("no pose");
+  };
+  var ROT = {
+    R1: { steps: [2, 2, 2], turn: [50, 80] },
+    R2: { steps: [3, 2, 2], turn: [80, 120] },
+    R3: { steps: [2, 2, 2, 2], turn: [60, 100] },
+    R4: { steps: [3, 2, 2, 2], turn: [90, 130] },
+    R5: { steps: [2, 3, 2, 2], turn: [120, 160] },
+    R6: { steps: [3, 2, 3, 2], turn: [140, 180] }
+  };
+  B.ROT_SLOTS = ["R1", "R2", "R3", "R4", "R5", "R6"];
+  B.rotationItem = function (slot, r) {
+    var spec = ROT[slot];
+    for (var tries = 0; tries < 300; tries++) {
+      var fig = B.snake(r, spec.steps), i, k, others = [], vs = B.variants(fig), names = {};
+      var mirrorFig = { dirs: fig.dirs.map(function (d) { return [-d[0], d[1], d[2]]; }), steps: fig.steps, cubes: B.mirror(fig.cubes) };
+      names[B.canon(fig.cubes)] = true;
+      var pool = [mirrorFig];
+      vs = r.shuffle(vs);
+      for (i = 0; i < vs.length; i++) {
+        pool.push(vs[i]);
+        pool.push({ dirs: vs[i].dirs.map(function (d) { return [-d[0], d[1], d[2]]; }), steps: vs[i].steps, cubes: B.mirror(vs[i].cubes) });
+      }
+      for (i = 0; i < pool.length && others.length < 3; i++) {
+        var name = B.canon(pool[i].cubes);
+        if (names[name]) continue;
+        names[name] = true;
+        others.push(pool[i]);
+      }
+      if (others.length < 3) continue;
+      var base, ok = true, options = [];
+      try { base = B.pose(r, fig); } catch (e) { continue; }
+      var figs = r.shuffle([fig].concat(others)), key = figs.indexOf(fig), shownDots = [B.dots(fig.cubes, base)];
+      for (i = 0; i < 4 && ok; i++) {
+        var found = null;
+        for (k = 0; k < 60 && !found; k++) {
+          var M = mul(B.anyTurn(r, spec.turn[0], spec.turn[1]), base);
+          if (!B.goodView(figs[i], M)) continue;
+          var dd = B.dots(figs[i].cubes, M), clash = false;
+          for (var s = 0; s < shownDots.length; s++) if (B.alike(dd, shownDots[s])) clash = true;
+          if (!clash) { found = M; shownDots.push(dd); }
+        }
+        if (!found) ok = false; else options.push({ cubes: figs[i].cubes, dirs: figs[i].dirs, M: found });
+      }
+      if (!ok) continue;
+      return { kind: "rotation", slot: slot, target: { cubes: fig.cubes, dirs: fig.dirs, M: base }, options: options, key: key,
+               why: "Only this one is the top figure turned round. The others are a mirror image or have an arm bent another way." };
+    }
+    throw new Error("no rotation item for " + slot);
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = MQ;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  var D = MQ.draw = {};
+  function n(x) { return String(Math.round(x * 100) / 100); }
+  function pts(list) {
+    var out = [];
+    for (var i = 0; i < list.length; i++) out.push(n(list[i][0]) + "," + n(list[i][1]));
+    return out.join(" ");
+  }
+  var SHADE = ['fill="none"', 'fill="currentColor" fill-opacity=".34"', 'fill="currentColor"'];
+  function shape(kind, cx, cy, r, fill, sw) {
+    var common = SHADE[fill] + ' stroke="currentColor" stroke-width="' + sw + '" stroke-linejoin="round"', i, a, list = [];
+    if (kind === 0) return '<circle cx="' + n(cx) + '" cy="' + n(cy) + '" r="' + n(r) + '" ' + common + "/>";
+    if (kind === 1) {
+      return '<rect x="' + n(cx - .86 * r) + '" y="' + n(cy - .86 * r) + '" width="' + n(1.72 * r) + '" height="' + n(1.72 * r) + '" ' + common + "/>";
+    }
+    if (kind === 2) list = [[cx, cy - r], [cx + r, cy + .8 * r], [cx - r, cy + .8 * r]];
+    else if (kind === 3) list = [[cx, cy - 1.12 * r], [cx + .78 * r, cy], [cx, cy + 1.12 * r], [cx - .78 * r, cy]];
+    else if (kind === 4) {
+      var w = .36 * r, e = r;
+      list = [[cx - w, cy - e], [cx + w, cy - e], [cx + w, cy - w], [cx + e, cy - w], [cx + e, cy + w], [cx + w, cy + w],
+              [cx + w, cy + e], [cx - w, cy + e], [cx - w, cy + w], [cx - e, cy + w], [cx - e, cy - w], [cx - w, cy - w]];
+    } else {
+      for (i = 0; i < 10; i++) {
+        a = -Math.PI / 2 + i * Math.PI / 5;
+        var rr = i % 2 === 0 ? 1.12 * r : .46 * r;
+        list.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]);
+      }
+    }
+    return '<polygon points="' + pts(list) + '" ' + common + "/>";
+  }
+  var SPOTS = { 1: [[50, 50]], 2: [[29, 50], [71, 50]], 3: [[50, 29], [27, 70], [73, 70]], 4: [[29, 29], [71, 29], [29, 71], [71, 71]] };
+  var SIZES = [13, 23, 34];
+  var RINGXY = [[24, 24], [50, 24], [76, 24], [76, 50], [76, 76], [50, 76], [24, 76], [24, 50]];
+  var SEG = [[20, 20, 80, 20], [80, 20, 80, 80], [20, 80, 80, 80], [20, 20, 20, 80],
+             [20, 20, 80, 80], [80, 20, 20, 80], [20, 50, 80, 50], [50, 20, 50, 80]];
+  D.SEG = SEG; D.RINGXY = RINGXY;
+  D.cell = function (tmpl, c) {
+    var out = [], i, p;
+    if (tmpl === "obj") {
+      if ("count" in c) {
+        var spots = SPOTS[c.count];
+        for (i = 0; i < spots.length; i++) out.push(shape(c.shape, spots[i][0], spots[i][1], 14.5, c.fill, 3.6));
+      } else out.push(shape(c.shape, 50, 50, SIZES[c.size], c.fill, 4));
+    } else if (tmpl === "ring") {
+      for (i = 0; i < 8; i++) out.push('<circle cx="' + RINGXY[i][0] + '" cy="' + RINGXY[i][1] + '" r="2.1" fill="currentColor" fill-opacity=".3"/>');
+      p = RINGXY[c.sq];
+      out.push('<rect x="' + (p[0] - 13.5) + '" y="' + (p[1] - 13.5) + '" width="27" height="27" fill="none" stroke="currentColor" stroke-width="3.8"/>');
+      p = RINGXY[c.dot];
+      out.push(c.style === 0 ? '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="8.6" fill="currentColor"/>'
+                             : '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="none" stroke="currentColor" stroke-width="3.6"/>');
+    } else {
+      for (i = 0; i < 8; i++) {
+        if (c.m & (1 << i)) {
+          out.push('<line x1="' + SEG[i][0] + '" y1="' + SEG[i][1] + '" x2="' + SEG[i][2] + '" y2="' + SEG[i][3] +
+                   '" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>');
+        }
+      }
+    }
+    return out.join("");
+  };
+  D.svg = function (inner, cls) {
+    return '<svg viewBox="0 0 100 100" class="' + (cls || "mq-cell") + '" aria-hidden="true" focusable="false">' + inner + "</svg>";
+  };
+  var SHAPES = ["circle", "square", "triangle", "diamond", "cross", "star"];
+  var FILLS = ["empty", "grey", "black"];
+  var BIG = ["small", "medium", "large"];
+  var WHERE = ["top left", "top", "top right", "right", "bottom right", "bottom", "bottom left", "left"];
+  var STROKE = ["top side", "right side", "bottom side", "left side", "diagonal down", "diagonal up", "middle across", "middle down"];
+  D.words = function (tmpl, c) {
+    if (tmpl === "obj") {
+      if ("count" in c) return c.count + " " + FILLS[c.fill] + " " + SHAPES[c.shape] + (c.count === 1 ? "" : (c.shape === 4 ? "es" : "s"));
+      return "a " + BIG[c.size] + " " + FILLS[c.fill] + " " + SHAPES[c.shape];
+    }
+    if (tmpl === "ring") return (c.style === 0 ? "dot" : "hollow dot") + " at " + WHERE[c.dot] + ", square at " + WHERE[c.sq];
+    var list = [];
+    for (var i = 0; i < 8; i++) if (c.m & (1 << i)) list.push(STROKE[i]);
+    return "lines: " + list.join(", ");
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = MQ;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  var S = MQ.scoring = {};
+  S.SLOPE = 0.66;
+  S.SLOPE_SPAN = 0.45;
+  S.DOUBT = 0.4;
+  S.LEVEL = 0.8;
+  S.PARTS = [
+    { id: "matrix", name: "Patterns", slots: ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8"] },
+    { id: "series", name: "Sequences", slots: ["N1", "L1", "L2", "N2", "N3", "L3", "N4"] },
+    { id: "words", name: "Logic in words", slots: ["V1", "V2", "V3", "V4", "V6", "V5"] },
+    { id: "rotation", name: "Turning shapes", slots: ["R1", "R2", "R3", "R4", "R5", "R6"] },
+    { id: "memory", name: "Numbers backwards", slots: [] }
+  ];
+  S.SPAN_MIN = 3; S.SPAN_MAX = 8;
+  S.OPTIONS = { M: 6, N: 6, L: 6, V1: 4, V2: 7, V3: 5, V4: 5, V5: 5, V6: 7, R: 4 };
+  S.ASSUMED = {
+    M1: 0.93, M2: 0.90, M3: 0.85, M4: 0.72, M5: 0.70, M6: 0.55, M7: 0.40, M8: 0.33,
+    N1: 0.95, L1: 0.90, L2: 0.80, N2: 0.78, N3: 0.72, L3: 0.60, N4: 0.45,
+    V1: 0.93, V2: 0.85, V3: 0.70, V4: 0.68, V6: 0.50, V5: 0.45,
+    R1: 0.80, R2: 0.72, R3: 0.62, R4: 0.55, R5: 0.48, R6: 0.42
+  };
+  S.SPAN_MEAN = 4.9; S.SPAN_SD = 1.35;
+  S.ASSUMED_SPAN = (function () {
+    var out = {}, len;
+    for (len = 3; len <= 8; len++) out[len] = MQ.upper((len - 0.5 - S.SPAN_MEAN) / S.SPAN_SD);
+    return out;
+  })();
+  function chance(slot) { return 1 / (S.OPTIONS[slot] || S.OPTIONS[slot.charAt(0)]); }
+  S.chance = chance;
+  function place(share, slope) { return -MQ.phiInv(share) * Math.sqrt(1 + slope * slope) / slope; }
+  S.itemAt = function (slot) {
+    var c = chance(slot), know = (S.ASSUMED[slot] - c) / (1 - c);
+    return { a: S.SLOPE, b: place(know, S.SLOPE), c: c };
+  };
+  S.spanAt = function (len) { return place(S.ASSUMED_SPAN[len], S.SLOPE_SPAN); };
+  S.pRight = function (slot, u) {
+    var it = S.itemAt(slot);
+    return it.c + (1 - it.c) * MQ.phi(it.a * (u - it.b));
+  };
+  S.pSpanAtLeast = function (len, u) {
+    if (len <= S.SPAN_MIN - 1) return 1;
+    if (len > S.SPAN_MAX) return 0;
+    return MQ.phi(S.SLOPE_SPAN * (u - S.spanAt(len)));
+  };
+  S.pSpan = function (len, u) { return S.pSpanAtLeast(len, u) - S.pSpanAtLeast(len + 1, u); };
+  var STEP = 0.05, EDGE = 5, GRID = [];
+  (function () { for (var i = 0; i <= Math.round(2 * EDGE / STEP); i++) GRID.push(-EDGE + i * STEP); })();
+  S.GRID = GRID;
+  var TABLE = null, KERNEL = {};
+  function tables() {
+    if (TABLE) return TABLE;
+    var t = { p: {}, yes: {}, no: {}, span: {}, spanLog: {} }, d, k, g, slot, len, p;
+    for (d = 0; d < S.PARTS.length; d++) for (k = 0; k < S.PARTS[d].slots.length; k++) {
+      slot = S.PARTS[d].slots[k];
+      t.p[slot] = []; t.yes[slot] = []; t.no[slot] = [];
+      for (g = 0; g < GRID.length; g++) {
+        p = S.pRight(slot, GRID[g]);
+        t.p[slot].push(p); t.yes[slot].push(Math.log(p)); t.no[slot].push(Math.log(1 - p));
+      }
+    }
+    for (len = S.SPAN_MIN - 1; len <= S.SPAN_MAX; len++) {
+      t.span[len] = []; t.spanLog[len] = [];
+      for (g = 0; g < GRID.length; g++) {
+        p = S.pSpan(len, GRID[g]);
+        t.span[len].push(p); t.spanLog[len].push(Math.log(Math.max(1e-300, p)));
+      }
+    }
+    TABLE = t;
+    return t;
+  }
+  S.retable = function () { TABLE = null; KERNEL = {}; };
+  S.logLik = function (answers) {
+    var t = tables(), out = [], g, k, col;
+    for (g = 0; g < GRID.length; g++) out.push(0);
+    for (k in answers.items) if (answers.items.hasOwnProperty(k)) {
+      col = answers.items[k] ? t.yes[k] : t.no[k];
+      for (g = 0; g < GRID.length; g++) out[g] += col[g];
+    }
+    if (typeof answers.span === "number") {
+      col = t.spanLog[answers.span];
+      for (g = 0; g < GRID.length; g++) out[g] += col[g];
+    }
+    return out;
+  };
+  function normalise(w) {
+    var s = 0, i;
+    for (i = 0; i < w.length; i++) s += w[i];
+    for (i = 0; i < w.length; i++) w[i] /= s;
+    return w;
+  }
+  function quantileOf(w, q) {
+    var acc = 0, i;
+    for (i = 0; i < w.length; i++) {
+      if (acc + w[i] >= q) return GRID[i] - STEP / 2 + STEP * (q - acc) / w[i];
+      acc += w[i];
+    }
+    return GRID[w.length - 1];
+  }
+  function kernel(doubt) {
+    var key = String(doubt);
+    if (KERNEL[key]) return KERNEL[key];
+    var v = 1 + doubt * doubt, blur = doubt * doubt / v, rows = [], i, k, row;
+    for (k = 0; k < GRID.length; k++) {
+      row = [];
+      for (i = 0; i < GRID.length; i++) row.push(Math.exp(-(GRID[i] - GRID[k] / v) * (GRID[i] - GRID[k] / v) / (2 * blur)));
+      rows.push(row);
+    }
+    KERNEL[key] = rows;
+    return rows;
+  }
+  S.posterior = function (answers, doubt) {
+    if (doubt === undefined) doubt = S.DOUBT;
+    var ll = S.logLik(answers), top = -Infinity, i, k, w = [], v = 1 + doubt * doubt;
+    for (i = 0; i < ll.length; i++) if (ll[i] > top) top = ll[i];
+    for (i = 0; i < GRID.length; i++) w.push(Math.exp(ll[i] - top - GRID[i] * GRID[i] / (2 * v)));
+    normalise(w);
+    var uMean = 0, uVar = 0;
+    for (i = 0; i < GRID.length; i++) uMean += w[i] * GRID[i];
+    for (i = 0; i < GRID.length; i++) uVar += w[i] * (GRID[i] - uMean) * (GRID[i] - uMean);
+    var t = [];
+    if (doubt < 1e-6) t = w.slice();
+    else {
+      var K = kernel(doubt), row;
+      for (i = 0; i < GRID.length; i++) t.push(0);
+      for (k = 0; k < GRID.length; k++) {
+        if (w[k] < 1e-12) continue;
+        row = K[k];
+        for (i = 0; i < GRID.length; i++) t[i] += w[k] * row[i];
+      }
+      normalise(t);
+    }
+    var mean = 0, vr = 0;
+    for (i = 0; i < GRID.length; i++) mean += t[i] * GRID[i];
+    for (i = 0; i < GRID.length; i++) vr += t[i] * (GRID[i] - mean) * (GRID[i] - mean);
+    var tail = (1 - S.LEVEL) / 2;
+    return { mean: mean, sd: Math.sqrt(vr), lo: quantileOf(t, tail), hi: quantileOf(t, 1 - tail),
+             uMean: uMean, uSd: Math.sqrt(uVar),
+             openAbove: Math.exp(ll[GRID.length - 1] - top) > 0.5,
+             openBelow: Math.exp(ll[0] - top) > 0.5 };
+  };
+  S.toIq = function (z) { return 100 + 15 * z; };
+  S.BANDS = [
+    { from: 130, to: Infinity, name: "extremely high" },
+    { from: 120, to: 129, name: "very high" },
+    { from: 110, to: 119, name: "high average" },
+    { from: 90, to: 109, name: "average" },
+    { from: 80, to: 89, name: "low average" },
+    { from: 70, to: 79, name: "very low" },
+    { from: -Infinity, to: 69, name: "extremely low" }
+  ];
+  S.band = function (iq) {
+    var r = Math.round(iq);
+    for (var i = 0; i < S.BANDS.length; i++) if (r >= S.BANDS[i].from) return S.BANDS[i];
+    return S.BANDS[S.BANDS.length - 1];
+  };
+  S.bandShare = function (b) {
+    var lo = b.from === -Infinity ? 0 : MQ.phi((b.from - 100) / 15), hi = b.to === Infinity ? 1 : MQ.phi((b.to + 1 - 100) / 15);
+    return hi - lo;
+  };
+  S.meaning = function (score, sd) {
+    var z = (score - 100) / sd, below = MQ.phi(z), above = MQ.upper(z);
+    return { z: z, below: below, above: above, iq15: 100 + 15 * z, band: S.band(100 + 15 * z),
+             oneIn: z >= 0 ? 1 / above : 1 / below };
+  };
+  S.MIN_ANSWERED = 0.7;
+  S.MIN_SECONDS = 2.5;
+  S.attempt = function (log) {
+    var asked = 0, answered = 0, times = [], k;
+    for (k in log) if (log.hasOwnProperty(k)) {
+      asked++;
+      if (log[k].answered) { answered++; times.push(log[k].seconds); }
+    }
+    var mid = times.length ? MQ.median(times) : 0;
+    return { asked: asked, answered: answered, median: mid,
+             skipped: asked > 0 && answered / asked < S.MIN_ANSWERED,
+             rushed: times.length > 0 && mid < S.MIN_SECONDS,
+             real: asked > 0 && answered / asked >= S.MIN_ANSWERED && mid >= S.MIN_SECONDS };
+  };
+  S.result = function (answers) {
+    var post = S.posterior(answers), right = 0, of = 0, k;
+    for (k in answers.items) if (answers.items.hasOwnProperty(k)) { of++; if (answers.items[k]) right++; }
+    var lo = Math.round(S.toIq(post.lo)), hi = Math.round(S.toIq(post.hi));
+    return { right: right, of: of, span: answers.span, mid: S.toIq(post.mean), sd: 15 * post.sd, lo: lo, hi: hi,
+             openAbove: post.openAbove, openBelow: post.openBelow && !post.openAbove,
+             bandLo: S.band(lo), bandHi: S.band(hi), bandMid: S.band(S.toIq(post.mean)) };
+  };
+  S.FLAG = 1.96;
+  S.profile = function (answers) {
+    var t = tables(), out = [], d, k, g, part, rest, w, ll, top, mean, m2, e, e2, p, obs, len, slots, row;
+    for (d = 0; d < S.PARTS.length; d++) {
+      part = S.PARTS[d];
+      rest = { items: {} };
+      for (k in answers.items) if (answers.items.hasOwnProperty(k) && part.slots.indexOf(k) < 0) rest.items[k] = answers.items[k];
+      if (part.id !== "memory" && typeof answers.span === "number") rest.span = answers.span;
+      ll = S.logLik(rest); top = -Infinity; w = [];
+      for (g = 0; g < ll.length; g++) if (ll[g] > top) top = ll[g];
+      for (g = 0; g < GRID.length; g++) w.push(Math.exp(ll[g] - top - GRID[g] * GRID[g] / 2));
+      normalise(w);
+      mean = 0; m2 = 0; obs = 0;
+      row = { id: part.id, name: part.name };
+      if (part.id === "memory") {
+        if (typeof answers.span !== "number") continue;
+        for (g = 0; g < GRID.length; g++) {
+          if (w[g] < 1e-10) continue;
+          e = 0; e2 = 0;
+          for (len = S.SPAN_MIN - 1; len <= S.SPAN_MAX; len++) { p = t.span[len][g]; e += p * len; e2 += p * len * len; }
+          mean += w[g] * e; m2 += w[g] * e2;
+        }
+        obs = answers.span;
+        row.got = obs; row.of = S.SPAN_MAX;
+      } else {
+        slots = [];
+        for (k = 0; k < part.slots.length; k++) if (answers.items.hasOwnProperty(part.slots[k])) slots.push(part.slots[k]);
+        if (!slots.length) continue;
+        for (g = 0; g < GRID.length; g++) {
+          if (w[g] < 1e-10) continue;
+          e = 0; e2 = 0;
+          for (k = 0; k < slots.length; k++) { p = t.p[slots[k]][g]; e += p; e2 += p * (1 - p); }
+          mean += w[g] * e; m2 += w[g] * (e * e + e2);
+        }
+        for (k = 0; k < slots.length; k++) if (answers.items[slots[k]]) obs++;
+        row.got = obs; row.of = slots.length;
+      }
+      row.expected = mean;
+      row.z = (obs - mean) / Math.sqrt(Math.max(m2 - mean * mean, 1e-9));
+      row.flag = row.z >= S.FLAG ? 1 : (row.z <= -S.FLAG ? -1 : 0);
+      out.push(row);
+    }
+    return out;
+  };
+  S.extremes = function (profile) {
+    var best = null, worst = null, i;
+    for (i = 0; i < profile.length; i++) {
+      if (!best || profile[i].z > best.z) best = profile[i];
+      if (!worst || profile[i].z < worst.z) worst = profile[i];
+    }
+    return { best: best, worst: worst };
+  };
+  S.typical = function () {
+    var out = {}, d, k, len, e;
+    for (d = 0; d < S.PARTS.length; d++) {
+      if (S.PARTS[d].id === "memory") {
+        e = S.SPAN_MIN - 1;
+        for (len = S.SPAN_MIN; len <= S.SPAN_MAX; len++) e += S.ASSUMED_SPAN[len];
+        out.memory = e;
+      } else {
+        e = 0;
+        for (k = 0; k < S.PARTS[d].slots.length; k++) e += S.ASSUMED[S.PARTS[d].slots[k]];
+        out[S.PARTS[d].id] = e;
+      }
+    }
+    return out;
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = MQ;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  MQ.PLAN = [
+    { id: "matrix", name: "Patterns", seconds: 90 },
+    { id: "series", name: "Sequences", seconds: 60 },
+    { id: "words", name: "Logic in words", seconds: 90 },
+    { id: "rotation", name: "Turning shapes", seconds: 60 },
+    { id: "memory", name: "Numbers backwards", seconds: 0 }
+  ];
+  MQ.SPAN_FROM = 3; MQ.SPAN_TO = 8;
+  MQ.form = function (seed) {
+    var r = MQ.rng(seed), IT = MQ.items, B = MQ.blocks, parts = [], i, len;
+    var make = function (slots, base, fn) {
+      var out = [];
+      for (var k = 0; k < slots.length; k++) out.push(fn(slots[k], r.fork(base + k)));
+      return out;
+    };
+    parts.push({ id: "matrix", name: MQ.PLAN[0].name, seconds: MQ.PLAN[0].seconds,
+                 practice: IT.matrix("M1", r.fork(100)), items: make(IT.MATRIX_SLOTS, 0, IT.matrix) });
+    parts.push({ id: "series", name: MQ.PLAN[1].name, seconds: MQ.PLAN[1].seconds,
+                 practice: IT.series("N1", r.fork(101)), items: make(IT.SERIES_SLOTS, 20, IT.series) });
+    parts.push({ id: "words", name: MQ.PLAN[2].name, seconds: MQ.PLAN[2].seconds,
+                 practice: IT.words("V1", r.fork(102)), items: make(IT.WORD_SLOTS, 40, IT.words) });
+    parts.push({ id: "rotation", name: MQ.PLAN[3].name, seconds: MQ.PLAN[3].seconds,
+                 practice: B.rotationItem("R1", r.fork(103)), items: make(B.ROT_SLOTS, 60, B.rotationItem) });
+    var trials = {}, rr = r.fork(80);
+    for (len = MQ.SPAN_FROM; len <= MQ.SPAN_TO; len++) trials[len] = MQ.digitPair(rr, len);
+    parts.push({ id: "memory", name: MQ.PLAN[4].name, seconds: 0, practice: MQ.digits(r.fork(104), 3), trials: trials });
+    var count = 0;
+    for (i = 0; i < 4; i++) count += parts[i].items.length;
+    return { seed: seed >>> 0, parts: parts, questions: count };
+  };
+  MQ.spanFrom = function (passed) {
+    var span = MQ.SPAN_FROM - 1;
+    for (var len = MQ.SPAN_FROM; len <= MQ.SPAN_TO; len++) {
+      if (passed[len] && (passed[len][0] || passed[len][1])) span = len; else break;
+    }
+    return span;
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = MQ;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
+(function (root) {
+  "use strict";
+  var MQ = root.MQ || (root.MQ = {});
+  var U = MQ.ui = {};
+  U.esc = function (s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  };
+  U.params = function () {
+    var out = {}, q = (root.location && root.location.search || "").replace(/^\?/, "").split("&"), i, kv;
+    for (i = 0; i < q.length; i++) {
+      if (!q[i]) continue;
+      kv = q[i].split("=");
+      out[decodeURIComponent(kv[0])] = kv.length > 1 ? decodeURIComponent(kv[1]) : "1";
+    }
+    return out;
+  };
+  U.store = function (key) {
+    return {
+      get: function () {
+        try { var v = root.localStorage.getItem(key); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+      },
+      set: function (value) {
+        try { root.localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+      },
+      clear: function () { try { root.localStorage.removeItem(key); } catch (e) { return; } }
+    };
+  };
+  U.seed = function () {
+    var p = U.params();
+    if (p.seed && /^\d+$/.test(p.seed)) return Number(p.seed) >>> 0;
+    try {
+      var a = new Uint32Array(1);
+      root.crypto.getRandomValues(a);
+      return a[0] >>> 0;
+    } catch (e) {
+      return (Math.floor(Math.random() * 4294967296) ^ new Date().getTime()) >>> 0;
+    }
+  };
+  U.now = function () { return root.performance && root.performance.now ? root.performance.now() : new Date().getTime(); };
+  U.today = function () {
+    var d = new Date(), m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    return d.getDate() + " " + m[d.getMonth()] + " " + d.getFullYear();
+  };
+  U.round = function (x, places) { var k = Math.pow(10, places || 0); return Math.round(x * k) / k; };
+  U.commas = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+  U.clockText = function (seconds) {
+    var s = Math.max(0, Math.ceil(seconds));
+    return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+  };
+  U.plural = function (n, word, many) { return n + " " + (n === 1 ? word : (many || word + "s")); };
+  var SMALL = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  U.count = function (n) { return n >= 0 && n < SMALL.length ? SMALL[n] : String(n); };
+  U.widthOf = function (el, fallback) {
+    var w = el && el.getBoundingClientRect ? el.getBoundingClientRect().width : 0;
+    return Math.max(260, Math.round(w || fallback || 600));
+  };
+  U.onResize = function (fn) {
+    var last = root.innerWidth, timer = null;
+    root.addEventListener("resize", function () {
+      if (root.innerWidth === last) return;
+      last = root.innerWidth;
+      if (timer) root.clearTimeout(timer);
+      timer = root.setTimeout(fn, 150);
+    });
+  };
+  U.strip = function (o) {
+    var w = o.w, padL = 14, padR = 14, top = 40, humpH = 74, base = top + humpH, h = base + 48;
+    var x = function (v) { return padL + (v - o.min) / (o.max - o.min) * (w - padL - padR); };
+    var fmt = o.fmt || function (v) { return String(v); }, out = [], i, v;
+    out.push('<svg viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + U.esc(o.alt || "") + '">');
+    if (typeof o.mean === "number" && o.sd > 0) {
+      var d = [], steps = 80, peak = 1 / (o.sd * Math.sqrt(2 * Math.PI));
+      for (i = 0; i <= steps; i++) {
+        v = o.min + (o.max - o.min) * i / steps;
+        var dens = Math.exp(-0.5 * Math.pow((v - o.mean) / o.sd, 2)) / (o.sd * Math.sqrt(2 * Math.PI));
+        d.push((i ? "L" : "M") + U.round(x(v), 1) + " " + U.round(base - dens / peak * (humpH - 6), 1));
+      }
+      out.push('<path d="' + d.join(" ") + " L" + U.round(x(o.max), 1) + " " + base + " L" + U.round(x(o.min), 1) + " " + base + ' Z" fill="var(--surface-2)" stroke="var(--rule-2)" stroke-width="1.5"/>');
+    }
+    out.push('<line x1="' + x(o.min) + '" y1="' + base + '" x2="' + x(o.max) + '" y2="' + base + '" stroke="var(--ink)" stroke-width="2"/>');
+    for (i = 0; i < o.ticks.length; i++) {
+      v = o.ticks[i];
+      out.push('<line x1="' + U.round(x(v), 1) + '" y1="' + base + '" x2="' + U.round(x(v), 1) + '" y2="' + (base + 7) + '" stroke="var(--ink)" stroke-width="2"/>');
+      out.push('<text x="' + U.round(x(v), 1) + '" y="' + (base + 23) + '" text-anchor="middle" font-size="14">' + U.esc(fmt(v)) + "</text>");
+    }
+    if (o.axisLabel) out.push('<text x="' + (w / 2) + '" y="' + (base + 42) + '" text-anchor="middle" font-size="13" style="fill:var(--ink-3)">' + U.esc(o.axisLabel) + "</text>");
+    var clamp = function (val) { return Math.max(o.min, Math.min(o.max, val)); };
+    if (o.band) {
+      var b0 = x(clamp(o.band.lo)), b1 = x(clamp(o.band.hi));
+      out.push('<rect x="' + U.round(b0, 1) + '" y="' + (base - 22) + '" width="' + U.round(Math.max(3, b1 - b0), 1) + '" height="22" fill="var(--accent)" fill-opacity=".28"/>');
+    }
+    if (o.mark) {
+      var mx = x(clamp(o.mark.at));
+      out.push('<line x1="' + U.round(mx, 1) + '" y1="' + (base - 30) + '" x2="' + U.round(mx, 1) + '" y2="' + base + '" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 4"/>');
+    }
+    if (o.dots) {
+      for (i = 0; i < o.dots.length; i++) {
+        out.push('<circle cx="' + U.round(x(clamp(o.dots[i])), 1) + '" cy="' + (base - 9) + '" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-opacity=".7"/>');
+      }
+    }
+    if (typeof o.lo === "number" && typeof o.hi === "number") {
+      var x0 = x(clamp(o.lo)), x1 = x(clamp(o.hi)), mid = (x0 + x1) / 2;
+      out.push('<rect x="' + U.round(x0, 1) + '" y="' + (top - 16) + '" width="' + U.round(Math.max(4, x1 - x0), 1) + '" height="' + (base - top + 16) + '" fill="var(--mq-pen)" fill-opacity=".13"/>');
+      out.push('<rect x="' + U.round(x0, 1) + '" y="' + (top - 16) + '" width="' + U.round(Math.max(4, x1 - x0), 1) + '" height="7" fill="var(--mq-pen)"/>');
+      if (o.openLo) out.push('<path d="M' + U.round(x0, 1) + " " + (top - 21) + " l-11 8.5 l11 8.5 z" + '" fill="var(--mq-pen)"/>');
+      if (o.openHi) out.push('<path d="M' + U.round(x1, 1) + " " + (top - 21) + " l11 8.5 l-11 8.5 z" + '" fill="var(--mq-pen)"/>');
+      var tx = Math.max(60, Math.min(w - 60, mid));
+      out.push('<text x="' + U.round(tx, 1) + '" y="' + (top - 24) + '" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--ink)">' + U.esc(o.youLabel || "") + "</text>");
+    } else if (typeof o.you === "number") {
+      var xy = x(clamp(o.you)), tx2 = Math.max(70, Math.min(w - 70, xy));
+      out.push('<line x1="' + U.round(xy, 1) + '" y1="' + (top - 14) + '" x2="' + U.round(xy, 1) + '" y2="' + base + '" stroke="var(--mq-pen)" stroke-width="3"/>');
+      out.push('<circle cx="' + U.round(xy, 1) + '" cy="' + (top - 14) + '" r="6" fill="var(--mq-pen)"/>');
+      out.push('<text x="' + U.round(tx2, 1) + '" y="' + (top - 26) + '" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--ink)">' + U.esc(o.youLabel || "") + "</text>");
+    }
+    out.push("</svg>");
+    return out.join("");
+  };
+  U.onset = function (change, then) {
+    var changed = false, done = false, guard = null;
+    function finish(t) {
+      if (done) return;
+      done = true;
+      if (guard) root.clearTimeout(guard);
+      if (!changed) { changed = true; change(); }
+      then(t);
+    }
+    root.requestAnimationFrame(function () {
+      if (done) return;
+      changed = true;
+      change();
+      root.requestAnimationFrame(function (t) { finish(t); });
+    });
+    guard = root.setTimeout(function () { finish(U.now()); }, 500);
+  };
+  U.stamp = function (e) {
+    var now = U.now(), ts = e && e.timeStamp;
+    return (typeof ts === "number" && ts > 0 && ts <= now + 1 && now - ts < 250) ? ts : now;
+  };
+  U.frame = function (done) {
+    var stamps = [], want = 41;
+    function tick(t) {
+      stamps.push(t);
+      if (stamps.length < want) { root.requestAnimationFrame(tick); return; }
+      var gaps = [], i;
+      for (i = 1; i < stamps.length; i++) gaps.push(stamps[i] - stamps[i - 1]);
+      done(MQ.median(gaps));
+    }
+    root.requestAnimationFrame(tick);
+  };
+  U.sheet = function (el, live) {
+    var acts = {}, onKey = null, sheet = {};
+    sheet.strip = function (left, right) {
+      return '<div class="mq-strip"><span>' + left + '</span><span class="mq-clock" id="clock">' + (right || "") + "</span></div>";
+    };
+    sheet.show = function (html, newActs, keyFn) {
+      el.innerHTML = html;
+      acts = newActs || {};
+      onKey = keyFn || null;
+      var r = el.getBoundingClientRect();
+      if (r.top < 0 || r.top > root.innerHeight * 0.5) el.scrollIntoView();
+    };
+    sheet.acts = function (newActs, keyFn) { acts = newActs || {}; onKey = keyFn || null; };
+    sheet.say = function (text) { if (!live) return; live.textContent = ""; root.setTimeout(function () { live.textContent = text; }, 60); };
+    sheet.focus = function (sel) { var n = el.querySelector(sel); if (n) n.focus(); };
+    el.addEventListener("click", function (e) {
+      var t = e.target;
+      while (t && t !== el && !(t.getAttribute && t.getAttribute("data-act"))) t = t.parentNode;
+      if (!t || t === el || t.disabled) return;
+      var name = t.getAttribute("data-act");
+      if (acts[name]) acts[name](t.getAttribute("data-arg"), e);
+    });
+    root.document.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || !onKey) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      var active = root.document.activeElement;
+      if (active === root.document.body || active === null || el.contains(active)) onKey(e);
+    });
+    return sheet;
+  };
+  U.digitTrial = function (o, then) {
+    var sheet = o.sheet, seq = o.seq, typed = [], i = 0, on = o.fast ? 120 : 750, off = o.fast ? 40 : 250, t0, spoiled = false, showing = true;
+    function hidden() { if (showing && root.document.hidden) spoiled = true; }
+    root.document.addEventListener("visibilitychange", hidden);
+    sheet.show(sheet.strip(o.head, "") + '<div class="mq-body"><p class="mq-prompt">Watch the digits.</p>' +
+               '<div class="mq-digit" id="digit" aria-live="assertive" aria-atomic="true"></div></div>', {}, null);
+    var box = root.document.getElementById("digit");
+    t0 = U.now() + 700;
+    function step() {
+      if (i >= seq.length) {
+        showing = false;
+        root.document.removeEventListener("visibilitychange", hidden);
+        if (spoiled) then(null, true); else recall();
+        return;
+      }
+      box.textContent = String(seq[i]);
+      root.setTimeout(function () {
+        box.textContent = "";
+        i++;
+        root.setTimeout(step, Math.max(0, t0 + i * (on + off) - U.now()));
+      }, Math.max(0, t0 + i * (on + off) + on - U.now()));
+    }
+    root.setTimeout(step, 700);
+    function recall() {
+      function finish() { if (typed.length) { sheet.acts({}, null); then(typed.slice(), false); } }
+      function draw() {
+        var boxes = typed.length ? typed.map(function (d) { return "<span>" + d + "</span>"; }).join("") : '<span class="mq-empty">nothing typed yet</span>';
+        var pad = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button type="button" data-act="digit" data-arg="' + d + '">' + d + "</button>"; }).join("");
+        sheet.show(sheet.strip(o.head, "") + '<div class="mq-body"><p class="mq-prompt">' + o.ask + "</p>" +
+                   '<div class="mq-typed" aria-live="polite" aria-label="Typed so far">' + boxes + "</div>" +
+                   '<div class="mq-pad">' + pad + '<button type="button" class="mq-wide" data-act="back">Delete</button>' +
+                   '<button type="button" class="mq-ok" data-act="ok"' + (typed.length ? "" : " disabled") + ">Done</button></div>" +
+                   '<p class="mq-hint mq-keys" style="margin-top:12px">Keys: the digits, Backspace, Enter.</p></div>',
+                   { digit: function (d) { if (typed.length < seq.length + 3) { typed.push(Number(d)); draw(); } },
+                     back: function () { typed.pop(); draw(); }, ok: finish },
+                   function (e) {
+                     if (e.key && e.key.length === 1 && e.key >= "1" && e.key <= "9") { e.preventDefault(); if (typed.length < seq.length + 3) { typed.push(Number(e.key)); draw(); } }
+                     else if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); typed.pop(); draw(); }
+                     else if (e.key === "Enter") { e.preventDefault(); finish(); }
+                   });
+      }
+      draw();
+    }
+  };
+  U.standing = function (z) {
+    var a = Math.abs(z);
+    if (a < 0.5) return "about average";
+    if (a < 1.25) return z > 0 ? "above average" : "below average";
+    return z > 0 ? "well above average" : "well below average";
+  };
+  U.share = function (p) {
+    var pc = p * 100;
+    if (pc >= 99.95) return "more than 99.9%";
+    if (pc < 0.05) return "less than 0.1%";
+    if (pc >= 99 || pc < 1) return U.round(pc, 1) + "%";
+    return Math.round(pc) + "%";
+  };
+  U.oneIn = function (n) {
+    if (n < 10) return "about 1 in " + U.round(n, 1);
+    if (n < 1000) return "about 1 in " + Math.round(n);
+    if (n < 1e6) return "about 1 in " + U.commas(Math.round(n / Math.pow(10, Math.floor(Math.log(n) / Math.LN10) - 1)) * Math.pow(10, Math.floor(Math.log(n) / Math.LN10) - 1));
+    return "fewer than 1 in a million";
+  };
+})(typeof window !== "undefined" ? window : this);
+</script>
+<script>
+(function(){
+"use strict";
+var MQ = window.MQ, S = MQ.scoring, B = MQ.blocks, D = MQ.draw, U = MQ.ui, esc = U.esc;
+var box = document.getElementById("sheet"), sheet = U.sheet(box, document.getElementById("live"));
+var P = U.params(), store = U.store("mq.iq"), LET = "ABCDEFG";
+var FAST = P.fast === "1", VERSION = 1;
+var run = null, timer = null, redraw = null;
+var HOW = {
+  matrix: "Each grid has nine squares and the last is missing. The pictures change by a rule as you go across, and down. Pick the picture that completes the grid.",
+  series: "Each row of numbers or letters follows a rule. Pick what comes next.",
+  words: "Read the statements and answer the question. Everything you need is in the statements.",
+  rotation: "The figure at the top is made of cubes. One of the four below is the same figure turned round. The others are different figures: a mirror image, or one with an arm bent another way. Pick the one that is the same.",
+  memory: "You will see digits one at a time, one a second. When they stop, type them in reverse order: if you see 2, 7, 4, type 4 7 2. The strings get longer, and there are two tries at each length. This part isn&rsquo;t timed. It ends when you miss both tries at a length. Don&rsquo;t write the digits down."
+};
+var ASK = { matrix: "Which picture completes the grid?", series: "What comes next?", rotation: "Which one is the top figure, turned?" };
+function timedStrip(left, right) {
+  return sheet.strip(left, right) + '<div class="mq-track"><i id="bar"></i></div>';
+}
+function stopClock() { if (timer) { window.clearInterval(timer); timer = null; } }
+function show(html, acts, keyFn) { stopClock(); redraw = null; sheet.show(html, acts, keyFn); }
+function matrixHtml(item) {
+  var out = ['<div class="mq-matrix" role="img" aria-label="A grid of nine pictures, the last one missing. ' +
+             esc(item.cells.map(function (c, i) { return "Row " + (Math.floor(i / 3) + 1) + ", picture " + (i % 3 + 1) + ": " + D.words(item.tmpl, c); }).join(". ")) + '.">'];
+  for (var i = 0; i < 8; i++) out.push("<div>" + D.svg(D.cell(item.tmpl, item.cells[i])) + "</div>");
+  out.push('<div class="mq-gap">?</div></div>');
+  return out.join("");
+}
+function optionInner(item, i) {
+  if (item.kind === "matrix") return D.svg(D.cell(item.tmpl, item.options[i]));
+  if (item.kind === "rotation") return B.svg(B.view(item.options[i].cubes, item.options[i].M, 100));
+  return "<span>" + esc(item.options[i]) + "</span>";
+}
+function optionLabel(item, i) {
+  if (item.kind === "matrix") return LET.charAt(i) + ": " + D.words(item.tmpl, item.options[i]);
+  if (item.kind === "rotation") return LET.charAt(i) + ": a figure of " + item.options[i].cubes.length + " cubes";
+  return LET.charAt(i) + ": " + item.options[i];
+}
+function optionsClass(item) {
+  if (item.kind === "matrix") return "mq-pics";
+  if (item.kind === "rotation") return "mq-four";
+  if (item.kind === "series") return "mq-short";
+  return item.options.length === 7 ? "mq-days" : "mq-words";
+}
+function optionsHtml(item, chosen, marks) {
+  var out = ['<div class="mq-opts ' + optionsClass(item) + '" role="radiogroup" aria-label="Answers">'];
+  for (var i = 0; i < item.options.length; i++) {
+    var mark = "";
+    if (marks) mark = i === item.key ? ' data-mark="right"' : (i === marks.chosen ? ' data-mark="wrong"' : "");
+    out.push('<button type="button" class="mq-opt" role="radio" data-act="opt" data-arg="' + i + '" aria-checked="' + (i === chosen ? "true" : "false") +
+             '" aria-label="' + esc(optionLabel(item, i)) + '"' + mark + (marks ? " disabled" : "") + (i === (chosen >= 0 ? chosen : 0) ? "" : ' tabindex="-1"') + ">" +
+             '<span class="mq-bub" aria-hidden="true">' + LET.charAt(i) + "</span>" + optionInner(item, i) + "</button>");
+  }
+  out.push("</div>");
+  return out.join("");
+}
+function stimulusHtml(item) {
+  if (item.kind === "matrix") return matrixHtml(item);
+  if (item.kind === "series") {
+    return '<div class="mq-series" role="img" aria-label="' + esc(item.terms.join(", ")) + ', then a gap">' +
+           item.terms.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + '<span class="mq-gap">?</span></div>';
+  }
+  if (item.kind === "words") {
+    return '<ul class="mq-lines">' + item.lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" +
+           '<p class="mq-ask">' + esc(item.ask) + "</p>";
+  }
+  return '<div class="mq-target" role="img" aria-label="A figure made of ' + item.target.cubes.length + ' cubes">' +
+         B.svg(B.view(item.target.cubes, item.target.M, 100)) + "</div>";
+}
+function questionHtml(item, chosen, marks) {
+  var ask = ASK[item.kind] ? '<p class="mq-prompt">' + ASK[item.kind] + "</p>" : "";
+  if (item.kind === "matrix") return ask + '<div class="mq-two-col">' + stimulusHtml(item) + optionsHtml(item, chosen, marks) + "</div>";
+  return ask + stimulusHtml(item) + optionsHtml(item, chosen, marks);
+}
+function keyHint(n) {
+  return '<span class="mq-hint mq-keys">Keys: ' + LET.charAt(0) + " to " + LET.charAt(n - 1) + " to pick, Enter to go on.</span>";
+}
+function mark(i) {
+  var btns = box.querySelectorAll(".mq-opt");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].setAttribute("aria-checked", k === i ? "true" : "false");
+    btns[k].setAttribute("tabindex", k === i ? "0" : "-1");
+  }
+}
+function optionKeys(n, current, pick, enter) {
+  return function (e) {
+    var k = e.key, i = -1;
+    if (k && k.length === 1) {
+      i = LET.indexOf(k.toUpperCase());
+      if (i < 0 && k >= "1" && k <= "9") i = Number(k) - 1;
+      if (i >= 0 && i < n) { e.preventDefault(); pick(i, false); }
+      return;
+    }
+    if (k === "ArrowRight" || k === "ArrowDown") { e.preventDefault(); pick((current() + 1 + n) % n, true); }
+    else if (k === "ArrowLeft" || k === "ArrowUp") { e.preventDefault(); pick((current() - 1 + n) % n, true); }
+    else if (k === "Enter") { e.preventDefault(); enter(); }
+  };
+}
+function answerKey(form) {
+  var out = [], p, i;
+  for (p = 0; p < 4; p++) for (i = 0; i < form.parts[p].items.length; i++) out.push(form.parts[p].items[i].key);
+  return out.join("");
+}
+function savedRuns() {
+  var saved = store.get(), runs = saved && saved.runs ? saved.runs : [];
+  return runs.filter(function (r) {
+    try { return r.ver === VERSION && r.keys === answerKey(MQ.form(r.seed)); } catch (e) { return false; }
+  });
+}
+function intro() {
+  var runs = savedRuns();
+  var html = sheet.strip("A rough IQ test", "") + '<div class="mq-body"><h2>Before you start</h2>' +
+    "<p>There are five parts: patterns, sequences, logic in words, turning shapes, and remembering numbers backwards. Each one opens with an example that doesn&rsquo;t count.</p><ul>" +
+    "<li>It takes about twenty minutes. Do it in one go, somewhere quiet, on the biggest screen you have.</li>" +
+    "<li>Every question in the first four parts has a time limit, shown at the top. Most people won&rsquo;t need all of it. When it runs out, whatever you have picked is your answer.</li>" +
+    "<li>You can&rsquo;t go back to a question.</li>" +
+    "<li>A wrong answer counts the same as no answer, so if you&rsquo;re not sure, pick the one you think most likely.</li>" +
+    "<li>No pen, no paper, no calculator.</li></ul>" +
+    "<p>Your answers stay in your browser. The result is kept on this device so you can look at it again, and nowhere else.</p>" +
+    '<div class="mq-row"><button type="button" class="mq-go" data-act="start">Start</button>' +
+    (runs.length ? '<button type="button" class="mq-alt" data-act="last">See my last result, from ' + esc(runs[runs.length - 1].when) + "</button>" : "") + "</div></div>";
+  show(html, { start: begin, last: function () { result(runs[runs.length - 1], runs.length, runs, true); } },
+       function (e) { if (e.key === "Enter" && document.activeElement.tagName !== "BUTTON") { e.preventDefault(); begin(); } });
+}
+function begin() {
+  var seed = U.seed();
+  run = { ver: VERSION, seed: seed, when: U.today(), chosen: {}, secs: {}, timedOut: {}, typed: {}, passed: {}, part: 0, index: 0 };
+  run.form = MQ.form(seed);
+  partIntro();
+}
+function partIntro() {
+  var part = run.form.parts[run.part], head = "Part " + (run.part + 1) + " of 5";
+  if (part.id === "memory") { memoryIntro(); return; }
+  var item = part.practice, chosen = -1, checked = false;
+  function go() { run.index = 0; question(); }
+  function pick(i, focus) {
+    if (checked) return;
+    chosen = i;
+    mark(i);
+    box.querySelector('[data-act="check"]').disabled = false;
+    if (focus) box.querySelectorAll(".mq-opt")[i].focus();
+  }
+  function check() {
+    if (chosen < 0 || checked) return;
+    checked = true;
+    draw();
+    sheet.say(chosen === item.key ? "Right." : "Not this one.");
+  }
+  function draw() {
+    var html = sheet.strip(head, "") + '<div class="mq-body"><h2>' + esc(part.name) + "</h2><p>" + HOW[part.id] + "</p>" +
+      '<p class="mq-small">An example. It doesn&rsquo;t count.</p>' + questionHtml(item, chosen, checked ? { chosen: chosen } : null);
+    if (!checked) {
+      html += '<div class="mq-row"><button type="button" class="mq-go" data-act="check"' + (chosen < 0 ? " disabled" : "") + ">Check</button>" + keyHint(item.options.length) + "</div>";
+    } else {
+      html += '<p style="margin-top:16px"><b>' + (chosen === item.key ? "Right." : "Not this one. The answer is " + LET.charAt(item.key) + ".") + "</b> " + esc(item.why) + "</p>" +
+        "<p>The " + U.count(part.items.length) + " questions that count come next, easiest first. You get up to " + part.seconds + " seconds for each.</p>" +
+        '<div class="mq-row"><button type="button" class="mq-go" data-act="go">Start the ' + U.count(part.items.length) + " questions</button></div>";
+    }
+    show(html + "</div>", { opt: function (a) { pick(Number(a), false); }, check: check, go: go },
+         optionKeys(item.options.length, function () { return chosen; }, pick, function () { if (checked) go(); else check(); }));
+    if (checked) sheet.focus('[data-act="go"]');
+  }
+  draw();
+  sheet.say(head + ". " + part.name + ".");
+}
+function question() {
+  var part = run.form.parts[run.part], item = part.items[run.index], chosen = -1;
+  var started = U.now(), limit = part.seconds * 1000, done = false;
+  var head = esc(part.name) + " <b>" + (run.index + 1) + " of " + part.items.length + "</b>";
+  function finish(timedOut) {
+    if (done) return;
+    done = true;
+    run.chosen[item.slot] = chosen;
+    run.secs[item.slot] = Math.round((U.now() - started) / 100) / 10;
+    if (timedOut) run.timedOut[item.slot] = 1;
+    run.index++;
+    if (run.index < part.items.length) question();
+    else { run.part++; partIntro(); }
+  }
+  function pick(i, focus) {
+    chosen = i;
+    mark(i);
+    box.querySelector('[data-act="next"]').disabled = false;
+    if (focus) box.querySelectorAll(".mq-opt")[i].focus();
+  }
+  function next() { if (chosen >= 0) finish(false); }
+  show(timedStrip(head, U.clockText(part.seconds)) + '<div class="mq-body">' + questionHtml(item, -1, null) +
+       '<div class="mq-row"><button type="button" class="mq-go" data-act="next" disabled>Next</button>' + keyHint(item.options.length) + "</div></div>",
+       { opt: function (a) { pick(Number(a), false); }, next: next },
+       optionKeys(item.options.length, function () { return chosen; }, pick, next));
+  var clock = document.getElementById("clock"), bar = document.getElementById("bar");
+  timer = window.setInterval(function () {
+    var left = limit - (U.now() - started);
+    if (left <= 0) { finish(true); return; }
+    clock.textContent = U.clockText(left / 1000);
+    if (left < 10000) clock.setAttribute("data-low", "1");
+    bar.style.transform = "scaleX(" + Math.max(0, left / limit).toFixed(4) + ")";
+  }, 200);
+  sheet.say(part.name + ", question " + (run.index + 1) + " of " + part.items.length + ".");
+}
+function memoryIntro() {
+  var part = run.form.parts[run.part];
+  function practice() {
+    U.digitTrial({ sheet: sheet, head: "Numbers backwards <b>practice</b>", seq: part.practice, ask: "Type them in reverse order.", fast: FAST }, function (typed, spoiled) {
+      if (spoiled) { practice(); return; }
+      var back = part.practice.slice().reverse(), ok = typed.join("") === back.join("");
+      var start = function () { memoryStep(MQ.SPAN_FROM, 0); };
+      show(sheet.strip("Part 5 of 5", "") + '<div class="mq-body"><h2>' + esc(part.name) + "</h2><p><b>" + (ok ? "Right." : "Not quite.") + "</b> The digits were " +
+           part.practice.join(" ") + ", so backwards they are " + back.join(" ") + (ok ? "." : ". You typed " + typed.join(" ") + ".") + "</p>" +
+           "<p>Now the ones that count, starting at three digits.</p>" +
+           '<div class="mq-row"><button type="button" class="mq-go" data-act="go">Start</button></div></div>',
+           { go: start }, function (e) { if (e.key === "Enter") { e.preventDefault(); start(); } });
+      sheet.focus('[data-act="go"]');
+    });
+  }
+  show(sheet.strip("Part 5 of 5", "") + '<div class="mq-body"><h2>' + esc(part.name) + "</h2><p>" + HOW.memory + "</p>" +
+       '<p class="mq-small">One practice string first. It doesn&rsquo;t count.</p>' +
+       '<div class="mq-row"><button type="button" class="mq-go" data-act="go">Show the practice digits</button></div></div>',
+       { go: practice }, function (e) { if (e.key === "Enter") { e.preventDefault(); practice(); } });
+  sheet.focus('[data-act="go"]');
+  sheet.say("Part 5 of 5. " + part.name + ".");
+}
+function memoryStep(len, tryNo) {
+  var part = run.form.parts[run.part], seq = part.trials[len][tryNo];
+  U.digitTrial({ sheet: sheet, head: "Numbers backwards <b>" + len + " digits, try " + (tryNo + 1) + " of 2</b>", seq: seq,
+                 ask: "Type them in reverse order.", fast: FAST }, function (typed, spoiled) {
+    if (spoiled) {
+      show(sheet.strip("Numbers backwards", "") + '<div class="mq-body"><p>The page was hidden while the digits were showing, so that try will be shown again.</p>' +
+           '<div class="mq-row"><button type="button" class="mq-go" data-act="go">Show the digits</button></div></div>',
+           { go: function () { memoryStep(len, tryNo); } }, function (e) { if (e.key === "Enter") { e.preventDefault(); memoryStep(len, tryNo); } });
+      return;
+    }
+    if (!run.passed[len]) { run.passed[len] = [0, 0]; run.typed[len] = ["", ""]; }
+    run.passed[len][tryNo] = typed.join("") === seq.slice().reverse().join("") ? 1 : 0;
+    run.typed[len][tryNo] = typed.join("");
+    if (tryNo === 0) { memoryStep(len, 1); return; }
+    if ((run.passed[len][0] || run.passed[len][1]) && len < MQ.SPAN_TO) { memoryStep(len + 1, 0); return; }
+    finishRun();
+  });
+}
+function finishRun() {
+  var keep = { ver: VERSION, seed: run.seed, keys: answerKey(run.form), when: run.when, chosen: run.chosen, secs: run.secs,
+               timedOut: run.timedOut, typed: run.typed, passed: run.passed };
+  var runs = savedRuns();
+  runs.push(keep);
+  if (runs.length > 12) runs = [runs[0]].concat(runs.slice(runs.length - 11));
+  result(keep, runs.length, runs, store.set({ runs: runs }));
+}
+function answersOf(r, form) {
+  var a = { items: {}, span: MQ.spanFrom(r.passed || {}) }, log = {}, p, i, item;
+  for (p = 0; p < 4; p++) {
+    for (i = 0; i < form.parts[p].items.length; i++) {
+      item = form.parts[p].items[i];
+      a.items[item.slot] = r.chosen[item.slot] === item.key ? 1 : 0;
+      log[item.slot] = { answered: r.chosen[item.slot] >= 0, seconds: r.secs[item.slot] || 0 };
+    }
+  }
+  return { answers: a, log: log };
+}
+function shown(R) {
+  if (R.openAbove) return { kind: "above", lo: R.lo, text: R.lo + " or higher" };
+  if (R.openBelow || R.lo < 75) return { kind: "below", hi: Math.max(R.hi, 85), text: Math.max(R.hi, 85) + " or lower" };
+  return { kind: "between", lo: R.lo, hi: R.hi, text: R.lo + " to " + R.hi };
+}
+function bandsTouched(lo, hi) {
+  var touched = [], i, b, from, to;
+  for (i = 0; i < S.BANDS.length; i++) {
+    b = S.BANDS[i];
+    from = Math.max(lo, b.from === -Infinity ? 40 : b.from); to = Math.min(hi, b.to === Infinity ? 160 : b.to);
+    if (to - from + 1 > 0) touched.push({ band: b, len: to - from + 1 });
+  }
+  touched.sort(function (x, y) { return y.len - x.len; });
+  return touched;
+}
+function bandRange(b) {
+  if (b.to === Infinity) return b.from + " and over";
+  if (b.from === -Infinity) return b.to + " and under";
+  return b.from + " to " + b.to;
+}
+function bandsTable(sh) {
+  var rows = [], i, b, mine, lowDone = false;
+  for (i = 0; i < S.BANDS.length; i++) {
+    b = S.BANDS[i];
+    if (b.to < 80) {
+      if (lowDone) continue;
+      lowDone = true;
+      mine = sh && (sh.kind === "below" || sh.kind === "between" && sh.lo < 80);
+      rows.push("<tr><td>" + (mine ? "<b>Under 80</b>" : "Under 80") + "</td><td>No label here. The note under the table says why.</td>" +
+                '<td class="mq-n">' + U.share(MQ.phi((80 - 100) / 15)) + "</td></tr>");
+      continue;
+    }
+    mine = sh && (sh.kind === "above" ? b.to >= sh.lo : sh.kind === "below" ? b.from <= sh.hi : (b.from <= sh.hi && b.to >= sh.lo));
+    rows.push("<tr><td>" + (mine ? "<b>" + bandRange(b) + "</b>" : bandRange(b)) + "</td><td>" + (mine ? "<b>" + b.name + "</b>" : b.name) + "</td>" +
+              '<td class="mq-n">' + U.share(S.bandShare(b)) + "</td></tr>");
+  }
+  return '<div class="mq-scroll"><table class="mq-table"><thead><tr><th>Score</th><th>Label</th><th class="mq-n">Share of people</th></tr></thead><tbody>' +
+         rows.join("") + "</tbody></table></div>";
+}
+function reviewHtml(r, form) {
+  var out = ['<ul class="mq-review">'], p, i, item, c, k;
+  for (p = 0; p < 4; p++) {
+    for (i = 0; i < form.parts[p].items.length; i++) {
+      item = form.parts[p].items[i]; c = r.chosen[item.slot];
+      var verdict = c === item.key ? '<span class="mq-tick">Right</span>' : (c >= 0 ? '<span class="mq-cross">Wrong</span>' : '<span class="mq-cross">No answer</span>');
+      out.push('<li><p class="mq-small" style="margin:0 0 8px">' + esc(form.parts[p].name) + " " + (i + 1) + ". " + verdict +
+               (r.timedOut[item.slot] ? ", time ran out" : "") + "</p>");
+      if (item.kind === "matrix" || item.kind === "rotation") {
+        out.push(stimulusHtml(item) + '<div class="mq-thumbs">');
+        for (k = 0; k < item.options.length; k++) {
+          var m = k === item.key ? ' data-mark="right"' : (k === c ? ' data-mark="wrong"' : "");
+          out.push('<div class="mq-thumb"' + m + ">" + optionInner(item, k) + LET.charAt(k) + (k === item.key ? ", right" : (k === c ? ", yours" : "")) + "</div>");
+        }
+        out.push("</div>");
+      } else {
+        out.push(stimulusHtml(item));
+        out.push("<p>" + (c >= 0 && c !== item.key ? "You picked " + esc(item.options[c].replace(/\.$/, "")) + ". " : "") +
+                 "The answer is " + esc(item.options[item.key].replace(/\.$/, "")) + ".</p>");
+      }
+      out.push('<p style="margin:6px 0 0">' + esc(item.why) + "</p></li>");
+    }
+  }
+  var mem = form.parts[4], lines = [], len, t;
+  for (len = MQ.SPAN_FROM; len <= MQ.SPAN_TO; len++) {
+    if (!r.passed || !r.passed[len]) break;
+    for (t = 0; t < 2; t++) {
+      lines.push('<tr><td class="mq-digits">' + mem.trials[len][t].join("") + '</td><td class="mq-digits">' + mem.trials[len][t].slice().reverse().join("") + '</td><td class="mq-digits">' +
+                 esc(r.typed[len] && r.typed[len][t] || "") + "</td><td>" +
+                 (r.passed[len][t] ? '<span class="mq-tick">Right</span>' : '<span class="mq-cross">Wrong</span>') + "</td></tr>");
+    }
+  }
+  out.push('<li><p class="mq-small" style="margin:0 0 8px">Numbers backwards</p><div class="mq-scroll"><table class="mq-table"><thead><tr><th>Shown</th><th>Backwards</th><th>You typed</th><th>Result</th></tr></thead><tbody>' +
+           lines.join("") + "</tbody></table></div></li></ul>");
+  return out.join("");
+}
+function result(r, nth, runs, kept) {
+  var form = MQ.form(r.seed), got = answersOf(r, form), a = got.answers, att = S.attempt(got.log);
+  var R = S.result(a), prof = S.profile(a), sh = shown(R), html = [], i;
+  html.push(sheet.strip("Your result", esc(r.when)) + '<div class="mq-body">');
+  if (!att.real) {
+    html.push('<p class="mq-answer">There is no estimate for this run.</p>');
+    html.push("<p>" + (att.skipped ? "Only " + att.answered + " of the " + att.asked + " questions got an answer, and a range worked out from so few would mean nothing."
+                                    : "Half the answers came in under " + S.MIN_SECONDS + " seconds, which is faster than the questions can be read, so a range would mean nothing.") +
+              " Your marks are below, and you can take it again whenever you like.</p>");
+  } else {
+    if (sh.kind === "between") html.push('<p class="mq-answer">Your answers put you somewhere between ' + sh.lo + " and " + sh.hi + ".</p>");
+    else if (sh.kind === "above") html.push('<p class="mq-answer">Your answers put you at ' + sh.lo + " or higher.</p>");
+    else html.push('<p class="mq-answer">This run came out at ' + sh.hi + " or lower.</p>");
+    if (sh.kind === "below") {
+      html.push('<p>The test can&rsquo;t say more than that. It has few easy questions, so it measures poorly at this end, and it can&rsquo;t tell a low score from questions skipped or misread, a small screen, or English that isn&rsquo;t your first language. <a href="#wrong">What would make it wrong</a> has the rest.</p>');
+    } else {
+      html.push("<p>That is on the IQ scale, where 100 is the average adult and about two people in three fall between 85 and 115. " +
+                (sh.kind === "above" ? "The test ran out of questions hard enough to say how much higher, so the range has no top."
+                                     : "It&rsquo;s a range and not a single number because a short test taken alone can&rsquo;t do better. If the assumptions behind it hold, a full supervised test would land inside it about four times in five.") +
+                ' Read <a href="#wrong">what would make it wrong</a> before you repeat the figure to anyone.</p>');
+    }
+    html.push('<div class="mq-figure" id="scale"></div>');
+    if (sh.kind === "above") {
+      html.push("<p>That starts in the band labelled " + S.band(sh.lo).name + " in the table.</p>");
+    } else if (sh.kind === "between") {
+      var names = bandsTouched(sh.lo, sh.hi).map(function (x) { return x.band.to < 80 ? "the unlabelled scores under 80" : x.band.name; });
+      names = names.filter(function (n, k) { return names.indexOf(n) === k; });
+      if (names.length === 1) html.push("<p>All of that range is in the band labelled " + names[0] + " in the table.</p>");
+      else html.push("<p>Most of that range is in the band labelled " + names[0] + " in the table. The rest of it is in " + names.slice(1).join(" and ") + ".</p>");
+    }
+    html.push(bandsTable(sh));
+    html.push('<p class="mq-small">The labels are the ones the Wechsler scale for children has printed since 2014. Its labels for scores under 80 are written for a psychologist reporting a full assessment. On a quiz like this they would only mislead, so I&rsquo;ve left them out.</p>');
+  }
+  html.push("<h3>Your marks</h3><p>You got " + R.right + " of the " + R.of + " questions right" +
+            (a.span >= MQ.SPAN_FROM ? " and held " + a.span + " digits backwards." : " and missed both tries at three digits backwards.") + "</p>");
+  html.push('<div class="mq-parts">');
+  for (i = 0; i < prof.length; i++) {
+    html.push('<div class="mq-part"><span>' + esc(prof[i].name) + '</span><span class="mq-meter" role="img" aria-label="' + prof[i].got + " of " + prof[i].of + '"><i style="width:' +
+              U.round(100 * prof[i].got / prof[i].of, 1) + '%"></i><b style="left:' + U.round(100 * Math.min(prof[i].expected, prof[i].of) / prof[i].of, 1) + '%"></b></span><span class="mq-num">' +
+              (prof[i].id === "memory" ? (prof[i].got < MQ.SPAN_FROM ? "under " + MQ.SPAN_FROM : prof[i].got + " digits") : prof[i].got + " of " + prof[i].of) + "</span></div>");
+  }
+  html.push("</div>");
+  html.push('<p class="mq-small">Each bar is one part of the test. The pink mark is where your answers to the other four parts say that bar should end.</p>');
+  if (att.real) {
+    var ex = S.extremes(prof), clear = prof.filter(function (x) { return x.flag !== 0; });
+    var low = function (x) { return x.name.toLowerCase(); };
+    if (sh.kind !== "between") {
+      html.push("<h3>Which kind of thinking came easiest</h3><p>Too few of your answers were " + (sh.kind === "above" ? "wrong" : "right") + " for the parts to be told apart.</p>");
+    } else if (ex.best.id === ex.worst.id || ex.best.z - ex.worst.z < 0.5) {
+      html.push("<h3>Which kind of thinking came easiest</h3><p>None in particular. All five parts came out close to what the others predict.</p>");
+    } else {
+      html.push("<h3>Which kind of thinking came easiest</h3><p>Compared with the rest of your answers, " + low(ex.best) + " went best and " + low(ex.worst) + " went worst.</p>");
+      if (!clear.length) {
+        html.push("<p>Neither gap is bigger than luck alone produces, and that is the usual result. The five kinds of question lean on much of the same thinking, and six to eight questions a part can&rsquo;t split them finely. So take it as how this run went. It isn&rsquo;t a finding about what you&rsquo;re good at.</p>");
+      } else {
+        html.push("<p>" + clear.map(function (x) { return x.name + " came out clearly " + (x.flag > 0 ? "above" : "below") + " what your other answers predict."; }).join(" ") +
+                  " A gap that size turns up by luck in about one part in twenty, and there are five parts, so one run in five shows one for no reason at all. Treat it as a hint about what comes easily to you.</p>");
+      }
+    }
+  }
+  if (nth > 1) {
+    var first = runs[0], fg = answersOf(first, MQ.form(first.seed));
+    html.push("<p>This was attempt number " + nth + " on this browser. People score higher the second time they take a test of this kind, because they know what is coming, so the first attempt is the one to trust" +
+              (S.attempt(fg.log).real ? ": it gave " + shown(S.result(fg.answers)).text + "." : ".") + "</p>");
+  }
+  if (!kept) html.push('<p class="mq-small">Your browser wouldn&rsquo;t let this page save anything, so this result is gone when you leave.</p>');
+  html.push('<details class="mq-more"><summary>Every question, your answer and the right one</summary><div>' + reviewHtml(r, form) + "</div></details>");
+  html.push('<div class="mq-row"><button type="button" class="mq-go" data-act="again">Take it again with new questions</button>' +
+            '<button type="button" class="mq-alt" data-act="forget">Forget my results</button></div></div>');
+  show(html.join(""), { again: begin, forget: function () { store.clear(); intro(); } }, null);
+  function drawScale() {
+    var el = document.getElementById("scale");
+    if (!el) return;
+    var o = { w: U.widthOf(el, 600), min: 55, max: 145, ticks: [55, 70, 85, 100, 115, 130, 145], mean: 100, sd: 15,
+              axisLabel: "The IQ scale. The hump shows how people are spread along it.",
+              alt: "The IQ scale from 55 to 145 with a bell curve centred on 100, and your range marked: " + sh.text + ".", youLabel: sh.text };
+    if (sh.kind === "between") { o.lo = sh.lo; o.hi = sh.hi; }
+    else if (sh.kind === "above") { o.lo = sh.lo; o.hi = 145; o.openHi = true; }
+    else { o.lo = 55; o.hi = sh.hi; o.openLo = true; }
+    el.innerHTML = U.strip(o);
+  }
+  if (att.real) { drawScale(); redraw = drawScale; }
+  sheet.say("Your result. " + (att.real ? sh.text + "." : "No estimate for this run."));
+}
+U.onResize(function () { if (redraw) redraw(); });
+(function () {
+  var score = document.getElementById("rd-score"), scale = document.getElementById("rd-scale"), out = document.getElementById("rd-out");
+  function read() {
+    var v = Number(score.value), sd = Number(scale.value);
+    if (!score.value || !isFinite(v) || v < 20 || v > 250) { out.textContent = "Type a score between 20 and 250."; return; }
+    var m = S.meaning(v, sd), text = [];
+    text.push("A score of " + U.round(v, 1) + ", on a scale where one standard deviation is " + sd + " points, is higher than " + U.share(m.below) + " of people.");
+    if (m.z >= 0.2) text.push("That is " + U.oneIn(m.oneIn).replace("about 1 in", "about one person in") + " scoring as high or higher.");
+    if (sd !== 15) text.push("On the usual 15-point scale it would be printed as " + Math.round(m.iq15) + ".");
+    if (m.iq15 >= 79.5) text.push("That is in the band labelled " + m.band.name + " (" + bandRange(m.band) + ").");
+    else text.push("The published labels for scores under 80 are clinical terms that only mean something in a full assessment, so I don\u2019t print them.");
+    out.textContent = text.join(" ");
+  }
+  score.addEventListener("input", read);
+  scale.addEventListener("change", read);
+  read();
+})();
+if (P.test === "1") {
+  window.mqTest = {
+    run: function () { return run; },
+    key: function () { var p = run.form.parts[run.part]; return p.items && run.index < p.items.length ? p.items[run.index].key : null; },
+    practiceKey: function () { var p = run.form.parts[run.part]; return p.practice.key; },
+    digits: function (len, t) { return len ? run.form.parts[4].trials[len][t] : run.form.parts[4].practice; }
+  };
+}
+intro();
+})();
+</script>
+</body>
+</html>

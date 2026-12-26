@@ -163,6 +163,8 @@ input:focus,select:focus{border-color:var(--accent); outline:none;
   line-height:1.48; background:var(--surface-2); border:1px solid var(--rule);
   color:var(--ink-2)}
 .flag b{color:var(--ink)}
+.flag p{margin:0 0 .65em}
+.flag p:last-child{margin-bottom:0}
 .flag.warn{background:color-mix(in oklab,var(--warnc) 12%,var(--surface));
   border-color:color-mix(in oklab,var(--warnc) 34%,var(--rule))}
 .acts{display:flex; gap:10px; padding:16px 24px 20px; border-top:1px solid var(--rule)}
@@ -173,7 +175,7 @@ input:focus,select:focus{border-color:var(--accent); outline:none;
 .fig{background:var(--surface); border:1px solid var(--rule); border-radius:14px;
   box-shadow:var(--shadow); padding:20px 20px 14px; position:relative}
 .fig h3{margin:0 0 4px; font-size:19px}
-.fig .note{font-size:14.5px; color:var(--ink-2); margin:0 0 12px; line-height:1.45}
+.fig .note{font-size:14.5px; color:var(--ink-2); margin:0 0 12px; padding-left:12px; line-height:1.45}
 .fig svg{display:block; width:100%; height:auto; overflow:visible}
 .gridline{stroke:var(--grid); stroke-width:1}
 .axisline{stroke:var(--rule-2); stroke-width:1}
@@ -339,6 +341,9 @@ footer{background:var(--sunk); border-top:1px solid var(--rule); padding-block:4
     background-position:calc(100% - 15px) 50%,calc(100% - 9px) 50%}
   table{font-size:14px}
   td:first-child{font-size:14.5px}
+  /* four short columns fit a phone, so these two tables fill their cards and don't scroll */
+  .split .card table{display:table}
+  th+th,td+td{padding-left:8px}
 }
 </style>
 <style>
@@ -609,14 +614,13 @@ header.top .look-art,#hero .look-art{filter:invert(1)}
 <header class="top">
 <div class="look-art" aria-hidden="true"></div>
   <div class="wide">
-    <p class="kicker">USGS ComCat &middot; 8,811 earthquakes since 1976</p>
+    <p class="kicker">Earthquakes near your town</p>
     <h1>How often does it shake here?</h1>
-    <p class="sub">Pick a town anywhere in Nepal and this counts every
-      earthquake the instrumental record has put near it since 1976: how
-      many, how big, how close, how often. It counts them and stops there,
-      because counting is what a catalogue can honestly support. The one thing
-      it cannot tell you is the thing you most want to know, and that is the
-      first thing it says.</p>
+    <p class="sub">Pick a town in Nepal and this shows you the earthquakes of
+      magnitude 4.5 or more that have been recorded near it since 1976: how many,
+      how big and how close. They tend to come in bursts. There have been six of
+      magnitude 6 or more within 100 km of Kathmandu, and all of them were in the
+      same 18 days in 2015.</p>
   </div>
 </header>
 
@@ -642,29 +646,28 @@ header.top .look-art,#hero .look-art{filter:invert(1)}
 
           <div class="field">
             <label class="lab">Count earthquakes within</label>
-            <div class="seg" id="radiusSeg" role="group" aria-label="Search radius">
+            <div class="seg" id="radiusSeg" role="group" aria-label="Count earthquakes within">
               <button type="button" data-r="50" aria-pressed="false">50 km</button>
               <button type="button" data-r="100" aria-pressed="true">100 km</button>
               <button type="button" data-r="200" aria-pressed="false">200 km</button>
               <button type="button" data-r="500" aria-pressed="false">500 km</button>
             </div>
-            <p class="tiny" style="margin:8px 0 0">A large earthquake is felt far
-              further than a small one, so the honest answer depends on the
-              radius. All four are in the table below whichever you pick.</p>
+            <p class="tiny" style="margin:8px 0 0">Big earthquakes are felt a long way
+              off, so try a wider circle too.</p>
           </div>
         </div>
 
         <div class="card" style="margin-top:20px">
-          <h3 style="margin-top:0">Every epicentre since 1976</h3>
-          <p class="small" style="margin-bottom:14px">Circle area is magnitude.
-            The grey line is the India&ndash;Eurasia plate boundary; the
-            earthquakes draw the rest of the Himalaya themselves. Click anywhere
-            to move the pin off the town.</p>
+          <h3 style="margin-top:0">All the earthquakes since 1976</h3>
+          <p class="small" style="margin-bottom:14px">Bigger circles are bigger
+            earthquakes, and the grey line is the edge of the Indian plate. Click
+            anywhere to count from there instead.</p>
           <div class="mapbox" id="mapWrap"></div>
           <div class="lgd">
-            <b><i style="width:5px;height:5px"></i>M4.5</b>
-            <b><i style="width:9px;height:9px"></i>M6</b>
-            <b><i style="width:15px;height:15px"></i>M7.5</b>
+            <span>Magnitude</span>
+            <b><i style="width:3px;height:3px"></i>4.5</b>
+            <b><i style="width:7px;height:7px"></i>6</b>
+            <b><i style="width:15px;height:15px"></i>7.5</b>
             <span id="lgdNote" style="flex:1; text-align:right"></span>
           </div>
         </div>
@@ -675,14 +678,14 @@ header.top .look-art,#hero .look-art{filter:invert(1)}
           <div class="top">
             <p class="lab mono" style="font-family:'Chivo Mono',monospace; font-size:11px;
                letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3);
-               margin:0 0 4px" id="outWhere">&ndash;</p>
-            <div class="big" id="outBig">&ndash;</div>
-            <p class="exact" id="outLead">&ndash;</p>
-            <p class="tiny" style="margin:11px 0 0" id="outSub"></p>
+               margin:0 0 4px" id="outWhere">&nbsp;</p>
+            <div class="big" id="outBig">&nbsp;</div>
+            <p class="exact" id="outLead">&nbsp;</p>
+            <p class="small" style="margin:11px 0 0" id="outSub"></p>
             <p class="printonly mono" id="printPlan"></p>
           </div>
-          <div class="rows" id="outRows"></div>
           <div class="flag warn" id="outFlag"></div>
+          <div class="rows" id="outRows"></div>
           <div class="acts noprint">
             <button type="button" class="cta ghost" id="shareBtn">Copy a link to this</button>
             <button type="button" class="cta ghost" id="printBtn">Print or save as PDF</button>
@@ -698,40 +701,74 @@ header.top .look-art,#hero .look-art{filter:invert(1)}
 
 <section>
   <div class="wide">
-    <p class="eyebrow">The whole count, by size and distance</p>
-    <h2>What has actually happened near here</h2>
-    <p class="lede" style="margin-bottom:26px">Every cell is a count of real
-      earthquakes in the catalogue, not an estimate. Divide by
-      <span id="tblYears">51</span> years for a rate, and read the caveats
-      underneath before you do.</p>
+    <p class="eyebrow">All four distances</p>
+    <h2>How many, by size and distance</h2>
+    <p>The distance is to the epicentre, which is only where the break starts. A big
+      earthquake can carry on a long way from there. The one in April 2015 started in
+      Gorkha, 82 km from Kathmandu, but
+      <a href="https://pubs.usgs.gov/publication/70175400">about 150 km of the fault broke</a>,
+      around the city and mostly to the north of it.</p>
     <div class="card">
       <table>
         <thead><tr><th>Magnitude</th><th>Within 50 km</th><th>100 km</th><th>200 km</th><th>500 km</th></tr></thead>
         <tbody id="gridBody"></tbody>
       </table>
-      <p class="tiny" id="gridNote" style="margin:14px 0 0"></p>
     </div>
+    <p style="margin-top:1.4em">A big number in the top rows is usually a few bursts and
+      not a steady rate. Worldwide, about two thirds of the earthquakes of magnitude 4.5
+      or more happen close to a bigger one, both in time and in place. That&rsquo;s 70% of
+      the ones below magnitude 5, and 7% of the ones above 7.5.</p>
   </div>
 </section>
 
 <section>
   <div class="wide">
-    <p class="eyebrow">The ones worth knowing about</p>
-    <h2>The largest, and the closest</h2>
+    <p class="eyebrow">One by one</p>
+    <h2>The biggest and the closest</h2>
     <div class="split">
       <div class="card">
-        <h3 style="margin-top:0">Biggest within <span id="bigR">100</span> km</h3>
+        <h3 style="margin-top:0">The biggest within <span id="bigR">100</span> km</h3>
         <table>
-          <thead><tr><th>When</th><th>Magnitude</th><th>Distance</th><th>Depth</th></tr></thead>
+          <thead><tr><th>Year</th><th>Magnitude</th><th>Distance</th><th>Depth</th></tr></thead>
           <tbody id="biggestBody"></tbody>
         </table>
       </div>
       <div class="card">
-        <h3 style="margin-top:0">Nearest of any size</h3>
+        <h3 style="margin-top:0">The closest, whatever the size</h3>
         <table>
-          <thead><tr><th>When</th><th>Magnitude</th><th>Distance</th><th>Depth</th></tr></thead>
+          <thead><tr><th>Year</th><th>Magnitude</th><th>Distance</th><th>Depth</th></tr></thead>
           <tbody id="nearestBody"></tbody>
         </table>
+      </div>
+    </div>
+    <p style="margin-top:1.4em">Don&rsquo;t read much into a depth of exactly 10 or 33 km.
+      <a href="https://www.usgs.gov/faqs/why-do-so-many-earthquakes-occur-depth-10km">Those
+      are put in when there wasn&rsquo;t enough to work the depth out from</a>, and nearly
+      two thirds of the earthquakes in and around Nepal have one or the other.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wide">
+    <p class="eyebrow">By size</p>
+    <h2>The bigger, the rarer</h2>
+    <div class="split">
+      <div>
+        <p>Nearly everywhere in the world, earthquakes of magnitude 6 or more are about
+          ten times rarer than those of magnitude 5 or more, those of 7 or more are ten
+          times rarer again, and so on. <span id="grNote"></span></p>
+        <p>The line only sums up what&rsquo;s happened since 1976, so don&rsquo;t carry it on
+          to find out how often the biggest ones come. On any one stretch of the fault
+          those are hundreds of years apart. <a href="../due/">The chance of the next
+          one</a> has to be worked out another way.</p>
+      </div>
+      <div class="fig" id="figGr">
+        <h3>How many a year within <span id="grR">100</span> km</h3>
+        <p class="note">Each dot counts the earthquakes of that magnitude or more, shared out
+          over 51 years. The scale goes up ten times at a step, and the dashed line is the best
+          fit to the dots.</p>
+        <div id="grChart"></div>
+        <div class="tip" id="grTip"></div>
       </div>
     </div>
   </div>
@@ -739,30 +776,24 @@ header.top .look-art,#hero .look-art{filter:invert(1)}
 
 <section>
   <div class="wide">
-    <p class="eyebrow">How often, by size</p>
-    <h2>The rate the record supports</h2>
-    <div class="split">
-      <div class="fig" id="figGr">
-        <h3>Bigger earthquakes, rarer</h3>
-        <p class="note">How many earthquakes of at least each magnitude have
-          happened within <span id="grR">100</span> km, per year. The straight
-          line is the relationship every earthquake catalogue on earth shows;
-          the points are this place.</p>
-        <div id="grChart"></div>
-        <div class="tip" id="grTip"></div>
-      </div>
-      <div>
-        <div class="stats pair" id="grStats"></div>
-        <p class="small" style="margin-top:18px" id="grNote"></p>
-      </div>
-    </div>
+    <p class="eyebrow">What isn&rsquo;t here</p>
+    <h2>How hard did the ground shake?</h2>
+    <p>I can&rsquo;t tell you that from this list. It depends on how deep the break was and
+      which way it ran, on the rock in between, and most of all on the soil under you.
+      Kathmandu is on the bed of an old lake, for example, which made the slow part of the
+      shaking much stronger in 2015. A figure for your own street would look exact and could
+      easily be wrong, so there isn&rsquo;t one.</p>
+    <p>The list has gaps as well. Earthquakes below magnitude 4.5 aren&rsquo;t on it, though
+      you&rsquo;d feel one if it was close enough. And it has 56 in and around Nepal from 1976
+      to 1985 but 154 from 2016 to 2025, so it probably misses some of the smaller ones from the
+      early years.</p>
   </div>
 </section>
 
 <section class="noprint">
   <div class="wide">
-    <p class="eyebrow">What to do with any of this</p>
-    <h2>The useful next step is not another number</h2>
+    <p class="eyebrow">What next</p>
+    <h2>What you can do about it</h2>
     <div class="split">
       <div class="offer lead">
         <p class="eyebrow" style="margin-bottom:10px">Structural assessment</p>
@@ -820,16 +851,16 @@ header.top .look-art,#hero .look-art{filter:invert(1)}
         <div class="done" id="leadDone" style="margin-top:16px"></div>
       </div>
       <div class="next">
-        <a class="nextcard" href="../worth/">
-          <h3>What the ground itself is worth</h3>
-          <p>The same valley, priced. An estimate for one plot, with the band
-            around it and the listings it came from.</p>
-          <span class="go">What is my land worth &rarr;</span>
+        <a class="nextcard" href="../due/">
+          <h3>The next big one</h3>
+          <p>This page only looks back. That one works out the chance of a great
+            earthquake from how long the fault under Nepal has been stuck.</p>
+          <span class="go">Is Nepal due for one? &rarr;</span>
         </a>
         <a class="nextcard" href="../earthquakes/">
-          <h3>The essay behind this page</h3>
-          <p>Fifty years of the world catalogue: the laws that hold exactly,
-            and the places where the archive quietly misleads.</p>
+          <h3>Fifty years of earthquakes</h3>
+          <p>The same list for the whole world, and what you can and can&rsquo;t tell
+            from it.</p>
           <span class="go">Four hundred thousand earthquakes &rarr;</span>
         </a>
       </div>
@@ -837,43 +868,19 @@ header.top .look-art,#hero .look-art{filter:invert(1)}
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <p class="eyebrow">Read this part first, not last</p>
-    <h2>The record is too short to see Nepal's worst</h2>
-    <p><b>This catalogue begins in 1976.</b> Nepal's previous great earthquake
-      was in 1934, four decades before it, and the one before that in the
-      nineteenth century. Great Himalayan earthquakes recur on intervals longer
-      than the whole instrumental record, so a page that counts
-      <span id="limYears">51</span> years is looking through a window too
-      narrow to contain the event it most matters to see. Every rate below is
-      therefore a floor, not an estimate, and the gap between the two is not
-      something this page can measure.</p>
-    <p><b>It counts earthquakes; it does not model shaking.</b> How hard the
-      ground moves at a particular address depends on the depth and geometry of
-      the rupture, the rock between, and above all the soil directly underneath.
-      Kathmandu sits on a lake bed that amplifies motion. Turning a
-      magnitude and a distance into a shaking figure needs all of that, and a
-      wrong ground-motion model produces a confident number nobody can see is
-      wrong. So none is used here.</p>
-    <p><b>These earthquakes are not independent.</b> About
-      <span id="limAft">66%</span> of the events in this archive are triggered
-      by another event already in it (the neighbouring essay's own
-      finding). A tole that records forty earthquakes may have had four
-      sequences, not forty occasions. The share falls sharply with size: the
-      largest events are mostly not anybody's aftershock.</p>
-    <p><b>Distance is to the epicentre, which is a point, and a large
-      earthquake is not.</b> The 2015 rupture ran some 150 km along the fault.
-      A town measured 80 km from the epicentre may have sat directly above the
-      slipping surface.</p>
-    <p class="small" id="limStats"></p>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
     <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
-    <p class="srcs" id="srcs"></p>
+    <p class="srcs">The earthquakes are from the US Geological Survey&rsquo;s catalogue,
+      <a href="https://earthquake.usgs.gov/data/comcat/">ComCat</a>: 8,811 of magnitude 4.5
+      or more, from 1976 to September 2026, between 20 and 40 degrees north and 70 and 100
+      degrees east. &ldquo;In and around Nepal&rdquo; is the part of that from 26 to 31 north
+      and 80 to 88.5 east. Which ones happened close to a bigger one is worked out on the page
+      about <a href="../earthquakes/">the world&rsquo;s earthquakes</a>. The plate boundary is
+      Peter Bird&rsquo;s PB2002. The 520 towns are from
+      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, and some of them are
+      over the border in India and Tibet. The counting is done in your browser, and nothing
+      you type leaves it.</p>
   </div>
 </footer>
 
@@ -898,13 +905,15 @@ function esc(s){
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-function every(years){
-  // "Once every 3 years" reads; "0.31 a year" does not.
-  if (!isFinite(years) || years <= 0) return "never, in this record";
-  if (years < 1) return "about " + (1 / years).toFixed(0) + " a year";
-  if (years < 2.5) return "about every year or two";
-  if (years < 100) return "about every " + Math.round(years) + " years";
-  return "less than once a century";
+var WORDS = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+             "eleven", "twelve"];
+function word(n){ return WORDS[n] || group(n); }
+function Word(n){ var w = word(n); return w.charAt(0).toUpperCase() + w.slice(1); }
+
+function often(n, years){
+  var r = n / years;
+  return r >= 1.5 ? "about " + group(r) + " a year" : r >= 0.75 ? "about one a year"
+       : r >= 0.4 ? "one every year or two" : "about one every " + Math.round(1 / r) + " years";
 }
 
 /* ------------------------------------------------------------ geometry
@@ -940,6 +949,13 @@ function whereName(){
     return "Dropped pin" + (n ? ", near " + n.name : "");
   }
   return state.place ? state.place.name : "";
+}
+
+// the same place, as it reads in the middle of a sentence and at the head of the answer
+function spot(){ return state.pin ? "the pin" : state.place.name; }
+function spotTitle(){
+  var n = state.pin && nearestPlace(state.pin);
+  return n ? "A pin near " + n.name : state.pin ? "A pin on the map" : state.place.name;
 }
 
 function nearestPlace(p){
@@ -991,80 +1007,99 @@ function within(r){
 
 var answer = (function(){
 
+  // They come in bursts, so "one every so many years" would be wrong near most towns: the six
+  // near Kathmandu were all in 2015.  This says which years they were in.
+  function when(list){
+    var by = {}, n = list.length;
+    list.forEach(function(e){ by[e.year] = (by[e.year] || 0) + 1; });
+    var ys = Object.keys(by).sort(), top = busiest(list);
+    if (n === 1) return "It was in " + ys[0] + ".";
+    if (ys.length === 1) return (n === 2 ? "Both" : "All " + word(n)) + " were in " + ys[0] + ".";
+    if (top.n === 1) {
+      return n > 4 ? "They were in " + word(n) + " different years."
+        : "They were in " + ys.slice(0, -1).join(", ") + " and " + ys[n - 1] + ".";
+    }
+    var rest = n - top.n, others = ys.filter(function(y){ return +y !== top.year; });
+    return Word(top.n) + " of them were in " + top.year + ", and the other " +
+      (rest === 1 ? "one was in " + others[0]
+        : others.length === 1 ? word(rest) + " were in " + others[0]
+        : word(rest) + " were in " + word(others.length) + " different years") + ".";
+  }
+
+  function busiest(list){
+    var by = {}, top = {year: 0, n: 0};
+    list.forEach(function(e){
+      var n = by[e.year] = (by[e.year] || 0) + 1;
+      if (n > top.n || (n === top.n && e.year < top.year)) top = {year: e.year, n: n};
+    });
+    return top;
+  }
+
   function draw(){
     var p = here();
     if (!p) { return; }
     var r = state.radius, by = NEAR.byRadius;
-    var list = within(r);
+    var list = within(r), near = "within " + r + " km of " + spot();
 
-    el("outWhere").textContent = whereName() + "  /  within " + r + " km  /  " +
-      M.year_min + " to " + M.year_max;
+    el("outWhere").textContent = spotTitle() + ", within " + r + " km";
 
-    // The headline is a rate, because a count without a span is meaningless.
-    var n6 = by[r][6.0];
-    el("outBig").textContent = n6 ? every(M.years / n6) : "no M6 on record";
-    el("outLead").textContent = n6
-      ? "is how often an earthquake of magnitude 6 or more has happened within " +
-        r + " km of here"
-      : "within " + r + " km of here, in the " + M.years +
-        " years the instrumental catalogue covers";
+    var six = list.filter(function(e){ return e.mag >= 6 - 1e-9; }), n6 = six.length;
+    el("outBig").textContent = (n6 || "none") + " since " + M.year_min;
+    el("outLead").textContent = !n6
+      ? "No earthquake of magnitude 6 or more has been recorded " + near + " in that time. That " +
+        "doesn't mean there won't be one."
+      : (n6 === 1 ? "Only one earthquake of magnitude 6 or more has been recorded "
+                  : "That's how many earthquakes of magnitude 6 or more have been recorded ") +
+        near + ". " + when(six);
 
-    var big = list.length ? list.reduce(function(a, b){ return b.mag > a.mag ? b : a; }) : null;
-    el("outSub").textContent = big
-      ? "The largest was M" + big.mag.toFixed(1) + " in " + big.year + ", " +
-        Math.round(big.d) + " km away. " + group(list.length) +
-        " earthquakes of any size are on record inside this radius."
-      : "No earthquake of magnitude " + M.min_mag + " or more is on record within " +
-        r + " km.";
-    el("printPlan").textContent = whereName() + "  /  " + p.lat.toFixed(3) + ", " +
-      p.lon.toFixed(3) + "  /  " + r + " km  /  " + M.source + ", " +
-      M.year_min + " to " + M.year_max;
+    var n = list.length, top = busiest(list), rest = n - top.n;
+    el("outSub").textContent = !n
+      ? "Nothing of magnitude " + M.min_mag + " or more has been recorded this close either."
+      : n === 1 ? "It's also the only one of magnitude " + M.min_mag + " or more this close."
+      : "There have been " + group(n) + " of magnitude " + M.min_mag + " or more" +
+        (n < 5 ? "." : top.n < 5 || top.n < n / 4 ? ", " + often(n, M.years) + "."
+          : !rest ? ", all of them in " + top.year + "."
+          : ". " + group(top.n) + " of those were in " + top.year + ", and the rest of the time it's been " +
+            often(rest, M.years - 1) + ".");
+    if (n === 1 && !n6) el("outSub").textContent = "The only one of magnitude " + M.min_mag +
+      " or more this close was in " + list[0].year + ".";
 
-    rows(r, by, list, big);
-    flag(r, by, list);
+    el("printPlan").textContent = spotTitle() + " (" + p.lat.toFixed(3) + " N, " + p.lon.toFixed(3) +
+      " E), within " + r + " km. Earthquakes from the US Geological Survey, " + M.year_min + " to " +
+      M.year_max + ".";
+
+    rows(r, by, list);
+    flag(r, by, n6);
   }
 
-  function rows(r, by, list, big){
+  function rows(r, by, list){
     var out = [];
     function row(k, sub, v, cls){
       out.push('<div class="row' + (cls ? " " + cls : "") + '"><span class="k">' + k +
                (sub ? '<em>' + sub + '</em>' : '') + '</span><span class="v">' + v + '</span></div>');
     }
-    row("Earthquakes on record", "magnitude " + M.min_mag + " and up, within " + r + " km",
-        group(list.length));
-    row("Of magnitude 5 or more", null, group(by[r][5.0]));
-    row("Of magnitude 6 or more", null, group(by[r][6.0]));
-    row("Of magnitude 7 or more", null, group(by[r][7.0]));
-    if (big) {
-      row("Largest", big.year + ", " + Math.round(big.d) + " km away, " +
-          Math.round(big.depth) + " km deep", "M" + big.mag.toFixed(1), "tot");
-    }
-    var nearest = list.length ? list[0] : null;
-    if (nearest) {
-      row("Closest of any size", nearest.year + ", M" + nearest.mag.toFixed(1),
-          Math.round(nearest.d) + " km", "tot");
+    [M.min_mag, 5, 6, 7].forEach(function(m){
+      row("Magnitude " + m + " or more", null, group(by[r][m]));
+    });
+    if (list.length) {
+      var big = list.reduce(function(a, b){ return b.mag > a.mag ? b : a; }), nearest = list[0];
+      row("The biggest", "in " + big.year + ", " + Math.round(big.d) + " km away",
+          "magnitude " + big.mag.toFixed(1), "tot");
+      row("The closest", "in " + nearest.year + ", magnitude " + nearest.mag.toFixed(1),
+          Math.round(nearest.d) + " km away", "tot");
     }
     el("outRows").innerHTML = out.join("");
   }
 
-  function flag(r, by, list){
-    // This warning is never dismissed and never softened. It is the single
-    // most important sentence on the page.
-    var msgs = ["<b>The catalogue starts in " + M.year_min + ".</b> Nepal's last " +
-      "great earthquake before that was in " + M.last_great_before_catalogue +
-      ", and great Himalayan earthquakes recur on intervals longer than this " +
-      "whole record. Every rate here is a floor."];
-    if (list.length && list.length < 12) {
-      msgs.push("<b>Only " + list.length + " earthquakes are on record within " +
-        r + " km.</b> That is too few to turn into a rate you should rely on; " +
-        "widen the radius to see more.");
-    }
-    if (!by[r][6.0] && by[500] && by[500][6.0]) {
-      msgs.push("<b>No magnitude 6 within " + r + " km</b> in fifty-one years, " +
-        "though there have been " + by[500][6.0] + " within 500 km. Absence " +
-        "over a window this short is not evidence of safety.");
-    }
-    el("outFlag").innerHTML = msgs.join("<br><br>");
+  function flag(r, by, n6){
+    // Always shown.  A town with nothing on this list near it isn't a safe one, and the list
+    // is too short to have any of Nepal's biggest earthquakes in it.
+    el("outFlag").innerHTML = (n6 || r === 500 ? "" : "<p>There have been " + word(by[500][6.0]) +
+        " of magnitude 6 or more within 500 km, and " + M.years + " years isn't long enough to say " +
+        "one couldn't happen here.</p>") +
+      "<p>The list starts in " + M.year_min + ". Nepal's last magnitude 8 was in " +
+      M.last_great_before_catalogue + ", so none of the biggest ones are on it, and it can't tell you " +
+      'how likely the next one is. <a href="../due/">Another page</a> works that out.</p>';
   }
 
   return {draw: draw};
@@ -1078,25 +1113,10 @@ var grid = (function(){
     var by = NEAR.byRadius;
     if (!by) { el("gridBody").innerHTML = ""; return; }
     el("gridBody").innerHTML = BANDS.map(function(m){
-      var cells = RADII.map(function(r){
-        var n = by[r][m];
-        return "<td>" + (n ? group(n) : "&ndash;") + "</td>";
-      }).join("");
+      var cells = RADII.map(function(r){ return "<td>" + group(by[r][m]) + "</td>"; }).join("");
       return "<tr" + (m === 6.0 ? ' class="you"' : "") +
-        "><td>M" + m.toFixed(1) + " and up</td>" + cells + "</tr>";
+        "><td>" + m.toFixed(1) + " or more</td>" + cells + "</tr>";
     }).join("");
-    var big = by[500][7.0];
-    el("gridNote").innerHTML = "Counts are of earthquakes whose epicentre fell " +
-      "inside the radius, over " + M.years + " years. They are not independent: " +
-      (D.aftershocks
-        ? "about " + D.aftershocks.pct_triggered.toFixed(0) + "% of this archive is " +
-          "triggered by another event already in it, a share that falls from " +
-          "roughly seven in ten at magnitude 5 to under one in ten above " +
-          "magnitude 7.5. "
-        : "") +
-      "So a large number in the top row can be one sequence rather than many " +
-      "separate occasions, while the bottom rows (" + (big || 0) +
-      " events at M7 within 500 km) are mostly distinct earthquakes.";
   }
 
   return {draw: draw};
@@ -1109,7 +1129,7 @@ var lists = (function(){
   function table(rows, empty){
     if (!rows.length) return '<tr><td colspan="4">' + empty + "</td></tr>";
     return rows.map(function(e){
-      return "<tr><td>" + e.year + "</td><td>M" + e.mag.toFixed(1) + "</td><td>" +
+      return "<tr><td>" + e.year + "</td><td>" + e.mag.toFixed(1) + "</td><td>" +
         Math.round(e.d) + " km</td><td>" + Math.round(e.depth) + " km</td></tr>";
     }).join("");
   }
@@ -1121,9 +1141,9 @@ var lists = (function(){
       return b.mag - a.mag || a.d - b.d;
     }).slice(0, 8);
     el("biggestBody").innerHTML = table(biggest,
-      "Nothing on record within " + r + " km.");
+      "Nothing within " + r + " km since " + M.year_min + ".");
     el("nearestBody").innerHTML = table(list.slice(0, 8),
-      "Nothing on record within " + r + " km.");
+      "Nothing within " + r + " km since " + M.year_min + ".");
   }
 
   return {draw: draw};
@@ -1160,8 +1180,7 @@ var gr = (function(){
 
   function fit(p){
     // Least squares on log10(rate) against magnitude -- the Gutenberg-Richter
-    // line. Only bands with enough events to be worth a point are used, and
-    // the fit is reported with its n so a thin one can be discounted.
+    // line. Only bands with enough events to be worth a point are used.
     var use = p.filter(function(d){ return d.n >= 4; });
     if (use.length < 3) return null;
     var sx = 0, sy = 0, sxx = 0, sxy = 0, i;
@@ -1180,12 +1199,12 @@ var gr = (function(){
 
   function build(w){
     var h = Math.round(Math.max(210, Math.min(290, w * 0.66)));
-    var L = 48, R = 16, T = 14, B = 38;
+    var L = 78, R = 16, T = 14, B = 38;
     var iw = w - L - R, ih = h - T - B;
     pts = points();
     if (!pts.length) {
       return '<svg viewBox="0 0 ' + w + ' ' + h + '"><text class="axistitle" x="' +
-        (w / 2) + '" y="' + (h / 2) + '" text-anchor="middle">nothing on record here</text></svg>';
+        (w / 2) + '" y="' + (h / 2) + '" text-anchor="middle">nothing recorded this close</text></svg>';
     }
     var loY = Math.log(Math.min.apply(null, pts.map(function(d){ return d.rate; }))) / Math.LN10;
     var hiY = Math.log(Math.max.apply(null, pts.map(function(d){ return d.rate; }))) / Math.LN10;
@@ -1197,13 +1216,13 @@ var gr = (function(){
     };
 
     var s = ['<svg viewBox="0 0 ' + w + ' ' + h +
-             '" role="img" aria-label="Earthquakes per year of at least each magnitude">'];
+             '" role="img" aria-label="How many earthquakes a year there have been of each magnitude or more">'];
     for (var p = loY; p <= hiY + 1e-9; p++) {
       var y = Y(Math.pow(10, p));
       s.push('<line class="gridline" x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' +
              (L + iw) + '" y2="' + y.toFixed(1) + '"/>');
-      var lab = p >= 0 ? String(Math.round(Math.pow(10, p)))
-                       : "1/" + Math.round(Math.pow(10, -p));
+      var lab = p >= 0 ? group(Math.pow(10, p)) + " a year"
+                       : "1 in " + group(Math.pow(10, -p)) + " years";
       s.push('<text class="axistext" x="' + (L - 7) + '" y="' + (y + 3.5).toFixed(1) +
              '" text-anchor="end">' + lab + '</text>');
     }
@@ -1214,9 +1233,7 @@ var gr = (function(){
     s.push('<line class="axisline" x1="' + L + '" y1="' + (T + ih) + '" x2="' +
            (L + iw) + '" y2="' + (T + ih) + '"/>');
     s.push('<text class="axistitle" x="' + (L + iw / 2) + '" y="' + (h - 4) +
-           '" text-anchor="middle">magnitude, and above</text>');
-    s.push('<text class="axistitle" transform="translate(11,' + (T + ih / 2) +
-           ') rotate(-90)" text-anchor="middle">a year</text>');
+           '" text-anchor="middle">this magnitude or more</text>');
 
     var f = fit(pts);
     if (f) {
@@ -1236,31 +1253,13 @@ var gr = (function(){
     return s.join("");
   }
 
-  function stats(){
-    var p = points(), f = fit(p), r = state.radius;
-    var by = NEAR.byRadius;
-    var tiles = [
-      [by ? group(by[r][4.5]) : "\u2013", "earthquakes within " + r + " km since " + M.year_min],
-      [f ? f.b.toFixed(2) : "\u2013", "b-value, the slope of that line"],
-      [by && by[r][6.0] ? every(M.years / by[r][6.0]).replace("about ", "") : "\u2013",
-       "between magnitude 6 events, observed"],
-      [f ? every(1 / f.rateAt(7.0)).replace("about ", "") : "\u2013",
-       "between magnitude 7, if the line holds"]
-    ];
-    el("grStats").innerHTML = tiles.map(function(t){
-      return '<div class="stat"><div class="n">' + t[0] + '</div>' +
-             '<div class="l">' + t[1] + '</div></div>';
-    }).join("");
-    el("grNote").innerHTML = f
-      ? "Earthquake counts fall off with magnitude along a straight line on " +
-        "this scale, everywhere on earth, and a b-value near 1 means each step " +
-        "up in magnitude is about ten times rarer. Here it fits at <b>" +
-        f.b.toFixed(2) + "</b> across " + f.n + " points. Extending that line " +
-        "past the largest event actually recorded is where the arithmetic gets " +
-        "dangerous: it assumes the fault can only do what it has been seen " +
-        "doing since " + M.year_min + ", and the Himalaya demonstrably does more."
-      : "Too few earthquakes within " + r + " km to fit anything. Widen the " +
-        "radius, or read the counts on their own.";
+  function slope(){
+    var f = fit(points()), near = "ithin " + state.radius + " km of " + spot();
+    var times = f && Math.round(Math.pow(10, f.b));
+    el("grNote").textContent = !f
+      ? "There are too few w" + near + " to put a line through, so try a wider circle."
+      : "W" + near + (times >= 9 && times <= 11 ? " that's about right, going by the line."
+          : " it's more like " + times + " times at each step, going by the line.");
   }
 
   function wire(){
@@ -1268,8 +1267,8 @@ var gr = (function(){
       var t = ev.target.closest(".hit");
       if (!t) { tip.classList.remove("on"); return; }
       var d = pts[+t.dataset.i];
-      tip.innerHTML = "<b>M" + d.m.toFixed(1) + " and above</b>" + group(d.n) +
-        " in " + M.years + " years<br>" + every(1 / d.rate);
+      tip.innerHTML = "<b>Magnitude " + d.m.toFixed(1) + " or more</b>" + group(d.n) +
+        " in " + M.years + " years";
       tip.classList.add("on");
       var box = host.getBoundingClientRect();
       var x = ev.clientX - box.left + 14, y = ev.clientY - box.top - 10;
@@ -1284,7 +1283,7 @@ var gr = (function(){
     if (!go) { host = el("grChart"); tip = el("grTip"); go = fig(host, build); wire(); }
     el("grR").textContent = state.radius;
     go();
-    stats();
+    slope();
   }
 
   return {draw: draw};
@@ -1323,7 +1322,7 @@ var map = (function(){
     var H = Math.round(W * sp.h / sp.w);
     drawn = 0;
     var s = ['<svg viewBox="0 0 ' + W + ' ' + H +
-             '" role="img" aria-label="Earthquake epicentres across Nepal and the Himalaya">'];
+             '" role="img" aria-label="Map of the earthquakes in and around Nepal since 1976">'];
     var i;
 
     D.plates.forEach(function(run){
@@ -1410,9 +1409,7 @@ var map = (function(){
                        (ev.clientY - box.top) / box.height * vb.height,
                        vb.width, vb.height);
         state.pin = c; state.place = null;
-        el("placeInput").value = "";
-        el("placeNote").textContent = "Pin at " + c.lat.toFixed(3) + ", " +
-          c.lon.toFixed(3) + ". Type a name to go back to a town.";
+        reflect();
         render();
       });
     }
@@ -1421,11 +1418,8 @@ var map = (function(){
     var vb = svg.viewBox.baseVal;
     var g = svg.querySelector("g.live");
     if (g) g.innerHTML = live(vb.width, vb.height);
-    // The drawn count, not the catalogue's: the map is deliberately narrower
-    // than the box the counting uses, and saying otherwise would overstate
-    // what the picture shows.
-    el("lgdNote").textContent = group(drawn) + " of " + group(EV.mag.length) +
-      " epicentres are inside this frame";
+    // The drawn count, not the catalogue's: the map is narrower than the box the counting uses.
+    el("lgdNote").textContent = group(drawn) + " on this map";
   }
 
   // A resize rebuilds the base; the live layer is redrawn straight after.
@@ -1635,9 +1629,8 @@ var lead = (function(){
   function paint(list){
     shown = list; cur = -1;
     if (!list.length) {
-      box.innerHTML = '<div class="none">No town by that name in the ' +
-        PLACES.length + ' this page carries. Try a larger neighbour, or ' +
-        'click the map.</div>';
+      box.innerHTML = '<div class="none">That town isn\'t on my list. Try a bigger ' +
+        'one nearby, or click the map.</div>';
     } else {
       box.innerHTML = list.map(function(p, i){
         return '<div class="opt" role="option" data-i="' + i + '">' +
@@ -1691,13 +1684,12 @@ var lead = (function(){
 function reflect(){
   if (state.place) {
     el("placeInput").value = state.place.name;
-    el("placeNote").textContent = state.place.lat.toFixed(3) + ", " +
-      state.place.lon.toFixed(3) +
-      (state.place.pop ? "  /  " + group(state.place.pop) + " people" : "");
+    el("placeNote").textContent = state.place.lat.toFixed(3) + " N, " +
+      state.place.lon.toFixed(3) + " E";
   } else if (state.pin) {
     el("placeInput").value = "";
-    el("placeNote").textContent = "Pin at " + state.pin.lat.toFixed(3) + ", " +
-      state.pin.lon.toFixed(3) + ". Type a name to go back to a town.";
+    el("placeNote").textContent = "The pin is at " + state.pin.lat.toFixed(3) + " N, " +
+      state.pin.lon.toFixed(3) + " E. Type a name to go back to a town.";
   }
   var btns = el("radiusSeg").querySelectorAll("button"), i;
   for (i = 0; i < btns.length; i++)
@@ -1741,24 +1733,6 @@ function render(){
     })[0];
   }
   reflect();
-
-  el("tblYears").textContent = M.years;
-  el("limYears").textContent = M.years;
-  el("limAft").textContent = D.aftershocks
-    ? D.aftershocks.pct_triggered.toFixed(0) + "%" : "two thirds of";
-  el("limStats").textContent = "The catalogue holds " + group(M.events) +
-    " earthquakes of magnitude " + M.min_mag + " and above between " +
-    M.year_min + " and " + M.year_max + ", inside a box running " +
-    M.box[0] + " to " + M.box[2] + " north and " + M.box[1] + " to " +
-    M.box[3] + " east. Towns come from OpenStreetMap: " + M.places +
-    " of them, named in the Latin alphabet.";
-  el("srcs").innerHTML = "Earthquakes from " + esc(M.source) +
-    ", the United States Geological Survey's combined catalogue; plate " +
-    "boundaries from Bird's PB2002; towns from OpenStreetMap. The essay that " +
-    "reads the same catalogue globally is " +
-    '<a href="../earthquakes/">Four Hundred Thousand Earthquakes</a>, and the ' +
-    "aftershock share quoted above is its own finding. Everything on this page " +
-    "runs in your browser; nothing you type leaves it.";
 
   render();
 })();
