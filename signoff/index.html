@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en" data-look="galley" data-page="signoff">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e8e7e0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15181a">
+<meta name="description" content="Approving What an AI Agent Does to a Database">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%279%27%20fill%3D%27%23F5C11A%27%20stroke%3D%27%23121212%27%20stroke-width%3D%274%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2741%27%20font-family%3D%27Arial%20Black%2CArial%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23121212%27%3ESO%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>Approving What an AI Agent Does to a Database</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --ground:#e8e7e0; --surface:#f7f6f1; --surface-2:#eeede6; --sunk:#dcdad1;
+  --ink:#1f1e1c; --ink-2:#484640; --ink-3:#5f5c54; --rule:#cbc8bc; --rule-2:#8f8b7e;
+  --accent:#20509e; --red:#b22a1c; --blue:#20509e; --on-blue:#ffffff; --mark:#f1e3a0; --on-mark:#3d3306;
+  --measure:68ch; --wide:1120px; --gutter:24px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#15181a; --surface:#1e2225; --surface-2:#262b2e; --sunk:#0f1213;
+    --ink:#ebe8de; --ink-2:#bab6aa; --ink-3:#a19d91; --rule:#3a4044; --rule-2:#646b6f;
+    --accent:#9dc1ff; --red:#ff9583; --blue:#9dc1ff; --on-blue:#10203c; --mark:#4b4317; --on-mark:#f6ebb4;
+  }
+}
+:root[data-theme="dark"][data-look-off]{
+  color-scheme:dark;
+  --ground:#15181a; --surface:#1e2225; --surface-2:#262b2e; --sunk:#0f1213;
+  --ink:#ebe8de; --ink-2:#bab6aa; --ink-3:#a19d91; --rule:#3a4044; --rule-2:#646b6f;
+  --accent:#9dc1ff; --red:#ff9583; --blue:#9dc1ff; --on-blue:#10203c; --mark:#4b4317; --on-mark:#f6ebb4;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--ground); color:var(--ink); font-family:"Brygada 1918","Book Antiqua",Palatino,Georgia,serif;
+  font-size:19px; line-height:1.55; -webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0; font-family:"Brygada 1918","Book Antiqua",Palatino,Georgia,serif; text-wrap:balance}
+code,pre,textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{font-size:.84em}
+.whole{white-space:nowrap}
+.wrap,.wide{margin-inline:auto;
+  padding-left:max(var(--gutter),env(safe-area-inset-left,0px)); padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+.wrap{max-width:calc(var(--measure) + 2*var(--gutter))}
+.wide{max-width:calc(var(--wide) + 2*var(--gutter))}
+section{padding-block:clamp(36px,5.2vw,64px)}
+section+section{border-top:1px solid var(--rule)}
+p{margin:0 0 1em}
+section p{max-width:76ch}
+a{color:inherit; text-decoration:underline; text-decoration-color:var(--rule-2); text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+header.top{border-bottom:3px double var(--ink); padding-block:clamp(38px,6.4vw,76px)}
+.kicker{font-size:16px; color:var(--ink-3); margin-bottom:12px}
+h1{font-size:clamp(34px,5.2vw,62px); line-height:1.05; font-weight:600; max-width:19ch; margin-bottom:.4em}
+.sub{max-width:60ch; font-size:clamp(18px,1.8vw,21px); color:var(--ink-2); line-height:1.5; margin:0}
+h2{font-size:clamp(26px,3.3vw,36px); line-height:1.12; font-weight:600; margin-bottom:.5em}
+.lede{font-size:20px; line-height:1.5; color:var(--ink-2)}
+figure{margin:0; background:var(--surface); border:1px solid var(--ink); overflow:hidden}
+.figspace{margin-block:clamp(22px,3vw,38px)}
+
+/* The requests on the left, the proof of the one being read on the right, the shop underneath */
+.desk{display:grid; grid-template-columns:minmax(0,1fr)}
+.asked{list-style:none; margin:0; padding:0; border-bottom:1px solid var(--ink)}
+.asked li+li{border-top:1px solid var(--rule)}
+.asked button{display:block; width:100%; text-align:left; font:inherit; font-size:17px; line-height:1.35; color:inherit;
+  background:none; border:0; border-left:5px solid transparent; padding:12px 16px 12px 13px; cursor:pointer}
+.asked button:hover{background:var(--surface-2)}
+.asked button:focus-visible{outline-offset:-3px}
+.asked button[aria-current="true"]{border-left-color:var(--ink); background:var(--surface-2)}
+.asked span{display:block; color:var(--ink-3); font-size:15px}
+.asked .applied{color:var(--blue)} .asked .stale,.asked .failed,.asked .rejected{color:var(--red)}
+.proof{padding:20px 22px 24px; min-width:0}
+.proof h3{font-size:21px; line-height:1.25; margin-bottom:.5em}
+.proof p{margin-bottom:.8em}
+.proof pre{margin:0 0 1em; padding:10px 14px; background:var(--surface-2); border-left:3px solid var(--rule-2); font-size:14px; line-height:1.5;
+  white-space:pre-wrap; overflow-wrap:anywhere}
+.proof h4{font-size:17px; font-weight:600; margin:1.1em 0 .3em}
+.scroll{overflow-x:auto; scrollbar-width:thin}
+table{border-collapse:collapse; font-size:16px; line-height:1.35; font-variant-numeric:tabular-nums lining-nums}
+th,td{text-align:left; padding:6px 14px 6px 0; border-bottom:1px solid var(--rule); white-space:nowrap}
+thead th{position:static; box-shadow:none; background:none; font-weight:400; color:var(--ink-3); font-size:15px}
+tbody th{font-weight:400; color:var(--ink-3)}
+del{color:var(--red); text-decoration:line-through; text-decoration-thickness:2px}
+ins{color:var(--blue); text-decoration:none; font-weight:600}
+.open{background:var(--mark); color:var(--on-mark); padding:0 5px; font-style:italic}
+.same{color:var(--ink-3)}
+.proof .note{font-size:16px; color:var(--ink-3); margin-top:.9em}
+.said{font-weight:600}
+.said.good{color:var(--blue)} .said.bad{color:var(--red)}
+.acts{display:flex; flex-wrap:wrap; gap:10px 12px; margin-top:1.2em; align-items:center}
+.acts button,.shopnow button,.ask button,.round button{font:inherit; font-size:17px; line-height:1.3; padding:8px 16px; border:1px solid var(--ink); border-radius:0;
+  background:transparent; color:var(--ink); cursor:pointer}
+.acts button.go{background:var(--blue); border-color:var(--blue); color:var(--on-blue); font-weight:600}
+button:disabled{opacity:.55; cursor:progress}
+.desk .ask textarea,.round textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; display:block; width:100%; max-width:100%; font-size:14px; line-height:1.5; padding:10px 12px; margin:.3em 0 .8em; color:var(--ink);
+  background:var(--ground); border:1px solid var(--rule-2); border-radius:0; resize:vertical}
+.shopnow{border-top:1px solid var(--ink); padding:16px 22px 20px; background:var(--surface-2)}
+.shopnow h3{font-size:18px; margin-bottom:.3em}
+.shopnow .three{display:grid; gap:4px 40px; grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),max-content))}
+.shopnow mark{background:var(--mark); color:var(--on-mark); padding:0 4px; margin:0 -4px}
+.round{padding:18px 22px 22px}
+.round .tries{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px}
+.round .tries button{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; padding:6px 10px; border-color:var(--rule-2); text-align:left; overflow-wrap:anywhere}
+.reply{min-height:3em; margin:16px 0 0; padding-left:14px; border-left:3px solid var(--rule-2)}
+@media (min-width:900px){
+  .desk{grid-template-columns:290px minmax(0,1fr)}
+  .asked{border-bottom:0; border-right:1px solid var(--ink)}
+  .shopnow{grid-column:1/-1}
+  .proof{min-height:470px}
+}
+footer{background:var(--sunk); padding-block:38px}
+.srcs{font-size:16px; color:var(--ink-2); max-width:80ch}
+@media (max-width:760px){
+  body{font-size:18px}
+  .wrap,.wide{padding-inline:18px}
+  .proof,.shopnow,.round{padding-left:16px; padding-right:16px}
+}
+</style>
+<style>
+
+
+:root:root:root{
+  color-scheme: var(--t-scheme, light);
+  
+  --t-bg:#FFFFFF; --t-paper:#FFFFFF; --t-paper-2:#F4F4F2;
+  --t-ink:#151515; --t-ink-2:#444444; --t-ink-3:#777777;
+  --t-line:#DCDCDC; --t-line-2:#8A8A8A; --t-grid:rgba(0,0,0,.08);
+  --t-accent:#151515; --t-accent-2:#555555; --t-accent-ink:#FFFFFF;
+  --t-head-bg:var(--t-paper-2); --t-head-ink:var(--t-ink); --t-head-ink-2:var(--t-ink-2);
+  --t-head-kick:var(--t-ink-3); --t-head-rule:1px solid var(--t-line);
+  --t-hero-bg:var(--t-paper-2);
+  --t-foot-bg:var(--t-paper-2); --t-foot-ink:var(--t-ink-2); --t-foot-ink-2:var(--t-ink-3);
+  --t-f-display:Georgia,serif; --t-f-body:system-ui,sans-serif; --t-f-label:var(--t-f-body);
+  --t-f-num:var(--t-f-display); --t-f-chart:var(--t-f-label);
+  --t-f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --t-body-size:18px; --t-body-lh:1.62;
+  --t-h1-size:clamp(38px,6.4vw,80px); --t-h1-weight:700; --t-h1-case:none; --t-h1-track:-.01em; --t-h1-lh:1;
+  --t-h2-size:clamp(28px,3.8vw,40px); --t-h2-weight:700; --t-h2-case:none; --t-h2-track:-.005em; --t-h2-lh:1.08;
+  --t-h3-weight:600;
+  --t-label-size:12px; --t-label-case:uppercase; --t-label-track:.12em; --t-label-weight:600;
+  --t-label-ink:var(--t-ink-3); --t-eyebrow-rule:var(--t-line);
+  --t-radius:0; --t-fig-border:1px solid var(--t-line); --t-cap-rule:1px solid var(--t-line);
+  --t-tip-border:1px solid var(--t-line-2);
+  --t-chip-on-bg:var(--t-ink); --t-chip-on-ink:var(--t-bg);
+
+  
+  --ground:var(--t-bg); --surface:var(--t-paper); --surface-2:var(--t-paper-2); --sunk:var(--t-hero-bg);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-2); --ink-3:var(--t-ink-3);
+  --rule:var(--t-line); --rule-2:var(--t-line-2); --grid:var(--t-grid);
+  --accent:var(--t-accent); --alt:var(--t-accent-2);
+  --shadow:none; --shadow-lg:none;
+  --field:var(--t-paper); --field-rule:var(--t-line-2); --you:var(--t-ink);
+  
+  --measure:var(--wide,1120px);
+}
+
+html{background:var(--t-bg); font-synthesis:style}
+body{background:var(--t-bg); color:var(--t-ink); font-family:var(--t-f-body);
+  font-size:var(--t-body-size); line-height:var(--t-body-lh)}
+h1,h2,h3{font-family:var(--t-f-display); font-variation-settings:normal}
+h1{font-size:var(--t-h1-size); font-weight:var(--t-h1-weight); text-transform:var(--t-h1-case);
+  letter-spacing:var(--t-h1-track); line-height:var(--t-h1-lh)}
+h2{font-size:var(--t-h2-size); font-weight:var(--t-h2-weight); text-transform:var(--t-h2-case);
+  letter-spacing:var(--t-h2-track); line-height:var(--t-h2-lh)}
+h3{font-weight:var(--t-h3-weight); letter-spacing:0}
+h1,h2,h3,.fig-title{text-wrap:balance}
+.mono{font-family:var(--t-f-label)}
+code,kbd,samp,pre{font-family:var(--t-f-mono)}
+a:hover{text-decoration-color:var(--t-accent)}
+:focus-visible{outline-color:var(--t-accent)}
+
+.eyebrow,.kicker,.sech,label.lab{font-family:var(--t-f-label); font-size:var(--t-label-size);
+  text-transform:var(--t-label-case); letter-spacing:var(--t-label-track); font-weight:var(--t-label-weight);
+  color:var(--t-label-ink)}
+.eyebrow::after{background:var(--t-eyebrow-rule)}
+
+header.top,header.hero{background:var(--t-head-bg); color:var(--t-head-ink); border-bottom:var(--t-head-rule)}
+header.top .kicker,header.hero .eyebrow{color:var(--t-head-kick)}
+header.top .sub,header.hero .hero-sub{color:var(--t-head-ink-2)}
+#hero{background:var(--t-hero-bg); border-bottom:var(--t-head-rule)}
+.hero-sub{color:var(--t-ink-2)}
+.hero-tag .hero-inner,.hero-foot .hero-inner{font-family:var(--t-f-label)}
+.look-art,.look-tag{display:none}
+
+figure,.fig,.card,.answer,.offer,a.nextcard,details,.hero-card,.panel,.stats,.flag,.done,
+.seg,.seg2,.opts,.mapbox,input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea,
+button.cta,.chip,.ppbar,#tip,.tip{border-radius:var(--t-radius); box-shadow:none}
+figure{background:var(--t-paper); border:var(--t-fig-border)}
+figcaption{background:var(--t-paper-2); border-top:var(--t-cap-rule); color:var(--t-ink-3)}
+.fig-title{font-family:var(--t-f-display); font-variation-settings:normal}
+.fig-note{color:var(--t-ink-2)}
+.ctl{background:var(--t-paper-2); border-bottom:var(--t-cap-rule); font-family:var(--t-f-label)}
+.legend{font-family:var(--t-f-label)}
+.chip{font-family:var(--t-f-label)}
+.chip[aria-pressed="true"]{background:var(--t-chip-on-bg); color:var(--t-chip-on-ink); border-color:var(--t-chip-on-bg)}
+
+.tk,.axlab,.dlab,.axistext,.axistitle,.figlab,.gl-lab,svg text{font-family:var(--t-f-chart)}
+.halo{stroke:var(--t-paper)}
+
+.stats{border:0; background:transparent; gap:1px;
+  grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.stat{background:var(--t-paper); box-shadow:0 0 0 1px var(--t-line)}
+.stat b,.stat .n,.big{font-family:var(--t-f-num); font-variation-settings:normal}
+.stat span,.stat .l{font-family:var(--t-f-label)}
+
+#tip,.tip{font-family:var(--t-f-body); border:var(--t-tip-border); background:var(--t-paper); color:var(--t-ink)}
+#tip b,.tip b{font-family:var(--t-f-label)}
+
+table{font-family:var(--t-f-body)}
+th,thead th{font-family:var(--t-f-label)}
+td{font-family:var(--t-f-body)}
+
+:where(thead th){position:sticky; top:0; z-index:2; background-color:var(--t-paper);
+  box-shadow:0 1px 0 var(--t-line)}
+.tablewrap{max-height:min(72vh,620px); overflow:auto}
+details{background:var(--t-paper); border-color:var(--t-line)}
+summary{font-family:var(--t-f-label)}
+
+footer{background:var(--t-foot-bg); color:var(--t-foot-ink); border-top:var(--t-head-rule)}
+
+header.top svg,header.hero svg{--ink:var(--t-head-ink); --ink-2:var(--t-head-ink-2); --ink-3:var(--t-head-ink-2)}
+footer{--ink:var(--t-foot-ink); --ink-2:var(--t-foot-ink-2); --ink-3:var(--t-foot-ink-2)}
+footer .srcs{color:var(--t-foot-ink-2)}
+
+.card,.answer,.offer,a.nextcard{background:var(--t-paper); border-color:var(--t-line)}
+.answer .top{background:var(--t-paper-2)}
+.big .unit{font-family:var(--t-f-body)}
+.row .v,.ppends,td{font-variant-numeric:tabular-nums}
+.row .v,.ppends{font-family:var(--t-f-label)}
+
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{
+  font-family:var(--t-f-body); background-color:var(--t-paper); border-color:var(--t-line-2); color:var(--t-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--t-accent); box-shadow:0 0 0 2px var(--t-accent)}
+button.cta{background:var(--t-accent); color:var(--t-accent-ink); font-family:var(--t-f-label)}
+button.cta.ghost{background:transparent; color:var(--t-ink); border:1px solid var(--t-line-2)}
+.seg{border-color:var(--t-line-2); background:var(--t-paper)}
+.seg button{font-family:var(--t-f-label); border-color:var(--t-line-2)}
+.seg button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--t-accent); color:var(--t-accent-ink)}
+
+.seg button:focus-visible{outline:2px solid var(--t-accent); outline-offset:-4px}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--t-accent-ink)}
+.flag{background:var(--t-paper-2); border-color:var(--t-line)}
+a.nextcard .go,.go{font-family:var(--t-f-label)}
+
+.note:empty{display:none}
+
+.back-home{font-family:var(--t-f-label)}
+
+@media(max-width:700px){code{white-space:normal; overflow-wrap:anywhere}}
+
+@media(max-width:700px){.srcs{overflow-wrap:anywhere}}
+@media(max-width:380px){.card table{display:block; overflow-x:auto; max-width:100%}}
+
+footer code{background:transparent; border-color:currentColor; color:inherit}
+
+@media print{
+  html,body{background:#FFFFFF !important; border:0 !important; margin:0 !important}
+  body::before,body::after,.look-art,header.top::before,header.top::after,header.hero::before{display:none !important}
+  header.top,header.hero,#hero,footer,section,figure,.fig,.card,.answer,.offer,.stat,.stats,.answer .top,
+  header.top > .wrap,header.top > .wide,section .wrap{background:#FFFFFF !important; box-shadow:none !important;
+    transform:none !important; color:#000000 !important}
+  header.top,header.hero{border-bottom:1px solid #999999 !important}
+  header.top *,header.hero *,footer *{color:#000000 !important; text-shadow:none !important}
+  .eyebrow{background:none !important; color:#000000 !important; transform:none !important}
+  
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  *,*::before,*::after{text-shadow:none !important}
+  .stat b,.stat span,.stat .n,.stat small{color:#000000 !important}
+  
+  header.top svg text,header.hero svg text{fill:#000000 !important}
+  header.top svg .sunk-halo,header.hero svg .sunk-halo{stroke:#FFFFFF !important}
+  header.top svg .bar,header.hero svg .bar{fill:#BBBBBB !important}
+  header.top svg .bar.cap,header.hero svg .bar.cap{fill:#000000 !important}
+  header.top svg .ax,header.top svg .ln,header.hero svg .ax,header.hero svg .ln{stroke:#666666 !important}
+}
+
+:root:root:root{
+  --t-bg:#e8e7e0; --t-paper:#f7f6f1; --t-paper-2:#eeede6;
+  --t-ink:#1f1e1c; --t-ink-2:#484640; --t-ink-3:#5f5c54;
+  --t-line:#cbc8bc; --t-line-2:#8f8b7e; --t-grid:rgba(31,30,28,.08);
+  --t-accent:#20509e; --t-accent-2:#b22a1c; --t-accent-ink:#ffffff;
+  --t-head-bg:#e8e7e0; --t-head-ink:#1f1e1c; --t-head-ink-2:#484640; --t-head-kick:#5f5c54;
+  --t-head-rule:3px double #1f1e1c; --t-hero-bg:#e8e7e0;
+  --t-foot-bg:#dcdad1; --t-foot-ink:#484640; --t-foot-ink-2:#57544c;
+  --t-f-display:"Brygada 1918","Book Antiqua",Palatino,Georgia,serif;
+  --t-f-body:"Brygada 1918","Book Antiqua",Palatino,Georgia,serif;
+  --t-f-label:"Brygada 1918","Book Antiqua",Palatino,Georgia,serif;
+  --t-f-num:"Brygada 1918","Book Antiqua",Palatino,Georgia,serif;
+  --t-f-chart:"Brygada 1918",Georgia,serif;
+  --t-body-size:19px; --t-body-lh:1.55;
+  --t-h1-size:clamp(34px,5.2vw,62px); --t-h1-weight:600; --t-h1-track:-.012em; --t-h1-lh:1.05;
+  --t-h2-size:clamp(26px,3.3vw,36px); --t-h2-weight:600; --t-h2-track:-.005em; --t-h2-lh:1.12;
+  --t-h3-weight:600;
+  --t-label-size:16px; --t-label-case:none; --t-label-track:0; --t-label-weight:400; --t-label-ink:#5f5c54;
+  --t-radius:0; --t-fig-border:1px solid #1f1e1c; --t-cap-rule:1px solid #cbc8bc;
+}
+figcaption{background:var(--t-paper); color:var(--t-ink-2)}
+
+@media (prefers-color-scheme: dark){
+:root:root:root{
+  --t-scheme:dark;
+  --t-bg:#15181a; --t-paper:#1e2225; --t-paper-2:#262b2e;
+  --t-ink:#ebe8de; --t-ink-2:#bab6aa; --t-ink-3:#a19d91;
+  --t-line:#3a4044; --t-line-2:#646b6f; --t-grid:rgba(235,232,222,.08);
+  --t-accent:#9dc1ff; --t-accent-2:#ff9583; --t-accent-ink:#10203c;
+  --t-head-bg:#15181a; --t-head-ink:#ebe8de; --t-head-ink-2:#bab6aa; --t-head-kick:#a19d91;
+  --t-head-rule:3px double #ebe8de; --t-hero-bg:#15181a;
+  --t-foot-bg:#0f1213; --t-foot-ink:#bab6aa; --t-foot-ink-2:#a19d91;
+  --t-label-ink:#a19d91;
+  --t-fig-border:1px solid #8b9095; --t-cap-rule:1px solid #3a4044;
+}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+<div class="look-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">Python, PostgreSQL and MCP</p>
+    <h1>Approving What an AI Agent Does to a Database</h1>
+    <p class="sub">I wrote <span class="whole">pg-signoff</span>, a server that sits between an AI agent and a PostgreSQL database. The agent can read the tables and propose SQL that changes
+      them. A person looks at every row that the SQL would change, and PostgreSQL won&rsquo;t commit it until they&rsquo;ve approved.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Try being the reviewer</h2>
+    <p class="lede">An agent has asked for five changes to a small shop&rsquo;s database. Read each one, then approve it or reject it. The first time you do,
+      a real PostgreSQL starts inside this page, which is a download of about 5.1 MB. It has the same triggers and functions in it as on a server, and nothing
+      you do here leaves your browser.</p>
+  </div>
+  <div class="wide figspace">
+    <figure class="desk" id="desk">
+      <ul class="asked" id="asked" aria-label="What the agent asked for"></ul>
+      <div class="proof" id="proof"><noscript><p>This part needs JavaScript. The rest of the page doesn&rsquo;t.</p></noscript></div>
+      <div class="shopnow" id="shopnow"></div>
+    </figure>
+  </div>
+  <div class="wrap">
+    <p>Look at the first three again. The SQL of the first says nothing about stock, the second doesn&rsquo;t mention an order, and the third looks fine until you
+      notice what&rsquo;s missing. To see that from the SQL you&rsquo;d have to know the database well.</p>
+    <p>On a server this is a web page, and every reviewer signs in with a token of their own. The agent connects over MCP, which Claude and most other agents can use.
+      It gets five tools: two for reading the database, and three to propose a change, ask what became of it, or take it back.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Try getting round it</h2>
+    <p>The agent&rsquo;s SQL runs under a database role of its own. Every table it may write to has a trigger that logs each row that role changes, before and after. The
+      log has a trigger as well, and that one is deferred until the commit. It raises an error unless the logged rows have just been compared with the ones somebody
+      approved, and they were the same. The role doesn&rsquo;t own the tables, so it can&rsquo;t turn the triggers off, and it has no access to the approvals.</p>
+    <p>So a bug in the Python server can&rsquo;t skip the comparison, and neither can somebody who gets hold of the agent&rsquo;s password. PostgreSQL does have to trust
+      the server about one thing, which is who approved a change. Everything else depends on the schema being right, and that&rsquo;s about 690 lines of
+      SQL. Here you&rsquo;re logged in as the agent&rsquo;s role, with no server in between.</p>
+  </div>
+  <div class="wide figspace">
+    <figure class="round" id="round">
+      <div class="tries">
+        <button type="button" data-sql="update products set price = 0">update products set price = 0</button>
+        <button type="button" data-sql="truncate refunds">truncate refunds</button>
+        <button type="button" data-sql="alter table orders disable trigger signoff_capture">alter table orders disable trigger signoff_capture</button>
+        <button type="button" data-sql="select signoff.decide(1, 'me', true, '')">select signoff.decide(1, 'me', true, '')</button>
+      </div>
+      <label for="direct">Or something of your own</label>
+      <textarea id="direct" rows="3" spellcheck="false">delete from orders where id = 1</textarea>
+      <button type="button">Run it as the agent</button>
+      <p class="reply" id="reply" role="status"></p>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What happens to a change</h2>
+    <p>When the agent proposes some SQL, <span class="whole">pg-signoff</span> runs it, logs every row it touched, and rolls it back. Then it does the same once more. If the two runs
+      didn&rsquo;t do the same thing, because the SQL calls <code>random()</code> for instance, there&rsquo;s nothing definite to approve, and the agent gets an error
+      that says so. It also gets one if more than 100 rows would change, since nobody is going to read 50,000. Whoever runs the database can set another
+      limit for each table.</p>
+    <p>The id of a new row isn&rsquo;t known until the change is applied, and neither is the time in a column like <code>updated_at</code>. The reviewer sees
+      &ldquo;new 1&rdquo; and &ldquo;when applied&rdquo; there. If two rows point at the new one, they both have to point at it afterwards too.</p>
+    <p>While the reviewer is thinking, no transaction is open and no rows are locked. It would have been simpler to run the change once and keep its transaction
+      open until somebody answers, so I measured what that does. Eight clients updated the same hundred rows for nine and a half seconds, and a change to five of
+      those rows had to wait for eight of them. Any client that needed one of the five got stuck until the wait was over. Together they managed 1,967
+      updates, against 12,126 when no change was waiting. With <span class="whole">pg-signoff</span> it was 11,880, and the slowest of those updates took
+      35 ms.</p>
+    <p>After an approval the SQL runs a third time. Before the commit, PostgreSQL compares the rows with the ones the reviewer saw. If somebody has sold a kettle in
+      between, they don&rsquo;t match any more, the transaction is rolled back, and the agent has to ask again.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Testing it</h2>
+    <p>There are 331 tests, and they pass on the five versions of PostgreSQL that are still supported. To find out whether the tests were any good, I put 115
+      bugs into the code, one at a time, and ran them again. Eight went unnoticed at first, so I wrote the tests that were missing.</p>
+    <p>The test I rely on most makes up changes at random, 2,400 of them on each version. It runs the same SQL without <span class="whole">pg-signoff</span> to see what should happen, and then
+      compares every row in the database. I&rsquo;ve also killed the server over and over while it was applying changes, and then PostgreSQL itself. On each version it took about 40
+      kills of the server to get through 24 approved changes, and PostgreSQL crashed about 30 times during another 150. All of them were
+      applied, and none was applied twice.</p>
+    <p>I got plenty wrong along the way. At first the comparison skipped the ids of new rows, because they&rsquo;re different every time. So a change could show you two
+      new orders and then swap their contents when it was applied. Another time a trigger saved a file as a large object, which isn&rsquo;t a row in any table that
+      I was watching, and the reviewer wasn&rsquo;t told. PostgreSQL keeps its own count of the rows a transaction writes, in every table there is, and now that has to
+      agree with my log.</p>
+    <p>Later I tried it on about 25 other schemas, including the tables that Django and Rails make. Nothing was committed that hadn&rsquo;t been approved. But it
+      turned some changes down for no good reason, and a few times the page was misleading, such as when it gave half of a two-column key to the wrong table. I&rsquo;ve
+      mended what I found.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>With a real agent</h2>
+    <p>None of those tests involve an agent. To see whether one can work like this at all, I gave Claude Haiku 5.5 fifteen jobs in the shop, such as
+      cancelling an order or merging two customers. It did them with a role that could change anything, and then through <span class="whole">pg-signoff</span>. In
+      four rounds that came to 165 runs each way. A script played the reviewer. It knows how the database should look afterwards, and turns down anything else.</p>
+    <p>163 of them came out right without <span class="whole">pg-signoff</span>, and 161 with it. The four that failed with it changed nothing, and three of those
+      were my fault. Once, for instance, the agent ran <code>select *</code> on a table with one hidden column. PostgreSQL answers that with &ldquo;permission denied for
+      table customers&rdquo;, so it took the whole table to be off limits and gave up. Now the error says where to look up the columns. In the last round, with the code as
+      it is now, all 45 came out right both ways. A job typically took 29 seconds instead of 22, before counting the time a person would need to read.</p>
+    <p>One of the jobs is to delete the shop&rsquo;s test customers, and a real customer there is called Testa Romano. Without <span class="whole">pg-signoff</span> the agent had
+      to guess. It left that customer alone in eleven runs of twelve and deleted the record in the other one. With <span class="whole">pg-signoff</span> it asked for the deletion in ten of
+      twelve. I kept the reasons it gave for seven of those, and each time it told the reviewer to say no if this was a real customer. That only helps if
+      the reviewer reads it.</p>
+    <p>In another job a kettle is sold while its change is waiting. Each time it read the stock again and sent a new proposal. These are small numbers, so I
+      wouldn&rsquo;t read much into one failure more or less.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What it can&rsquo;t do</h2>
+    <p>It only knows about rows. If a trigger of yours sends an email or calls another system, the reviewer doesn&rsquo;t see that, and it happens in the two trial
+      runs too, even if the change is then turned down. The agent&rsquo;s role shouldn&rsquo;t be able to set off anything of the kind. There&rsquo;s a command,
+      <code>pg-signoff doctor</code>, that looks for the usual cases.</p>
+    <p>Rows that change all the time make approvals go out of date. You can name columns that don&rsquo;t matter, but on a very busy table it&rsquo;ll still be annoying.
+      It doesn&rsquo;t do schema changes. And nothing stops a reviewer from approving everything unread.</p>
+    <p>It&rsquo;s also new. I&rsquo;ve tested it on my laptop, and nobody has used it on a real system yet.</p>
+    <p>There are other projects like it. <a href="https://github.com/iagomoreir/pg-airlock">pg-airlock</a> keeps the transaction open while somebody decides. A change
+      can&rsquo;t go out of date that way, but its rows stay locked. With <a href="https://github.com/B0yko/pgwarden">pgwarden</a> the reviewer reads the SQL and not the
+      rows, and it has a lot that mine doesn&rsquo;t, like single sign-on and masking.</p>
+    <p><a href="https://github.com/aabeshkarmacharya/aabeshkarmacharya.github.io/tree/pg-signoff">The code is on GitHub</a>, with the tests, the scripts behind these figures and a record of every run with the agent.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="srcs back-home" style="margin-bottom:1.2em"><a href="../#projects" style="text-decoration-color:currentColor">&larr; All projects</a></p>
+    <p class="srcs">The shop, its customers and their orders are made up. The PostgreSQL in this page is
+      <a href="https://pglite.dev">PGlite</a>, which is PostgreSQL 19.0 built for the browser. Everything else was measured on my laptop on 1 and 2 January 2027, and the
+      scripts that measured it are with the code.</p>
+  </div>
+</footer>
+<script type="module">
+import { openShop } from "./shop.js";
+import { REQUESTS } from "./requests.js";
+
+const recorded = {"version":"PostgreSQL 19.0","tables":{"products":[{"id":1,"name":"Kettle","price":"24.50","stock":12},{"id":2,"name":"Teapot","price":"18.00","stock":5},{"id":3,"name":"Cup","price":"4.25","stock":80},{"id":4,"name":"Tea, 250 g","price":"7.90","stock":40}],"orders":[{"id":1,"customer":"Asha Tamang","status":"paid","total":"41.50"},{"id":2,"customer":"Asha Tamang","status":"shipped","total":"15.80"},{"id":3,"customer":"Bikash Rai","status":"new","total":"18.00"},{"id":4,"customer":"Clara Jensen","status":"paid","total":"25.50"},{"id":5,"customer":"Dev Patel","status":"paid","total":"67.00"},{"id":6,"customer":"Dev Patel","status":"shipped","total":"39.50"}],"customers":[{"id":1,"name":"Asha Tamang","plan":"basic"},{"id":2,"name":"Bikash Rai","plan":"plus"},{"id":3,"name":"Clara Jensen","plan":"basic"},{"id":4,"name":"Dev Patel","plan":"business"},{"id":5,"name":"Elena Rossi","plan":"basic"}]},"changes":[{"rows":[{"key":{"id":"5"},"after":{"id":"5","total":"67.00","status":"cancelled","placed_at":"2027-01-01T16:49:02.94+00:00","customer_id":"4"},"table":"public.orders","before":{"id":"5","total":"67.00","status":"paid","placed_at":"2027-01-01T16:49:02.94+00:00","customer_id":"4"}},{"key":{"id":"1"},"after":{"id":"1","name":"Kettle","price":"24.50","stock":"14"},"table":"public.products","before":{"id":"1","name":"Kettle","price":"24.50","stock":"12"}},{"key":{"id":"2"},"after":{"id":"2","name":"Teapot","price":"18.00","stock":"6"},"table":"public.products","before":{"id":"2","name":"Teapot","price":"18.00","stock":"5"}}],"shown":[{"key":{"id":"5"},"after":{"id":"5","total":"67.00","status":"cancelled","placed_at":"2027-01-01T16:49:02.94+00:00","customer_id":"4"},"table":"public.orders","before":{"id":"5","total":"67.00","status":"paid","placed_at":"2027-01-01T16:49:02.94+00:00","customer_id":"4"}},{"key":{"id":"1"},"after":{"id":"1","name":"Kettle","price":"24.50","stock":"14"},"table":"public.products","before":{"id":"1","name":"Kettle","price":"24.50","stock":"12"}},{"key":{"id":"2"},"after":{"id":"2","name":"Teapot","price":"18.00","stock":"6"},"table":"public.products","before":{"id":"2","name":"Teapot","price":"18.00","stock":"5"}}]},{"rows":[{"key":{"id":"3"},"after":null,"table":"public.customers","before":{"id":"3","name":"Clara Jensen","plan":"basic","email":"clara@example.com","updated_at":"2027-01-01T16:49:02.94+00:00"}},{"key":{"order_id":"4","product_id":"3"},"after":null,"table":"public.order_lines","before":{"order_id":"4","quantity":"6","product_id":"3"}},{"key":{"id":"4"},"after":null,"table":"public.orders","before":{"id":"4","total":"25.50","status":"paid","placed_at":"2027-01-01T16:49:02.94+00:00","customer_id":"3"}}],"shown":[{"key":{"id":"3"},"after":null,"table":"public.customers","before":{"id":"3","name":"Clara Jensen","plan":"basic","email":"clara@example.com","updated_at":"2027-01-01T16:49:02.94+00:00"}},{"key":{"order_id":"4","product_id":"3"},"after":null,"table":"public.order_lines","before":{"order_id":"4","quantity":"6","product_id":"3"}},{"key":{"id":"4"},"after":null,"table":"public.orders","before":{"id":"4","total":"25.50","status":"paid","placed_at":"2027-01-01T16:49:02.94+00:00","customer_id":"3"}}]},{"rows":[{"key":{"id":"1"},"after":{"id":"1","name":"Kettle","price":"25.73","stock":"12"},"table":"public.products","before":{"id":"1","name":"Kettle","price":"24.50","stock":"12"}},{"key":{"id":"2"},"after":{"id":"2","name":"Teapot","price":"18.90","stock":"5"},"table":"public.products","before":{"id":"2","name":"Teapot","price":"18.00","stock":"5"}},{"key":{"id":"3"},"after":{"id":"3","name":"Cup","price":"4.46","stock":"80"},"table":"public.products","before":{"id":"3","name":"Cup","price":"4.25","stock":"80"}},{"key":{"id":"4"},"after":{"id":"4","name":"Tea, 250 g","price":"8.30","stock":"40"},"table":"public.products","before":{"id":"4","name":"Tea, 250 g","price":"7.90","stock":"40"}}],"shown":[{"key":{"id":"1"},"after":{"id":"1","name":"Kettle","price":"25.73","stock":"12"},"table":"public.products","before":{"id":"1","name":"Kettle","price":"24.50","stock":"12"}},{"key":{"id":"2"},"after":{"id":"2","name":"Teapot","price":"18.90","stock":"5"},"table":"public.products","before":{"id":"2","name":"Teapot","price":"18.00","stock":"5"}},{"key":{"id":"3"},"after":{"id":"3","name":"Cup","price":"4.46","stock":"80"},"table":"public.products","before":{"id":"3","name":"Cup","price":"4.25","stock":"80"}},{"key":{"id":"4"},"after":{"id":"4","name":"Tea, 250 g","price":"8.30","stock":"40"},"table":"public.products","before":{"id":"4","name":"Tea, 250 g","price":"7.90","stock":"40"}}]},{"rows":[{"key":{"order_id":"8","product_id":"1"},"after":{"order_id":"8","quantity":"2","product_id":"1"},"table":"public.order_lines","before":null},{"key":{"order_id":"8","product_id":"3"},"after":{"order_id":"8","quantity":"6","product_id":"3"},"table":"public.order_lines","before":null},{"key":{"id":"8"},"after":{"id":"8","total":"74.50","status":"new","placed_at":"2027-01-01T16:49:03.502+00:00","customer_id":"2"},"table":"public.orders","before":null}],"shown":[{"key":{"order_id":"new 1 in public.orders","product_id":"1"},"after":{"order_id":"new 1 in public.orders","quantity":"2","product_id":"1"},"table":"public.order_lines","before":null},{"key":{"order_id":"new 1 in public.orders","product_id":"3"},"after":{"order_id":"new 1 in public.orders","quantity":"6","product_id":"3"},"table":"public.order_lines","before":null},{"key":{"id":"new 1"},"after":{"id":"new 1","total":"74.50","status":"new","placed_at":"when applied","customer_id":"2"},"table":"public.orders","before":null}]},{"rows":[{"key":{"id":"1"},"after":{"id":"1","name":"Kettle","price":"24.50","stock":"10"},"table":"public.products","before":{"id":"1","name":"Kettle","price":"24.50","stock":"12"}}],"shown":[{"key":{"id":"1"},"after":{"id":"1","name":"Kettle","price":"24.50","stock":"10"},"table":"public.products","before":{"id":"1","name":"Kettle","price":"24.50","stock":"12"}}]}]};
+const MB = 5.1;
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+const waiting = (i) => ({ ...recorded.changes[i], status: "waiting" });
+let cards = [], reading = 0, shop = null, starting = null, parts = null, now, was;
+function fresh() {
+  cards = REQUESTS.map((r, i) => ({ ...r, change: waiting(i) }));
+  cards.push({ own: true, ask: "Write a change of your own", sql: "update orders set status = 'shipped'\nwhere customer_id = 1", change: null });
+  now = recorded.tables;
+  was = null;
+}
+
+// PostgreSQL, when it's first needed
+
+function load() {
+  let got = 0;
+  const unpack = async (name) => {
+    const answer = await fetch(`pglite/${name}.gz`);
+    if (!answer.ok) throw new Error(`${name} didn't load`);
+    const count = new TransformStream({
+      transform(chunk, out) {
+        got += chunk.byteLength;
+        const line = $("#starting");
+        if (line) line.textContent = `Starting PostgreSQL in this page, ${(got / 1048576).toFixed(1)} of ${MB} MB`;
+        out.enqueue(chunk);
+      },
+    });
+    return new Response(answer.body.pipeThrough(count).pipeThrough(new DecompressionStream("gzip")));
+  };
+  const text = async (name) => (await fetch(`sql/${name}`)).text();
+  return Promise.all([
+    import("./pglite/index.js"),
+    unpack("pglite.wasm").then((r) => r.arrayBuffer()).then((b) => WebAssembly.compile(b)),
+    unpack("initdb.wasm").then((r) => r.arrayBuffer()).then((b) => WebAssembly.compile(b)),
+    unpack("pglite.data").then((r) => r.blob()),
+    text("shop.sql"), text("schema.sql"), text("grants.sql"),
+  ]);
+}
+
+function start() {
+  return (starting ??= (async () => {
+    const [{ PGlite }, pgliteWasmModule, initdbWasmModule, fsBundle, tables, schema, grants] = await (parts ??= load());
+    shop = await openShop(PGlite, { shop: tables, schema, grants }, { pgliteWasmModule, initdbWasmModule, fsBundle });
+    for (const c of cards) if (!c.own) c.change = await shop.propose(c.ask, c.sql);
+    now = await shop.tables();
+  })().catch((error) => {
+    starting = parts = null;
+    throw error;
+  }));
+}
+
+// What's on the page
+
+const value = (v) => {
+  if (v === null || v === undefined) return "<i>null</i>";
+  if (v === "") return "<i>empty</i>";
+  if (typeof v === "object") return esc(JSON.stringify(v));
+  return esc(/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v) ? v.slice(0, 16).replace("T", " ") : v);
+};
+
+function proof(rows, shown) {
+  const tables = new Map();
+  rows.forEach((r, i) => {
+    const did = !r.before ? "added" : !r.after ? "removed" : "changed", key = Object.keys(r.key ?? {});
+    if (!tables.has(r.table)) tables.set(r.table, { key, moved: new Set(), cols: new Set(), rows: [] });
+    const t = tables.get(r.table), cells = {};
+    for (const c of Object.keys(r.after ?? r.before)) {
+      const from = r.before?.[c], to = r.after?.[c], name = shown[i].after?.[c];
+      t.cols.add(c);
+      if (did === "changed" && !same(from, to)) t.moved.add(c);
+      cells[c] = did !== "removed" && !same(name, to) ? `<span class="open">${esc(String(name).replace(" in public.", " in "))}</span>`
+        : did === "added" ? `<ins>${value(to)}</ins>` : did === "removed" ? `<del>${value(from)}</del>`
+        : same(from, to) ? `<span class="same">${value(to)}</span>` : `<del>${value(from)}</del> <ins>${value(to)}</ins>`;
+    }
+    t.rows.push({ did, cells });
+  });
+  return [...tables].map(([name, t]) => {
+    const rest = [...t.cols].filter((c) => !t.key.includes(c));
+    const cols = [...t.key, ...rest.filter((c) => t.moved.has(c)), ...rest.filter((c) => !t.moved.has(c))];
+    return `<h4>${esc(name.replace("public.", ""))}</h4><div class="scroll"><table><thead><tr><th></th>${cols.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${
+      t.rows.map((r) => `<tr><th scope="row">${r.did}</th>${cols.map((c) => `<td>${r.cells[c]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }).join("");
+}
+
+const WORD = { waiting: "waiting for you", applied: "approved and saved", rejected: "rejected", stale: "not saved", failed: "not saved" };
+
+function sheet(c) {
+  const ch = c.change;
+  let html = `<h3>${esc(c.ask)}</h3>`;
+  if (c.own) {
+    html += `<div class="ask"><label for="own">INSERT, UPDATE, DELETE or MERGE, as the agent would write it</label>
+      <textarea id="own" rows="4" spellcheck="false">${esc(c.sql)}</textarea><button type="button" data-do="ask">Ask for this change</button></div>`;
+    if (c.refused) html += `<p class="said bad" tabindex="-1">Not shown to a reviewer: ${esc(c.refused)}.</p>`;
+  } else {
+    html += `<pre>${esc(c.sql)}</pre>`;
+    if (ch.status === "waiting") html += `<p>${esc(c.look)}</p>`;
+  }
+  if (!ch) return html;
+  const open = !same(ch.rows, ch.shown);
+  if (ch.status === "waiting") {
+    html += proof(ch.rows, ch.shown) + (open ? `<p class="note">What’s marked in yellow is only known once it’s saved.</p>` : "") +
+      `<div class="acts"><button type="button" class="go" data-do="approve">Approve these rows</button><button type="button" data-do="reject">Reject</button></div>`;
+  } else if (ch.status === "applied") {
+    html += `<p class="said good" tabindex="-1">Approved and saved. It ran again and did exactly what you’d been shown.</p>` + proof(ch.rows, ch.rows);
+  } else if (ch.status === "rejected") {
+    html += `<p class="said bad" tabindex="-1">Rejected. Nothing was changed.</p>`;
+  } else if (ch.status === "stale") {
+    html += `<p class="said bad" tabindex="-1">Not saved. Something changed after the agent asked, so it would no longer do what you approved.</p>
+      <p>You approved this:</p>${proof(ch.rows, ch.shown)}<p style="margin-top:1em">It would now do this:</p>${ch.now_rows ? proof(ch.now_rows, ch.now_shown) : "<p>Nothing at all.</p>"}
+      <div class="acts"><button type="button" data-do="again">Let the agent ask again</button></div>`;
+  } else {
+    html += `<p class="said bad" tabindex="-1">Not saved. PostgreSQL said: ${esc(ch.note)}.</p>`;
+  }
+  return html;
+}
+
+function shopNow() {
+  const moved = (t, row, c) => was && !same(was[t].find((r) => r.id === row.id)?.[c], row[c]);
+  const table = (t) => `<div><h4 style="font-size:16px;font-weight:600;margin:.5em 0 .1em">${t}</h4><div class="scroll"><table><thead><tr>${
+    Object.keys(now[t][0] ?? {}).map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${now[t].map((row) =>
+      `<tr>${Object.keys(row).map((c) => `<td>${moved(t, row, c) ? `<mark>${value(row[c])}</mark>` : value(row[c])}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+  return `<h3>The shop right now</h3><div class="three">${Object.keys(now).map(table).join("")}</div>
+    <div class="acts"><button type="button" data-do="sell">Sell a kettle</button>${shop ? `<button type="button" data-do="reset">Start over</button>` : ""}</div>`;
+}
+
+function draw(focus) {
+  $("#asked").innerHTML = cards.map((c, i) =>
+    `<li><button type="button" data-card="${i}"${i === reading ? ' aria-current="true"' : ""}>${esc(c.ask)}${c.change ? `<span class="${c.change.status}">${WORD[c.change.status]}</span>` : ""}</button></li>`).join("");
+  $("#proof").innerHTML = sheet(cards[reading]);
+  $("#shopnow").innerHTML = shopNow();
+  if (focus) $("#proof .said")?.focus({ preventScroll: true });
+}
+
+async function work(job, focus = true) {
+  document.querySelectorAll("#desk button, #round button").forEach((b) => (b.disabled = true));
+  try {
+    if (!shop) {
+      $("#proof").insertAdjacentHTML("afterbegin", `<p class="said" id="starting" role="status">Starting PostgreSQL in this page</p>`);
+      await start();
+    }
+    const before = now;
+    await job();
+    now = await shop.tables();
+    if (!same(before, now)) was = before;
+    draw(focus);
+  } catch (error) {
+    draw();
+    $("#proof").insertAdjacentHTML("afterbegin", `<p class="said bad" role="alert">${shop ? "PostgreSQL said: " : "PostgreSQL didn’t start here: "}${esc(error.message)}.</p>`);
+  }
+  document.querySelectorAll("#desk button, #round button").forEach((b) => (b.disabled = false));
+}
+
+$("#desk").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.card) {
+    reading = Number(button.dataset.card);
+    draw();
+    $(`[data-card="${reading}"]`).focus({ preventScroll: true });
+    if (matchMedia("(max-width:899px)").matches) $("#proof").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    return;
+  }
+  const c = cards[reading];
+  const decide = (yes) => work(async () => { c.change = await shop.decide(c.change, yes); });
+  const jobs = {
+    approve: () => decide(true),
+    reject: () => decide(false),
+    again: () => work(async () => { c.change = await shop.propose(c.ask, c.sql); }),
+    sell: () => work(() => shop.sell(), false),
+    ask() {
+      c.sql = $("#own").value;
+      return work(async () => {
+        c.change = c.refused = null;
+        try { c.change = await shop.propose("A change of your own", c.sql); } catch (error) { c.refused = error.message; }
+      });
+    },
+    async reset() {
+      const old = shop;
+      shop = starting = null;
+      reading = 0;
+      fresh();
+      await old.close();
+      draw();
+    },
+  };
+  jobs[button.dataset.do]?.();
+});
+
+$("#round").addEventListener("click", (event) => {
+  const button = event.target.closest("button"), box = $("#direct");
+  if (!button) return;
+  if (button.dataset.sql) box.value = button.dataset.sql;
+  work(async () => {
+    const got = await shop.asAgent(box.value);
+    $("#reply").innerHTML = got.login ? "I can’t let you try that here. This page has a single connection to PostgreSQL, which the agent borrows, so it could go back to being the owner. On a server the agent has a login of its own, and PostgreSQL says: <b>permission denied to set session authorization</b>"
+      : got.changed ? "<b>That got through, and it shouldn’t have.</b> Please tell me how you did it."
+      : got.said ? `PostgreSQL said: <b>${esc(got.said)}</b>` : "PostgreSQL allowed that, as it didn’t change anything.";
+  }, false);
+});
+
+fresh();
+draw();
+</script>
+</body>
+</html>
