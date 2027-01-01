@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ waiting|length }} waiting{% endblock %}
+{% macro reach(rows) %}{% set seen = {} %}{% for r in rows %}{% set _ = seen.update({r.table: seen.get(r.table, 0) + 1}) %}{% endfor %}{% for t, n in seen.items() %}{{ n }} row{{ '' if n == 1 else 's' }} in {{ t.removeprefix('public.') }}{{ ', ' if not loop.last }}{% endfor %}{% endmacro %}
+{% block main %}
+<h1>{% if waiting %}Waiting for a decision{% else %}Nothing is waiting{% endif %}</h1>
+{% if waiting %}
+<ol class="waiting">
+  {% for c in waiting %}
+  <li>
+    <a href="/changes/{{ c.id }}">{{ c.reason|truncate(140)|plain }}</a>
+    <p>{{ reach(c.rows) }}. Proposed by {{ c.agent|plain }} at <time datetime="{{ c.created_at.isoformat() }}">{{ c.created_at|when }}</time>{% if c.needs > 1 %}. Needs {{ c.needs }} approvals{% endif %}.</p>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p>When an agent proposes a change, it shows up here.</p>
+{% endif %}
+{% if settled %}
+<h2>Settled</h2>
+<div class="wide"><table class="settled">
+  <thead><tr><th>Change</th><th>Reason</th><th>Reach</th><th>Agent</th><th>Outcome</th></tr></thead>
+  <tbody>
+  {% for c in settled %}
+  <tr><td><a href="/changes/{{ c.id }}">{{ c.id }}</a></td><td>{{ c.reason|truncate(90)|plain }}</td><td>{{ reach(c.rows) }}</td><td>{{ c.agent|plain }}</td><td><span class="status {{ c.status }}">{{ c.status }}</span></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,54 @@
+:root { color-scheme: light dark; --paper: #fbfaf7; --ink: #1d1f1c; --soft: #5d625a; --line: #d9d8d0; --card: #fff; --go: #1f6b45; --on-go: #fff;
+  --add: #dcefe0; --add-ink: #14532f; --cut: #f8dfdb; --cut-ink: #8a2315; --hold: #f6ecca; --hold-ink: #664d03; }
+@media (prefers-color-scheme: dark) { :root { --paper: #171916; --ink: #e9e8e1; --soft: #a5aaa0; --line: #363a33; --card: #1f221e; --go: #7fcf9f; --on-go: #10271a;
+  --add: #1d3b29; --add-ink: #a9e5bf; --cut: #47221c; --cut-ink: #f5b5a8; --hold: #3b3212; --hold-ink: #f0d989; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 1.5rem; border-bottom: 1px solid var(--line); }
+header form { display: flex; align-items: center; gap: .7rem; margin: 0; color: var(--soft); }
+.home { font-weight: 650; color: inherit; text-decoration: none; }
+main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1.5rem 5rem; }
+h1 { font-size: 1.65rem; line-height: 1.25; margin: .4rem 0 .6rem; max-width: 46rem; overflow-wrap: anywhere; }
+h2 { font-size: 1.15rem; margin: 2.2rem 0 .6rem; }
+h3 { font-size: 1rem; margin: 1.3rem 0 .4rem; }
+h3 small { font-weight: 400; color: var(--soft); font-size: .9rem; margin-left: .35rem; }
+p { max-width: 46rem; margin: .5rem 0; overflow-wrap: anywhere; }
+a { color: var(--go); }
+.crumb, .note { color: var(--soft); font-size: .93rem; }
+.problem { background: var(--cut); color: var(--cut-ink); padding: .6rem .8rem; border-radius: 4px; }
+.status { display: inline-block; padding: .05rem .5rem; border-radius: 3px; font-size: .88rem; background: var(--line); }
+.status.waiting, .status.approved { background: var(--hold); color: var(--hold-ink); }
+.status.applied { background: var(--add); color: var(--add-ink); }
+.status.rejected, .status.stale, .status.failed { background: var(--cut); color: var(--cut-ink); }
+.wide { overflow-x: auto; }
+table { border-collapse: collapse; background: var(--card); border: 1px solid var(--line); font-size: .93rem; }
+th, td { text-align: left; padding: .4rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; max-width: 24rem; overflow-wrap: break-word; }
+th { white-space: nowrap; }
+td { white-space: pre-wrap; }
+td small { font-style: normal; font-weight: 400; color: var(--soft); }
+.settled td { white-space: normal; }
+.long { min-width: 19rem; }
+.tall { display: inline-block; max-height: 18rem; overflow: auto; vertical-align: top; }
+.sign { font: 400 .8em/1.3 ui-monospace, Consolas, monospace; border: 1px solid; border-radius: 3px; padding: 0 .2em; }
+thead th { font-weight: 600; color: var(--soft); }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th { font-weight: 600; }
+tr.added th { color: var(--add-ink); }
+tr.removed th { color: var(--cut-ink); }
+ins { background: var(--add); color: var(--add-ink); text-decoration: none; padding: 0 .25rem; border-radius: 2px; font-weight: 600; }
+del { background: var(--cut); color: var(--cut-ink); padding: 0 .25rem; border-radius: 2px; }
+.same { color: var(--soft); }
+.open { color: var(--hold-ink); background: var(--hold); font-style: italic; }
+pre { background: var(--card); border: 1px solid var(--line); padding: .7rem .9rem; margin: .5rem 0; white-space: pre-wrap; overflow-wrap: anywhere; font: .9rem/1.5 ui-monospace, Consolas, monospace; }
+ol.waiting { list-style: none; margin: 0; padding: 0; max-width: 56rem; }
+ol.waiting li { border-top: 1px solid var(--line); padding: .8rem 0; }
+ol.waiting a { font-weight: 600; font-size: 1.05rem; }
+ol.waiting p { margin: .15rem 0 0; color: var(--soft); font-size: .93rem; }
+.decisions { padding-left: 1.1rem; }
+.decide, .login { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); max-width: 46rem; }
+label { display: block; font-weight: 600; margin-bottom: .3rem; }
+textarea, input[type=password] { width: 100%; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--soft); border-radius: 4px; padding: .5rem .6rem; margin-bottom: .8rem; }
+button { font: inherit; font-weight: 600; color: inherit; background: transparent; border: 1px solid var(--soft); border-radius: 4px; padding: .5rem 1rem; cursor: pointer; margin-right: .5rem; }
+button.main { background: var(--go); color: var(--on-go); border-color: var(--go); }
+button.quiet { border: 0; padding: .2rem .4rem; text-decoration: underline; font-weight: 400; margin: 0; }
+:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }

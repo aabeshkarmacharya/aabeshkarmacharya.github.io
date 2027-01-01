@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Change {{ c.id }}: {{ c.status }}{% endblock %}
+{% macro rows_of(tables) %}
+{% for t in tables %}
+<section class="rows">
+  <h3>{{ t.name }} <small>{% for did, n in t.count.items() %}{{ n }} {{ did }}{{ ', ' if not loop.last }}{% endfor %}</small></h3>
+  <div class="wide"><table>
+    <thead><tr><th></th>{% for col in t.columns %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for r in t.rows %}
+    <tr class="{{ r.did }}">
+      <th scope="row">{{ r.did }}</th>
+      {% for col in t.columns %}{% set cell = r.cells[col] %}
+      <td{% if cell.css %} class="{{ cell.css }}"{% endif %}>{{ cell.html }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endfor %}
+{% endmacro %}
+{% block main %}
+<p class="crumb"><a href="/">All changes</a></p>
+<h1>{{ c.reason|plain }}</h1>
+<p>Change {{ c.id }}, proposed by <b>{{ c.agent|plain }}</b> at {{ c.created_at|when }}. <span class="status {{ c.status }}">{{ c.status }}</span></p>
+{% if problem %}<p class="problem" role="alert">{{ problem|capitalize }}. Look again before you decide.</p>{% endif %}
+{% if c.status in ('stale', 'failed') %}<p class="problem">Not applied: {{ c.note|plain }}.</p>{% endif %}
+{% if c.status == 'rejected' and c.note %}<p>The reason given: {{ c.note|plain }}</p>{% endif %}
+
+<h2>{% if c.status in ('waiting', 'approved') %}What it will do{% elif c.status == 'applied' %}What it did{% elif now_does %}What was approved{% else %}What it would have done{% endif %}</h2>
+{{ rows_of(tables) }}
+{% if c.status == 'waiting' %}<p class="note">{% if open %}New ids and times in italics get their value when it is applied. Everything else{% else %}All of this{% endif %} has to come out exactly as shown, or nothing is committed.</p>{% endif %}
+
+{% if now_does %}
+<h2>What it would do now</h2>
+{{ rows_of(now_does) }}
+{% endif %}
+
+<h2>The SQL</h2>
+{% for s in c.statements %}<pre>{{ s|plain }}</pre>{% endfor %}
+
+{% if decisions %}
+<h2>Decisions</h2>
+<ul class="decisions">{% for d in decisions %}<li><b>{{ d.reviewer }}</b> {{ 'approved' if d.approve else 'rejected' }} it at {{ d.at|when }}{% if d.comment %}: {{ d.comment|plain }}{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+
+{% if c.status == 'waiting' %}
+{% if decided %}
+<p class="note">You have approved this. It needs {{ c.needs }} people, so somebody else has to approve it too.</p>
+{% else %}
+<form class="decide" method="post" action="/changes/{{ c.id }}">
+  <input type="hidden" name="print" value="{{ c.print }}">
+  <label for="comment">Comment for the agent</label>
+  <textarea id="comment" name="comment" rows="2" maxlength="2000"></textarea>
+  <button class="main" name="decision" value="approve">Approve these rows</button>
+  <button name="decision" value="reject">Reject</button>
+  {% if c.needs > 1 %}<span class="note">{{ c.needs }} people have to approve this one.</span>{% endif %}
+</form>
+{% endif %}
+{% endif %}
+{% endblock %}

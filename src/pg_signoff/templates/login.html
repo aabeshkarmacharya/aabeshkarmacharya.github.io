@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block main %}
+<h1>Sign in</h1>
+{% if problem %}<p class="problem" role="alert">{{ problem }}</p>{% endif %}
+<form class="login" method="post" action="/login">
+  <label for="token">Your reviewer's token</label>
+  <input id="token" name="token" type="password" autocomplete="current-password" required autofocus>
+  <button class="main">Sign in</button>
+</form>
+{% endblock %}

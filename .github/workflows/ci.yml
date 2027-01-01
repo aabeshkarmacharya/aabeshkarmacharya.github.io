@@ -1,0 +1,30 @@
+name: tests
+on: [push, pull_request]
+permissions: {contents: read}
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --all-extras
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {postgres: [15, 16, 17, 18, 19]}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --all-extras
+      - run: |
+          docker run -d --name pg -p 5432:5432 -e POSTGRES_PASSWORD=dev postgres:${{ matrix.postgres }}-alpine \
+            -c max_connections=300 -c max_prepared_transactions=10 -c fsync=off
+          until docker exec pg pg_isready -h 127.0.0.1; do sleep 1; done
+      - run: uv run pytest -n 4
+        env: {PGHOST_TEST: localhost, EXAMPLES: 100}

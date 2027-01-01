@@ -1,0 +1,53 @@
+[project]
+name = "pg-signoff"
+version = "0.1.0"
+description = "Lets AI agents change a PostgreSQL database only after a person has approved the exact rows"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Aabesh Karmacharya" }]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.130",
+    "jinja2>=3.1",
+    "mcp>=2.4,<3",
+    "opentelemetry-api>=1.30",
+    "psycopg[binary]>=3.2",
+    "psycopg-pool>=3.2",
+    "python-multipart>=0.0.20",
+    "uvicorn>=0.35",
+]
+
+[project.optional-dependencies]
+otel = ["opentelemetry-sdk>=1.30", "opentelemetry-exporter-otlp-proto-http>=1.30"]
+
+[project.scripts]
+pg-signoff = "pg_signoff.cli:main"
+
+[dependency-groups]
+dev = ["httpx2", "hypothesis>=6.150", "mypy>=1.18", "opentelemetry-sdk>=1.30", "pytest>=9", "pytest-xdist>=3.8", "ruff>=0.14"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pg_signoff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = ["slow: takes more than a few seconds"]
+
+[tool.ruff]
+line-length = 130
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM", "RUF"]
+ignore = ["E501", "S608"]         # the formatter wraps the code, and the long lines left are SQL, none of it built from input
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"bench/*" = ["S"]
+"evals/*" = ["S"]
+
+[tool.mypy]
+strict = true
+files = ["src"]

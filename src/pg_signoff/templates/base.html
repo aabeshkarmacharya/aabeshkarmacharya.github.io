@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}pg-signoff{% endblock %}</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a class="home" href="/">pg-signoff</a>
+  {% if reviewer %}<form method="post" action="/logout"><span>{{ reviewer }}</span> <button class="quiet">Sign out</button></form>{% endif %}
+</header>
+<main>
+{% block main %}{% endblock %}
+</main>
+</body>
+</html>

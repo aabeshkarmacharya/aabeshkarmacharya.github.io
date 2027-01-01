@@ -1,0 +1,34 @@
+# The demo shop with pg-signoff in front of it:  docker compose up --build
+# Then open http://localhost:8000.  The log of "setup" has a reviewer's and an agent's token.
+# The passwords are for this demo only.
+services:
+  db:
+    image: postgres:17-alpine
+    environment: {POSTGRES_PASSWORD: demo, POSTGRES_DB: shop}
+    volumes: ["./demo/shop.sql:/docker-entrypoint-initdb.d/1-shop.sql:ro"]
+    healthcheck: {test: "pg_isready -U postgres -d shop -h 127.0.0.1", interval: 1s, retries: 60}
+
+  setup:
+    build: .
+    depends_on: {db: {condition: service_healthy}}
+    environment: &logins
+      SIGNOFF_OWNER_DSN: host=db dbname=shop user=postgres password=demo
+      SIGNOFF_SERVER_DSN: host=db dbname=shop user=signoff_server password=demo
+      SIGNOFF_AGENT_DSN: host=db dbname=shop user=signoff_agent password=demo
+    volumes: ["./demo:/demo:ro"]
+    entrypoint: ["sh", "/demo/setup.sh"]
+
+  web:
+    build: .
+    depends_on: {setup: {condition: service_completed_successfully}}
+    environment:
+      <<: *logins
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    ports: ["127.0.0.1:8000:8000"]
+
+  # To see the traces:  OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318 docker compose --profile traces up --build
+  # Then open http://localhost:16686.
+  jaeger:
+    image: jaegertracing/jaeger:2.16.0
+    profiles: [traces]
+    ports: ["127.0.0.1:16686:16686"]
