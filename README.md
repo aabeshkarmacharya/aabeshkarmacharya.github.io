@@ -20,6 +20,8 @@ nothing to install.
 You need Docker.
 
 ```
+git clone --branch pg-signoff --single-branch https://github.com/aabeshkarmacharya/aabeshkarmacharya.github.io pg-signoff
+cd pg-signoff
 docker compose up --build
 ```
 
